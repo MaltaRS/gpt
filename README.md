@@ -1,25 +1,48 @@
-# Instruções para rodar o projeto:
+# Instruções 
 
-(caso não tenha o yarn instalado use: npm i -g yarn)
+yarn add i18next react-i18next
+npx expo install expo-localization (detect o idioma)
+ 
 
-- adicione o arquivo .env na raiz do projeto (pergunte a quem te passou o repositório);
-- adicione a pasta config com os arquivos de configuração do firebase (pergunte a quem te passou o repositório);
+## arquivos alterados:
 
-- yarn - instalar dependencias;
-- yarn expo prebuild - gerar pastas nativas ios e android;
+app/(auth)/index   import { useTranslation } from 'react-i18next';
+                   const { t } = useTranslation(); 
 
-ao fazer o prebuild se estiver usando a pasta do android é necessario adicionar o arquivo local.properties
-nesse arquivo adicione isso: sdk.dir=C:\\Users\\NOMEDOUSUARIO\\AppData\\Local\\Android\\sdk
+app/_layout        import "../src/i18n" 
 
-e altere o NOMEDOUSUARIO para o nome da sua maquina.
+app/(config)/(app)/languages.tsx (completo)
 
-- yarn android|ios - rodar o projeto (se for no android é so android, se for ios é so ios);
+## app.json
+{
+  "expo": {
+    "plugins": ["expo-localization"]
+  }
+}
 
-# Erros conhecidos:
 
-- Caso ao rodar o aplicativo apareça um erro de "EMFILE: too many open files"
 
-pare de rodar o aplicativo use o comando yarn start --clear 
-ao finalizar a execução desse comando (depois de gerar o qrcode)
+## criei pasta src na raiz do projeto
 
-rode novamente o app usando yarn (android)|(ios)
+src/i18n.ts
+src/locales
+src/locales/en.json
+src/locales/es.json
+src/locales/fr.json
+src/locales/it.json
+src/locales/pt-BR.json
+src/locales/pt-PT.json
+
+
+o idioma é selecionado com ptBR quando ele nao identifica o idioma do device, 
+por isso a importancia de ativar um detector.
+
+integrar ao banco de dados para que mantenha o estado 
+
+ajustar o toast como o padrão que esta no app
+
+## Qrcode implementation
+npx expo install react-native-svg
+npm install react-native-qrcode-svg
+
+tela invitefriends.tsx alterada com a funcionabilidade
