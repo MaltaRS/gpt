@@ -307,7 +307,7 @@ const ExploreScreen = () => {
                                             icon={item.icon || ""}
                                             name={item.name}
                                             tags={item.tags ?? []}
-                                            price={item.price ?? "R$ 100,00"}
+                                            price={item.price ?? 6000}
                                             isChecked={item.isChecked ?? false}
                                             liked={item.isFavorited ?? false}
                                             onLike={(id) => HandleLike(id)}
