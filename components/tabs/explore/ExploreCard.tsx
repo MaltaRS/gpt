@@ -11,6 +11,7 @@ import {
 
 import { Star } from "lucide-react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { formatCentsToMoney } from "@/utils/money";
 
 export type ExploreCardProps = {
     id: string;
@@ -56,6 +57,7 @@ const CardTags = ({ tags }: { tags: string[] }) =>
             size="md"
             lineHeight={16}
             flexWrap="wrap"
+            textAlign="center"
             color="$gray600"
             mt="$1"
         >
@@ -67,6 +69,7 @@ const CardTags = ({ tags }: { tags: string[] }) =>
         <Text
             size="md"
             lineHeight={16}
+            textAlign="center"
             flexWrap="wrap"
             color="$gray600"
             mt="$1"
@@ -89,7 +92,7 @@ const CardPrice = ({ price }: { price: string }) => (
         p="$2"
     >
         <Text size="lg" fontFamily="$heading" color="#fff" lineHeight={24}>
-            {price}
+            {formatCentsToMoney(price)}
         </Text>
     </HStack>
 );
