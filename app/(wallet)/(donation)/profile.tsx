@@ -9,18 +9,16 @@ import {
     AvatarFallbackText,
     ButtonText,
     ScrollView,
-    Pressable,
-    View,
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { Button } from "@/components/ui/Button";
+import { TabButton } from "@/components/utils/TabButton";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 import { useRouter } from "expo-router";
-import { TabButton } from "@/components/utils/TabButton";
 
 export default function ProfileInstituition() {
     const router = useRouter();

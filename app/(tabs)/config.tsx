@@ -14,16 +14,18 @@ import {
     Pressable,
 } from "@/gluestackComponents";
 
-import TitleContainer from "@/components/TitleContainer";
 import { useRouter } from "expo-router";
+
 import { Box, ChevronRight } from "lucide-react-native";
 
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import { useAuth } from "@/Context/AuthProvider";
+
 import { Colors } from "@/constants/Colors";
+
+import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { ConfigCard } from "@/components/tabs/config/configCard";
 import { BaseContainer } from "@/components/BaseContainer";
-import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { GoBack } from "@/components/utils/GoBack";
 
 // ... (imports permanecem os mesmos)
@@ -91,9 +93,13 @@ const ConfigScreen = () => {
                                         {user?.name}
                                     </AvatarFallbackText>
                                     <AvatarImage
-                                        source={{
-                                            uri: user?.icon,
-                                        }}
+                                        source={
+                                            user?.icon
+                                                ? {
+                                                      uri: user?.icon,
+                                                  }
+                                                : undefined
+                                        }
                                         alt={user?.name}
                                     />
                                 </Avatar>
@@ -206,6 +212,7 @@ const ConfigScreen = () => {
                                 {
                                     title: t("config.items.inviteFriends"),
                                     href: "/(config)/(app)/invitefriends",
+                                    show: user?.invite ?? false,
                                 },
                                 {
                                     title: t("config.items.about"),

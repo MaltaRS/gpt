@@ -28,6 +28,7 @@ import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 
 import { formatSuccessDate } from "@/utils/dateFormat";
 import { GoBack } from "../utils/GoBack";
+import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
 
 type ReceiptProps = {
     showReceipt: boolean;
@@ -201,99 +202,15 @@ export const Receipt = ({
                             </VStack>
                             <Divider mb="$2" bgColor="$gray200" />
                             <VStack gap="$4">
-                                <Text
-                                    fontFamily="$heading"
-                                    color="$black"
-                                    size="xl"
-                                    lineHeight={20}
-                                >
-                                    Forma de pagamento
-                                </Text>
-                                <VStack>
-                                    {selectedPaymentMethods.balance && (
-                                        <HStack justifyContent="space-between">
-                                            <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                fontSize={18}
-                                            >
-                                                Saldo da carteira
-                                            </Text>
-                                            <Text
-                                                fontFamily="$jakartHeading"
-                                                color="#000"
-                                                fontSize={18}
-                                            >
-                                                R${" "}
-                                                {formattedBalance < totalAmount
-                                                    ? formattedBalance
-                                                    : totalAmount}
-                                            </Text>
-                                        </HStack>
-                                    )}
-                                    {selectedPaymentMethods.useCard && (
-                                        <HStack justifyContent="space-between">
-                                            <Text
-                                                color="$gray800"
-                                                fontSize={17}
-                                            >
-                                                Cartão de crédito
-                                            </Text>
-                                            <Text
-                                                fontFamily="$jakartHeading"
-                                                color="#000"
-                                                fontSize={18}
-                                            >
-                                                R$ {totalAmount}
-                                            </Text>
-                                        </HStack>
-                                    )}
-                                    {selectedPaymentMethods.cardId && (
-                                        <HStack justifyContent="space-between">
-                                            <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                color="$gray400"
-                                                fontSize={16}
-                                            >
-                                                {
-                                                    paymentMethodsData?.paymentMethods.find(
-                                                        (method) =>
-                                                            method.id ===
-                                                            selectedPaymentMethods.cardId,
-                                                    )?.cardBrand
-                                                }{" "}
-                                                ••••
-                                                {
-                                                    paymentMethodsData?.paymentMethods.find(
-                                                        (method) =>
-                                                            method.id ===
-                                                            selectedPaymentMethods.cardId,
-                                                    )?.last4
-                                                }
-                                            </Text>
-                                            <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                color="$gray400"
-                                                fontSize={14}
-                                            >
-                                                {selectedInstallments}x de R${" "}
-                                                {(
-                                                    parseFloat(
-                                                        totalAmount.replace(
-                                                            ",",
-                                                            ".",
-                                                        ),
-                                                    ) / selectedInstallments
-                                                )
-                                                    .toFixed(2)
-                                                    .replace(".", ",")}{" "}
-                                                sem juros
-                                            </Text>
-                                        </HStack>
-                                    )}
-                                </VStack>
+                                <PaymentMethodsDetails
+                                    totalAmount={totalAmount}
+                                    selectedInstallments={selectedInstallments}
+                                    formattedBalance={formattedBalance}
+                                    paymentMethodsData={paymentMethodsData}
+                                    selectedPaymentMethods={
+                                        selectedPaymentMethods
+                                    }
+                                />
                             </VStack>
                             <Divider mb="$2" bgColor="$gray200" />
                             <VStack gap="$2">

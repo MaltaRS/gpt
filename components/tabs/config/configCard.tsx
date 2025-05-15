@@ -16,6 +16,7 @@ type ConfigCardItem = React.ComponentProps<typeof Text> & {
     title: string;
     icon?: React.ReactNode;
     href?: string;
+    show?: boolean;
     action?: () => void;
 };
 
@@ -28,43 +29,49 @@ export const ConfigCard = ({ items }: ConfigCardProps) => {
 
     return (
         <VStack bgColor="#fff" pl="$4" borderRadius="$xl" elevation={1}>
-            {items.map((item) => (
-                <Pressable
-                    key={item.title}
-                    onPress={() => {
-                        if (item.href) {
-                            router.push(item.href as any);
-                        }
-                        if (item.action) {
-                            item.action();
-                        }
-                    }}
-                >
-                    <HStack
-                        pr="$4"
-                        py="$5"
-                        alignItems="center"
-                        justifyContent="space-between"
-                    >
-                        <Text
-                            size="lg"
-                            fontFamily="$Body"
-                            color="$gray800"
-                            lineHeight={24}
-                            fontSize={20}
-                            {...item}
+            {items.map(
+                (item) =>
+                    (item.show ?? true) && (
+                        <Pressable
+                            key={item.title}
+                            onPress={() => {
+                                if (item.href) {
+                                    router.push(item.href as any);
+                                }
+                                if (item.action) {
+                                    item.action();
+                                }
+                            }}
                         >
-                            {item.title}
-                        </Text>
-                        {item.icon ? (
-                            item.icon
-                        ) : (
-                            <ChevronRight size={24} color={Colors.black} />
-                        )}
-                    </HStack>
-                    <Divider bgColor="$gray200" />
-                </Pressable>
-            ))}
+                            <HStack
+                                pr="$4"
+                                py="$5"
+                                alignItems="center"
+                                justifyContent="space-between"
+                            >
+                                <Text
+                                    size="lg"
+                                    fontFamily="$Body"
+                                    color="$gray800"
+                                    lineHeight={24}
+                                    fontSize={20}
+                                    {...item}
+                                >
+                                    {item.title}
+                                </Text>
+                                {item.icon ? (
+                                    item.icon
+                                ) : (
+                                    <ChevronRight
+                                        size={24}
+                                        color={Colors.black}
+                                    />
+                                )}
+                            </HStack>
+                            <Divider bgColor="$gray200" />
+                        </Pressable>
+                    ),
+            )}
         </VStack>
     );
 };
