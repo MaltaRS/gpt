@@ -21,6 +21,7 @@ import {
   Divider,
   Text,
   HStack,
+  Pressable,
 } from "@/gluestackComponents";
 import { Search, X, ChevronDown, ChevronUp } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -35,8 +36,16 @@ const helpData = [
     title: "help.changePassword",
     body: "help.changePasswordDesc",
     category: "help.account",
-    image: "https://via.placeholder.com/600x200.png?text=Senha",
+    image: "https://s.yimg.com/ny/api/res/1.2/5.rygDVHQQmSSWx1jOHa3Q--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTYyNjtjZj13ZWJw/https://s.yimg.com/os/creatr-uploaded-images/2023-05/144e52f0-ef21-11ed-afa7-a50c1d2b8867",
   },
+  {
+      id: "19",
+      click: 18,
+      title: "como jogar bola",
+      body: "joga descalço",
+      category: "bola",
+      image: "https://s.yimg.com/ny/api/res/1.2/5.rygDVHQQmSSWx1jOHa3Q--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTYyNjtjZj13ZWJw/https://s.yimg.com/os/creatr-uploaded-images/2023-05/144e52f0-ef21-11ed-afa7-a50c1d2b8867",
+    },
   {
     id: "2",
     click: 120,
@@ -126,7 +135,6 @@ export default function HelpScreen() {
       <HeaderContainer title={t("help.title")} />
 
       <VStack pt="$4" gap="$4">
-        {/* Campo de busca */}
         <Input
           w="$full"
           variant="rounded"
@@ -160,32 +168,23 @@ export default function HelpScreen() {
           )}
         </Input>
 
-        {/* Tabs */}
-        <FlatList
-          horizontal
-          data={categories}
-          keyExtractor={(item) => item.value}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingRight: 8 }}
-          renderItem={({ item }) => (
-            <TouchableOpacity
+        <HStack flexWrap="wrap" gap="$2">
+          {categories.map((item) => (
+            <Pressable
+              key={item.value}
               onPress={() => setCategory(item.value)}
-              style={{
-                paddingHorizontal: 14,
-                paddingVertical: 6,
-                backgroundColor: category === item.value ? "#00A8FF" : "#E5E7EB",
-                marginRight: 8,
-                borderRadius: 20,
-              }}
+              bg={category === item.value ? "#00A8FF" : "#E5E7EB"}
+              px="$3"
+              py="$1"
+              borderRadius="$full"
             >
-              <Text style={{ color: category === item.value ? "#fff" : "#111" }}>
+              <Text color={category === item.value ? "#fff" : "#111"}>
                 {item.label}
               </Text>
-            </TouchableOpacity>
-          )}
-        />
+            </Pressable>
+          ))}
+        </HStack>
 
-        {/* Lista com Accordion */}
         <ScrollView showsVerticalScrollIndicator={false}>
           <Accordion type="single" isCollapsible className="w-full">
             {filteredItems.map((item, index) => {
@@ -201,7 +200,7 @@ export default function HelpScreen() {
                       {({ isExpanded }) => (
                         <HStack justifyContent="space-between" alignItems="center" width="100%">
                           <AccordionTitleText fontSize={16} fontFamily="$heading">
-                            {t(item.title)} 
+                            {t(item.title)}
                           </AccordionTitleText>
                           {isExpanded ? (
                             <ChevronUp size={18} color="#6B7280" />
