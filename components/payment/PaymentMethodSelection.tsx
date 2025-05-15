@@ -50,41 +50,60 @@ export const PaymentMethodSelection = ({
 
     const isBalanceDisabled = !!(!canUseBalance || !isBalanceEnough);
 
-    const handleMethodSelection = (method: keyof PaymentMethods) => {
+    const booleanKeys: BooleanPaymentMethod[] = ["balance", "useCard", "pix"];
+
+    const resetBooleanMethods = (except?: BooleanPaymentMethod) => {
         const newMethods = { ...selectedMethods };
+        booleanKeys.forEach((key) => {
+            if (key !== except) {
+                newMethods[key] = false;
+            }
+        });
+        return newMethods;
+    };
+
+    const handleMethodSelection = (method: keyof PaymentMethods) => {
+        let newMethods = { ...selectedMethods };
 
         if (isBalanceEnough) {
             if (method === "balance") {
-                newMethods.balance = !newMethods.balance;
+                // Seleciona saldo e desativa os outros
+                const willSelect = !selectedMethods.balance;
+                newMethods = resetBooleanMethods("balance");
+                newMethods.balance = willSelect;
             } else {
-                if (newMethods.balance) {
+                if (selectedMethods.balance) {
                     toast({
                         title: "Saldo da carteira é suficiente",
                         duration: 3000,
                         from: "bottom",
                         haptic: "warning",
                     });
+                    return;
+                } else {
+                    // Só um método pode ser selecionado
+                    newMethods = resetBooleanMethods(
+                        method as BooleanPaymentMethod,
+                    );
+                    if (method !== "cardId") {
+                        const booleanMethod = method as BooleanPaymentMethod;
+                        newMethods[booleanMethod] =
+                            !selectedMethods[booleanMethod];
+                    }
                 }
             }
         } else {
             if (method === "balance") {
                 if (canUseBalance) {
-                    newMethods.balance = !newMethods.balance;
+                    newMethods.balance = !selectedMethods.balance;
                 }
             } else {
-                const booleanKeys: BooleanPaymentMethod[] = [
-                    "balance",
-                    "useCard",
-                    "pix",
-                ];
-                booleanKeys.forEach((key) => {
-                    if (key !== "balance") {
-                        newMethods[key] = false;
-                    }
-                });
+                newMethods = resetBooleanMethods(
+                    method as BooleanPaymentMethod,
+                );
                 if (method !== "cardId") {
                     const booleanMethod = method as BooleanPaymentMethod;
-                    newMethods[booleanMethod] = !newMethods[booleanMethod];
+                    newMethods[booleanMethod] = !selectedMethods[booleanMethod];
                 }
             }
         }
@@ -175,12 +194,7 @@ export const PaymentMethodSelection = ({
 
                 <Pressable
                     onPress={() => {
-                        toast({
-                            title: "Pix não disponível",
-                            duration: 3000,
-                            from: "bottom",
-                            haptic: "warning",
-                        });
+                        handleMethodSelection("pix");
                     }}
                     bgColor="white"
                     p="$4"
@@ -189,7 +203,6 @@ export const PaymentMethodSelection = ({
                     borderColor={
                         selectedMethods.pix ? "$primaryDefault" : "$gray200"
                     }
-                    opacity={0.5}
                 >
                     <HStack alignItems="center" height={50} gap="$3">
                         <Pix width={22} height={22} />

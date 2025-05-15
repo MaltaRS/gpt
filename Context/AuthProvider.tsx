@@ -31,6 +31,7 @@ export type User = {
     createdAt: string;
     lastAccessAt: string;
     price: number | null;
+    invite?: boolean;
 };
 
 type AuthContextData = {

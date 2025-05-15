@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -14,15 +14,15 @@ import {
     Spinner,
 } from "@/gluestackComponents";
 
+import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
+import { BlockUser } from "@/components/tabs/conversations/BlockUser";
+import { ProfileHeader } from "@/components/profile/ProfileHeader";
+import { ProfileAbout } from "@/components/profile/ProfileAbout";
+import ProfileStatistics from "@/components/ProfileStatistics";
+import { SocialLinks } from "@/components/profile/SocialLinks";
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { TabButton } from "@/components/utils/TabButton";
-import ProfileStatistics from "@/components/ProfileStatistics";
-import { ProfileHeader } from "@/components/profile/ProfileHeader";
-import { ProfileAbout } from "@/components/profile/ProfileAbout";
-import { SocialLinks } from "@/components/profile/SocialLinks";
-import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
-import { BlockUser } from "@/components/tabs/conversations/BlockUser";
 
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";

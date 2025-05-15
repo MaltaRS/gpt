@@ -9,9 +9,14 @@ type PaymentMethods = {
 };
 
 type CreatePaymentIntentResponse = {
-    clientSecret: string;
+    clientSecret: string | null;
     transactionId: string;
-    status: "requires_payment_method" | "requires_confirmation" | "succeeded";
+    status:
+        | "requires_payment_method"
+        | "requires_confirmation"
+        | "succeeded"
+        | "pending";
+    pixKey: string | null;
 };
 
 type CreatePaymentIntentParams = {

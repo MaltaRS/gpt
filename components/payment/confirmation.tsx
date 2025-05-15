@@ -39,7 +39,11 @@ import { PaymentSheetComponent } from ".";
 
 import { Button } from "../ui/Button";
 
-import { Receipt } from "./receipt";
+import { useBalance } from "@/providers/BalanceProvider";
+
+import { Receipt } from "./Receipt";
+
+import * as Clipboard from "expo-clipboard";
 
 import {
     PaymentMethodSelection,
@@ -48,7 +52,8 @@ import {
 
 import { CardSelection } from "./CardSelection";
 
-import { useBalance } from "@/providers/BalanceProvider";
+import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
+import { Copy } from "lucide-react-native";
 
 type ConfirmationProps = {
     conversationId: string;
@@ -107,6 +112,10 @@ export const Confirmation = ({
         installments?: number;
         successfullAt?: string;
     }>({});
+
+    const [pixData, setPixData] = useState<{
+        pixKey: string;
+    } | null>(null);
 
     const { width, height } = Dimensions.get("window");
 
@@ -223,12 +232,19 @@ export const Confirmation = ({
     } = useMutation({
         mutationFn: createPaymentIntent,
         onSuccess: async (data) => {
-            if (data.status === "succeeded") {
+            if (
+                selectedPaymentMethods.pix &&
+                data.status === "pending" &&
+                data.pixKey
+            ) {
+                setPixData({ pixKey: data.pixKey });
+                setTransactionId(data.transactionId);
+                return;
+            } else if (data.status === "succeeded") {
                 setTransactionId(data.transactionId);
                 pollTransaction(data.transactionId);
                 return;
-            }
-            if (data.clientSecret) {
+            } else if (data.clientSecret) {
                 setClientSecret(data.clientSecret);
                 setTransactionId(data.transactionId);
             } else {
@@ -239,7 +255,6 @@ export const Confirmation = ({
             }
         },
         onError: (err: any) => {
-            console.log(err.response.data);
             console.error("Erro ao criar Payment Intent:", err.response.data);
             toast({
                 title: "Não foi possivel criar o pagamento!",
@@ -579,114 +594,142 @@ export const Confirmation = ({
                             </VStack>
                             <Divider mb="$2" bgColor="$gray200" mt="$4" />
                             <VStack gap="$4" mt="$4">
-                                <Text
-                                    fontFamily="$heading"
-                                    color="$black"
-                                    size="xl"
-                                    lineHeight={20}
-                                >
-                                    Forma de pagamento
-                                </Text>
-                                <VStack>
-                                    {selectedPaymentMethods.balance && (
-                                        <HStack justifyContent="space-between">
+                                <PaymentMethodsDetails
+                                    formattedBalance={formattedBalance}
+                                    paymentMethodsData={paymentMethodsData}
+                                    selectedPaymentMethods={
+                                        selectedPaymentMethods
+                                    }
+                                    totalAmount={totalAmount}
+                                    selectedInstallments={selectedInstallments}
+                                />
+                                {selectedPaymentMethods.pix && pixData && (
+                                    <VStack
+                                        mt="$4"
+                                        p="$4"
+                                        borderRadius={12}
+                                        borderWidth={1}
+                                        borderColor="#E0E0E0"
+                                        bgColor="#F9F9F9"
+                                        alignItems="center"
+                                        gap="$2"
+                                    >
+                                        <Text
+                                            fontFamily="$heading"
+                                            size="xl"
+                                            color="#00B686"
+                                        >
+                                            <Text fontWeight="bold">Pix</Text>
+                                        </Text>
+                                        <Text
+                                            fontFamily="$heading"
+                                            color="#000"
+                                            size="md"
+                                            textAlign="center"
+                                            mb="$2"
+                                        >
+                                            Aguardando pagamento
+                                        </Text>
+                                        <Text
+                                            color="#666"
+                                            size="sm"
+                                            textAlign="center"
+                                        >
+                                            Copie o código Pix abaixo e cole no
+                                            seu aplicativo bancário para
+                                            concluir o pagamento.
+                                        </Text>
+                                        <HStack
+                                            mt="$2"
+                                            p="$2"
+                                            borderRadius={8}
+                                            borderWidth={1}
+                                            borderColor="#E0E0E0"
+                                            bgColor="#FFF"
+                                            w="100%"
+                                            alignItems="center"
+                                            justifyContent="space-between"
+                                        >
                                             <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                fontSize={18}
-                                            >
-                                                Saldo da carteira
-                                            </Text>
-                                            <Text
-                                                fontFamily="$jakartHeading"
+                                                selectable
+                                                fontFamily="$mono"
+                                                size="md"
                                                 color="#000"
-                                                fontSize={18}
+                                                textAlign="left"
+                                                flex={1}
+                                                numberOfLines={1}
+                                                ellipsizeMode="middle"
                                             >
-                                                R${" "}
-                                                {formattedBalance < totalAmount
-                                                    ? formattedBalance
-                                                    : totalAmount}
+                                                {pixData.pixKey}
                                             </Text>
+                                            <Copy
+                                                size={22}
+                                                color="#00B686"
+                                                style={{ marginLeft: 8 }}
+                                                onPress={() => {
+                                                    Clipboard.setStringAsync(
+                                                        pixData.pixKey,
+                                                    );
+                                                    toast({
+                                                        title: "Código Pix copiado!",
+                                                        haptic: "success",
+                                                    });
+                                                }}
+                                            />
                                         </HStack>
-                                    )}
-                                    {selectedPaymentMethods.useCard && (
-                                        <HStack justifyContent="space-between">
-                                            <Text
-                                                color="$gray800"
-                                                fontSize={17}
-                                            >
-                                                Cartão de crédito
-                                            </Text>
-                                            <Text
-                                                fontFamily="$jakartHeading"
-                                                color="#000"
-                                                fontSize={18}
-                                            >
-                                                R$ {totalAmount}
-                                            </Text>
-                                        </HStack>
-                                    )}
-                                    {selectedPaymentMethods.cardId && (
-                                        <HStack justifyContent="space-between">
-                                            <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                color="$gray400"
-                                                fontSize={16}
-                                            >
-                                                {
-                                                    paymentMethodsData?.paymentMethods.find(
-                                                        (method) =>
-                                                            method.id ===
-                                                            selectedPaymentMethods.cardId,
-                                                    )?.cardBrand
-                                                }{" "}
-                                                ••••
-                                                {
-                                                    paymentMethodsData?.paymentMethods.find(
-                                                        (method) =>
-                                                            method.id ===
-                                                            selectedPaymentMethods.cardId,
-                                                    )?.last4
+                                        <Text
+                                            color="#666"
+                                            size="xs"
+                                            textAlign="center"
+                                            mt="$2"
+                                        >
+                                            Finalize o pagamento em até 30
+                                            minutos para garantir o envio da
+                                            mensagem.
+                                        </Text>
+                                        <Button
+                                            mt="$2"
+                                            onPress={() => {
+                                                if (pixData.pixKey) {
+                                                    Clipboard.setStringAsync(
+                                                        pixData.pixKey,
+                                                    );
+                                                    toast({
+                                                        title: "Código Pix copiado!",
+                                                        haptic: "success",
+                                                    });
                                                 }
-                                            </Text>
-                                            <Text
-                                                fontFamily="novaBody"
-                                                lineHeight={22}
-                                                color="$gray400"
-                                                fontSize={14}
+                                            }}
+                                            variant="link"
+                                        >
+                                            <ButtonText
+                                                color="#00B686"
+                                                fontWeight="bold"
                                             >
-                                                {selectedInstallments}x de R${" "}
-                                                {(
-                                                    parseFloat(
-                                                        totalAmount.replace(
-                                                            ",",
-                                                            ".",
-                                                        ),
-                                                    ) / selectedInstallments
-                                                )
-                                                    .toFixed(2)
-                                                    .replace(".", ",")}{" "}
-                                                sem juros
-                                            </Text>
-                                        </HStack>
-                                    )}
-                                </VStack>
+                                                Copiar código Pix
+                                            </ButtonText>
+                                        </Button>
+                                    </VStack>
+                                )}
                             </VStack>
-                            <Button
-                                mt="$4"
-                                onPress={HandleCreatePaymentIntent}
-                                disabled={isCreatingPaymentIntent}
-                            >
-                                <ButtonText
-                                    textAlign="center"
-                                    fontFamily="$heading"
-                                    size="lg"
-                                    fontWeight="$bold"
+                            {pixData == null && (
+                                <Button
+                                    mt="$4"
+                                    onPress={HandleCreatePaymentIntent}
+                                    disabled={isCreatingPaymentIntent}
                                 >
-                                    Confirmar pagamento
-                                </ButtonText>
-                            </Button>
+                                    <ButtonText
+                                        textAlign="center"
+                                        fontFamily="$heading"
+                                        size="lg"
+                                        fontWeight="$bold"
+                                    >
+                                        {selectedPaymentMethods.pix
+                                            ? "Gerar QR Code"
+                                            : "Confirmar pagamento"}
+                                    </ButtonText>
+                                </Button>
+                            )}
                         </VStack>
                     </ActionsheetItem>
                 </ActionsheetContent>
