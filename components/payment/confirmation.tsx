@@ -1,4 +1,11 @@
-import { Dispatch, Fragment, SetStateAction, useMemo, useState } from "react";
+import {
+    Dispatch,
+    Fragment,
+    SetStateAction,
+    useMemo,
+    useState,
+    useEffect,
+} from "react";
 
 import { Dimensions } from "react-native";
 
@@ -51,6 +58,7 @@ import { PixPaymentCard } from "./PixPaymentCard";
 
 import { toast } from "burnt";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
+import { useSocket } from "@/Context/SocketProvider";
 
 type ConfirmationProps = {
     conversationId: string;
@@ -67,6 +75,7 @@ export const Confirmation = ({
 }: ConfirmationProps) => {
     const { user } = useAuth();
     const queryClient = useQueryClient();
+    const { socket } = useSocket();
 
     const { data: paymentMethodsData } = useQuery({
         queryKey: ["paymentMethods"],
@@ -117,6 +126,8 @@ export const Confirmation = ({
     const { width, height } = Dimensions.get("window");
 
     const [showDetailsExpanded, setShowDetailsExpanded] = useState(true);
+
+    const [pixConfirmed, setPixConfirmed] = useState(false);
 
     const handleMethodsSelected = (methods: PaymentMethods) => {
         setSelectedPaymentMethods(methods);
@@ -241,7 +252,9 @@ export const Confirmation = ({
                 return;
             } else if (data.status === "succeeded") {
                 setTransactionId(data.transactionId);
-                pollTransaction(data.transactionId);
+                if (!selectedPaymentMethods.pix) {
+                    pollTransaction(data.transactionId);
+                }
                 return;
             } else if (data.clientSecret) {
                 setClientSecret(data.clientSecret);
@@ -339,6 +352,38 @@ export const Confirmation = ({
             .toFixed(2)
             .replace(".", ",");
     }, [paymentItems]);
+
+    useEffect(() => {
+        if (!socket || !user?.id) return;
+        socket.emit("joinUserRoom", { userId: user.id });
+
+        const handlePixPaymentConfirmed = (data: any) => {
+            setIsPolling(false);
+            let successfullAt = undefined;
+            if (Array.isArray(data.statusHistory)) {
+                const successEvent = data.statusHistory.find(
+                    (e: { event: string; at: string }) =>
+                        e.event === "payment_intent.succeeded" ||
+                        e.event === "balance_payment.succeeded",
+                );
+                successfullAt = successEvent?.at;
+            }
+            setTransactionInfo({
+                successfullAt,
+            });
+            queryClient.invalidateQueries({ queryKey: ["balance"] });
+            queryClient.invalidateQueries({ queryKey: ["transactions"] });
+            setPixConfirmed(true);
+            setTimeout(() => {
+                setShowSummary(false);
+                setShowReceipt(true);
+            }, 3500);
+        };
+        socket.on("pixPaymentConfirmed", handlePixPaymentConfirmed);
+        return () => {
+            socket.off("pixPaymentConfirmed", handlePixPaymentConfirmed);
+        };
+    }, [socket, user?.id, queryClient]);
 
     return (
         <Fragment>
@@ -663,6 +708,7 @@ export const Confirmation = ({
                                                     });
                                                 }
                                             }}
+                                            confirmed={pixConfirmed}
                                         />
                                     )}
                                 </VStack>

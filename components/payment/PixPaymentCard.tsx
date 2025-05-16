@@ -9,11 +9,13 @@ import PixLogo from "@/assets/images/PixLogo.png";
 interface PixPaymentCardProps {
     pixKey: string;
     onCopy: () => void;
+    confirmed?: boolean;
 }
 
 export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
     pixKey,
     onCopy,
+    confirmed = false,
 }) => {
     const [copied, setCopied] = useState(false);
 
@@ -22,6 +24,39 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
     };
+
+    if (confirmed) {
+        return (
+            <VStack
+                mt="$4"
+                p="$4"
+                borderRadius={12}
+                borderWidth={1}
+                borderColor="#E0E0E0"
+                bgColor="#F9F9F9"
+                alignItems="center"
+                gap="$2"
+                w="100%"
+            >
+                <HStack alignItems="center" justifyContent="center" mb={2}>
+                    <Check
+                        size={64}
+                        color="#00B686"
+                        style={{ marginRight: 8 }}
+                    />
+                </HStack>
+                <Text
+                    fontFamily="$heading"
+                    color="#00B686"
+                    fontSize={22}
+                    textAlign="center"
+                    fontWeight="bold"
+                >
+                    Pagamento realizado com sucesso!
+                </Text>
+            </VStack>
+        );
+    }
 
     return (
         <VStack
