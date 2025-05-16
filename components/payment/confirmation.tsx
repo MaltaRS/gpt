@@ -2,6 +2,8 @@ import { Dispatch, Fragment, SetStateAction, useMemo, useState } from "react";
 
 import { Dimensions } from "react-native";
 
+import * as Clipboard from "expo-clipboard";
+
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -13,10 +15,13 @@ import {
     Divider,
     HStack,
     Text,
+    ScrollView,
     VStack,
     Box,
     Spinner,
+    Pressable,
 } from "@/gluestackComponents";
+import { Button } from "../ui/Button";
 
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
 
@@ -28,32 +33,24 @@ import {
     createPaymentIntent,
     findTransactionById,
 } from "@/connection/stripe/StripeConnection";
-
 import { getPaymentMethods } from "@/connection/wallet/WalletConnection";
 
-import { toast } from "burnt";
+import { useBalance } from "@/providers/BalanceProvider";
 
 import { GoBack } from "../utils/GoBack";
 
 import { PaymentSheetComponent } from ".";
-
-import { Button } from "../ui/Button";
-
-import { useBalance } from "@/providers/BalanceProvider";
-
 import { Receipt } from "./Receipt";
-
-import * as Clipboard from "expo-clipboard";
-
 import {
     PaymentMethodSelection,
     PaymentMethods,
 } from "./PaymentMethodSelection";
-
 import { CardSelection } from "./CardSelection";
-
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
-import { Copy } from "lucide-react-native";
+import { PixPaymentCard } from "./PixPaymentCard";
+
+import { toast } from "burnt";
+import { ChevronDown, ChevronUp } from "lucide-react-native";
 
 type ConfirmationProps = {
     conversationId: string;
@@ -118,6 +115,8 @@ export const Confirmation = ({
     } | null>(null);
 
     const { width, height } = Dimensions.get("window");
+
+    const [showDetailsExpanded, setShowDetailsExpanded] = useState(true);
 
     const handleMethodsSelected = (methods: PaymentMethods) => {
         setSelectedPaymentMethods(methods);
@@ -488,208 +487,172 @@ export const Confirmation = ({
                 onClose={() => handleCloseSummary({ success: false })}
             >
                 <ActionsheetBackdrop bgColor="#000" />
-                <ActionsheetContent zIndex={999} bgColor="white">
-                    <ActionsheetDragIndicatorWrapper>
+                <ActionsheetContent zIndex={999} bgColor="white" px="$0">
+                    <ActionsheetDragIndicatorWrapper px="$0">
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
-                    <ActionsheetItem>
-                        <VStack pt="$2" gap="$2" w="$full">
-                            <HStack
-                                gap="$2"
-                                h={22}
-                                alignItems="center"
-                                justifyContent="center"
-                                position="relative"
-                            >
-                                <GoBack
-                                    onPress={() => {
-                                        setShowMethodSelection(true);
-                                        setShowSummary(false);
-                                    }}
-                                    style={{
-                                        position: "absolute",
-                                        top: "-50%",
-                                        left: 0,
-                                    }}
-                                />
-                                <Text
-                                    size="lg"
-                                    color="#000"
-                                    fontFamily="$heading"
-                                    lineHeight={20}
-                                    textAlign="center"
+                    <ActionsheetItem px="$0">
+                        <ScrollView
+                            style={{ flex: 1, maxHeight: height * 0.9 }}
+                            contentContainerStyle={{ flexGrow: 1 }}
+                            showsVerticalScrollIndicator={false}
+                            keyboardShouldPersistTaps="handled"
+                        >
+                            <VStack pt="$2" px="$4" gap="$2" w="$full">
+                                <HStack
+                                    gap="$2"
+                                    h={22}
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    position="relative"
                                 >
-                                    Resumo do pagamento
-                                </Text>
-                            </HStack>
-                            <Text
-                                size="2xl"
-                                fontFamily="$heading"
-                                color="$black"
-                                pt="$7"
-                                pb="$9"
-                            >
-                                Enviando mensagem para {contact?.name}
-                            </Text>
-                            <VStack gap="$4">
+                                    <GoBack
+                                        onPress={() => {
+                                            setShowMethodSelection(true);
+                                            setShowSummary(false);
+                                        }}
+                                        style={{
+                                            position: "absolute",
+                                            top: "-50%",
+                                            left: 0,
+                                        }}
+                                    />
+                                    <Text
+                                        size="lg"
+                                        color="#000"
+                                        fontFamily="$heading"
+                                        lineHeight={20}
+                                        textAlign="center"
+                                    >
+                                        Resumo do pagamento
+                                    </Text>
+                                </HStack>
                                 <Text
+                                    size="2xl"
                                     fontFamily="$heading"
                                     color="$black"
-                                    size="xl"
-                                    lineHeight={20}
+                                    pt="$7"
+                                    pb="$9"
                                 >
-                                    Detalhes do envio
+                                    Enviando mensagem para {contact?.name}
                                 </Text>
-                                <VStack gap="$2">
-                                    {paymentItems
-                                        .filter(
-                                            (item: any) =>
-                                                Number(
-                                                    item.amount * item.quantity,
-                                                ) > 0,
-                                        )
-                                        .map((item: any, index: number) => (
-                                            <HStack
-                                                key={index}
-                                                justifyContent="space-between"
-                                            >
-                                                <Text
-                                                    color="$gray700"
-                                                    fontSize={18}
-                                                >
-                                                    {item.name}
-                                                </Text>
-                                                <Text
-                                                    color="$gray700"
-                                                    fontSize={18}
-                                                >
-                                                    R${" "}
-                                                    {(
-                                                        (item.amount *
-                                                            item.quantity) /
-                                                        100
-                                                    )
-                                                        .toFixed(2)
-                                                        .replace(".", ",")}
-                                                </Text>
-                                            </HStack>
-                                        ))}
-                                    <HStack
-                                        key={String(paymentItems.length + 1)}
-                                        justifyContent="space-between"
-                                        mt="$1"
+                                <VStack gap="$4">
+                                    <Pressable
+                                        onPress={() =>
+                                            setShowDetailsExpanded((v) => !v)
+                                        }
                                     >
-                                        <Text color="$gray700" fontSize={18}>
-                                            Valor total
-                                        </Text>
-                                        <Text
-                                            fontFamily="$jakartHeading"
-                                            color="#000"
-                                            fontSize={18}
-                                        >
-                                            R$ {totalAmount}
-                                        </Text>
-                                    </HStack>
-                                </VStack>
-                            </VStack>
-                            <Divider mb="$2" bgColor="$gray200" mt="$4" />
-                            <VStack gap="$4" mt="$4">
-                                <PaymentMethodsDetails
-                                    formattedBalance={formattedBalance}
-                                    paymentMethodsData={paymentMethodsData}
-                                    selectedPaymentMethods={
-                                        selectedPaymentMethods
-                                    }
-                                    totalAmount={totalAmount}
-                                    selectedInstallments={selectedInstallments}
-                                />
-                                {selectedPaymentMethods.pix && pixData && (
-                                    <VStack
-                                        mt="$4"
-                                        p="$4"
-                                        borderRadius={12}
-                                        borderWidth={1}
-                                        borderColor="#E0E0E0"
-                                        bgColor="#F9F9F9"
-                                        alignItems="center"
-                                        gap="$2"
-                                    >
-                                        <Text
-                                            fontFamily="$heading"
-                                            size="xl"
-                                            color="#00B686"
-                                        >
-                                            <Text fontWeight="bold">Pix</Text>
-                                        </Text>
-                                        <Text
-                                            fontFamily="$heading"
-                                            color="#000"
-                                            size="md"
-                                            textAlign="center"
-                                            mb="$2"
-                                        >
-                                            Aguardando pagamento
-                                        </Text>
-                                        <Text
-                                            color="#666"
-                                            size="sm"
-                                            textAlign="center"
-                                        >
-                                            Copie o código Pix abaixo e cole no
-                                            seu aplicativo bancário para
-                                            concluir o pagamento.
-                                        </Text>
                                         <HStack
-                                            mt="$2"
-                                            p="$2"
-                                            borderRadius={8}
-                                            borderWidth={1}
-                                            borderColor="#E0E0E0"
-                                            bgColor="#FFF"
-                                            w="100%"
                                             alignItems="center"
                                             justifyContent="space-between"
+                                            style={{ minHeight: 32 }}
                                         >
                                             <Text
-                                                selectable
-                                                fontFamily="$mono"
-                                                size="md"
-                                                color="#000"
-                                                textAlign="left"
-                                                flex={1}
-                                                numberOfLines={1}
-                                                ellipsizeMode="middle"
+                                                fontFamily="$heading"
+                                                color="$black"
+                                                size="xl"
+                                                lineHeight={20}
                                             >
-                                                {pixData.pixKey}
+                                                Detalhes do envio
                                             </Text>
-                                            <Copy
-                                                size={22}
-                                                color="#00B686"
-                                                style={{ marginLeft: 8 }}
-                                                onPress={() => {
-                                                    Clipboard.setStringAsync(
-                                                        pixData.pixKey,
-                                                    );
-                                                    toast({
-                                                        title: "Código Pix copiado!",
-                                                        haptic: "success",
-                                                    });
-                                                }}
-                                            />
+                                            {showDetailsExpanded ? (
+                                                <ChevronUp
+                                                    size={20}
+                                                    color="#000"
+                                                />
+                                            ) : (
+                                                <ChevronDown
+                                                    size={20}
+                                                    color="#000"
+                                                />
+                                            )}
                                         </HStack>
-                                        <Text
-                                            color="#666"
-                                            size="xs"
-                                            textAlign="center"
-                                            mt="$2"
-                                        >
-                                            Finalize o pagamento em até 30
-                                            minutos para garantir o envio da
-                                            mensagem.
-                                        </Text>
-                                        <Button
-                                            mt="$2"
-                                            onPress={() => {
+                                    </Pressable>
+                                    {showDetailsExpanded && (
+                                        <VStack gap="$2">
+                                            {paymentItems
+                                                .filter(
+                                                    (item: any) =>
+                                                        Number(
+                                                            item.amount *
+                                                                item.quantity,
+                                                        ) > 0,
+                                                )
+                                                .map(
+                                                    (
+                                                        item: any,
+                                                        index: number,
+                                                    ) => (
+                                                        <HStack
+                                                            key={index}
+                                                            justifyContent="space-between"
+                                                        >
+                                                            <Text
+                                                                color="$gray700"
+                                                                fontSize={18}
+                                                            >
+                                                                {item.name}
+                                                            </Text>
+                                                            <Text
+                                                                color="$gray700"
+                                                                fontSize={18}
+                                                            >
+                                                                R${" "}
+                                                                {(
+                                                                    (item.amount *
+                                                                        item.quantity) /
+                                                                    100
+                                                                )
+                                                                    .toFixed(2)
+                                                                    .replace(
+                                                                        ".",
+                                                                        ",",
+                                                                    )}
+                                                            </Text>
+                                                        </HStack>
+                                                    ),
+                                                )}
+                                            <HStack
+                                                key={String(
+                                                    paymentItems.length + 1,
+                                                )}
+                                                justifyContent="space-between"
+                                                mt="$1"
+                                            >
+                                                <Text
+                                                    color="$gray700"
+                                                    fontSize={18}
+                                                >
+                                                    Valor total
+                                                </Text>
+                                                <Text
+                                                    fontFamily="$jakartHeading"
+                                                    color="#000"
+                                                    fontSize={18}
+                                                >
+                                                    R$ {totalAmount}
+                                                </Text>
+                                            </HStack>
+                                        </VStack>
+                                    )}
+                                </VStack>
+                                <Divider mb="$2" bgColor="$gray200" mt="$4" />
+                                <VStack gap="$4" mt="$4">
+                                    <PaymentMethodsDetails
+                                        formattedBalance={formattedBalance}
+                                        paymentMethodsData={paymentMethodsData}
+                                        selectedPaymentMethods={
+                                            selectedPaymentMethods
+                                        }
+                                        totalAmount={totalAmount}
+                                        selectedInstallments={
+                                            selectedInstallments
+                                        }
+                                    />
+                                    {selectedPaymentMethods.pix && pixData && (
+                                        <PixPaymentCard
+                                            pixKey={pixData.pixKey}
+                                            onCopy={() => {
                                                 if (pixData.pixKey) {
                                                     Clipboard.setStringAsync(
                                                         pixData.pixKey,
@@ -700,37 +663,58 @@ export const Confirmation = ({
                                                     });
                                                 }
                                             }}
-                                            variant="link"
-                                        >
-                                            <ButtonText
-                                                color="#00B686"
-                                                fontWeight="bold"
-                                            >
-                                                Copiar código Pix
-                                            </ButtonText>
-                                        </Button>
-                                    </VStack>
-                                )}
-                            </VStack>
-                            {pixData == null && (
+                                        />
+                                    )}
+                                </VStack>
                                 <Button
-                                    mt="$4"
-                                    onPress={HandleCreatePaymentIntent}
+                                    mt={pixData ? 0 : "$4"}
+                                    onPress={
+                                        pixData
+                                            ? () => {
+                                                  if (pixData.pixKey) {
+                                                      Clipboard.setStringAsync(
+                                                          pixData.pixKey,
+                                                      );
+                                                      toast({
+                                                          title: "Código Pix copiado!",
+                                                          haptic: "success",
+                                                      });
+                                                  }
+                                              }
+                                            : HandleCreatePaymentIntent
+                                    }
                                     disabled={isCreatingPaymentIntent}
+                                    bgColor={
+                                        pixData
+                                            ? "transparent"
+                                            : "$primaryDefault"
+                                    }
                                 >
-                                    <ButtonText
-                                        textAlign="center"
-                                        fontFamily="$heading"
-                                        size="lg"
-                                        fontWeight="$bold"
-                                    >
-                                        {selectedPaymentMethods.pix
-                                            ? "Gerar QR Code"
-                                            : "Confirmar pagamento"}
-                                    </ButtonText>
+                                    {isCreatingPaymentIntent ? (
+                                        <Spinner size="small" />
+                                    ) : (
+                                        <ButtonText
+                                            textAlign="center"
+                                            fontFamily="$heading"
+                                            size={pixData ? "2xl" : "lg"}
+                                            fontWeight="$bold"
+                                            mb={pixData ? 4 : 0}
+                                            color={
+                                                pixData
+                                                    ? "$primaryDefault"
+                                                    : "white"
+                                            }
+                                        >
+                                            {selectedPaymentMethods.pix
+                                                ? !pixData
+                                                    ? "Gerar QR Code"
+                                                    : "Copiar código Pix"
+                                                : "Confirmar pagamento"}
+                                        </ButtonText>
+                                    )}
                                 </Button>
-                            )}
-                        </VStack>
+                            </VStack>
+                        </ScrollView>
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>

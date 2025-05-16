@@ -208,6 +208,7 @@ const WalletScreen = () => {
                         <Image
                             source={Icon}
                             style={{ width: iconWidth, height: iconHeight }}
+                            alt="Icone da categoria"
                         />
                     ) : (
                         <Icon
@@ -279,6 +280,7 @@ const WalletScreen = () => {
                         <Image
                             source={IconAddMoney}
                             style={{ width: 36, height: 36 }}
+                            alt="Icone de dinheiro"
                         />
                         <VStack style={{ marginLeft: 12 }}>
                             <Text

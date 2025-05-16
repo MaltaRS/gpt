@@ -5,6 +5,8 @@ import { StatusBar } from "expo-status-bar";
 import { VStack } from "@/gluestackComponents";
 import { Colors } from "@/constants/Colors";
 
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 type BaseContainerProps = React.ComponentProps<typeof VStack> & {
     children: ReactNode;
     statusBarColor?: string;
@@ -17,8 +19,19 @@ export const BaseContainer = ({
     statusBarStyle = "light",
     ...props
 }: BaseContainerProps) => {
+    const insets = useSafeAreaInsets();
+
+    const topPadding = insets.top + 8;
+
     return (
-        <VStack pt="$10" px="$3" flex={1} bgColor="#fff" zIndex={1} {...props}>
+        <VStack
+            pt={topPadding}
+            px="$3"
+            flex={1}
+            bgColor="#fff"
+            zIndex={1}
+            {...props}
+        >
             <StatusBar
                 style={statusBarStyle}
                 backgroundColor={statusBarColor}
