@@ -297,6 +297,7 @@ const ChatsScreen = () => {
                             h="$full"
                             resizeMode="cover"
                             zIndex={2}
+                            alt="Imagem de fundo do chat"
                         >
                             {!contactConversation && isLoading ? (
                                 <ConversationSkeleton />

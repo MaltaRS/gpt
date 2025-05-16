@@ -46,7 +46,7 @@ const CardAvatar = ({
             height={128}
             position="relative"
             source={imageLink ? { uri: imageLink } : undefined}
-            alt={"Foto de perfil de ${name}"}
+            alt={`Foto de perfil de ${name}`}
         />
     </Avatar>
 );

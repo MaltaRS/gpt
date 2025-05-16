@@ -111,6 +111,7 @@ export default function SharedDimberScreen() {
             <Image
                 style={{ width: 120, height: 120, margin: 20 }}
                 source={iconqrcode}
+                alt="Icone de QR Code"
             />
 
             <HStack alignItems="center" justifyContent="center">

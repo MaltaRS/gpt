@@ -142,7 +142,11 @@ export default function ExtractsPay() {
             <View>
                 <HStack style={styles.itemContainer}>
                     <HStack alignItems="center">
-                        <Image source={iconlistpay} style={styles.itemIcon} />
+                        <Image
+                            source={iconlistpay}
+                            style={styles.itemIcon}
+                            alt="Icone de pagamento"
+                        />
                         <VStack style={styles.itemTextContainer}>
                             <Text fontSize={15.5} bold color="#1F2937">
                                 {transaction.description || "Transação"}

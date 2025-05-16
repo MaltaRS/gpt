@@ -17,6 +17,7 @@ export default function ComprovantPixScreen() {
                     <Image
                         source={require("../assets/images/iconsucesspix.png")}
                         style={{ height: 92, width: 92 }}
+                        alt="Icone de sucesso"
                     />
 
                     <VStack space="xs" style={{ marginTop: 20 }}>
