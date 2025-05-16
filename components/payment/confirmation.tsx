@@ -751,10 +751,8 @@ export const Confirmation = ({
                                                     : "white"
                                             }
                                         >
-                                            {selectedPaymentMethods.pix
-                                                ? !pixData
-                                                    ? "Gerar QR Code"
-                                                    : "Copiar código Pix"
+                                            {pixData
+                                                ? "Copiar código Pix"
                                                 : "Confirmar pagamento"}
                                         </ButtonText>
                                     )}
