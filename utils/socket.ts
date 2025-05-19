@@ -14,8 +14,6 @@ const createSocket = async (): Promise<
 > => {
     const accessToken = SecureStoreEncrypted.getItem("accessToken");
 
-    console.log("Criando socket com token:", accessToken);
-
     socket = io(process.env.EXPO_PUBLIC_BACKEND_URL as string, {
         auth: {
             token: `Bearer ${accessToken}`,
