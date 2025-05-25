@@ -24,7 +24,6 @@ import {
   Pressable,
 } from "@/gluestackComponents";
 import { Search, X, ChevronDown, ChevronUp } from "lucide-react-native";
-import { useTranslation } from "react-i18next";
 
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
@@ -81,7 +80,6 @@ const helpData = [
 ];
 
 export default function HelpScreen() {
-  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [filteredItems, setFilteredItems] = useState(helpData);
@@ -97,9 +95,9 @@ export default function HelpScreen() {
   const rawCategories = Array.from(new Set(helpData.map((item) => item.category)));
 
   const categories = [
-    { label: t("help.all"), value: "All" },
+    { label: ("help.all"), value: "All" },
     ...rawCategories.map((cat) => ({
-      label: t(cat),
+      label: (cat),
       value: cat,
     })),
   ];
@@ -108,7 +106,7 @@ export default function HelpScreen() {
     const lowerSearch = search.toLowerCase();
 
     const filtered = helpData.filter((item) => {
-      const matchesSearch = t(item.title).toLowerCase().includes(lowerSearch);
+      const matchesSearch = (item.title).toLowerCase().includes(lowerSearch);
       const matchesCategory = category === "All" || item.category === category;
       return matchesSearch && matchesCategory;
     });
@@ -120,7 +118,7 @@ export default function HelpScreen() {
     });
 
     setFilteredItems(sorted);
-  }, [search, category, t, clickCounts]);
+  }, [search, category, clickCounts]);
 
   const handleAccordionClick = (id: string) => {
     setClickCounts((prev) => ({
@@ -132,7 +130,7 @@ export default function HelpScreen() {
 
   return (
     <BaseContainer>
-      <HeaderContainer title={t("help.title")} />
+      <HeaderContainer title={("help.title")} />
 
       <VStack pt="$4" gap="$4">
         <Input
@@ -152,7 +150,7 @@ export default function HelpScreen() {
           <InputField
             pl="$3"
             bgColor="$gray100"
-            placeholder={t("help.search")}
+            placeholder={("help.search")}
             placeholderTextColor="#6B7280"
             size="lg"
             value={search}
@@ -200,7 +198,7 @@ export default function HelpScreen() {
                       {({ isExpanded }) => (
                         <HStack justifyContent="space-between" alignItems="center" width="100%">
                           <AccordionTitleText fontSize={16} fontFamily="$heading">
-                            {t(item.title)}
+                            {(item.title)}
                           </AccordionTitleText>
                           {isExpanded ? (
                             <ChevronUp size={18} color="#6B7280" />
@@ -215,7 +213,7 @@ export default function HelpScreen() {
                   <AccordionContent>
                     <VStack space="md" mt="$2">
                       <AccordionContentText fontSize={15} color="$gray800">
-                        {t(item.body)}
+                        {(item.body)}
                       </AccordionContentText>
 
                       {item.image && (
@@ -244,3 +242,4 @@ export default function HelpScreen() {
     </BaseContainer>
   );
 }
+
