@@ -1,6 +1,11 @@
+import React from "react";
+
 import { Link, Redirect, useRouter } from "expo-router";
+
 import { Controller, useForm } from "react-hook-form";
-import { useTranslation } from 'react-i18next';
+
+import { useTranslation } from "react-i18next";
+
 import {
     Box,
     ButtonIcon,
@@ -13,32 +18,44 @@ import {
     Text,
     VStack,
 } from "@/gluestackComponents";
+
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
+
 import DimberLogo from "@/assets/icons/dimberLogo.svg";
 import GoogleLogo from "@/assets/icons/google.svg";
+
 import { BaseContainer } from "@/components/BaseContainer";
 import { Button } from "@/components/ui/Button";
 import { Terms } from "@/components/Terms";
-import { z } from "zod";
+
 import { zodResolver } from "@hookform/resolvers/zod";
-import api from "@/utils/api";
+
 import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
-import React from "react";
+
+import api from "@/utils/api";
+
+import { z } from "zod";
 
 const WelcomeScreen = () => {
     const { t } = useTranslation();
 
+    const { user: googleUser, signIn: googleSignIn } = useGoogleAuth();
+    const { user, isSigningOut, loading } = useAuth();
+
+    const isKeyboardVisible = useKeyboardVisibility();
+    const router = useRouter();
+
     const loginSchema = z.object({
         emailOrUsername: z
-            .string({ message: t('welcome.requiredField') })
-            .min(1, t('welcome.requiredField'))
+            .string({ message: t("welcome.requiredField") })
+            .min(1, t("welcome.requiredField"))
             .refine(
                 (value) =>
                     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
                     /^[a-zA-Z0-9_.-]+$/.test(value),
                 {
-                    message: t('welcome.invalidEmailOrUsername'),
+                    message: t("welcome.invalidEmailOrUsername"),
                 },
             ),
     });
@@ -55,20 +72,19 @@ const WelcomeScreen = () => {
         resolver: zodResolver(loginSchema),
     });
 
-    const { user: googleUser, signIn: googleSignIn } = useGoogleAuth();
-    const { user, isSigningOut, loading } = useAuth();
-    const isKeyboardVisible = useKeyboardVisibility();
-    const router = useRouter();
-
     const HandleLogin = async (data: LoginData) => {
         try {
-            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.emailOrUsername);
+            const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+                data.emailOrUsername,
+            );
             let response;
 
             if (isEmail) {
                 response = await api.get(`/user/email/${data.emailOrUsername}`);
             } else {
-                response = await api.get(`/user/username/${data.emailOrUsername}`);
+                response = await api.get(
+                    `/user/username/${data.emailOrUsername}`,
+                );
             }
 
             const notFound = response.data.available;
@@ -76,17 +92,20 @@ const WelcomeScreen = () => {
             if (notFound) {
                 setError("emailOrUsername", {
                     type: "manual",
-                    message: t('welcome.userNotFound'),
+                    message: t("welcome.userNotFound"),
                 });
                 return;
             }
 
-            router.push("/(auth)/password?emailOrUsername=" + data.emailOrUsername);
+            router.push(
+                // @ts-ignore
+                "/(auth)/password?emailOrUsername=" + data.emailOrUsername,
+            );
         } catch (error: any) {
             console.error("Erro durante o login:", error);
             setError("emailOrUsername", {
                 type: "manual",
-                message: t('welcome.userNotFound'),
+                message: t("welcome.userNotFound"),
             });
         }
     };
@@ -119,10 +138,12 @@ const WelcomeScreen = () => {
                         color="#000"
                         letterSpacing="$lg"
                     >
-                        {t('welcome.title')}
+                        {t("welcome.title")}
                     </Text>
                     <VStack gap="$4">
-                        <Text fontWeight="bold">{t('welcome.emailOrUsernameLabel')}</Text>
+                        <Text fontWeight="bold">
+                            {t("welcome.emailOrUsernameLabel")}
+                        </Text>
                         <VStack gap="$2">
                             <Controller
                                 control={control}
@@ -137,7 +158,9 @@ const WelcomeScreen = () => {
                                         $invalid-borderColor="$negative"
                                     >
                                         <InputField
-                                            placeholder={t('welcome.emailOrUsernamePlaceholder')}
+                                            placeholder={t(
+                                                "welcome.emailOrUsernamePlaceholder",
+                                            )}
                                             value={value}
                                             onChangeText={onChange}
                                         />
@@ -162,7 +185,7 @@ const WelcomeScreen = () => {
                             size="lg"
                             fontWeight="$bold"
                         >
-                            {t('welcome.continueButton')}
+                            {t("welcome.continueButton")}
                         </ButtonText>
                     </Button>
                     <Link href="/(auth)/signup" asChild>
@@ -173,7 +196,7 @@ const WelcomeScreen = () => {
                             textDecorationLine="underline"
                             color="$primaryDefault"
                         >
-                            {t('welcome.signupLink')}
+                            {t("welcome.signupLink")}
                         </Text>
                     </Link>
                 </VStack>
@@ -181,10 +204,14 @@ const WelcomeScreen = () => {
             {!isKeyboardVisible && (
                 <VStack gap="$12" pb="$4" pt="$2">
                     <VStack gap="$8">
-                        <HStack alignItems="center" gap="$3" justifyContent="center">
+                        <HStack
+                            alignItems="center"
+                            gap="$3"
+                            justifyContent="center"
+                        >
                             <Divider w="45%" bgColor="$gray300" />
                             <Text color="$gray500" size="md" mb="$1">
-                                {t('welcome.or')}
+                                {t("welcome.or")}
                             </Text>
                             <Divider w="45%" bgColor="$gray300" />
                         </HStack>
@@ -206,7 +233,7 @@ const WelcomeScreen = () => {
                                     size="md"
                                     fontFamily="$jakartMedium"
                                 >
-                                    {t('welcome.continueWithGoogle')}
+                                    {t("welcome.continueWithGoogle")}
                                 </ButtonText>
                             </Button>
                         </VStack>

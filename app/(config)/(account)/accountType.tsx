@@ -1,4 +1,5 @@
 import { useState, useEffect, Fragment } from "react";
+
 import {
     VStack,
     ScrollView,
@@ -7,22 +8,29 @@ import {
     HStack,
     Spinner,
 } from "@/gluestackComponents";
+
 import HeaderContainer from "@/components/HeaderContainer";
 import { BaseContainer } from "@/components/BaseContainer";
 import { SkeletonBox } from "@/components/utils/SkeletonBox";
 import { AccountTypeCard } from "@/components/config/AccountTypeCard";
+import { Button } from "@/components/ui/Button";
+
 import UserProfessional from "@/assets/icons/appIcons/userProfessional.svg";
 import Globe from "@/assets/icons/appIcons/globe.svg";
+
 import { useAuth } from "@/Context/AuthProvider";
-import { toast } from "burnt";
+
 import { updateUserAccountType } from "@/connection/auth/UserConnection";
-import { Button } from "@/components/ui/Button";
+
 import { useQueryClient } from "@tanstack/react-query";
+
 import { useTranslation } from "react-i18next";
+import { toast } from "burnt";
 
 const AccountType = () => {
-    const { user } = useAuth();
     const queryClient = useQueryClient();
+    const { user } = useAuth();
+
     const { t } = useTranslation();
 
     const [isSaving, setIsSaving] = useState(false);
@@ -32,7 +40,7 @@ const AccountType = () => {
 
     useEffect(() => {
         if (user) {
-            setSelectedAccountType(user.type);
+            setSelectedAccountType(user.type as "REGULAR" | "PROFESSIONAL");
         }
     }, [user]);
 
@@ -137,20 +145,29 @@ const AccountType = () => {
                             <Fragment>
                                 <VStack gap="$4" mt="$6">
                                     <AccountTypeCard
-                                        title={t("accountType.professional.title")}
-                                        description={t("accountType.professional.description")}
+                                        title={t(
+                                            "accountType.professional.title",
+                                        )}
+                                        description={t(
+                                            "accountType.professional.description",
+                                        )}
                                         icon={UserProfessional}
                                         isSelected={
-                                            selectedAccountType === "PROFESSIONAL"
+                                            selectedAccountType ===
+                                            "PROFESSIONAL"
                                         }
                                         onSelect={() =>
-                                            handleSelectAccountType("PROFESSIONAL")
+                                            handleSelectAccountType(
+                                                "PROFESSIONAL",
+                                            )
                                         }
                                     />
 
                                     <AccountTypeCard
                                         title={t("accountType.regular.title")}
-                                        description={t("accountType.regular.description")}
+                                        description={t(
+                                            "accountType.regular.description",
+                                        )}
                                         icon={Globe}
                                         isSelected={
                                             selectedAccountType === "REGULAR"

@@ -38,10 +38,9 @@ import { ChatProvider } from "@/Context/ChatProvider";
 import { BalanceProvider } from "@/providers/BalanceProvider";
 import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
 import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
+import { LanguageProvider } from "@/providers/LanguageProvider";
 
-import "../src/i18n"
-
-
+import "../src/i18n";
 
 GoogleSignin.configure({
     webClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
@@ -178,23 +177,25 @@ export default function App() {
 
     return (
         <QueryClientProvider client={queryClient}>
-            <SocketProvider>
-                <AuthProvider>
-                    <GoogleAuthProvider>
-                        <StripeProvider
-                            publishableKey={
-                                process.env.EXPO_PUBLIC_STRIPE_KEY ?? ""
-                            }
-                        >
-                            <ChatProvider>
-                                <BalanceProvider>
-                                    <RootLayout />
-                                </BalanceProvider>
-                            </ChatProvider>
-                        </StripeProvider>
-                    </GoogleAuthProvider>
-                </AuthProvider>
-            </SocketProvider>
+            <LanguageProvider>
+                <SocketProvider>
+                    <AuthProvider>
+                        <GoogleAuthProvider>
+                            <StripeProvider
+                                publishableKey={
+                                    process.env.EXPO_PUBLIC_STRIPE_KEY ?? ""
+                                }
+                            >
+                                <ChatProvider>
+                                    <BalanceProvider>
+                                        <RootLayout />
+                                    </BalanceProvider>
+                                </ChatProvider>
+                            </StripeProvider>
+                        </GoogleAuthProvider>
+                    </AuthProvider>
+                </SocketProvider>
+            </LanguageProvider>
         </QueryClientProvider>
     );
 }

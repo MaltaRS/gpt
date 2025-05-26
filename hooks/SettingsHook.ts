@@ -8,10 +8,16 @@ import {
     UpdateSettingsPayload,
 } from "@/connection/settings/SettingsConnection";
 import { toast } from "burnt";
+import { useLanguage } from "./useLanguage";
 
 export const useSettings = () => {
     const queryClient = useQueryClient();
     const [isLoading, setIsLoading] = useState(false);
+    const {
+        changeLanguage,
+        currentLanguage,
+        isLoading: isLanguageLoading,
+    } = useLanguage();
 
     const { data: settings, isLoading: isLoadingSettings } = useQuery({
         queryKey: ["userSettings"],
@@ -42,15 +48,30 @@ export const useSettings = () => {
     const updateSettings = async (data: UpdateSettingsPayload) => {
         setIsLoading(true);
         try {
-            await updateSettingsMutation.mutateAsync(data);
+            // Se a atualização inclui linguagem, usa o hook de linguagem
+            if (data.language) {
+                await changeLanguage(data.language);
+                // Remove a linguagem do payload para evitar duplicação
+                const { language, ...otherSettings } = data;
+                if (Object.keys(otherSettings).length > 0) {
+                    await updateSettingsMutation.mutateAsync(otherSettings);
+                }
+            } else {
+                await updateSettingsMutation.mutateAsync(data);
+            }
         } finally {
             setIsLoading(false);
         }
     };
 
     return {
-        settings,
-        isLoading: isLoading || isLoadingSettings,
+        settings: {
+            ...settings,
+            language: currentLanguage, // Inclui a linguagem atual do hook
+        },
+        isLoading: isLoading || isLoadingSettings || isLanguageLoading,
         updateSettings,
+        currentLanguage,
+        changeLanguage,
     };
 };
