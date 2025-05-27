@@ -24,16 +24,55 @@ import { Button } from "@/components/ui/Button";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
+// @ts-ignore
 import iconQRCode from "@/assets/images/iconqrcode.png";
+
+// @ts-ignore
 import iconGift from "@/assets/images/icongift.png";
 
-// import { SaveInviteCode } from "@/connection/invite/InviteConnection";
+import {
+    GenerateInvitation,
+    GetMyInvitations,
+    GetInviteStats,
+    IInvitation,
+    InviteStats,
+} from "@/connection/invite/InviteConnection";
 
 export default function SharedDimberScreen() {
     const [referralCode, setReferralCode] = useState("");
     const [fadeAnim] = useState(new Animated.Value(0));
     const [cooldown, setCooldown] = useState(0);
+    const [myInvitations, setMyInvitations] = useState<IInvitation[]>([]);
+    const [inviteStats, setInviteStats] = useState<InviteStats | null>(null);
+    const [loading, setLoading] = useState(true);
     const router = useRouter();
+
+    // Load initial data
+    useEffect(() => {
+        const loadData = async () => {
+            try {
+                setLoading(true);
+                const [invitations, stats] = await Promise.all([
+                    GetMyInvitations(),
+                    GetInviteStats(),
+                ]);
+
+                setMyInvitations(invitations);
+                setInviteStats(stats);
+
+                // Set the most recent invitation code if exists
+                if (invitations.length > 0) {
+                    setReferralCode(invitations[0].code);
+                }
+            } catch (error) {
+                console.error("Error loading invite data:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadData();
+    }, []);
 
     // Countdown effect
     useEffect(() => {
@@ -55,21 +94,22 @@ export default function SharedDimberScreen() {
         }
     }, [referralCode]);
 
-    const saveCodeMutation = useMutation({
-        mutationFn: (code: string) => {
-            return Promise.resolve();
-        }, //SaveInviteCode(code),
-        onError: (err) => console.error("Erro ao salvar código:", err),
+    const generateCodeMutation = useMutation({
+        mutationFn: () => GenerateInvitation(),
+        onSuccess: (newInvitation) => {
+            setReferralCode(newInvitation.code);
+            setMyInvitations((prev) => [newInvitation, ...prev]);
+            // Update stats
+            if (inviteStats) {
+                setInviteStats({
+                    ...inviteStats,
+                    totalInvites: inviteStats.totalInvites + 1,
+                    pendingInvites: inviteStats.pendingInvites + 1,
+                });
+            }
+        },
+        onError: (err) => console.error("Erro ao gerar código:", err),
     });
-
-    const generateRandomCode = (length = 8) => {
-        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        let code = "";
-        for (let i = 0; i < length; i++) {
-            code += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        return code;
-    };
 
     const handleGenerateCode = async () => {
         if (cooldown > 0) {
@@ -79,13 +119,13 @@ export default function SharedDimberScreen() {
             );
             return;
         }
-        const newCode = generateRandomCode();
-        setReferralCode(newCode);
+
         setCooldown(30);
         try {
-            await saveCodeMutation.mutateAsync(newCode);
+            await generateCodeMutation.mutateAsync();
         } catch (error) {
-            console.error("Erro ao salvar código gerado:", error);
+            console.error("Erro ao gerar código:", error);
+            setCooldown(0); // Reset cooldown on error
         }
     };
 
@@ -115,7 +155,6 @@ export default function SharedDimberScreen() {
                     contentContainerStyle={styles.scrollContent}
                 >
                     <VStack style={styles.mainContent}>
-                        {/* Seção Principal */}
                         <VStack style={styles.heroSection}>
                             <Image source={iconGift} style={styles.heroImage} />
                             <Heading style={styles.heroTitle}>
@@ -127,7 +166,6 @@ export default function SharedDimberScreen() {
                             </Text>
                         </VStack>
 
-                        {/* Seção do Código */}
                         <VStack style={styles.codeSection}>
                             {!referralCode ? (
                                 <VStack style={styles.generateCodeContainer}>
@@ -210,7 +248,6 @@ export default function SharedDimberScreen() {
                             )}
                         </VStack>
 
-                        {/* Seção QR Code */}
                         {referralCode && (
                             <Animated.View
                                 style={[
@@ -255,7 +292,6 @@ export default function SharedDimberScreen() {
                             </Animated.View>
                         )}
 
-                        {/* Rodapé */}
                         <VStack style={styles.footer}>
                             <Text style={styles.footerText}>
                                 Ficou com alguma dúvida?
@@ -301,6 +337,10 @@ const styles = StyleSheet.create({
     heroImage: {
         width: 90,
         height: 110,
+        marginBottom: 16,
+    },
+    heroIcon: {
+        fontSize: 60,
         marginBottom: 16,
     },
     heroTitle: {
@@ -442,6 +482,10 @@ const styles = StyleSheet.create({
     qrImage: {
         width: 180,
         height: 180,
+        marginBottom: 20,
+    },
+    qrPlaceholder: {
+        fontSize: 80,
         marginBottom: 20,
     },
     qrShareButton: {
