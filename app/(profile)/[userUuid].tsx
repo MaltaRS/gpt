@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Alert } from "react-native";
 import {
@@ -25,7 +25,10 @@ import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
 import { useBlockUser } from "@/hooks/BlockUser";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { GetUserProfile, isUserBlocked } from "@/connection/auth/UserConnection";
+import {
+    GetUserProfile,
+    isUserBlocked,
+} from "@/connection/auth/UserConnection";
 
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
@@ -88,10 +91,18 @@ export default function ProfileScreen() {
             { participantId: validatedUser.id },
             (response: any) => {
                 if (response.error) {
-                    console.error("Error creating conversation: ", response.error);
-                    Alert.alert(t("error.title"), t("error.createConversation"));
+                    console.error(
+                        "Error creating conversation: ",
+                        response.error,
+                    );
+                    Alert.alert(
+                        t("error.title"),
+                        t("error.createConversation"),
+                    );
                 } else {
-                    queryClient.invalidateQueries({ queryKey: ["conversations"] });
+                    queryClient.invalidateQueries({
+                        queryKey: ["conversations"],
+                    });
                     router.replace(`/(conversations)/${response.id}`);
                 }
             },
@@ -104,7 +115,10 @@ export default function ProfileScreen() {
         const id = validatedUser.id.toString();
 
         const onSuccess = () => {
-            queryClient.setQueryData(["isBlocked", userUuid], !validatedUser.isBlocked);
+            queryClient.setQueryData(
+                ["isBlocked", userUuid],
+                !validatedUser.isBlocked,
+            );
             setShowBlockModal(false);
             toast({
                 title: validatedUser.isBlocked
@@ -124,7 +138,11 @@ export default function ProfileScreen() {
             <BaseContainer>
                 <HeaderContainer title={t("profile.title")} />
                 <VStack flex={1} alignItems="center" justifyContent="center">
-                    <Text fontSize="$lg" fontWeight="$medium" textAlign="center">
+                    <Text
+                        fontSize="$lg"
+                        fontWeight="$medium"
+                        textAlign="center"
+                    >
                         {t("profile.notFound")}
                     </Text>
                 </VStack>
@@ -137,7 +155,10 @@ export default function ProfileScreen() {
             <BaseContainer>
                 <VStack flex={1}>
                     <HeaderContainer title={t("profile.title")} />
-                    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
+                    <ScrollView
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{ paddingBottom: 86 }}
+                    >
                         <ProfileSkeleton />
                     </ScrollView>
                 </VStack>
@@ -150,7 +171,10 @@ export default function ProfileScreen() {
             <VStack flex={1}>
                 <HeaderContainer title={t("profile.title")} />
 
-                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: 86 }}
+                >
                     <VStack mt="$2">
                         <ProfileHeader
                             name={validatedUser.name}
@@ -169,8 +193,12 @@ export default function ProfileScreen() {
                                     isFavorited: !!validatedUser.isFavorited,
                                     queryClient,
                                     onSuccess: () => {
-                                        queryClient.invalidateQueries({ queryKey: ["popularUsers"] });
-                                        queryClient.invalidateQueries({ queryKey: ["userFavorites"] });
+                                        queryClient.invalidateQueries({
+                                            queryKey: ["popularUsers"],
+                                        });
+                                        queryClient.invalidateQueries({
+                                            queryKey: ["userFavorites"],
+                                        });
                                     },
                                 });
                             }}
@@ -182,16 +210,42 @@ export default function ProfileScreen() {
                         />
 
                         <HStack bg="$gray100" borderRadius="$full" mt="$6">
-                            <HStack backgroundColor="$gray100" p={4} borderRadius="$full" alignItems="center" justifyContent="center" alignSelf="center" width="$full">
-                                <TabButton title={t("profile.about")} isActive={activeTab === "tab1"} onPress={() => setActiveTab("tab1")} />
-                                <TabButton title={t("profile.statistics")} isActive={activeTab === "tab2"} onPress={() => setActiveTab("tab2")} />
+                            <HStack
+                                backgroundColor="$gray100"
+                                p={4}
+                                borderRadius="$full"
+                                alignItems="center"
+                                justifyContent="center"
+                                alignSelf="center"
+                                width="$full"
+                            >
+                                <TabButton
+                                    title={t("profile.about")}
+                                    isActive={activeTab === "tab1"}
+                                    onPress={() => setActiveTab("tab1")}
+                                />
+                                <TabButton
+                                    title={t("profile.statistics")}
+                                    isActive={activeTab === "tab2"}
+                                    onPress={() => setActiveTab("tab2")}
+                                />
                             </HStack>
                         </HStack>
 
                         {activeTab === "tab1" ? (
                             <Fragment>
-                                <ProfileAbout content={validatedUser.about} tags={validatedUser.tags} interests={validatedUser.interests} />
-                                <Box my="$2" width="100%" height={6} bg="$gray100" borderRadius="$sm" />
+                                <ProfileAbout
+                                    content={validatedUser.about}
+                                    tags={validatedUser.tags}
+                                    interests={validatedUser.interests}
+                                />
+                                <Box
+                                    my="$2"
+                                    width="100%"
+                                    height={6}
+                                    bg="$gray100"
+                                    borderRadius="$sm"
+                                />
                                 <SocialLinks links={validatedUser.links} />
                             </Fragment>
                         ) : (
@@ -201,7 +255,16 @@ export default function ProfileScreen() {
                 </ScrollView>
 
                 {shouldGetUserData && (
-                    <Box position="absolute" bottom={0} left={0} right={0} bg="$white" width="100%" borderTopColor="$gray200" pb="$2">
+                    <Box
+                        position="absolute"
+                        bottom={0}
+                        left={0}
+                        right={0}
+                        bg="$white"
+                        width="100%"
+                        borderTopColor="$gray200"
+                        pb="$2"
+                    >
                         <Pressable
                             onPress={handleCreateConversation}
                             bg="$primaryDefault"
@@ -210,19 +273,38 @@ export default function ProfileScreen() {
                             flexDirection="row"
                             alignItems="center"
                             p="$4"
-                            justifyContent={creatingConversation ? "center" : "space-between"}
+                            justifyContent={
+                                creatingConversation
+                                    ? "center"
+                                    : "space-between"
+                            }
                         >
                             {creatingConversation ? (
-                                <VStack alignItems="center" justifyContent="center">
+                                <VStack
+                                    alignItems="center"
+                                    justifyContent="center"
+                                >
                                     <Spinner size="small" color="$white" />
                                 </VStack>
                             ) : (
                                 <Fragment>
-                                    <Text color="$white" fontSize="$lg" fontWeight="$medium">
+                                    <Text
+                                        color="$white"
+                                        fontSize="$lg"
+                                        fontWeight="$medium"
+                                    >
                                         {t("profile.sendMessage")}
                                     </Text>
-                                    <Text color="$white" fontSize="$lg" fontWeight="$medium">
-                                        {validatedUser.price === null ? "R$ 100,00" : formatCentsToMoney(validatedUser.price)}
+                                    <Text
+                                        color="$white"
+                                        fontSize="$lg"
+                                        fontWeight="$medium"
+                                    >
+                                        {validatedUser.price === null
+                                            ? "R$ 100,00"
+                                            : formatCentsToMoney(
+                                                  validatedUser.price,
+                                              )}
                                     </Text>
                                 </Fragment>
                             )}
