@@ -1,4 +1,5 @@
 import { useState, useEffect, Fragment } from "react";
+import { useRouter } from "expo-router";
 
 import {
     VStack,
@@ -7,78 +8,115 @@ import {
     ButtonText,
     HStack,
     Spinner,
+    Input,
+    InputField,
+    InputIcon,
+    InputSlot,
+    Pressable,
 } from "@/gluestackComponents";
 
 import HeaderContainer from "@/components/HeaderContainer";
 import { BaseContainer } from "@/components/BaseContainer";
 import { SkeletonBox } from "@/components/utils/SkeletonBox";
 import { AccountTypeCard } from "@/components/config/AccountTypeCard";
-import { Button } from "@/components/ui/Button";
 
 import UserProfessional from "@/assets/icons/appIcons/userProfessional.svg";
 import Globe from "@/assets/icons/appIcons/globe.svg";
+import { AlertCircle, CheckCircle } from "lucide-react-native";
 
 import { useAuth } from "@/Context/AuthProvider";
-
-import { updateUserAccountType } from "@/connection/auth/UserConnection";
-
-import { useQueryClient } from "@tanstack/react-query";
-
-import { useTranslation } from "react-i18next";
 import { toast } from "burnt";
 
-const AccountType = () => {
-    const queryClient = useQueryClient();
-    const { user } = useAuth();
+import { updateUserAccountType } from "@/connection/auth/UserConnection";
+import { Button } from "@/components/ui/Button";
+import { useQueryClient } from "@tanstack/react-query";
 
-    const { t } = useTranslation();
+// Simulação de validação de código
+const validateInviteCode = async (code: string): Promise<{ valid: boolean; message?: string }> => {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    if (code.toUpperCase().startsWith("DIMBER")) return { valid: true };
+    return { valid: false, message: "Código de convite inválido." };
+};
+
+const AccountType = () => {
+    const router = useRouter();
+    const { user } = useAuth();
+    const queryClient = useQueryClient();
 
     const [isSaving, setIsSaving] = useState(false);
-    const [selectedAccountType, setSelectedAccountType] = useState<
-        "REGULAR" | "PROFESSIONAL" | null
-    >(null);
+    const [selectedAccountType, setSelectedAccountType] = useState<"REGULAR" | "PROFESSIONAL" | null>("REGULAR");
+
+    // Convite
+    const [hasInvite, setHasInvite] = useState(true);
+    const [inviteCode, setInviteCode] = useState("");
+    const [cpf, setCpf] = useState<string>("");
+    const [isValidatingCode, setIsValidatingCode] = useState(false);
+    const [codeError, setCodeError] = useState<string | null>(null);
+    const [codeSuccess, setCodeSuccess] = useState(false);
 
     useEffect(() => {
         if (user) {
-            setSelectedAccountType(user.type as "REGULAR" | "PROFESSIONAL");
+            setSelectedAccountType(user.type || "REGULAR");
         }
     }, [user]);
 
+    useEffect(() => {
+        setCodeError(null);
+        setCodeSuccess(false);
+        if (!hasInvite) {
+            setInviteCode("");
+        } else {
+            setCpf("");
+        }
+    }, [selectedAccountType, inviteCode, hasInvite]);
+
     const handleSelectAccountType = (type: "REGULAR" | "PROFESSIONAL") => {
         setSelectedAccountType(type);
+        if (type === "REGULAR") {
+            setHasInvite(true);
+            setInviteCode("");
+            setCpf("");
+            setCodeError(null);
+            setCodeSuccess(false);
+        }
+    };
+
+    const handleVerifyCode = async () => {
+        if (hasInvite) {
+            if (!inviteCode) return;
+            setIsValidatingCode(true);
+            try {
+                const result = await validateInviteCode(inviteCode);
+                if (result.valid) {
+                    setCodeSuccess(true);
+                    await updateUserAccountType("PROFESSIONAL");
+                    queryClient.setQueryData(["authenticatedUser"], (old: any) => ({ ...old, type: "PROFESSIONAL" }));
+                    toast({ title: "Código válido", message: "Redirecionando...", haptic: "success" });
+                    setTimeout(() => router.push('/categoryProfessional'), 1000);
+                } else {
+                    setCodeError(result.message || "Inválido");
+                }
+            } catch {
+                setCodeError("Erro ao validar código.");
+            } finally {
+                setIsValidatingCode(false);
+            }
+        } else {
+            // solicitando convite com CPF
+            if (!cpf) return;
+            router.push(`/categoryProfessional?cpf=${cpf}`);
+        }
     };
 
     const handleSave = async () => {
         if (!selectedAccountType || !user) return;
-
         setIsSaving(true);
         try {
-            const success = await updateUserAccountType(selectedAccountType);
-
-            if (success) {
-                queryClient.setQueryData(
-                    ["authenticatedUser"],
-                    (oldData: any) => ({
-                        ...oldData,
-                        type: selectedAccountType,
-                    }),
-                );
-
-                toast({
-                    title: t("accountType.successTitle"),
-                    message: t("accountType.successMessage"),
-                    haptic: "success",
-                });
-            } else {
-                throw new Error("Failed");
-            }
-        } catch (error) {
-            console.error("Erro ao atualizar tipo de conta:", error);
-            toast({
-                title: t("accountType.errorTitle"),
-                message: t("accountType.errorMessage"),
-                haptic: "error",
-            });
+            await updateUserAccountType(selectedAccountType);
+            queryClient.setQueryData(["authenticatedUser"], (old: any) => ({ ...old, type: selectedAccountType }));
+            toast({ title: "Atualizado", message: "Sucesso.", haptic: "success" });
+        } catch {
+            toast({ title: "Erro", message: "Falha ao atualizar.", haptic: "error" });
         } finally {
             setIsSaving(false);
         }
@@ -88,36 +126,16 @@ const AccountType = () => {
         <VStack gap="$6">
             <SkeletonBox width={220} height={28} />
             <VStack gap="$4">
-                {[1, 2].map((item) => (
-                    <Fragment key={item}>
+                {[1, 2].map(i => (
+                    <Fragment key={i}>
                         <VStack borderWidth={1} borderRadius="$lg" p="$4">
                             <HStack alignItems="center" gap="$4">
-                                <SkeletonBox
-                                    width={29}
-                                    height={29}
-                                    borderRadius={4}
-                                />
-                                <SkeletonBox
-                                    width={180}
-                                    height={22}
-                                    borderRadius={4}
-                                />
+                                <SkeletonBox width={29} height={29} borderRadius={4} />
+                                <SkeletonBox width={180} height={22} borderRadius={4} />
                             </HStack>
-                            <HStack
-                                mt="$3"
-                                alignItems="center"
-                                justifyContent="space-between"
-                            >
-                                <SkeletonBox
-                                    width={250}
-                                    height={18}
-                                    borderRadius={4}
-                                />
-                                <SkeletonBox
-                                    width={20}
-                                    height={20}
-                                    borderRadius="$full"
-                                />
+                            <HStack mt="$3" alignItems="center" justifyContent="space-between">
+                                <SkeletonBox width={250} height={18} borderRadius={4} />
+                                <SkeletonBox width={20} height={20} borderRadius="$full" />
                             </HStack>
                         </VStack>
                     </Fragment>
@@ -129,85 +147,121 @@ const AccountType = () => {
     return (
         <BaseContainer>
             <VStack flex={1}>
-                <HeaderContainer title={t("accountType.title")} />
-                <ScrollView
-                    contentContainerStyle={{ flexGrow: 1 }}
-                    showsVerticalScrollIndicator={false}
-                >
+                <HeaderContainer title="Tipo de conta" />
+                <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
                     <VStack mt="$6" px="$1">
                         <Text fontSize={18} color="$gray800">
-                            {t("accountType.subtitle")}
+                            Defina o perfil ideal para a sua experiência no Dimber
                         </Text>
-
                         {selectedAccountType == null ? (
                             <LoadingSkeleton />
                         ) : (
                             <Fragment>
                                 <VStack gap="$4" mt="$6">
                                     <AccountTypeCard
-                                        title={t(
-                                            "accountType.professional.title",
-                                        )}
-                                        description={t(
-                                            "accountType.professional.description",
-                                        )}
-                                        icon={UserProfessional}
-                                        isSelected={
-                                            selectedAccountType ===
-                                            "PROFESSIONAL"
-                                        }
-                                        onSelect={() =>
-                                            handleSelectAccountType(
-                                                "PROFESSIONAL",
-                                            )
-                                        }
-                                    />
-
-                                    <AccountTypeCard
-                                        title={t("accountType.regular.title")}
-                                        description={t(
-                                            "accountType.regular.description",
-                                        )}
+                                        title="Conta Comum"
+                                        description="Seu perfil será privado e não estará visível para receber mensagens pagas."
                                         icon={Globe}
-                                        isSelected={
-                                            selectedAccountType === "REGULAR"
-                                        }
-                                        onSelect={() =>
-                                            handleSelectAccountType("REGULAR")
-                                        }
+                                        isSelected={selectedAccountType === "REGULAR"}
+                                        onSelect={() => handleSelectAccountType("REGULAR")}
                                     />
+                                     <AccountTypeCard
+                                            title="Conta Profissional"
+                                            description="Seu perfil será exibido na página de exploração, permitindo receber mensagens pagas."
+                                            icon={UserProfessional}
+                                            isSelected={selectedAccountType === "PROFESSIONAL"}
+                                            onSelect={() => handleSelectAccountType("PROFESSIONAL")}
+                                        />
                                 </VStack>
+
+                                {selectedAccountType === "PROFESSIONAL" && (
+                                    <VStack mt="$6" space="sm">
+                                        <Text fontSize={16} color="$gray800" fontWeight="$medium">
+                                            Digite o seu convite
+                                        </Text>
+                                        <HStack space="$4">
+                                            <Pressable onPress={() => setHasInvite(true)}>
+                                                <Text fontSize={14} color={hasInvite ? "$black" : "$gray500"} fontWeight={hasInvite ? "$bold" : "$regular"}>
+                                                    Possuo convite
+                                                </Text>
+                                            </Pressable>
+                                            <Pressable onPress={() => setHasInvite(false)}>
+                                                <Text fontSize={14} color={!hasInvite ? "$black" : "$gray500"} fontWeight={!hasInvite ? "$bold" : "$regular"}>
+                                                    Não possuo convite
+                                                </Text>
+                                            </Pressable>
+                                        </HStack>
+
+                                        {hasInvite ? (
+                                            <>
+                                                <Input variant="outline" size="md" isDisabled={isValidatingCode || codeSuccess} isInvalid={!!codeError}>
+                                                    <InputField placeholder="Código de convite" value={inviteCode} onChangeText={setInviteCode} autoCapitalize="characters" />
+                                                    <InputSlot pr="$3">
+                                                        {codeSuccess && (
+                                                            <InputIcon>
+                                                                <CheckCircle size={20} color="green" />
+                                                            </InputIcon>
+                                                        )}
+                                                    </InputSlot>
+                                                </Input>
+
+                                                {codeError && (
+                                                    <HStack alignItems="center" space="xs">
+                                                        <AlertCircle size={16} color="red" />
+                                                        <Text fontSize={14} color="$error600">{codeError}</Text>
+                                                    </HStack>
+                                                )}
+
+                                                {codeSuccess && (
+                                                    <HStack alignItems="center" space="xs">
+                                                        <CheckCircle size={16} color="green" />
+                                                        <Text fontSize={14} color="$success600">Código válido! Redirecionando...</Text>
+                                                    </HStack>
+                                                )}
+
+                                                <Button size="xl" mb="$4" variant="solid" action="primary" isDisabled={isValidatingCode || !inviteCode || codeSuccess} onPress={handleVerifyCode}>
+                                                    {isValidatingCode ? (
+                                                        <HStack space="sm" alignItems="center">
+                                                            <Spinner color="white" />
+                                                            <ButtonText>Verificando...</ButtonText>
+                                                        </HStack>
+                                                    ) : (
+                                                        <ButtonText textAlign="center">Verificar</ButtonText>
+                                                    )}
+                                                </Button>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Text fontSize={14} color="$gray600" mb="$2">Digite seu CPF para solicitar convite, ele é essencial para futuros saques bancários.</Text>
+                                                <Input variant="outline" size="md" placeholder="CPF" keyboardType="numeric" value={cpf} onChangeText={setCpf} />
+                                                <Button size="xl" mb="$4" variant="solid" action="primary" isDisabled={!cpf} onPress={handleVerifyCode}>
+                                                    <ButtonText textAlign="center">Solicitar convite</ButtonText>
+                                                </Button>
+                                            </>
+                                        )}
+                                    </VStack>
+                                )}
                             </Fragment>
                         )}
                     </VStack>
                 </ScrollView>
 
-                <Button
-                    size="xl"
-                    mb="$4"
-                    variant="solid"
-                    action="primary"
-                    isDisabled={
-                        isSaving ||
-                        !selectedAccountType ||
-                        selectedAccountType === user?.type
-                    }
-                    onPress={handleSave}
-                >
-                    {isSaving ? (
-                        <HStack space="sm" alignItems="center">
-                            <Spinner color="white" />
-                            <ButtonText>{t("accountType.saving")}</ButtonText>
-                        </HStack>
-                    ) : (
-                        <ButtonText textAlign="center">
-                            {t("accountType.save")}
-                        </ButtonText>
-                    )}
-                </Button>
+                {selectedAccountType === "REGULAR" && (
+                    <Button size="xl" mb="$4" variant="solid" action="primary" isDisabled={isSaving || selectedAccountType === user?.type} onPress={handleSave}>
+                        {isSaving ? (
+                            <HStack space="sm" alignItems="center">
+                                <Spinner color="white" />
+                                <ButtonText>Salvando...</ButtonText>
+                            </HStack>
+                        ) : (
+                            <ButtonText textAlign="center">Salvar</ButtonText>
+                        )}
+                    </Button>
+                )}
             </VStack>
         </BaseContainer>
     );
 };
 
 export default AccountType;
+
