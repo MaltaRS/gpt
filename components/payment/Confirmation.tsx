@@ -52,11 +52,13 @@ import {
     PaymentMethodSelection,
     PaymentMethods,
 } from "./PaymentMethodSelection";
+
 import { CardSelection } from "./CardSelection";
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
 import { PixPaymentCard } from "./PixPaymentCard";
 
 import { toast } from "burnt";
+
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { useSocket } from "@/Context/SocketProvider";
 

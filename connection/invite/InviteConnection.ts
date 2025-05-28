@@ -24,12 +24,6 @@ export interface CreateInviteDto {
     usedById?: number;
 }
 
-export interface UpdateInviteDto {
-    code?: string;
-    inviterId?: number;
-    usedById?: number;
-}
-
 export interface UseInviteDto {
     code: string;
 }
@@ -85,18 +79,6 @@ export const UseInvitation = async (
 ): Promise<IInvitation> => {
     const { data } = await api.post<IInvitation>("/invite/use", useInviteDto);
     return data;
-};
-
-export const UpdateInvitation = async (
-    id: number,
-    invitation: UpdateInviteDto,
-): Promise<IInvitation> => {
-    const { data } = await api.put<IInvitation>(`/invite/${id}`, invitation);
-    return data;
-};
-
-export const DeleteInvitation = async (id: number): Promise<void> => {
-    await api.delete(`/invite/${id}`);
 };
 
 // Legacy function to maintain compatibility with existing code

@@ -16,6 +16,8 @@ type UpdateProfileData = {
     icon?: string;
     tags?: string[];
     interests?: string[];
+    documentType?: string;
+    document?: string;
     links?: {
         name: string;
         url: string;

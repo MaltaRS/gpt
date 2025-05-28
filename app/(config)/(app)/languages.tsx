@@ -2,8 +2,6 @@ import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import { getLocales } from "expo-localization";
-
 import {
     VStack,
     HStack,
@@ -22,8 +20,8 @@ import { Check } from "lucide-react-native";
 
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
-import Row from "@/components/Row";
 import { useLanguage } from "@/hooks/useLanguage";
+import Row from "@/components/Row";
 
 const OtherInfoProfile = ({
     name,
