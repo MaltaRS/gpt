@@ -1,4 +1,6 @@
-import { useRef, useState, useEffect, Fragment } from "react";
+import { useRef, useState, Fragment } from "react";
+
+import { useQuery } from "@tanstack/react-query";
 
 import {
     ScrollView,
@@ -15,38 +17,28 @@ import { useTranslation } from "react-i18next";
 import HeaderContainer from "@/components/HeaderContainer";
 import { BaseContainer } from "@/components/BaseContainer";
 
-import {
-    GetAllPrivacySections,
-    IPrivacySection,
-} from "@/connection/privacy/PrivacyConnection";
+import { GetAllPrivacySections } from "@/connection/privacy/PrivacyConnection";
 
 import { PolicySkeleton } from "@/components/skeletons/PolicySkeleton";
 
 const TermsScreen = () => {
     const { t } = useTranslation();
+
     const scrollViewRef = useRef<ScrollView>(null);
+
     const [sectionPositions, setSectionPositions] = useState<{
         [key: string]: number;
     }>({});
     const [showBackToTop, setShowBackToTop] = useState(false);
-    const [sections, setSections] = useState<IPrivacySection[]>([]);
-    const [loading, setLoading] = useState(true);
 
-    // Load initial data
-    useEffect(() => {
-        const loadData = async () => {
-            try {
-                const privacySections = await GetAllPrivacySections();
-                setSections(privacySections);
-            } catch (error) {
-                console.error("Error loading privacy data:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        loadData();
-    }, []);
+    const {
+        data: sections = [],
+        isLoading: loading,
+        error,
+    } = useQuery({
+        queryKey: ["privacySections"],
+        queryFn: GetAllPrivacySections,
+    });
 
     const handleLayout = (event: LayoutChangeEvent, id: number | string) => {
         const { y } = event.nativeEvent.layout;
@@ -89,6 +81,10 @@ const TermsScreen = () => {
                 </Text>
                 {loading ? (
                     <PolicySkeleton />
+                ) : error ? (
+                    <Text color="red">
+                        Erro ao carregar política de privacidade
+                    </Text>
                 ) : (
                     <Fragment>
                         <Box mb="$2" px="$4">

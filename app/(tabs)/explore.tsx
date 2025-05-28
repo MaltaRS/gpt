@@ -24,7 +24,7 @@ import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkel
 
 import { useNotifications } from "@/hooks/NotificationHook";
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 import Animated, {
     useAnimatedStyle,

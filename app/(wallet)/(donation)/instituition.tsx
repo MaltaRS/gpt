@@ -14,8 +14,6 @@ import HeaderContainer from "@/components/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 import { MoneyInput } from "@/components/ui/MoneyInput";
 
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-
 import { useForm, FormProvider } from "react-hook-form";
 
 import { useBalance } from "@/providers/BalanceProvider";
@@ -24,11 +22,26 @@ import { formatCurrency } from "@/utils/formatters";
 
 import Pix from "@/assets/icons/appIcons/pix.svg";
 
+import { useLocalSearchParams } from "expo-router";
+import { getInstitutionById } from "@/connection/wallet/InstitutionConnection";
+import { useQuery } from "@tanstack/react-query";
+
 interface DonationFormData {
     amount: string;
 }
 
 export default function DonationInstituitionValuescreen() {
+    const { id } = useLocalSearchParams<{ id: string }>();
+    const {
+        data: institution,
+        isLoading: loading,
+        error,
+    } = useQuery({
+        queryKey: ["institution", id],
+        queryFn: () => getInstitutionById(id as string),
+        enabled: !!id,
+    });
+
     const methods = useForm<DonationFormData>({
         defaultValues: {
             amount: "",
@@ -49,26 +62,18 @@ export default function DonationInstituitionValuescreen() {
         }
     };
 
-    const institutionData = {
-        id: "1",
-        name: "Instituto Neymar Jr.",
-        username: "@institutoneymarjr",
-        lastSeen: "ontem às 21:30",
-        verified: true,
-        avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5z03a91O5qAqycFrTXVjaBcpy1rOjeBERaw&s",
-    };
-
     const HeaderInfoProfile = () => {
+        if (!institution) return null;
         return (
             <VStack alignItems="center" space="md" pt="$4" px="$4">
                 <HStack alignItems="center" space="md">
                     <Avatar size="xl">
                         <AvatarFallbackText>
-                            {institutionData.name}
+                            {institution.name}
                         </AvatarFallbackText>
                         <AvatarImage
-                            source={{ uri: institutionData.avatar }}
-                            alt={institutionData.name}
+                            source={{ uri: institution.image }}
+                            alt={institution.name}
                         />
                     </Avatar>
 
@@ -80,23 +85,15 @@ export default function DonationInstituitionValuescreen() {
                                 color="$gray900"
                                 lineHeight={24}
                             >
-                                {institutionData.name}
+                                {institution.name}
                             </Text>
-                            {institutionData.verified && (
-                                <MaterialIcons
-                                    name="verified"
-                                    size={20}
-                                    color="#00A8FF"
-                                />
-                            )}
                         </HStack>
-
                         <Text fontSize={17} color="$black">
-                            {institutionData.username}
+                            {institution.email}
                         </Text>
-
                         <Text fontSize={15} color="$gray600" mt="$1">
-                            última conexão {institutionData.lastSeen}
+                            {institution.city}
+                            {institution.state ? ` - ${institution.state}` : ""}
                         </Text>
                     </VStack>
                 </HStack>
@@ -163,8 +160,28 @@ export default function DonationInstituitionValuescreen() {
 
     const onSubmit = (data: DonationFormData) => {
         console.log(data);
-        // Handle donation submission
     };
+
+    if (loading) {
+        return (
+            <BaseContainer>
+                <HeaderContainer title="Doação" />
+                <Text>Carregando...</Text>
+            </BaseContainer>
+        );
+    }
+    if (error || !institution) {
+        return (
+            <BaseContainer>
+                <HeaderContainer title="Doação" />
+                <Text color="red">
+                    {error
+                        ? "Erro ao carregar instituição"
+                        : "Instituição não encontrada"}
+                </Text>
+            </BaseContainer>
+        );
+    }
 
     return (
         <BaseContainer>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 import { View, TouchableOpacity, ScrollView } from "react-native";
 
@@ -13,47 +14,81 @@ import {
     Input,
     InputField,
     InputIcon,
+    FlatList,
     Divider,
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
-
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Search, SlidersHorizontal, X } from "lucide-react-native";
 import { CategoryTabs } from "@/components/tabs/explore/CategoryTabs";
+
+import { Search, SlidersHorizontal, X } from "lucide-react-native";
+
+import {
+    getInstitutions,
+    Institution,
+} from "@/connection/wallet/InstitutionConnection";
+
+import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
 
 export default function ListInstituition() {
     const router = useRouter();
 
     const [search, setSearch] = useState("");
-
     const [selectedCategory, setSelectedCategory] = useState("Geral");
 
+    const {
+        data: institutions = [],
+        isLoading: loading,
+        error,
+    } = useQuery({
+        queryKey: ["institutions"],
+        queryFn: getInstitutions,
+    });
+
+    const rawCategories = [
+        "CHILDREN",
+        "ANIMALS",
+        "EDUCATION",
+        "HEALTH",
+        "ENVIRONMENT",
+        "OTHER",
+    ];
     const categories = [
         { name: "Geral", filterName: "Geral" },
-        { name: "Esporte", filterName: "Esporte" },
-        { name: "Educação", filterName: "Educação" },
-        { name: "Saúde", filterName: "Saúde" },
-        { name: "Cultura", filterName: "Cultura" },
+        ...rawCategories.map((cat) => ({
+            name: cat.charAt(0) + cat.slice(1).toLowerCase(),
+            filterName: cat,
+        })),
     ];
 
-    const logoInstituto =
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5z03a91O5qAqycFrTXVjaBcpy1rOjeBERaw&s";
+    const filteredInstitutions = institutions.filter((inst) => {
+        const matchesSearch =
+            search.trim() === "" ||
+            inst.name.toLowerCase().includes(search.toLowerCase()) ||
+            inst.description.toLowerCase().includes(search.toLowerCase());
+        const matchesCategory =
+            selectedCategory === "Geral" ||
+            inst.tags.includes(selectedCategory.toUpperCase());
+        return matchesSearch && matchesCategory;
+    });
 
-    const ItemListProfile = () => {
+    const ItemListProfile = ({ institution }: { institution: Institution }) => {
         return (
             <View>
                 <HStack width="100%" alignItems="center" gap="$2">
                     <Image
-                        source={{ uri: logoInstituto }}
+                        source={{ uri: institution.image }}
                         alt="image"
                         style={{ height: 80, width: 80, borderRadius: 8 }}
                     />
 
                     <TouchableOpacity
                         onPress={() =>
-                            router.push("/(wallet)/(donation)/profile")
+                            router.push({
+                                pathname: "/(wallet)/(donation)/instituition",
+                                params: { id: institution.id },
+                            })
                         }
                         style={{ flex: 1 }}
                     >
@@ -65,22 +100,16 @@ export default function ListInstituition() {
                         >
                             <HStack alignItems="center">
                                 <Text bold fontSize={19}>
-                                    Instituto Neymar
+                                    {institution.name}
                                 </Text>
-                                {true && (
-                                    <MaterialIcons
-                                        style={{
-                                            paddingLeft: 6,
-                                            marginTop: 2,
-                                        }}
-                                        name="verified"
-                                        size={16}
-                                        color="#00A8FF"
-                                    />
-                                )}
+                                {/* Adapte para mostrar verificado se necessário */}
                             </HStack>
                             <Text fontSize={15} color="$gray900">
-                                Esporte, Criancas - Santos - SP
+                                {institution.tags.join(", ")} -{" "}
+                                {institution.city}
+                                {institution.state
+                                    ? ` - ${institution.state}`
+                                    : ""}
                             </Text>
                             <Divider mt="$2" bgColor="$gray300" />
                         </VStack>
@@ -94,7 +123,7 @@ export default function ListInstituition() {
         <BaseContainer>
             <HeaderContainer title="Doação" />
 
-            <VStack space="md" width="100%" pt="$4">
+            <VStack space="md" width="100%" pt="$4" flex={1}>
                 <Input
                     w="$full"
                     variant="rounded"
@@ -117,18 +146,6 @@ export default function ListInstituition() {
                         value={search}
                         onChangeText={setSearch}
                     />
-                    <InputSlot
-                        bgColor="$gray100"
-                        pr="$3"
-                        pt="$1"
-                        onPress={() => {
-                            // setFilterOpen(true);
-                        }}
-                    >
-                        <InputIcon>
-                            <SlidersHorizontal size={20} color="#62656b" />
-                        </InputIcon>
-                    </InputSlot>
                     {search.trim() !== "" && (
                         <InputSlot
                             bgColor="#E5E7EB"
@@ -145,27 +162,53 @@ export default function ListInstituition() {
                     )}
                 </Input>
 
-                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                    <HStack space="sm">
-                        <CategoryTabs
-                            categories={categories}
-                            selectedCategory={selectedCategory}
-                            onSelectCategory={(category) =>
-                                setSelectedCategory(category)
-                            }
-                            type="lightBlue"
-                        />
-                    </HStack>
-                </ScrollView>
-
-                <VStack space="md" mt="$2">
-                    <ItemListProfile />
-                    <ItemListProfile />
-                    <ItemListProfile />
-                    <ItemListProfile />
-                    <ItemListProfile />
-                    <ItemListProfile />
+                <VStack>
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                    >
+                        <HStack space="sm">
+                            <CategoryTabs
+                                categories={categories}
+                                selectedCategory={selectedCategory}
+                                onSelectCategory={(category) =>
+                                    setSelectedCategory(category)
+                                }
+                                type="lightBlue"
+                            />
+                        </HStack>
+                    </ScrollView>
                 </VStack>
+
+                {loading ? (
+                    <FlatList
+                        data={Array(6).fill(null)}
+                        keyExtractor={(_, idx) => `skeleton-${idx}`}
+                        renderItem={() => <ExploreCardSkeleton />}
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{
+                            gap: 16,
+                            marginTop: 8,
+                            paddingBottom: 20,
+                        }}
+                    />
+                ) : error ? (
+                    <Text color="red">Erro ao carregar instituições</Text>
+                ) : (
+                    <FlatList
+                        data={filteredInstitutions}
+                        keyExtractor={(item: any) => item.id}
+                        renderItem={({ item }: { item: any }) => (
+                            <ItemListProfile institution={item} />
+                        )}
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{
+                            gap: 16,
+                            marginTop: 8,
+                            paddingBottom: 20,
+                        }}
+                    />
+                )}
             </VStack>
         </BaseContainer>
     );

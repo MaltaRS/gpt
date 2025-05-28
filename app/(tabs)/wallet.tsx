@@ -42,12 +42,12 @@ import { useBalance } from "@/providers/BalanceProvider";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 const WalletScreen = () => {
     const router = useRouter();
     const { notificationsCount } = useNotifications();
-    const { t } = useTranslation(); 
+    const { t } = useTranslation();
     const {
         balance,
         isLoading: isBalanceLoading,
@@ -101,7 +101,7 @@ const WalletScreen = () => {
                     }}
                 >
                     <Text fontSize={13} color="#999" bold>
-                         {t('wallet.totalBalance')}
+                        {t("wallet.totalBalance")}
                     </Text>
                 </TouchableOpacity>
 
@@ -149,7 +149,7 @@ const WalletScreen = () => {
                         fontFamily="$novaBody"
                         lineHeight={20}
                     >
-                         {t('wallet.available')}
+                        {t("wallet.available")}
                     </Text>
                     <Text
                         fontFamily="$body"
@@ -208,11 +208,12 @@ const WalletScreen = () => {
                         <Image
                             source={Icon}
                             style={{ width: iconWidth, height: iconHeight }}
-                            alt="Icone da categoria"
+                            alt={name}
                         />
                     ) : (
                         <Icon
                             style={{ width: iconWidth, height: iconHeight }}
+                            alt={name}
                         />
                     )}
                 </TouchableOpacity>
@@ -386,7 +387,7 @@ const WalletScreen = () => {
                         justifyContent: "space-between",
                     }}
                 >
-                    <Heading size="xl"> {t('wallet.statement')}</Heading>
+                    <Heading size="xl"> {t("wallet.statement")}</Heading>
 
                     <TouchableOpacity
                         onPress={() => router.push("/(wallet)/extract")}
@@ -461,7 +462,7 @@ const WalletScreen = () => {
                         fontWeight="$bold"
                         color={"#000"}
                     >
-                      {t('wallet.title')}
+                        {t("wallet.title")}
                     </Text>
                 </HStack>
                 <HStack>
