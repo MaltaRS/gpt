@@ -20,7 +20,6 @@ export interface Institution {
 export const getInstitutions = async (): Promise<Institution[]> => {
     const { data } = await api.get<Institution[]>("/donation-institution");
 
-    console.log(data);
     return data;
 };
 

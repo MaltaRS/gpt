@@ -22,7 +22,7 @@ import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { CategoryTabs } from "@/components/tabs/explore/CategoryTabs";
 
-import { Search, SlidersHorizontal, X } from "lucide-react-native";
+import { Search, X } from "lucide-react-native";
 
 import {
     getInstitutions,
