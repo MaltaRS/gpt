@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, Fragment } from "react";
 
 import {
     ScrollView,
@@ -20,6 +20,8 @@ import {
     IPrivacySection,
 } from "@/connection/privacy/PrivacyConnection";
 
+import { PolicySkeleton } from "@/components/skeletons/PolicySkeleton";
+
 const TermsScreen = () => {
     const { t } = useTranslation();
     const scrollViewRef = useRef<ScrollView>(null);
@@ -28,6 +30,7 @@ const TermsScreen = () => {
     }>({});
     const [showBackToTop, setShowBackToTop] = useState(false);
     const [sections, setSections] = useState<IPrivacySection[]>([]);
+    const [loading, setLoading] = useState(true);
 
     // Load initial data
     useEffect(() => {
@@ -37,6 +40,8 @@ const TermsScreen = () => {
                 setSections(privacySections);
             } catch (error) {
                 console.error("Error loading privacy data:", error);
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -82,62 +87,68 @@ const TermsScreen = () => {
                 <Text fontSize="$md" fontWeight="$bold" mb="$1" px="$4" mt="$2">
                     {t("Índice")}
                 </Text>
-
-                <Box mb="$2" px="$4">
-                    {sections.map((section) => (
-                        <TouchableOpacity
-                            key={section.id}
-                            onPress={() => handlePress(section.id)}
-                            style={{ paddingVertical: 8 }}
-                        >
-                            <Text
-                                fontSize="$sm"
-                                color="#007AFF"
-                                lineHeight="$sm"
-                            >
-                                {section.title}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </Box>
-
-                {sections.map((section) => (
-                    <Box
-                        key={section.id}
-                        onLayout={(event) => handleLayout(event, section.id)}
-                        mb="$2"
-                        px="$4"
-                    >
-                        <Text fontSize="$md" fontWeight="$bold" mb="$3">
-                            {section.title}
-                        </Text>
-                        {section.contents
-                            .slice(0, 5)
-                            .map((paragraph: string, idx: number) => (
-                                <Box
-                                    key={idx}
-                                    flexDirection="row"
-                                    alignItems="flex-start"
-                                    mb="$2"
+                {loading ? (
+                    <PolicySkeleton />
+                ) : (
+                    <Fragment>
+                        <Box mb="$2" px="$4">
+                            {sections.map((section) => (
+                                <TouchableOpacity
+                                    key={section.id}
+                                    onPress={() => handlePress(section.id)}
+                                    style={{ paddingVertical: 8 }}
                                 >
                                     <Text
                                         fontSize="$sm"
-                                        lineHeight="$xl"
-                                        mr="$2"
-                                    >
-                                        {"•"}
-                                    </Text>
-                                    <Text
-                                        flex={1}
-                                        fontSize="$sm"
+                                        color="#007AFF"
                                         lineHeight="$sm"
                                     >
-                                        {paragraph}
+                                        {section.title}
                                     </Text>
-                                </Box>
+                                </TouchableOpacity>
                             ))}
-                    </Box>
-                ))}
+                        </Box>
+                        {sections.map((section) => (
+                            <Box
+                                key={section.id}
+                                onLayout={(event) =>
+                                    handleLayout(event, section.id)
+                                }
+                                mb="$2"
+                                px="$4"
+                            >
+                                <Text fontSize="$md" fontWeight="$bold" mb="$3">
+                                    {section.title}
+                                </Text>
+                                {section.contents
+                                    .slice(0, 5)
+                                    .map((paragraph: string, idx: number) => (
+                                        <Box
+                                            key={idx}
+                                            flexDirection="row"
+                                            alignItems="flex-start"
+                                            mb="$2"
+                                        >
+                                            <Text
+                                                fontSize="$sm"
+                                                lineHeight="$xl"
+                                                mr="$2"
+                                            >
+                                                {"•"}
+                                            </Text>
+                                            <Text
+                                                flex={1}
+                                                fontSize="$sm"
+                                                lineHeight="$sm"
+                                            >
+                                                {paragraph}
+                                            </Text>
+                                        </Box>
+                                    ))}
+                            </Box>
+                        ))}
+                    </Fragment>
+                )}
             </ScrollView>
 
             {showBackToTop && (
