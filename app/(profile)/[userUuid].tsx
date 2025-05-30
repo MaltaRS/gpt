@@ -236,7 +236,9 @@ export default function ProfileScreen() {
                             <Fragment>
                                 <ProfileAbout
                                     content={validatedUser.about}
-                                    tags={validatedUser.tags}
+                                    subcategories={validatedUser.subcategories?.map(
+                                        (subcategory) => subcategory.name,
+                                    )}
                                     interests={validatedUser.interests}
                                 />
                                 <Box

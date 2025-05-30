@@ -14,6 +14,7 @@ type UpdateProfileData = {
     bio?: string;
     about?: string;
     icon?: string;
+    categories?: number[];
     tags?: string[];
     interests?: string[];
     documentType?: string;
@@ -28,9 +29,19 @@ type UpdateProfileData = {
 export const fetchUser = async (): Promise<User | null> => {
     try {
         await setAuthorizationHeader();
-        const response = await api.get<User>("/user");
-        return response.data;
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const response = await api.get<any>("/user");
+        const user = response.data;
+        // Mapear subcategorias selecionadas
+        if (user.UserSubcategory) {
+            user.subcategories = user.UserSubcategory.map((s: any) => {
+                return {
+                    id: s.subcategory.id,
+                    name: s.subcategory.name,
+                };
+            });
+            delete user.UserSubcategory;
+        }
+        return user;
     } catch (_) {
         return null;
     }

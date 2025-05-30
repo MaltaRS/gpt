@@ -69,7 +69,11 @@ const AccountType = () => {
                 });
 
                 // TODO: redirecionar para a rota correta quando usar o cpf
-                router.push(`/gender`);
+                if (user?.gender) {
+                    router.push("/gender");
+                } else {
+                    router.push("/categories");
+                }
             },
             onError: (error: any) => {
                 toast({
@@ -129,7 +133,7 @@ const AccountType = () => {
                     if (user?.gender) {
                         router.push("/gender");
                     } else {
-                        router.push("/interests");
+                        router.push("/categories");
                     }
                 }, 1000);
             } catch (err: any) {

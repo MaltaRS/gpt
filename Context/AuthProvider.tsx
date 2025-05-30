@@ -28,6 +28,10 @@ export type User = {
     }[];
     tags: string[];
     interests: string[];
+    subcategories?: {
+        id: number;
+        name: string;
+    }[];
     verifiedAt: string | null;
     createdAt: string;
     lastAccessAt: string;

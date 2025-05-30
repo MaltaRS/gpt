@@ -1,8 +1,26 @@
 import { useEffect, useRef } from "react";
 
-import { Animated, View } from "react-native";
+import { Animated, View, AnimatableNumericValue } from "react-native";
 
-export const SkeletonBox = ({ width, height, borderRadius, ...props }: any) => {
+interface SkeletonBoxProps {
+    width: AnimatableNumericValue;
+    height: AnimatableNumericValue;
+    borderRadius?: AnimatableNumericValue | string;
+    [key: string]: any;
+}
+
+export const SkeletonBox = ({
+    width,
+    height,
+    borderRadius,
+    ...props
+}: SkeletonBoxProps) => {
+    if (typeof width !== "number") {
+        throw new Error("The 'width' prop must be a number.");
+    }
+    if (typeof height === "undefined" || typeof borderRadius === "undefined") {
+        throw new Error("'height' and 'borderRadius' props are required.");
+    }
     const shimmerAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {

@@ -1,17 +1,20 @@
 import React, { useState } from "react";
-import { VStack, Text, Box, HStack } from "@/gluestackComponents";
+
 import { Pressable } from "react-native";
+
+import { VStack, Text, Box, HStack } from "@/gluestackComponents";
+
 import { CategoryTag } from "./CategoryTag";
 
 interface ProfileAboutProps {
     content: string | null | undefined;
-    tags?: string[];
+    subcategories?: string[];
     interests?: string[];
 }
 
 export const ProfileAbout: React.FC<ProfileAboutProps> = ({
     content,
-    tags = [],
+    subcategories = [],
     interests = [],
 }) => {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -80,8 +83,8 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
                 </Text>
                 <VStack mt="$6">
                     <HStack flexWrap="wrap" gap="$2">
-                        {tags.map((tag, index) => (
-                            <CategoryTag key={index} name={tag} />
+                        {subcategories.map((subcategory, index) => (
+                            <CategoryTag key={index} name={subcategory} />
                         ))}
                     </HStack>
                 </VStack>
