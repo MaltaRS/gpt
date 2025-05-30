@@ -23,12 +23,6 @@ import { Colors } from "@/constants/Colors";
 import { MaskedInput } from "@/components/ui/MaskedInput";
 import { Input } from "@/components/ui/Input";
 
-interface BankData {
-    bankName: string;
-    agency: string;
-    accountNumber: string;
-}
-
 export function TypeStep() {
     const { control, setValue, watch } = useFormContext();
     const withdrawalType = watch("withdrawalType");

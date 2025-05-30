@@ -21,6 +21,7 @@ export type User = {
     type: string;
     bio: string | null;
     about: string | null;
+    gender: "MALE" | "FEMALE";
     links: {
         name: string;
         url: string;

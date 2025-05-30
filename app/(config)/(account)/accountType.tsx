@@ -8,7 +8,6 @@ import {
     ButtonText,
     HStack,
     Spinner,
-    Input,
     InputField,
     InputIcon,
     InputSlot,
@@ -40,6 +39,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import MaskInput from "react-native-mask-input";
 
 import { validateDocument } from "@/utils/documentValidation";
+import { Input } from "@/components/ui/Input";
 
 const AccountType = () => {
     const router = useRouter();
@@ -69,7 +69,7 @@ const AccountType = () => {
                 });
 
                 // TODO: redirecionar para a rota correta quando usar o cpf
-                router.push(`/categoryProfessional?cpf=${cpf}`);
+                router.push(`/gender`);
             },
             onError: (error: any) => {
                 toast({
@@ -125,7 +125,13 @@ const AccountType = () => {
                     haptic: "success",
                 });
                 // TODO: Redirecionar para a página apos usar o convite
-                setTimeout(() => router.push("/categoryProfessional"), 1000);
+                setTimeout(() => {
+                    if (user?.gender) {
+                        router.push("/gender");
+                    } else {
+                        router.push("/interests");
+                    }
+                }, 1000);
             } catch (err: any) {
                 setCodeError(
                     err?.response?.data?.message ||
@@ -226,7 +232,11 @@ const AccountType = () => {
                     showsVerticalScrollIndicator={false}
                 >
                     <VStack mt="$6" px="$1">
-                        <Text fontSize={18} color="$gray800">
+                        <Text
+                            fontSize={18}
+                            color="$gray800"
+                            onPress={() => router.push("/gender")}
+                        >
                             Defina o perfil ideal para a sua experiência no
                             Dimber
                         </Text>
@@ -264,19 +274,25 @@ const AccountType = () => {
 
                                 {user?.type === "REGULAR" &&
                                     selectedAccountType === "PROFESSIONAL" && (
-                                        <VStack mt="$6" space="sm">
+                                        <VStack mt="$3" space="sm">
                                             <Text
-                                                fontSize={16}
+                                                fontSize={18}
                                                 color="$gray800"
                                                 fontWeight="$medium"
                                             >
                                                 Digite o seu convite
                                             </Text>
-                                            <HStack space="md">
+                                            <HStack
+                                                space="md"
+                                                alignItems="center"
+                                                justifyContent="center"
+                                            >
                                                 <Pressable
                                                     onPress={() =>
                                                         setHasInvite(true)
                                                     }
+                                                    w="50%"
+                                                    ml="$3"
                                                 >
                                                     <Text
                                                         fontSize={14}
@@ -298,6 +314,7 @@ const AccountType = () => {
                                                     onPress={() =>
                                                         setHasInvite(false)
                                                     }
+                                                    w="50%"
                                                 >
                                                     <Text
                                                         fontSize={14}
@@ -327,6 +344,9 @@ const AccountType = () => {
                                                             codeSuccess
                                                         }
                                                         isInvalid={!!codeError}
+                                                        height={48}
+                                                        mt="$1"
+                                                        mb="$2"
                                                     >
                                                         <InputField
                                                             placeholder="Código de convite"
@@ -334,6 +354,7 @@ const AccountType = () => {
                                                             onChangeText={
                                                                 setInviteCode
                                                             }
+                                                            fontSize={18}
                                                             maxLength={8}
                                                         />
                                                         <InputSlot pr="$3">
@@ -421,9 +442,9 @@ const AccountType = () => {
                                             ) : (
                                                 <Fragment>
                                                     <Text
-                                                        fontSize={14}
+                                                        fontSize={16}
                                                         color="$gray600"
-                                                        mb="$2"
+                                                        mb="$1"
                                                     >
                                                         Digite seu CPF para
                                                         solicitar convite, ele é
@@ -434,6 +455,8 @@ const AccountType = () => {
                                                         variant="outline"
                                                         size="md"
                                                         isInvalid={!!cpfError}
+                                                        mb="$2"
+                                                        height={48}
                                                     >
                                                         <MaskInput
                                                             value={cpf}

@@ -17,6 +17,7 @@ type UpdateProfileData = {
     tags?: string[];
     interests?: string[];
     documentType?: string;
+    gender?: "MALE" | "FEMALE";
     document?: string;
     links?: {
         name: string;

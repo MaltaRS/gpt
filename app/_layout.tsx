@@ -130,6 +130,8 @@ const RootLayout = () => {
                 <Stack.Screen name="(config)/(account)/privacy" />
                 <Stack.Screen name="(config)/(account)/security" />
                 <Stack.Screen name="(config)/(account)/listblockusers" />
+                <Stack.Screen name="(config)/(account)/gender" />
+                <Stack.Screen name="(config)/(account)/changepassword" />
 
                 {/* Message */}
                 <Stack.Screen name="(config)/(message)/notifications" />
