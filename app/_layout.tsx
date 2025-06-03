@@ -39,6 +39,7 @@ import { BalanceProvider } from "@/providers/BalanceProvider";
 import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
 import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
 import { LanguageProvider } from "@/providers/LanguageProvider";
+import { FaceTecProvider } from "@/Context/FaceTecProvider";
 
 import "../src/i18n";
 
@@ -190,7 +191,9 @@ export default function App() {
                             >
                                 <ChatProvider>
                                     <BalanceProvider>
-                                        <RootLayout />
+                                        <FaceTecProvider>
+                                            <RootLayout />
+                                        </FaceTecProvider>
                                     </BalanceProvider>
                                 </ChatProvider>
                             </StripeProvider>

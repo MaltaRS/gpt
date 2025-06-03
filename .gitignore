@@ -12,7 +12,7 @@ web-build/
 
 # /config
 
-/android*
+# /android*
 /ios*
 
 .env

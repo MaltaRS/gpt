@@ -190,6 +190,7 @@ const ExploreScreen = () => {
                                     fontSize={20}
                                     color="#000"
                                     lineHeight={28}
+                                    onPress={() => router.push("/facetec-test")}
                                 >
                                     {t("explore.favorites")}
                                 </Text>
