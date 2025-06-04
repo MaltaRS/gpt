@@ -4,8 +4,8 @@ apply plugin: 'com.android.library'
 android {
     // Tente usar as mesmas versões do seu app principal
     // Você pode encontrá-las em android/build.gradle (ext) ou android/app/build.gradle
-    compileSdkVersion rootProject.ext.compileSdkVersion // Geralmente 34 ou o que estiver no seu projeto
-    minSdkVersion rootProject.ext.minSdkVersion     // Geralmente 21, 23 ou o que estiver no seu projeto
+    compileSdkVersion 35
+    minSdkVersion 24
 
     defaultConfig {
         // minSdkVersion já definido acima
