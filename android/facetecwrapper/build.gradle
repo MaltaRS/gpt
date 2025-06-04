@@ -23,5 +23,5 @@ android {
 }
 
 dependencies {
-    implementation files('libs/facetec-sdk.aar')
+    implementation files('libs/facetec-sdk-9.7.70.aar')
 }
