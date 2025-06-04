@@ -2,23 +2,32 @@
 apply plugin: 'com.android.library'
 
 android {
-    // Tente usar as mesmas versões do seu app principal
-    // Você pode encontrá-las em android/build.gradle (ext) ou android/app/build.gradle
-    compileSdkVersion 35
-    minSdkVersion 24
+    // compileSdkVersion pode ficar aqui
+    compileSdkVersion rootProject.ext.compileSdkVersion
 
     defaultConfig {
-        // minSdkVersion já definido acima
+        // minSdkVersion deve estar dentro de defaultConfig
+        minSdkVersion rootProject.ext.minSdkVersion
+
+        // Se você também usa targetSdkVersion no seu app principal e quer alinhar,
+        // adicione aqui também. Caso contrário, pode omitir.
+        // targetSdkVersion rootProject.ext.targetSdkVersion
     }
 
     // Adicionado para evitar possíveis problemas de lint com AARs de terceiros
+    // e para ser menos restritivo com o AAR que pode não seguir todas as convenções.
     lintOptions {
         abortOnError false
+        checkReleaseBuilds false // Pode ajudar com AARs de terceiros
     }
+
+    // É uma boa prática para bibliotecas não terem um applicationId
+    // e o namespace é geralmente inferido, mas pode ser definido se necessário.
+    // namespace "com.example.facetecwrapper" // Opcional, geralmente não necessário para um wrapper simples
 }
 
 dependencies {
     // Esta linha diz ao Gradle para incluir o arquivo .aar desta pasta libs
     // Certifique-se de que 'facetec-sdk.aar' é o nome exato do seu arquivo.
-    implementation files('libs/facetec-sdk-9.7.70.aar')
+    implementation files('libs/facetec-sdk.aar')
 }
