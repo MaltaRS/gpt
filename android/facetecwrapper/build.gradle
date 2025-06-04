@@ -1,0 +1,24 @@
+// android/facetecwrapper/build.gradle
+apply plugin: 'com.android.library'
+
+android {
+    // Tente usar as mesmas versões do seu app principal
+    // Você pode encontrá-las em android/build.gradle (ext) ou android/app/build.gradle
+    compileSdkVersion rootProject.ext.compileSdkVersion // Geralmente 34 ou o que estiver no seu projeto
+    minSdkVersion rootProject.ext.minSdkVersion     // Geralmente 21, 23 ou o que estiver no seu projeto
+
+    defaultConfig {
+        // minSdkVersion já definido acima
+    }
+
+    // Adicionado para evitar possíveis problemas de lint com AARs de terceiros
+    lintOptions {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // Esta linha diz ao Gradle para incluir o arquivo .aar desta pasta libs
+    // Certifique-se de que 'facetec-sdk.aar' é o nome exato do seu arquivo.
+    implementation files('libs/facetec-sdk-9.7.70.aar')
+}

@@ -174,16 +174,7 @@ dependencies {
         implementation jscFlavor
     }
 
-    // FaceTecSDK: Add dependencies for native library
-    // Add your facetec-sdk .aar file to app/libs.
-    implementation 'com.facetec:facetec-sdk:+@aar'
+    implementation project(':facetecwrapper')
 }
 
 apply plugin: 'com.google.gms.google-services'
-
-repositories {
-    // FaceTecSDK: Add directory to find native .aar file
-    flatDir {
-        dirs 'libs'
-    }
-}
