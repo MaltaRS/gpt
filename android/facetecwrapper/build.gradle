@@ -2,32 +2,26 @@
 apply plugin: 'com.android.library'
 
 android {
-    // compileSdkVersion pode ficar aqui
+    // Adicione um namespace para o seu módulo wrapper.
+    // Pode ser qualquer namespace único, geralmente seguindo o padrão de nome de pacote Java.
+    // Como é um wrapper para FaceTec, algo como "com.yourcompany.facetecwrapper" ou
+    // "com.dimber.app.facetecwrapper" (usando seu applicationId como base) seria apropriado.
+    // O importante é que seja único dentro do seu projeto.
+    namespace "com.dimber.app.facetecwrapper"
+
     compileSdkVersion rootProject.ext.compileSdkVersion
 
     defaultConfig {
-        // minSdkVersion deve estar dentro de defaultConfig
         minSdkVersion rootProject.ext.minSdkVersion
-
-        // Se você também usa targetSdkVersion no seu app principal e quer alinhar,
-        // adicione aqui também. Caso contrário, pode omitir.
-        // targetSdkVersion rootProject.ext.targetSdkVersion
+        // targetSdkVersion rootProject.ext.targetSdkVersion // Opcional, se quiser alinhar
     }
 
-    // Adicionado para evitar possíveis problemas de lint com AARs de terceiros
-    // e para ser menos restritivo com o AAR que pode não seguir todas as convenções.
     lintOptions {
         abortOnError false
-        checkReleaseBuilds false // Pode ajudar com AARs de terceiros
+        checkReleaseBuilds false
     }
-
-    // É uma boa prática para bibliotecas não terem um applicationId
-    // e o namespace é geralmente inferido, mas pode ser definido se necessário.
-    // namespace "com.example.facetecwrapper" // Opcional, geralmente não necessário para um wrapper simples
 }
 
 dependencies {
-    // Esta linha diz ao Gradle para incluir o arquivo .aar desta pasta libs
-    // Certifique-se de que 'facetec-sdk.aar' é o nome exato do seu arquivo.
     implementation files('libs/facetec-sdk.aar')
 }
