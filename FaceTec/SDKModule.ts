@@ -42,13 +42,17 @@ export const FaceTecSDK: FaceTecSDKModuleInterface = {
 
         initializeCallback: (success: boolean, errorMessage: string) => void,
     ) => {
-        FaceTecSDKModule.initialize(
-            deviceKeyIdentifier,
+        console.log(FaceTecSDKModule);
 
-            publicFaceScanEncryptionKey,
+        if (FaceTecSDKModule != null) {
+            FaceTecSDKModule.initialize(
+                deviceKeyIdentifier,
 
-            initializeCallback,
-        );
+                publicFaceScanEncryptionKey,
+
+                initializeCallback,
+            );
+        }
     },
 
     cancelFaceScan: () => {

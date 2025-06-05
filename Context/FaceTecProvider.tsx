@@ -27,7 +27,7 @@ export const FaceTecProvider = ({ children }: { children: ReactNode }) => {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        if (FaceTecSDK) {
+        if (FaceTecSDK != null) {
             FaceTecSDK.initialize(
                 FaceTecConfig.deviceKeyIdentifier,
                 FaceTecConfig.publicFaceScanEncryptionKey,

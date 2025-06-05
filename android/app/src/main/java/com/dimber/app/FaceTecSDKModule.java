@@ -1,4 +1,4 @@
-package com.facetecsdksampleapp;
+package com.dimber.app;
 
 import android.content.Context;
 import android.util.Log;
