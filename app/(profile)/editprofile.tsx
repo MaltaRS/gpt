@@ -1,10 +1,7 @@
 import { useState } from "react";
-import { ActivityIndicator, Alert } from "react-native";
-
+import { ActivityIndicator, Alert, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-
-import { ChevronRight, Pencil } from "lucide-react-native";
-
+import { ChevronRight, Pencil, User, Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 import {
     Text,
     VStack,
@@ -18,35 +15,30 @@ import {
     FormControlHelper,
     InputField,
     ScrollView,
-    Box,
     HStack,
     Textarea,
     TextareaInput,
+    Box as GlueBox,
+    Divider,
 } from "@/gluestackComponents";
 
 import { Controller, useForm } from "react-hook-form";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import { z } from "zod";
+
+import { Colors } from "@/constants/Colors";
 
 import HeaderContainer from "@/components/HeaderContainer";
 import { BaseContainer } from "@/components/BaseContainer";
 import { Input } from "@/components/ui/Input";
-
 import { useAuth } from "@/Context/AuthProvider";
-
 import { uploadImageToFirebase } from "@/utils/firebaseFunctions";
-
 import * as ImagePicker from "expo-image-picker";
-
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-
 import {
     updateProfileImage,
     updateProfile,
 } from "@/connection/auth/UserConnection";
-
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { ProfilePhotoSheet } from "@/components/ui/ProfilePhotoSheet";
 
@@ -70,6 +62,42 @@ const EditProfileSchema = z
     });
 
 type EditProfileData = z.infer<typeof EditProfileSchema>;
+
+const SectionTitle = ({ title }) => (
+    <HStack alignItems="center" space="md" my="$3" px="$1">
+        <Text
+            fontSize={16}
+            fontFamily="$Inter_500Medium"
+            color="$gray800"
+            lineHeight={20}
+            fontWeight="$bold"
+            letterSpacing={0.5}
+        >
+            {title}
+        </Text>
+    </HStack>
+);
+
+const ConfigItem = ({ title, icon: Icon, color = Colors.gray800 , onPress, disabled = false }) => (
+    <Pressable onPress={onPress} style={[styles.configItem, { opacity: disabled ? 0.5 : 1 }]} disabled={disabled}>
+        <HStack alignItems="center" space="md">
+            {Icon && (
+                <GlueBox style={styles.iconContainer}>
+                    <Icon size={18} color={color} />
+                </GlueBox>
+            )}
+            <Text
+                fontSize={16}
+                color={color}
+                fontFamily="$Inter_400Regular"
+                flex={1}
+            >
+                {title}
+            </Text>
+            <ChevronRight size={18} color={Colors.gray300}  />
+        </HStack>
+    </Pressable>
+);
 
 const EditProfileScreen = () => {
     const router = useRouter();
@@ -139,7 +167,6 @@ const EditProfileScreen = () => {
                     setError("username", {
                         message: "Username já está em uso",
                     });
-
                     return;
                 }
 
@@ -263,13 +290,12 @@ const EditProfileScreen = () => {
 
     return (
         <BaseContainer>
-            <VStack flex={1} px="$1">
+            <VStack flex={1}>
                 <HeaderContainer
                     title="Editar perfil"
                     namebuttontab="Salvar"
                     onSave={async () => {
                         const isValid = await trigger();
-
                         if (isValid) {
                             setIsSaveModalOpen(true);
                         }
@@ -279,300 +305,292 @@ const EditProfileScreen = () => {
                 />
 
                 <ScrollView
-                    style={{ flex: 1, backgroundColor: "white" }}
                     showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: 36 }}
                 >
-                    <VStack alignItems="center" position="relative" mt="$4">
-                        <Avatar width={90} height={90}>
-                            <AvatarFallbackText fontSize={40}>
-                                CF
-                            </AvatarFallbackText>
-                            <AvatarImage
-                                source={{
-                                    uri: previewImage,
-                                }}
-                                alt="Profile"
-                            />
-                        </Avatar>
-                        <Pressable
-                            position="absolute"
-                            bottom="$1"
-                            right="36%"
-                            bg="$primaryDefault"
-                            borderRadius="$full"
-                            p="$2"
-                            onPress={() => setIsPhotoSheetOpen(true)}
-                            disabled={isUploadingImage}
-                        >
-                            {isUploadingImage || isUpdatingImage ? (
-                                <ActivityIndicator size="small" color="white" />
-                            ) : (
-                                <Pencil size={16} color="white" />
-                            )}
-                        </Pressable>
-                    </VStack>
-
-                    <VStack space="xl" mt="$5">
-                        <FormControl>
-                            <FormControlLabel mb={2}>
-                                <FormControlLabelText
-                                    color="$black"
-                                    fontFamily="$novaMedium"
-                                    fontSize={18}
-                                    fontWeight="bold"
-                                >
-                                    Nome (Como Você é conhecido)
-                                </FormControlLabelText>
-                            </FormControlLabel>
-                            <FormControlHelper>
-                                <FormControlLabelText
-                                    color="$gray500"
-                                    fontSize={16}
-                                >
-                                    Será usado nas buscas do perfil profissional
-                                    e nos envios
-                                </FormControlLabelText>
-                            </FormControlHelper>
-                            <Controller
-                                control={control}
-                                name="name"
-                                render={({ field: { onChange, value } }) => (
-                                    <Input
-                                        size="xl"
-                                        mt="$2"
-                                        h={55}
-                                        borderColor="$gray500"
-                                        borderWidth={1}
-                                        borderRadius="$xl"
-                                        isInvalid={!!errors.name}
-                                        $invalid-borderColor="$negative"
-                                    >
-                                        <InputField
-                                            placeholder="Nome..."
-                                            fontSize="$xl"
-                                            maxLength={50}
-                                            value={value}
-                                            onChangeText={onChange}
-                                        />
-                                    </Input>
-                                )}
-                            />
-                            {errors.name?.message &&
-                                typeof errors.name.message === "string" && (
-                                    <Text
-                                        color="$negative"
-                                        fontSize="$md"
-                                        mt="$1"
-                                    >
-                                        {errors.name.message}
-                                    </Text>
-                                )}
-                        </FormControl>
-
-                        <FormControl>
-                            <FormControlLabel mb="$2">
-                                <FormControlLabelText
-                                    color="$black"
-                                    fontFamily="$novaMedium"
-                                    fontSize={18}
-                                    fontWeight="bold"
-                                >
-                                    Usuário
-                                </FormControlLabelText>
-                            </FormControlLabel>
-                            <Controller
-                                control={control}
-                                name="username"
-                                render={({ field: { onChange, value } }) => (
-                                    <Input
-                                        size="xl"
-                                        h={55}
-                                        borderColor="$gray500"
-                                        borderWidth={1}
-                                        borderRadius="$xl"
-                                        isInvalid={!!errors.username}
-                                        $invalid-borderColor="$negative"
-                                    >
-                                        <InputField
-                                            placeholder="@"
-                                            fontSize="$xl"
-                                            maxLength={30}
-                                            textTransform="lowercase"
-                                            value={value}
-                                            onChangeText={onChange}
-                                        />
-                                    </Input>
-                                )}
-                            />
-                            {errors.username?.message &&
-                                typeof errors.username.message === "string" && (
-                                    <Text
-                                        color="$negative"
-                                        fontSize="$md"
-                                        mt="$1"
-                                    >
-                                        {errors.username.message}
-                                    </Text>
-                                )}
-                        </FormControl>
-
-                        <FormControl>
-                            <HStack
-                                justifyContent="space-between"
-                                alignItems="center"
-                                mb="$2"
+                    <GlueBox px="$4" py="$6">
+                        <VStack alignItems="center" position="relative">
+                            <Avatar width={90} height={90}>
+                                <AvatarFallbackText fontSize={40}>
+                                    {user?.name}
+                                </AvatarFallbackText>
+                                <AvatarImage
+                                    source={{
+                                        uri: previewImage,
+                                    }}
+                                    alt="Profile"
+                                />
+                            </Avatar>
+                            <Pressable
+                                position="absolute"
+                                bottom="$1"
+                                right="36%"
+                                bg="$primaryDefault"
+                                borderRadius="$full"
+                                p="$2"
+                                onPress={() => setIsPhotoSheetOpen(true)}
+                                disabled={isUploadingImage}
                             >
-                                <FormControlLabel w="50%">
+                                {isUploadingImage || isUpdatingImage ? (
+                                    <ActivityIndicator size="small" color="white" />
+                                ) : (
+                                    <Pencil size={16} color="white" />
+                                )}
+                            </Pressable>
+                        </VStack>
+                    </GlueBox>
+
+                    <GlueBox px="$1" >
+                        <VStack space="xl" >
+                            <FormControl>
+                                <FormControlLabel >
                                     <FormControlLabelText
-                                        color="$black"
-                                        fontFamily="$novaMedium"
-                                        fontSize={18}
-                                        fontWeight="bold"
+                                             fontSize={16}
+                                             fontFamily="$Inter_500Medium"
+                                             color="$gray800"
+                                             lineHeight={21}
+                                             fontWeight="$bold"
+                                             letterSpacing={0.5}
                                     >
-                                        Bio
+                                        Nome (Como Você é conhecido)
                                     </FormControlLabelText>
                                 </FormControlLabel>
-                                <Text
-                                    w="50%"
-                                    textAlign="right"
-                                    fontSize={17.5}
-                                    color="$gray500"
-                                >
-                                    {watch("bio")?.length || 0}/100
-                                </Text>
-                            </HStack>
-                            <Controller
-                                control={control}
-                                name="bio"
-                                render={({ field: { onChange, value } }) => (
-                                    <Textarea
-                                        size="xl"
-                                        minHeight={100}
-                                        borderColor="$gray500"
-                                        borderWidth={1}
-                                        borderRadius="$xl"
-                                        isInvalid={!!errors.bio}
-                                        style={{ height: "auto" }}
+                                <FormControlHelper>
+                                    <FormControlLabelText
+                                        color="$gray600"
+                                        fontSize={14} fontFamily="$Inter_400Regular" lineHeight="$sm"
                                     >
-                                        <TextareaInput
-                                            placeholder="Bio..."
-                                            fontSize="$xl"
-                                            value={value}
-                                            onChangeText={onChange}
-                                            maxLength={100}
-                                            multiline
-                                            style={{ height: "auto" }}
-                                        />
-                                    </Textarea>
-                                )}
-                            />
-                        </FormControl>
+                                        Será usado nas buscas do perfil profissional
+                                        e nos envios
+                                    </FormControlLabelText>
+                                </FormControlHelper>
+                                <Controller
+                                    control={control}
+                                    name="name"
+                                    render={({ field: { onChange, value } }) => (
+                                        <Input
+                                            size="xl"
+                                            mt="$2"
+                                            h={55}
+                                            borderColor="$gray300"
+                                            borderWidth={1}
+                                            borderRadius="$xl"
+                                            isInvalid={!!errors.name}
+                                            $invalid-borderColor="$negative"
+                                        >
+                                            <InputField
+                                                placeholder="Nome..."
+                                                fontSize="$md"
+                                                fontFamily="$Inter_400Regular"
+                                                color="$gray800"
+                                                maxLength={50}
+                                                value={value}
+                                                onChangeText={onChange}
+                                            />
+                                        </Input>
+                                    )}
+                                />
+                                {errors.name?.message &&
+                                    typeof errors.name.message === "string" && (
+                                        <Text
+                                            color="$negative"
+                                            fontSize="$md"
+                                            mt="$1"
+                                        >
+                                            {errors.name.message}
+                                        </Text>
+                                    )}
+                            </FormControl>
 
-                        <FormControl>
-                            <FormControlLabel mb="$2">
-                                <FormControlLabelText
-                                    color="$black"
-                                    fontFamily="$novaMedium"
-                                    fontSize={18}
-                                    fontWeight="bold"
-                                >
-                                    Sobre
-                                </FormControlLabelText>
-                            </FormControlLabel>
-                            <Controller
-                                control={control}
-                                name="about"
-                                render={({ field: { onChange, value } }) => (
-                                    <Textarea
-                                        size="xl"
-                                        minHeight={100}
-                                        borderColor="$gray500"
-                                        borderWidth={1}
-                                        borderRadius="$xl"
-                                        isInvalid={!!errors.about}
-                                        style={{ height: "auto" }}
+                            <FormControl>
+                                <FormControlLabel mb="$4">
+                                    <FormControlLabelText
+                                          fontSize={16}
+                                          fontFamily="$Inter_500Medium"
+                                          color="$gray800"
+                                          lineHeight={21}
+                                          fontWeight="$bold"
+                                          letterSpacing={0.5}
                                     >
-                                        <TextareaInput
-                                            placeholder="Sobre..."
-                                            fontSize="$xl"
-                                            value={value}
-                                            onChangeText={onChange}
-                                            maxLength={500}
+                                        Usuário
+                                    </FormControlLabelText>
+                                </FormControlLabel>
+                                <Controller
+                                    control={control}
+                                    name="username"
+                                    render={({ field: { onChange, value } }) => (
+                                        <Input
+                                            size="xl"
+                                            h={55}
+                                            borderColor="$gray300"
+                                            borderWidth={1}
+                                            borderRadius="$xl"
+                                            isInvalid={!!errors.username}
+                                            $invalid-borderColor="$negative"
+                                        >
+                                            <InputField
+                                                placeholder="@"
+                                                fontSize="$md"
+                                                fontFamily="$Inter_400Regular"
+                                                color="$gray800"
+                                                maxLength={30}
+                                                textTransform="lowercase"
+                                                value={value}
+                                                onChangeText={onChange}
+                                            />
+                                        </Input>
+                                    )}
+                                />
+                                {errors.username?.message &&
+                                    typeof errors.username.message === "string" && (
+                                        <Text
+                                            color="$negative"
+                                            fontSize="$md"
+                                            mt="$1"
+                                        >
+                                            {errors.username.message}
+                                        </Text>
+                                    )}
+                            </FormControl>
+
+                            <FormControl>
+                                <HStack
+                                    justifyContent="space-between"
+                                    alignItems="center"
+                                    mb="$4"
+                                >
+                                    <FormControlLabel w="50%">
+                                        <FormControlLabelText
+                                   fontSize={16}
+                                   fontFamily="$Inter_500Medium"
+                                   color="$gray800"
+                                   lineHeight={21}
+                                   fontWeight="$bold"
+                                   letterSpacing={0.5}
+                                        >
+                                            Bio
+                                        </FormControlLabelText>
+                                    </FormControlLabel>
+                                    <Text
+                                        w="50%"
+                                        textAlign="right"
+                                        fontSize={14}
+                                        color="$gray400"
+                                    >
+                                        {watch("bio")?.length || 0}/100
+                                    </Text>
+                                </HStack>
+                                <Controller
+                                    control={control}
+                                    name="bio"
+                                    render={({ field: { onChange, value } }) => (
+                                        <Textarea
+                                            size="xl"
+                                            minHeight={100}
+                                            borderColor="$gray300"
+                                            borderWidth={1}
+                                            borderRadius="$xl"
+                                            isInvalid={!!errors.bio}
                                             style={{ height: "auto" }}
-                                            multiline
-                                        />
-                                    </Textarea>
-                                )}
-                            />
-                        </FormControl>
+                                        >
+                                            <TextareaInput
+                                                placeholder="Bio..."
+                                                fontSize="$md"
+                                                fontFamily="$Inter_400Regular"
+                                                color="$gray800"
+                                                value={value}
+                                                onChangeText={onChange}
+                                                maxLength={100}
+                                                multiline
+                                                style={{ height: "auto" }}
+                                            />
+                                        </Textarea>
+                                    )}
+                                />
+                            </FormControl>
 
-                        <Text fontSize={21} color="$gray900" fontWeight="bold">
-                            Informações profissionais
-                        </Text>
+                            <FormControl>
+                                <FormControlLabel mb="$4">
+                                    <FormControlLabelText
+        fontSize={16}
+        fontFamily="$Inter_500Medium"
+        color="$gray800"
+        lineHeight={21}
+        fontWeight="$bold"
+        letterSpacing={0.5}
+                                    >
+                                        Sobre
+                                    </FormControlLabelText>
+                                </FormControlLabel>
+                                <Controller
+                                    control={control}
+                                    name="about"
+                                    render={({ field: { onChange, value } }) => (
+                                        <Textarea
+                                            size="xl"
+                                            minHeight={100}
+                                            borderColor="$gray300"
+                                            borderWidth={1}
+                                            borderRadius="$xl"
+                                            isInvalid={!!errors.about}
+                                            style={{ height: "auto" }}
+                                        >
+                                            <TextareaInput
+                                                placeholder="Sobre..."
+                                                fontSize="$md"
+                                                fontFamily="$Inter_400Regular"
+                                                color="$gray800"
+                                                value={value}
+                                                onChangeText={onChange}
+                                                maxLength={500}
+                                                style={{ height: "auto" }}
+                                                multiline
+                                            />
+                                        </Textarea>
+                                    )}
+                                />
+                            </FormControl>
+                        </VStack>
+                    </GlueBox>
 
-                        <Box>
-                            <Pressable
-                                flexDirection="row"
-                                justifyContent="space-between"
-                                alignItems="center"
-                                py="$4"
-                                borderBottomWidth={1}
-                                borderBottomColor="$gray200"
+
+                    <GlueBox px="$1" py="$2">
+                                <HStack alignItems="center">
+                                  <GlueBox
+                                    width={4}
+                                    height={20}
+                                    borderRadius={14}
+                                    backgroundColor="#00A8FF"
+                                    marginRight={7}
+                                  />
+                                  <SectionTitle title="Informações profissionais" />
+                                </HStack>
+                        
+                        
+                        <VStack space="xs">
+                            <ConfigItem 
+                                title="Categorias"
+                                icon={Tag}
                                 onPress={() => router.push("/categories")}
-                            >
-                                <Text fontSize={20} color="$gray900">
-                                    Categorias
-                                </Text>
-                                <ChevronRight size={20} color="black" />
-                            </Pressable>
-
-                            <Pressable
-                                flexDirection="row"
-                                justifyContent="space-between"
-                                alignItems="center"
-                                py="$4"
-                                borderBottomWidth={1}
-                                borderBottomColor="$gray200"
+                            />
+                            <ConfigItem 
+                                title="Interesses"
+                                icon={Heart}
                                 onPress={() => router.push("/interests")}
-                            >
-                                <Text fontSize={20} color="$gray900">
-                                    Interesses
-                                </Text>
-                                <ChevronRight size={20} color="black" />
-                            </Pressable>
-
-                            <Pressable
-                                flexDirection="row"
-                                justifyContent="space-between"
-                                alignItems="center"
-                                py="$4"
-                                borderBottomWidth={1}
-                                borderBottomColor="$gray200"
+                            />
+                            <ConfigItem 
+                                title="Social"
+                                icon={Share2}
                                 onPress={() => router.push("/social")}
-                            >
-                                <Text fontSize={20} color="$gray900">
-                                    Social
-                                </Text>
-                                <ChevronRight size={20} color="black" />
-                            </Pressable>
-
-                            <Pressable
-                                flexDirection="row"
-                                justifyContent="space-between"
-                                alignItems="center"
-                                py="$4"
-                                borderBottomWidth={1}
-                                borderBottomColor="$gray200"
-                                opacity={0.5}
+                            />
+                            <ConfigItem 
+                                title="Verificar conta"
+                                icon={CheckCircle}
+                                color="#C3c3c3"
                                 disabled={true}
-                            >
-                                <Text fontSize={20} color="$gray900">
-                                    Verificar conta
-                                </Text>
-                                <ChevronRight size={20} color="black" />
-                            </Pressable>
-                        </Box>
-                    </VStack>
+                            />
+                        </VStack>
+                    </GlueBox>
                 </ScrollView>
 
                 <ConfirmationModal
@@ -611,4 +629,19 @@ const EditProfileScreen = () => {
     );
 };
 
+const styles = StyleSheet.create({
+    configItem: {
+        paddingVertical: 12,
+    },
+    iconContainer: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#F5F5F4',
+    }
+});
+
 export default EditProfileScreen;
+

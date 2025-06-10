@@ -1,89 +1,148 @@
-import { useState } from "react";
-
+import { useState, useCallback } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslation } from "react-i18next";
-
 import {
     VStack,
     HStack,
     Text,
-    Switch,
     Pressable,
     Icon,
-    FlatList,
     useToast,
     Toast,
     ToastTitle,
     ToastDescription,
+    Box as GlueBox,
+    Divider,
 } from "@/gluestackComponents";
 
-import { Check } from "lucide-react-native";
+import { Check, Globe } from "lucide-react-native";
+import { Colors } from "@/constants/Colors";
 
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { useLanguage } from "@/hooks/useLanguage";
-import Row from "@/components/Row";
 
-const OtherInfoProfile = ({
+interface ConfigItemProps {
+    title: string;
+    icon?: any;
+    color?: string;
+    onPress?: () => void;
+    hasSwitch?: boolean;
+    switchValue?: boolean;
+    onToggle?: (value: boolean) => void;
+}
+
+const LanguageItem = ({
     name,
+    code,
     onSelect,
     isSelected,
     isDisabled,
 }: {
     name: string;
-    onSelect: (name: string) => void;
+    code: string;
+    onSelect: (code: string) => void;
     isSelected: boolean;
     isDisabled?: boolean;
-}) => (
-    <Pressable onPress={() => onSelect(name)} opacity={isDisabled ? 0.9 : 1}>
-        <VStack px="$1">
-            <HStack justifyContent="space-between" alignItems="center" py="$3">
+}) => {
+    const getFlagEmoji = (languageCode: string) => {
+        const flags = {
+            ptBR: "🇧🇷",
+            ptPT: "🇵🇹", 
+            en: "🇺🇸",
+            es: "🇪🇸",
+            it: "🇮🇹",
+            fr: "🇫🇷",
+        };
+        return flags[languageCode] || "🌐";
+    };
+
+    return (
+        <Pressable onPress={() => onSelect(code)} opacity={isDisabled ? 0.9 : 1} style={styles.languageItem}>
+            <HStack alignItems="center" space="md">
+                <GlueBox style={styles.iconContainer}>
+                    <Text fontSize={16}>
+                        {getFlagEmoji(code)}
+                    </Text>
+                </GlueBox>
                 <Text
-                    fontSize={19}
+                    fontSize={16}
+                    fontFamily="$Inter_400Regular"
+                    color={isDisabled ? "$gray500" : "$gray800"}
                     fontWeight={isSelected ? "bold" : "normal"}
-                    color={isDisabled ? "$gray400" : "$black"}
+                    flex={1}
                 >
                     {name}
                 </Text>
-                {isSelected && <Icon as={Check} size="xl" color="#007BFF" />}
+                {isSelected && <Icon as={Check} size="lg" color="#00a8ff" />}
             </HStack>
-        </VStack>
-    </Pressable>
-);
+        </Pressable>
+    );
+};
 
-const SwitchOption = ({
+const ConfigItem = ({
     title,
-    value,
+    icon: Icon,
+    color = Colors.gray800,
+    onPress,
+    hasSwitch = false,
+    switchValue = false,
     onToggle,
-    textSize,
-    disabled,
-}: {
-    title: string;
-    value: boolean;
-    onToggle: () => void;
-    textSize?: number;
-    disabled?: boolean;
-}) => (
-    <VStack>
-        <HStack
-            justifyContent="space-between"
-            alignItems="center"
-            mt="$1"
-            px="$1"
-            pt="$3"
+}: ConfigItemProps) => {
+    const handleSwitchPress = useCallback(() => {
+        onToggle?.(!switchValue);
+    }, [onToggle, switchValue]);
+
+    return (
+        <Pressable onPress={onPress} style={styles.configItem}>
+            <HStack alignItems="center" space="md">
+                {Icon && (
+                    <GlueBox style={styles.iconContainer}>
+                        <Icon size={18} color={color} />
+                    </GlueBox>
+                )}
+                <Text
+                    fontSize={16}
+                    color={color}
+                    fontFamily="$Inter_400Regular"
+                    flex={1}
+                >
+                    {title}
+                </Text>
+                {hasSwitch && (
+                    <Pressable
+                        onPress={handleSwitchPress}
+                        style={[
+                            styles.switchContainer,
+                            { backgroundColor: switchValue ? "#00a8ff" : "#CCCCCC" }
+                        ]}
+                    >
+                        <View
+                            style={[
+                                styles.switchThumb,
+                                { transform: [{ translateX: switchValue ? 16 : 2 }] }
+                            ]}
+                        />
+                    </Pressable>
+                )}
+            </HStack>
+        </Pressable>
+    );
+};
+
+const SectionTitle = ({ title }: { title: string }) => (
+    <HStack alignItems="center" space="md" my="$3" px="$2">
+        <Text
+            fontSize={16}
+            fontFamily="$Inter_500Medium"
+            color="$gray700"
+            lineHeight={20}
+            fontWeight="$bold"
+            letterSpacing={0.5}
         >
-            <Text fontSize={textSize || 17} color="$black">
-                {title}
-            </Text>
-            <Switch
-                disabled={disabled}
-                value={value}
-                onValueChange={onToggle}
-                trackColor={{ false: "#ccc", true: "$primaryDefault" }}
-                thumbColor={value ? "#fff" : "#f4f4f4"}
-            />
-        </HStack>
-        <Row />
-    </VStack>
+            {title}
+        </Text>
+    </HStack>
 );
 
 export default function IdiomScreen() {
@@ -107,11 +166,10 @@ export default function IdiomScreen() {
         { label: t("language.fr"), code: "fr" },
     ];
 
-    const handleToggleSwitch = async () => {
-        const newValue = !isSwitchOn;
-        setIsSwitchOn(newValue);
+    const handleToggleSwitch = useCallback(async (value: boolean) => {
+        setIsSwitchOn(value);
 
-        if (newValue) {
+        if (value) {
             try {
                 const systemLang = getSystemLanguage();
                 await changeLanguage(systemLang);
@@ -138,12 +196,12 @@ export default function IdiomScreen() {
                 });
             } catch (error) {
                 console.error("Erro ao ativar idioma automático:", error);
-                setIsSwitchOn(false); // Reverte o switch em caso de erro
+                setIsSwitchOn(false);
             }
         }
-    };
+    }, [changeLanguage, getSystemLanguage, toast, t]);
 
-    const handleSelectLanguage = async (code: string) => {
+    const handleSelectLanguage = useCallback(async (code: string) => {
         try {
             await changeLanguage(code);
             setIsSwitchOn(false);
@@ -189,57 +247,80 @@ export default function IdiomScreen() {
                 ),
             });
         }
-    };
+    }, [changeLanguage, toast, t]);
 
     return (
-        <BaseContainer backgroundColor="$gray50">
-            <VStack gap="$4" flex={1}>
+        <BaseContainer>
+            <VStack flex={1}>
                 <HeaderContainer title={t("language.title")} />
 
-                <VStack flex={1}>
-                    <SwitchOption
-                        title={t("language.autoTranslate")}
-                        value={isSwitchOn}
-                        onToggle={handleToggleSwitch}
-                        textSize={18}
-                        disabled={isLanguageLoading}
-                    />
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: 36 }}
+                >
+                    <GlueBox px="$1" py="$4">
+                        <VStack space="xs">
+                            <ConfigItem
+                                title={t("language.autoTranslate")}
+                                icon={Globe}
+                                hasSwitch={true}
+                                switchValue={isSwitchOn}
+                                onToggle={handleToggleSwitch}
+                            />
+                        </VStack>
+                    </GlueBox>
+                    
+                    <Divider bg="#F0F0F0" h={1} />
 
-                    <Text
-                        mt="$5"
-                        fontSize={21}
-                        fontFamily="$heading"
-                        color="$black"
-                    >
-                        {t("language.interfaceLanguage")}
-                    </Text>
-
-                    <VStack
-                        bgColor="#fff"
-                        px="$4"
-                        borderRadius="$xl"
-                        elevation={2}
-                        my="$3"
-                        flex={1}
-                    >
-                        <FlatList
-                            data={languages}
-                            renderItem={({ item }: any) => (
-                                <OtherInfoProfile
+                    <GlueBox px="$1" py="$1">
+                        <SectionTitle title={t("language.interfaceLanguage")} />
+                        
+                        <VStack space="xs">
+                            {languages.map((item) => (
+                                <LanguageItem
+                                    key={item.code}
                                     name={item.label}
-                                    onSelect={() =>
-                                        handleSelectLanguage(item.code)
-                                    }
+                                    code={item.code}
+                                    onSelect={handleSelectLanguage}
                                     isSelected={currentLanguage === item.code}
                                     isDisabled={isLanguageLoading}
                                 />
-                            )}
-                            keyExtractor={(item: any) => item.code}
-                            showsVerticalScrollIndicator={false}
-                        />
-                    </VStack>
-                </VStack>
+                            ))}
+                        </VStack>
+                    </GlueBox>
+                </ScrollView>
             </VStack>
         </BaseContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    configItem: {
+        paddingVertical: 12,
+    },
+    languageItem: {
+        paddingVertical: 12,
+    },
+    iconContainer: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: Colors.gray100,
+    },
+    switchContainer: {
+        width: 40,
+        height: 24,
+        borderRadius: 12,
+        justifyContent: 'center',
+        position: 'relative',
+    },
+    switchThumb: {
+        width: 20,
+        height: 20,
+        borderRadius: 10,
+        backgroundColor: '#FFFFFF',
+        position: 'absolute',
+    },
+});

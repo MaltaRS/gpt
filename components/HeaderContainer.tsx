@@ -1,87 +1,76 @@
-import { Box, HStack, Text, Pressable } from "@/gluestackComponents";
-
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import { Box as GlueBox, HStack, Text, Pressable } from "@/gluestackComponents";
 import { useRouter } from "expo-router";
-
 import { GoBack } from "@/components/utils/GoBack";
 
 type HeaderContainerProps = {
-    title: string;
-    showTitle?: boolean;
-    namebuttontab?: string;
-    onBackPress?: () => void;
-    onSave?: () => void;
-    isLoading?: boolean;
+  title: string;
+  showTitle?: boolean;
+  rightIcon?: React.ComponentType<{ size: number; color: string }>;
+  onBackPress?: () => void;
+  onRightPress?: () => void;
+  isLoading?: boolean;
 };
 
 const HeaderContainer = ({
-    title,
-    showTitle = true,
-    namebuttontab,
-    onSave,
-    onBackPress,
-    isLoading = false,
+  title,
+  showTitle = true,
+  rightIcon: RightIcon,
+  onRightPress,
+  onBackPress,
+  isLoading = false,
 }: HeaderContainerProps) => {
-    const router = useRouter();
+  const router = useRouter();
 
-    return (
-        <HStack
-            justifyContent="space-between"
-            alignItems="center"
-            width="100%"
-            px="$1"
-            pb={4}
-        >
-            <GoBack
-                onPress={onBackPress ? onBackPress : () => router.back()}
-                iconSize={22}
-            />
+  return (
+    <GlueBox bg="$white" px="$1" style={styles.header}>
+      <HStack justifyContent="space-between" alignItems="center">
+        <GoBack
+          onPress={onBackPress ?? (() => router.back())}
+          color="$primaryDefault"
+        />
 
-            {showTitle && (
-                <Box
-                    flex={1}
-                    alignItems="center"
-                    justifyContent="center"
-                    position="absolute"
-                    left="50%"
-                    top="60%"
-                    transform="translate(-50%, -50%)"
-                >
-                    <Text
-                        fontFamily="$medium"
-                        fontSize={20}
-                        color="#000"
-                        textAlign="center"
-                        bold
-                        lineHeight={20}
-                    >
-                        {title}
-                    </Text>
-                </Box>
-            )}
+        {showTitle && (
+          <Text
+            flex={1}
+            textAlign="center"
+            fontFamily="$Inter_500Medium"
+            fontSize={16}
+            color="$gray800"
+            lineHeight={24}
+          >
+            {title}
+          </Text>
+        )}
 
-            {namebuttontab && (
-                <Pressable
-                    bg="$primaryDefault"
-                    rounded="$full"
-                    py={9}
-                    px="$4"
-                    onPress={() => {
-                        onSave && onSave();
-                    }}
-                    disabled={isLoading}
-                >
-                    <Text
-                        color="$white"
-                        fontFamily="$heading"
-                        fontWeight="$bold"
-                        size="md"
-                    >
-                        {namebuttontab}
-                    </Text>
-                </Pressable>
-            )}
-        </HStack>
-    );
+        {RightIcon && onRightPress ? (
+          <Pressable
+            onPress={onRightPress}
+            disabled={isLoading}
+            style={styles.iconButton}
+          >
+            <RightIcon size={24} color="$primaryDefault" />
+          </Pressable>
+        ) : (
+          showTitle ? <View style={styles.placeholder} /> : null
+        )}
+      </HStack>
+    </GlueBox>
+  );
 };
+
+const styles = StyleSheet.create({
+  header: {
+    borderBottomWidth: 0,
+    paddingVertical: 8,
+  },
+  iconButton: {
+    padding: 8,
+  },
+  placeholder: {
+    width: 40,
+  },
+});
 
 export default HeaderContainer;

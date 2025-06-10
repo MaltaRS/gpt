@@ -68,6 +68,7 @@
             "help": "Ajuda",
             "devicePermissions": "Permissões do dispositivo",
             "language": "Idioma",
+            "invitePersonalities": "Convidar personalidades",
             "inviteFriends": "Convidar amigos",
             "about": "Sobre",
             "signOut": "Sair"
@@ -134,6 +135,7 @@
     },
     "language": {
         "title": "Idiomas",
+        "settings" : "Configuraçao do idioma",
         "autoTranslate": "Traduzir automaticamente",
         "interfaceLanguage": "Idioma da Interface",
         "autoActivatedTitle": "Idioma automático ativado",
@@ -197,6 +199,8 @@
     },
     "privacySettings": {
         "title": "Privacidade",
+        "sectionsBlocked": "Usuários",
+        "sectionsVisibility": "Visibilidade",
         "blocked": "Bloqueados",
         "showOnline": "Mostrar online",
         "showLastUpdate": "Mostrar última visualização",

@@ -1,26 +1,24 @@
 import { useEffect, useRef } from "react";
-
-import { Animated, View, AnimatableNumericValue } from "react-native";
+import { Animated, View, AnimatableNumericValue, ViewStyle } from "react-native";
 
 interface SkeletonBoxProps {
     width: AnimatableNumericValue;
     height: AnimatableNumericValue;
-    borderRadius?: AnimatableNumericValue | string;
-    [key: string]: any;
+    borderRadius?: AnimatableNumericValue;
+    style?: ViewStyle;
 }
 
 export const SkeletonBox = ({
     width,
     height,
-    borderRadius,
+    borderRadius = 0,
+    style,
     ...props
 }: SkeletonBoxProps) => {
-    if (typeof width !== "number") {
-        throw new Error("The 'width' prop must be a number.");
-    }
-    if (typeof height === "undefined" || typeof borderRadius === "undefined") {
-        throw new Error("'height' and 'borderRadius' props are required.");
-    }
+    // Validação corrigida - width e height devem ser números para a animação
+    const numericWidth = typeof width === 'number' ? width : 100; // fallback para animação
+    const numericHeight = typeof height === 'number' ? height : 20; // fallback para animação
+    
     const shimmerAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
@@ -35,19 +33,22 @@ export const SkeletonBox = ({
 
     const shimmerTranslate = shimmerAnim.interpolate({
         inputRange: [0, 1],
-        outputRange: [-width, width],
+        outputRange: [-numericWidth, numericWidth],
     });
 
     return (
         <View
-            style={{
-                width,
-                height,
-                borderRadius,
-                backgroundColor: "#E8E8E8",
-                overflow: "hidden",
-                ...props,
-            }}
+            style={[
+                {
+                    width,
+                    height,
+                    borderRadius,
+                    backgroundColor: "#E8E8E8",
+                    overflow: "hidden",
+                },
+                style,
+            ]}
+            {...props}
         >
             <Animated.View
                 style={{
@@ -60,3 +61,4 @@ export const SkeletonBox = ({
         </View>
     );
 };
+

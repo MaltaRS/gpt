@@ -8,6 +8,7 @@ import {
     Avatar,
     AvatarImage,
     AvatarFallbackText,
+    Box
 } from "@/gluestackComponents";
 
 import { useRouter } from "expo-router";
@@ -60,13 +61,31 @@ export default function ProfileStatistics(title) {
         );
     };
 
-    // Area do Perfil - Atividade de Mensagens
+
 
     const ContainerStatistics = () => {
         return (
             <VStack>
-                <VStack mt="24">
-                    <TitleContainerProfile name="Atividades de Mensagem" />
+                <VStack>
+                           <HStack mt="$6">
+                             <Box
+                               width={4}
+                               height={20}
+                               borderRadius={14}
+                               backgroundColor="#00A8FF"
+                               marginRight={7}
+                             />
+                             <Text
+                               fontSize={16}
+                               fontFamily="$Inter_500Medium"
+                               color="$gray800"
+                               lineHeight={21}
+                               fontWeight="$bold"
+                               letterSpacing={0.5}
+                             >
+                               Estatísticas
+                             </Text>
+                           </HStack>
                 </VStack>
 
                 <HStack

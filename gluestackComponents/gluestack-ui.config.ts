@@ -393,7 +393,7 @@ export const gluestackUIConfig = createConfig({
             secondaryDefault: "#0A0D77",
             secondaryDark: "#0A5A62",
             gray50: "#F9FAFB",
-            gray100: "#F3F4F6",
+            gray100: "#F5F5F4",
             gray200: "#E5E7EB",
             gray300: "#D1D5DB",
             gray400: "#9CA3AF",

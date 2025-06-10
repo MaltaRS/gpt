@@ -27,7 +27,7 @@ export default function TabProfile() {
         <View 
            style={{
               width: '45%', alignItems: 'center', justifyContent: 'center',
-              padding: 10, margin: 2, borderRadius: 30, borderWidth: 1, borderColor: '#f5f5f5',
+              padding: 10, margin: 2, borderRadius: 30, borderWidth: 1, borderColor: '#00a8ff',
               backgroundColor: '#fff' 
             }} >
            <Text bold size="15" >{title.name}</Text>

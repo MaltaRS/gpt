@@ -1,6 +1,6 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
+import { Alert, StyleSheet } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Alert } from "react-native";
 import {
     Text,
     VStack,
@@ -9,8 +9,8 @@ import {
     Box,
     Pressable,
     Spinner,
+    Box as GlueBox,
 } from "@/gluestackComponents";
-
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
 import { BlockUser } from "@/components/tabs/conversations/BlockUser";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
@@ -18,9 +18,8 @@ import { ProfileAbout } from "@/components/profile/ProfileAbout";
 import ProfileStatistics from "@/components/ProfileStatistics";
 import { SocialLinks } from "@/components/profile/SocialLinks";
 import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
 import { TabButton } from "@/components/utils/TabButton";
-
+import { GoBack } from "@/components/utils/GoBack";
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
 import { useBlockUser } from "@/hooks/BlockUser";
@@ -29,12 +28,17 @@ import {
     GetUserProfile,
     isUserBlocked,
 } from "@/connection/auth/UserConnection";
-
+import { updateProfile, updateUserAccountType } from "@/connection/auth/UserConnection";
+import { UseInvitation } from "@/connection/invite/InviteConnection";
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
-
+import UserProfessional from "@/assets/icons/appIcons/userProfessional.svg";
+import Globe from "@/assets/icons/appIcons/globe.svg";
+import { AlertCircle, CheckCircle } from "lucide-react-native";
+import { validateDocument } from "@/utils/documentValidation";
+import { ProfileMenu } from "@/components/profile/ProfileMenu";
 interface ExtendedUser extends User {
     isFavorited?: boolean;
     price: number | null;
@@ -53,11 +57,19 @@ export default function ProfileScreen() {
     const [creatingConversation, setCreatingConversation] = useState(false);
     const [showBlockModal, setShowBlockModal] = useState(false);
     const [activeTab, setActiveTab] = useState("tab1");
+    const [selectedType, setSelectedType] = useState<string | null>(null);
+    const [hasInvite, setHasInvite] = useState(true);
+    const [inviteCode, setInviteCode] = useState("");
+    const [cpf, setCpf] = useState("");
+    const [codeError, setCodeError] = useState<string | null>(null);
+    const [codeSuccess, setCodeSuccess] = useState(false);
+    const [cpfError, setCpfError] = useState<string | null>(null);
+    const [isValidating, setIsValidating] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
+    const hasInit = useRef(false);
 
     let shouldGetUserData = false;
-    if (userUuid && user?.uuid !== userUuid) {
-        shouldGetUserData = true;
-    }
+    if (userUuid && user?.uuid !== userUuid) shouldGetUserData = true;
 
     const { data: userData, isLoading } = useQuery({
         queryKey: ["user", userUuid],
@@ -71,7 +83,7 @@ export default function ProfileScreen() {
         enabled: shouldGetUserData,
     });
 
-    const validatedUser = shouldGetUserData
+    const validatedUser: ExtendedUser = shouldGetUserData
         ? ({
               ...userData?.user,
               isFavorited: userData?.isFavorited,
@@ -81,68 +93,67 @@ export default function ProfileScreen() {
           } as ExtendedUser)
         : ({ ...user, price: user?.price || null } as ExtendedUser);
 
+    // Inline header
+    const Header = () => (
+        <GlueBox bg="$white" px="$1" style={styles.header}>
+            <HStack alignItems="center" justifyContent="space-between">
+                <GoBack onPress={() => router.back()} color="$primaryDefault" />
+                <Text flex={1} textAlign="center" fontSize={16} fontFamily="$Inter_500Medium" color="$gray800">
+                    {t("profile.title")}
+                </Text>
+             
+                {validatedUser.id ? (
+                    <ProfileMenu
+                        userId={validatedUser.id.toString()}
+                        isBlocked={validatedUser.isBlocked}
+                        onBlock={() => setShowBlockModal(true)}
+                        onPayments={handleCreateConversation}
+                        onReport={() => {}}
+                    />
+                ) : (
+                    <GlueBox style={styles.placeholder} />
+                )}
+            </HStack>
+        </GlueBox>
+    );
+
     const handleCreateConversation = () => {
         if (!socket || !validatedUser || creatingConversation) return;
-
         setCreatingConversation(true);
-
         socket.emit(
             "CreateConversation",
             { participantId: validatedUser.id },
             (response: any) => {
                 if (response.error) {
-                    console.error(
-                        "Error creating conversation: ",
-                        response.error,
-                    );
-                    Alert.alert(
-                        t("error.title"),
-                        t("error.createConversation"),
-                    );
+                    Alert.alert(t("error.title"), t("error.createConversation"));
                 } else {
-                    queryClient.invalidateQueries({
-                        queryKey: ["conversations"],
-                    });
+                    queryClient.invalidateQueries({ queryKey: ["conversations"] });
                     router.replace(`/(conversations)/${response.id}`);
                 }
-            },
+            }
         );
     };
 
     const handleBlock = () => {
         if (!validatedUser.id) return;
-
         const id = validatedUser.id.toString();
-
         const onSuccess = () => {
-            queryClient.setQueryData(
-                ["isBlocked", userUuid],
-                !validatedUser.isBlocked,
-            );
+            queryClient.setQueryData(["isBlocked", userUuid], !validatedUser.isBlocked);
             setShowBlockModal(false);
             toast({
-                title: validatedUser.isBlocked
-                    ? t("profile.unblockedSuccess")
-                    : t("profile.blockedSuccess"),
+                title: validatedUser.isBlocked ? t("profile.unblockedSuccess") : t("profile.blockedSuccess"),
                 haptic: "success",
             });
         };
-
-        validatedUser.isBlocked
-            ? unblock.mutate(id, { onSuccess })
-            : block.mutate(id, { onSuccess });
+        validatedUser.isBlocked ? unblock.mutate(id, { onSuccess }) : block.mutate(id, { onSuccess });
     };
 
     if (shouldGetUserData && userData == null && !isLoading) {
         return (
             <BaseContainer>
-                <HeaderContainer title={t("profile.title")} />
+                <Header/>
                 <VStack flex={1} alignItems="center" justifyContent="center">
-                    <Text
-                        fontSize="$lg"
-                        fontWeight="$medium"
-                        textAlign="center"
-                    >
+                    <Text fontSize="$lg" fontWeight="$medium" textAlign="center">
                         {t("profile.notFound")}
                     </Text>
                 </VStack>
@@ -154,11 +165,8 @@ export default function ProfileScreen() {
         return (
             <BaseContainer>
                 <VStack flex={1}>
-                    <HeaderContainer title={t("profile.title")} />
-                    <ScrollView
-                        showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{ paddingBottom: 86 }}
-                    >
+                    <Header />
+                    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
                         <ProfileSkeleton />
                     </ScrollView>
                 </VStack>
@@ -169,12 +177,8 @@ export default function ProfileScreen() {
     return (
         <BaseContainer>
             <VStack flex={1}>
-                <HeaderContainer title={t("profile.title")} />
-
-                <ScrollView
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ paddingBottom: 86 }}
-                >
+                <Header/>
+                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
                     <VStack mt="$2">
                         <ProfileHeader
                             name={validatedUser.name}
@@ -185,23 +189,18 @@ export default function ProfileScreen() {
                             verifiedAt={validatedUser.verifiedAt}
                             shouldGetUserData={shouldGetUserData}
                             isFavorited={validatedUser.isFavorited}
-                            onFavorite={() => {
-                                if (!validatedUser.id) return;
+                            onFavorite={() =>
                                 handleFavorite({
                                     id: String(validatedUser.id),
                                     userUuid,
                                     isFavorited: !!validatedUser.isFavorited,
                                     queryClient,
                                     onSuccess: () => {
-                                        queryClient.invalidateQueries({
-                                            queryKey: ["popularUsers"],
-                                        });
-                                        queryClient.invalidateQueries({
-                                            queryKey: ["userFavorites"],
-                                        });
+                                        queryClient.invalidateQueries({ queryKey: ["popularUsers"] });
+                                        queryClient.invalidateQueries({ queryKey: ["userFavorites"] });
                                     },
-                                });
-                            }}
+                                })
+                            }
                             userId={validatedUser.id?.toString()}
                             isBlocked={validatedUser.isBlocked}
                             onBlock={() => setShowBlockModal(true)}
@@ -209,45 +208,16 @@ export default function ProfileScreen() {
                             onReport={() => {}}
                         />
 
-                        <HStack bg="$gray100" borderRadius="$full" mt="$6">
-                            <HStack
-                                backgroundColor="$gray100"
-                                p={4}
-                                borderRadius="$full"
-                                alignItems="center"
-                                justifyContent="center"
-                                alignSelf="center"
-                                width="$full"
-                            >
-                                <TabButton
-                                    title={t("profile.about")}
-                                    isActive={activeTab === "tab1"}
-                                    onPress={() => setActiveTab("tab1")}
-                                />
-                                <TabButton
-                                    title={t("profile.statistics")}
-                                    isActive={activeTab === "tab2"}
-                                    onPress={() => setActiveTab("tab2")}
-                                />
+                        <HStack bg="$gray100" borderRadius="$full" mt="$4">
+                            <HStack bg="$gray100" p={4} borderRadius="$full" alignItems="center" justifyContent="center" alignSelf="center" width="$full">
+                                <TabButton title={t("profile.about")} isActive={activeTab === "tab1"} onPress={() => setActiveTab("tab1")} />
+                                <TabButton title={t("profile.statistics")} isActive={activeTab === "tab2"} onPress={() => setActiveTab("tab2")} />
                             </HStack>
                         </HStack>
 
                         {activeTab === "tab1" ? (
                             <Fragment>
-                                <ProfileAbout
-                                    content={validatedUser.about}
-                                    subcategories={validatedUser.subcategories?.map(
-                                        (subcategory) => subcategory.name,
-                                    )}
-                                    interests={validatedUser.interests}
-                                />
-                                <Box
-                                    my="$2"
-                                    width="100%"
-                                    height={6}
-                                    bg="$gray100"
-                                    borderRadius="$sm"
-                                />
+                                <ProfileAbout content={validatedUser.about} subcategories={validatedUser.subcategories?.map((s) => s.name)} interests={validatedUser.interests} />
                                 <SocialLinks links={validatedUser.links} />
                             </Fragment>
                         ) : (
@@ -257,57 +227,16 @@ export default function ProfileScreen() {
                 </ScrollView>
 
                 {shouldGetUserData && (
-                    <Box
-                        position="absolute"
-                        bottom={0}
-                        left={0}
-                        right={0}
-                        bg="$white"
-                        width="100%"
-                        borderTopColor="$gray200"
-                        pb="$2"
-                    >
-                        <Pressable
-                            onPress={handleCreateConversation}
-                            bg="$primaryDefault"
-                            width="100%"
-                            borderRadius="$full"
-                            flexDirection="row"
-                            alignItems="center"
-                            p="$4"
-                            justifyContent={
-                                creatingConversation
-                                    ? "center"
-                                    : "space-between"
-                            }
-                        >
+                    <Box position="absolute" bottom={0} left={0} right={0} bg="$white" width="100%" borderTopColor="$gray200" pb="$6" >
+                        <Pressable onPress={handleCreateConversation} bg="$primaryDefault" width="100%" borderRadius="$full" flexDirection="row" alignItems="center" p="$3" justifyContent={creatingConversation ? "center" : "space-between"}>
                             {creatingConversation ? (
-                                <VStack
-                                    alignItems="center"
-                                    justifyContent="center"
-                                >
+                                <VStack alignItems="center" justifyContent="center">
                                     <Spinner size="small" color="$white" />
                                 </VStack>
                             ) : (
                                 <Fragment>
-                                    <Text
-                                        color="$white"
-                                        fontSize="$lg"
-                                        fontWeight="$medium"
-                                    >
-                                        {t("profile.sendMessage")}
-                                    </Text>
-                                    <Text
-                                        color="$white"
-                                        fontSize="$lg"
-                                        fontWeight="$medium"
-                                    >
-                                        {validatedUser.price === null
-                                            ? "R$ 100,00"
-                                            : formatCentsToMoney(
-                                                  validatedUser.price,
-                                              )}
-                                    </Text>
+                                    <Text color="$white" fontSize={16}  fontFamily="$Inter_600SemiBold" fontWeight="$medium">{t("profile.sendMessage")}</Text>
+                                    <Text color="$white" fontSize={16}  fontFamily="$Inter_600SemiBold" fontWeight="$medium">{validatedUser.price === null ? "R$ 100,00" : formatCentsToMoney(validatedUser.price)}</Text>
                                 </Fragment>
                             )}
                         </Pressable>
@@ -316,16 +245,18 @@ export default function ProfileScreen() {
             </VStack>
 
             {validatedUser.id && (
-                <BlockUser
-                    blockedId={validatedUser.id.toString()}
-                    blockedName={validatedUser.name}
-                    onClose={() => setShowBlockModal(false)}
-                    onBlock={handleBlock}
-                    isBlocked={validatedUser.isBlocked}
-                    showTrigger={false}
-                    isOpen={showBlockModal}
-                />
+                <BlockUser blockedId={validatedUser.id.toString()} blockedName={validatedUser.name} onClose={() => setShowBlockModal(false)} onBlock={handleBlock} isBlocked={validatedUser.isBlocked} showTrigger={false} isOpen={showBlockModal} />
             )}
         </BaseContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    header: {
+        borderBottomWidth: 0,
+        paddingVertical: 8,
+    },
+    placeholder: {
+        width: 40,
+    },
+});

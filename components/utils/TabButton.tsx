@@ -12,10 +12,10 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
     <Pressable
         onPress={onPress}
         flex={1}
-        py={8}
+        py={6}
         backgroundColor={isActive ? "$white" : "transparent"}
         borderRadius="$full"
-        elevation={isActive ? 6 : 0}
+        elevation={isActive ? 2 : 0}
     >
         <HStack space="sm" alignItems="center" justifyContent="center">
             {isActive && (
@@ -23,10 +23,10 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
             )}
             <Text
                 textAlign="center"
-                fontSize={20}
-                fontFamily="$novaTitle"
+                fontSize={16}
+                fontFamily="$Inter_600SemiBold"
                 lineHeight={24}
-                color={isActive ? "$gray900" : "$gray500"}
+                color={isActive ? "#00a8ff" : "$gray500"}
             >
                 {title}
             </Text>

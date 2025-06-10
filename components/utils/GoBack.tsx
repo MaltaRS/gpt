@@ -1,6 +1,6 @@
 import { Pressable } from "@/gluestackComponents";
 
-import { MoveLeft, X } from "lucide-react-native";
+import { ArrowLeft, X } from "lucide-react-native";
 
 import { Colors } from "@/constants/Colors";
 
@@ -16,10 +16,11 @@ export const GoBack = ({
     onPress,
     transparent = false,
     style,
-    iconSize = 20,
+    iconSize = 18
+    ,
     icon = "arrow",
 }: GoBackProps) => {
-    const Icon = icon === "arrow" ? MoveLeft : X;
+    const Icon = icon === "arrow" ? ArrowLeft : X;
 
     return (
         <Pressable
@@ -38,7 +39,7 @@ export const GoBack = ({
                   })}
             {...style}
         >
-            <Icon size={iconSize} color={Colors.gray700} />
+            <Icon size={iconSize} color={Colors.gray800} />
         </Pressable>
     );
 };

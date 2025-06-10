@@ -39,15 +39,16 @@ export const ProfileMenu = ({
             py="$0"
             trigger={({ ...triggerProps }) => {
                 return (
-                    <Pressable
-                        borderRadius="$full"
-                        alignItems="center"
-                        justifyContent="center"
-                        p={17}
-                        bgColor="$gray100"
+                    <Pressable 
+                        p="$2"
+                        borderRadius= "full"
+                        alignItems='center'
+                        justifyContent='center'
+                        backgroundColor = {Colors.gray100}
+                        rounded={18}
                         {...triggerProps}
                     >
-                        <MoreVertical size={24} color={Colors.gray700} />
+                        <MoreVertical size={18} color={Colors.gray800} />
                     </Pressable>
                 );
             }}
@@ -60,8 +61,8 @@ export const ProfileMenu = ({
                 pl="$4"
                 textValue="Pagamentos"
             >
-                <AddCard width={21} height={21} />
-                <Text ml="$3" fontSize={19} color="$black" fontWeight="$medium">
+                <AddCard width={16} height={16} />
+                <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
                     Pagamentos
                 </Text>
             </Menu.Item>
@@ -73,10 +74,10 @@ export const ProfileMenu = ({
                 pl="$4"
                 textValue="Denunciar"
             >
-                <Report width={22} height={22} />
+                <Report width={17} height={17} />
                 <Text
                     ml="$3"
-                    fontSize={19}
+                    fontSize={14}
                     color="$negative"
                     fontWeight="$medium"
                 >
@@ -92,14 +93,14 @@ export const ProfileMenu = ({
             >
                 <Octicons
                     name="circle-slash"
-                    size={20}
-                    color={isBlocked ? "#007BFF" : "#D32F2F"}
+                    size={14}
+                    color={isBlocked ? "#00a8FF" : "#D32F2F"}
                 />
                 <Text
                     ml="$4"
-                    color={isBlocked ? "$blue500" : "$negative"}
+                    color={isBlocked ? "#00a8FF" : "$negative"}
                     fontWeight="$medium"
-                    fontSize={18}
+                    fontSize={14}
                 >
                     {isBlocked ? "Desbloquear" : "Bloquear"}
                 </Text>

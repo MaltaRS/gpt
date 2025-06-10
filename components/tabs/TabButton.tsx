@@ -5,12 +5,11 @@ import { Pressable } from "react-native";
 import { TabTriggerSlotProps } from "expo-router/ui";
 import { User } from "@/Context/AuthProvider";
 
+import { House, Settings, WalletMinimal, MessageSquareMore } from "lucide-react-native";
+
+
 import { Box } from "@/gluestackComponents";
 
-import Chat from "@/assets/icons/appIcons/chats.svg";
-import Wallet from "@/assets/icons/appIcons/wallet.svg";
-import Config from "@/assets/icons/appIcons/config.svg";
-import Home from "@/assets/icons/appIcons/home.svg";
 
 import { Colors } from "@/constants/Colors";
 
@@ -34,28 +33,28 @@ export const TabButton = forwardRef(
     ) => {
         const icons = {
             explore: (
-                <Home
+                <House
                     width={24}
                     height={24}
-                    fill={isFocused ? Colors.primaryDefault : "#A9B1BD"}
+                    stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
                 />
             ),
             chats: (
-                <Chat
+                <MessageSquareMore
                     width={24}
                     height={24}
                     stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
                 />
             ),
             wallet: (
-                <Wallet
+                <WalletMinimal
                     width={24}
                     height={24}
                     stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
                 />
             ),
             config: (
-                <Config
+                <Settings
                     width={24}
                     height={24}
                     stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}

@@ -10,7 +10,7 @@ export const CategoryTag: React.FC<CategoryTagProps> = ({ name }) => {
         <Box mb="$2" mr="$2">
             <HStack alignItems="center">
                 <Box
-                    py="$1.5"
+                    p="$1"
                     px="$3"
                     borderRadius="$full"
                     borderWidth={1}
@@ -18,9 +18,8 @@ export const CategoryTag: React.FC<CategoryTagProps> = ({ name }) => {
                 >
                     <Text
                         color="$gray600"
-                        fontSize={15}
+                        fontSize={12}
                         textAlign="center"
-                        lineHeight={22}
                     >
                         {name}
                     </Text>
