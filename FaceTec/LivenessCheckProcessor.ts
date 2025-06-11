@@ -153,6 +153,7 @@ class LivenessCheckProcessor {
     // Part 6: Handle the response
     //
     private handleResponse(responseJSON: any) {
+        console.log("handleResponse", responseJSON);
         if (responseJSON.error) {
             // CASE:  Parsing the response into JSON failed -->
             // You define your own API contracts with yourself and may choose to do something different here based on the error.

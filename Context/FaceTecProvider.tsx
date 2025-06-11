@@ -9,6 +9,10 @@ import {
 import { FaceTecSDK } from "../FaceTec/SDKModule";
 import { FaceTecConfig } from "../FaceTec/Config";
 
+import LivenessCheckProcessor from "../FaceTec/LivenessCheckProcessor";
+
+LivenessCheckProcessor;
+
 interface FaceTecContextProps {
     isInitialized: boolean;
     isLoading: boolean;

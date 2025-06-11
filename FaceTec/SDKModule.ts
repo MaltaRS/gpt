@@ -42,8 +42,6 @@ export const FaceTecSDK: FaceTecSDKModuleInterface = {
 
         initializeCallback: (success: boolean, errorMessage: string) => void,
     ) => {
-        console.log(FaceTecSDKModule);
-
         if (FaceTecSDKModule != null) {
             FaceTecSDKModule.initialize(
                 deviceKeyIdentifier,

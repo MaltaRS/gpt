@@ -71,12 +71,10 @@ const createSocket = async (): Promise<
 
     socket.on("userOnline", (data: { userId: number }) => {
         useOnlineUsersStore.getState().addOnlineUser(data.userId);
-        console.log("userOnline:", data.userId);
     });
 
     socket.on("userOffline", (data: { userId: number }) => {
         useOnlineUsersStore.getState().removeOnlineUser(data.userId);
-        console.log("userOffline:", data.userId);
     });
 
     return socket;
