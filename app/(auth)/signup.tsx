@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useRouter } from "expo-router";
 
@@ -29,7 +29,10 @@ import {
     StepName,
     StepPassword,
     StepUsername,
+    StepFaceValidation,
 } from "@/components/signup/Steps";
+
+import { ProfessionalWelcome } from "@/components/signup/ProfessionalWelcome";
 
 import { Alert, Pressable } from "react-native";
 
@@ -81,16 +84,18 @@ const createUserFormSchema = z
         }),
         bio: z.string().optional(),
         icon: z.string().optional(),
+        faceValidation: z.boolean().optional(),
     })
     .transform((data) => {
         return {
-            email: data.email.trim(),
-            username: data.username.trim(),
+            email: data.email.trim().toLowerCase(),
+            username: data.username.trim().toLowerCase(),
             name: data.name.trim(),
             type: data.type,
             password: data.password,
             bio: data.bio?.trim() ?? "",
             icon: data.icon,
+            faceValidation: data.faceValidation ?? false,
         };
     });
 
@@ -98,11 +103,41 @@ type CreateUserForm = z.infer<typeof createUserFormSchema> & {
     confirm_password: string;
 };
 
+// Tipo específico para os dados que devem ser enviados para a API
+type CreateUserApiData = {
+    email: string;
+    username: string;
+    name: string;
+    password: string;
+    type: "REGULAR" | "PROFESSIONAL";
+    bio?: string;
+    icon?: string;
+    expoPushToken?: string;
+};
+
 export type Step = {
     component: JSX.Element;
     active: boolean;
-    fields: (keyof CreateUserForm)[];
+    fields: (keyof CreateUserForm | "faceValidation")[];
 };
+
+// Função utilitária para retry de login
+async function tryLogin(
+    email: string,
+    password: string,
+    retries = 3,
+    delay = 500,
+) {
+    for (let i = 0; i < retries; i++) {
+        try {
+            const response = await api.post("/auth/token", { email, password });
+            return response.data;
+        } catch (err) {
+            if (i === retries - 1) throw err;
+            await new Promise((res) => setTimeout(res, delay));
+        }
+    }
+}
 
 const SignUp = () => {
     const router = useRouter();
@@ -111,6 +146,11 @@ const SignUp = () => {
     const expoPushToken = useExpoPushToken();
 
     const [revalidateEmail, setRevalidateEmail] = useState(false);
+    const [createdUser, setCreatedUser] = useState<CreateUserApiData | null>(
+        null,
+    );
+    const [createdUserPassword, setCreatedUserPassword] = useState<string>("");
+    const [faceValidated, setFaceValidated] = useState(false);
 
     let verifiedEmail = useMemo(() => {
         const manualEmailVerified =
@@ -185,6 +225,28 @@ const SignUp = () => {
                 active: false,
                 fields: ["bio", "icon"],
             },
+            {
+                component: (
+                    <StepFaceValidation
+                        onValidationComplete={() => {}}
+                        setGlobalLoading={() => {}}
+                        setGlobalError={() => {}}
+                    />
+                ),
+                active: false,
+                fields: ["faceValidation"],
+            },
+            {
+                component: (
+                    <ProfessionalWelcome
+                        userName=""
+                        hasCompletedFaceValidation={false}
+                        onFinish={() => router.replace("/(tabs)/explore")}
+                    />
+                ),
+                active: false,
+                fields: [],
+            },
         ],
         activeStep: verifiedEmail ? 2 : 0,
     });
@@ -230,6 +292,29 @@ const SignUp = () => {
         return true;
     }, [createPendingUser, getValues]);
 
+    const shouldShowFaceValidation = useCallback(() => {
+        const userType = getValues("type");
+        return userType === "PROFESSIONAL";
+    }, [getValues]);
+
+    const getNextStep = useCallback(() => {
+        let nextStep = steps.activeStep + 1;
+
+        if (nextStep === steps.steps.length - 2) {
+            if (!shouldShowFaceValidation()) {
+                return steps.steps.length - 1;
+            }
+        }
+
+        if (nextStep === steps.steps.length - 1) {
+            if (!shouldShowFaceValidation()) {
+                return steps.steps.length;
+            }
+        }
+
+        return nextStep;
+    }, [steps.activeStep, steps.steps.length, shouldShowFaceValidation]);
+
     const HandleChangeStep = useCallback(async () => {
         if (isGlobalLoading) return;
 
@@ -260,7 +345,7 @@ const SignUp = () => {
             setTimeLeft(0);
         }
 
-        const activeStep = steps.activeStep + 1;
+        const activeStep = getNextStep();
         setSteps({
             steps: steps.steps.map((step, index) => ({
                 ...step,
@@ -275,6 +360,7 @@ const SignUp = () => {
         sendVerificationEmail,
         steps.activeStep,
         steps.steps,
+        getNextStep,
     ]);
 
     const OnSubmit = async (data: CreateUserForm) => {
@@ -290,29 +376,79 @@ const SignUp = () => {
                 });
             }
 
-            await api.post("/user", {
-                ...data,
-                icon: imageUrl,
-                expoPushToken,
-            });
-
-            const responseToken = await api.post("/auth/token", {
+            const userDataToSend: CreateUserApiData = {
                 email: data.email,
+                username: data.username,
+                name: data.name,
                 password: data.password,
-            });
+                type: data.type,
+                bio: data.bio,
+                icon: imageUrl,
+                ...(expoPushToken && { expoPushToken }),
+            };
 
-            const { access_token, refresh_token } = responseToken.data;
+            const { data: userData } = await api.post("/user", userDataToSend);
 
+            // Sempre faz login após criar o usuário
+            const { access_token, refresh_token } = await tryLogin(
+                userData.email,
+                data.password,
+            );
             await signIn(access_token, refresh_token);
-
             SecureStoreUnencrypted.deleteItem("verified_email");
 
-            router.replace("/(tabs)/explore");
+            if (data.type === "REGULAR") {
+                router.replace("/(tabs)/explore");
+            } else {
+                // PROFESSIONAL: salva flag de validação facial pendente
+                SecureStoreUnencrypted.setItem("needsFaceValidation", "true");
+                setCreatedUser(userDataToSend);
+                setCreatedUserPassword(data.password);
+                const nextStep = steps.steps.findIndex((step) =>
+                    step.fields.includes("faceValidation"),
+                );
+                setSteps({
+                    steps: steps.steps.map((step, index) => ({
+                        ...step,
+                        active: index === nextStep,
+                    })),
+                    activeStep: nextStep,
+                });
+            }
         } catch (error: any) {
             console.error(error.request?._response);
             Alert.alert(
                 "Erro",
-                `Ocorreu um erro ao criar o usuário. erro: ${error}`,
+                `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
+            );
+        } finally {
+            setIsGlobalLoading(false);
+        }
+    };
+
+    const handleFaceValidationSuccess = async () => {
+        setIsGlobalLoading(true);
+        try {
+            setFaceValidated(true);
+            SecureStoreUnencrypted.deleteItem("needsFaceValidation");
+            // Avança para o step de boas-vindas
+            const nextStep = steps.steps.findIndex(
+                (step) =>
+                    step.component &&
+                    step.component.type &&
+                    step.component.type.name === "ProfessionalWelcome",
+            );
+            setSteps({
+                steps: steps.steps.map((step, index) => ({
+                    ...step,
+                    active: index === nextStep,
+                })),
+                activeStep: nextStep,
+            });
+        } catch (error: any) {
+            Alert.alert(
+                "Erro",
+                `Ocorreu um erro após validação facial. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
             setIsGlobalLoading(false);
@@ -378,6 +514,25 @@ const SignUp = () => {
                                 setPreviewImage={setPreviewImage}
                                 previewImage={previewImage}
                             />
+                        ) : steps.steps[steps.activeStep].fields.includes(
+                              "faceValidation",
+                          ) ? (
+                            <StepFaceValidation
+                                onValidationComplete={
+                                    handleFaceValidationSuccess
+                                }
+                                setGlobalLoading={setIsGlobalLoading}
+                                setGlobalError={setGlobalError}
+                            />
+                        ) : steps.activeStep === steps.steps.length - 1 &&
+                          shouldShowFaceValidation() ? (
+                            <ProfessionalWelcome
+                                userName={getValues("name") || ""}
+                                hasCompletedFaceValidation={faceValidated}
+                                onFinish={() =>
+                                    router.replace("/(tabs)/explore")
+                                }
+                            />
                         ) : steps.steps[steps.activeStep].fields.length ===
                           0 ? (
                             <StepEmailCode
@@ -400,30 +555,46 @@ const SignUp = () => {
                 }
             >
                 {steps.activeStep === 0 && <Terms />}
-                <Button
-                    mt="$4"
-                    onPress={() => {
-                        if (steps.activeStep === steps.steps.length - 1) {
-                            handleSubmit(OnSubmit)();
-                        } else {
-                            HandleChangeStep();
-                        }
-                    }}
-                    isDisabled={isGlobalLoading || globalError}
-                >
-                    {isGlobalLoading && (
-                        <ButtonIcon>
-                            <Spinner />
-                        </ButtonIcon>
+                {!shouldShowFaceValidation() &&
+                    steps.activeStep === steps.steps.length - 3 && (
+                        <Button
+                            mt="$4"
+                            onPress={handleSubmit(OnSubmit)}
+                            isDisabled={isGlobalLoading || globalError}
+                        >
+                            {isGlobalLoading && (
+                                <ButtonIcon>
+                                    <Spinner />
+                                </ButtonIcon>
+                            )}
+                            {!isGlobalLoading && (
+                                <ButtonText textAlign="center" size="md">
+                                    Finalizar
+                                </ButtonText>
+                            )}
+                        </Button>
                     )}
-                    {!isGlobalLoading && (
-                        <ButtonText textAlign="center" size="md">
-                            {steps.activeStep === steps.steps.length - 1
-                                ? "Finalizar"
-                                : "Continuar"}
-                        </ButtonText>
+                {steps.steps[steps.activeStep].fields.length > 0 &&
+                    !steps.steps[steps.activeStep].fields.includes(
+                        "faceValidation",
+                    ) && (
+                        <Button
+                            mt="$4"
+                            onPress={HandleChangeStep}
+                            isDisabled={isGlobalLoading || globalError}
+                        >
+                            {isGlobalLoading && (
+                                <ButtonIcon>
+                                    <Spinner />
+                                </ButtonIcon>
+                            )}
+                            {!isGlobalLoading && (
+                                <ButtonText textAlign="center" size="md">
+                                    Continuar
+                                </ButtonText>
+                            )}
+                        </Button>
                     )}
-                </Button>
                 {steps.activeStep === 1 && (
                     <Pressable
                         onPress={sendVerificationEmail}
@@ -447,16 +618,6 @@ const SignUp = () => {
                         </Text>
                     </Pressable>
                 )}
-                {steps.activeStep === steps.steps.length - 1 &&
-                    (isGlobalLoading ? (
-                        <Spinner />
-                    ) : (
-                        <Pressable onPress={handleSubmit(OnSubmit)}>
-                            <Text textAlign="center" color="$primaryDefault">
-                                Pular
-                            </Text>
-                        </Pressable>
-                    ))}
             </VStack>
         </BaseContainer>
     );

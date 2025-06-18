@@ -144,6 +144,7 @@ export const StepEmail = memo(
                                 value={value}
                                 ref={ref}
                                 keyboardType="email-address"
+                                autoCapitalize="none"
                             />
                             <InputSlot pr="$3">
                                 <InputIcon>
@@ -697,6 +698,7 @@ export const StepUsername = memo(
                                 onBlur={onBlur}
                                 value={value}
                                 ref={ref}
+                                autoCapitalize="none"
                             />
                             <InputSlot pr="$3">
                                 <InputIcon>
@@ -890,3 +892,6 @@ export const StepBio = memo(
 );
 
 StepBio.displayName = "StepBio";
+
+// Export StepFaceValidation from its own file
+export { StepFaceValidation } from "./StepFaceValidation";

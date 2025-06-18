@@ -42,6 +42,8 @@ import { LanguageProvider } from "@/providers/LanguageProvider";
 import { FaceTecProvider } from "@/Context/FaceTecProvider";
 
 import "../src/i18n";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+import { useRouter } from "expo-router";
 
 GoogleSignin.configure({
     webClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
@@ -80,13 +82,28 @@ const RootLayout = () => {
         ArialBold: require("../assets/fonts/static/Arial/arialBold.ttf"),
     });
 
-    const { isAuthenticated, loading } = useAuth();
+    const { isAuthenticated, loading, user } = useAuth();
+    const router = useRouter();
 
     useEffect(() => {
         if (loaded && !loading && loadedExpo && loadedInter) {
             SplashScreen.hideAsync();
         }
     }, [loaded, loading, loadedExpo, loadedInter]);
+
+    useEffect(() => {
+        if (!loading && isAuthenticated && user) {
+            const needsFaceValidation = SecureStoreUnencrypted.getItem(
+                "needsFaceValidation",
+            );
+            if (
+                user.type === "PROFESSIONAL" &&
+                needsFaceValidation === "true"
+            ) {
+                router.replace("/(auth)/signup");
+            }
+        }
+    }, [isAuthenticated, loading, user, router]);
 
     if (!loaded || loading || !loadedExpo || !loadedInter) {
         return (

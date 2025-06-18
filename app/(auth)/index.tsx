@@ -36,6 +36,7 @@ import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import api from "@/utils/api";
 
 import { z } from "zod";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 
 const WelcomeScreen = () => {
     const { t } = useTranslation();
@@ -115,6 +116,18 @@ const WelcomeScreen = () => {
     };
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
+
+    if (user && !loading && !isSigningOut) {
+        if (user.type === "PROFESSIONAL" && user.hasEnrollment === false) {
+            return <Redirect href="/(auth)/signup" />;
+        }
+        const needsFaceValidation = SecureStoreUnencrypted.getItem(
+            "needsFaceValidation",
+        );
+        if (user.type === "PROFESSIONAL" && needsFaceValidation === "true") {
+            return <Redirect href="/(auth)/signup" />;
+        }
+    }
 
     if (isAuthenticated) {
         return <Redirect href="/(tabs)/explore" />;

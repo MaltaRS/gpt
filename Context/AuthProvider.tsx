@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 import { useRouter } from "expo-router";
 
@@ -37,6 +37,7 @@ export type User = {
     lastAccessAt: string;
     price: number | null;
     invite?: boolean;
+    hasEnrollment: boolean;
 };
 
 type AuthContextData = {
@@ -64,6 +65,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         queryFn: fetchUser,
         retry: false,
     });
+
+    useEffect(() => {
+        if (
+            user &&
+            user.type === "PROFESSIONAL" &&
+            user.hasEnrollment === false
+        ) {
+            router.replace("/(auth)/signup");
+        }
+    }, [user, router]);
 
     const signInMutation = useMutation({
         mutationFn: async ({
