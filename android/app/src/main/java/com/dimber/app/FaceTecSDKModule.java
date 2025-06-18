@@ -42,6 +42,10 @@ public class FaceTecSDKModule extends ReactContextBaseJavaModule implements Face
     @ReactMethod
     public void initialize(String deviceKeyIdentifier, String publicFaceScanEncryptionKey, Callback initializeCallback) {
         Context context = getReactApplicationContext();
+
+        // Set the customization object from our customization class.
+        FaceTecSDK.setCustomization(FaceTec_Customization.currentCustomization);
+
         FaceTecSDK.initializeInDevelopmentMode(context, deviceKeyIdentifier, publicFaceScanEncryptionKey, new FaceTecSDK.InitializeCallback(){
             @Override
             public void onCompletion(boolean success) {
@@ -78,43 +82,40 @@ public class FaceTecSDKModule extends ReactContextBaseJavaModule implements Face
     // FaceTecFaceScanProcessor required method
     @Override
     public void processSessionWhileFaceTecSDKWaits(FaceTecSessionResult faceTecSessionResult, FaceTecFaceScanResultCallback faceTecFaceScanResultCallback) {
-        // This callback will be called outside the scope of this method, when the scan is received.
+        // Guarda o callback para uso posterior.
         pendingFaceScanResultCallback = faceTecFaceScanResultCallback;
-        String status;
 
+        // Cria o mapa de dados para enviar ao JavaScript.
+        WritableMap map = Arguments.createMap();
+
+        // Verifica o status da sessão.
         if (faceTecSessionResult.getStatus() == FaceTecSessionStatus.SESSION_COMPLETED_SUCCESSFULLY) {
-            status = "sessionCompletedSuccessfully";
-
-            try {
-                // Ready arguments to be sent from native Android code to the React layer
-                // Sending data to the React layer requires a WritableMap data structure, so we
-                // encode arguments as a WritableMap.
-                WritableMap map = Arguments.createMap();
-                map.putString("status", status);
-                map.putString("lowQualityAuditTrailCompressedBase64",
-                        faceTecSessionResult.getLowQualityAuditTrailCompressedBase64()[0]);
-                map.putString("auditTrailCompressedBase64",
-                        faceTecSessionResult.getAuditTrailCompressedBase64()[0]);
-                map.putString("faceScanBase64", faceTecSessionResult.getFaceScanBase64());
-                map.putString("sessionId", faceTecSessionResult.getSessionId());
-                map.putString("ftUserAgentString", FaceTecSDK.createFaceTecAPIUserAgentString(faceTecSessionResult.getSessionId()));
-
-                ReactApplicationContext reactContext = getReactApplicationContext();
-                if (reactContext != null && reactContext.hasActiveCatalystInstance()) {
-                    // Send arguments to the React layer by emitting an event called "onProcessSession".
-                    // On the React layer's side, it listens for the event and reads the data contained
-                    // in map.
-                    reactContext
-                            .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
-                            .emit("onProcessSession", map);
-                }
-            }
-            catch (Exception e) {
-                Log.e("FaceTecSDKModule java", "Session terminated or unsuccessful.");
-            }
+            map.putString("status", "sessionCompletedSuccessfully");
+            map.putString("faceScanBase64", faceTecSessionResult.getFaceScanBase64());
+            map.putString("auditTrailCompressedBase64", faceTecSessionResult.getAuditTrailCompressedBase64()[0]);
+            map.putString("lowQualityAuditTrailCompressedBase64", faceTecSessionResult.getLowQualityAuditTrailCompressedBase64()[0]);
+            map.putString("sessionId", faceTecSessionResult.getSessionId());
         }
         else {
-            status = "sessionUnsuccessful";
+            // Se a sessão NÃO foi bem-sucedida (cancelada, erro, etc.)
+            map.putString("status", "sessionUnsuccessful");
+            map.putString("errorMessage", faceTecSessionResult.getStatus().toString());
+        }
+        
+        // Adiciona o User-Agent em ambos os casos.
+        map.putString("ftUserAgentString", FaceTecSDK.createFaceTecAPIUserAgentString(faceTecSessionResult.getSessionId()));
+
+        // Emite o evento para o JavaScript.
+        try {
+            ReactApplicationContext reactContext = getReactApplicationContext();
+            if (reactContext != null && reactContext.hasActiveCatalystInstance()) {
+                reactContext
+                        .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+                        .emit("onProcessSession", map);
+            }
+        }
+        catch (Exception e) {
+            Log.e("FaceTecSDKModule", "Erro ao emitir evento para o React Native.", e);
         }
     }
 
