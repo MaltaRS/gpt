@@ -10,12 +10,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 type BaseContainerProps = React.ComponentProps<typeof VStack> & {
     children: ReactNode;
     statusBarColor?: string;
-    statusBarStyle?: "light" | "auto" | "dark"  ;
+    statusBarStyle?: "light" | "auto" | "dark";
 };
 
 export const BaseContainer = ({
     children,
-    statusBarColor = Colors.PrimaryDefault,
+    statusBarColor = Colors.primaryDefault,
     statusBarStyle = "auto",
     ...props
 }: BaseContainerProps) => {

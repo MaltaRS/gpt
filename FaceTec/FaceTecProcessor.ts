@@ -1,40 +1,54 @@
-import { NativeEventEmitter, NativeModules } from "react-native";
+import {
+    NativeEventEmitter,
+    NativeModules,
+    EmitterSubscription,
+} from "react-native";
+
 import { FaceTecConfig } from "./Config";
 import api from "../utils/api";
 
 const { FaceTecSDKModule } = NativeModules;
 const nativeEmitter = new NativeEventEmitter(FaceTecSDKModule);
 
-class VerificationProcessor {
-    private success: boolean = false;
-    private onComplete?: (result: {
-        success: boolean;
-        verified?: boolean;
-        error?: string;
-    }) => void;
+type OperationType = "enroll" | "verify" | "liveness";
+export type OnCompleteCallback = (result: {
+    success: boolean;
+    verified?: boolean;
+    error?: string;
+}) => void;
+
+class FaceTecProcessor {
+    private onComplete?: OnCompleteCallback;
+    private listener?: EmitterSubscription;
+    private currentOperation?: OperationType;
 
     constructor() {
         this.handleSessionDataToProcess =
             this.handleSessionDataToProcess.bind(this);
-        nativeEmitter.addListener(
+    }
+
+    public start(operation: OperationType, callback: OnCompleteCallback) {
+        this.currentOperation = operation;
+        this.onComplete = callback;
+        // Remove previous listener if it exists to prevent duplicates
+        this.stopListening();
+        this.listener = nativeEmitter.addListener(
             "onProcessSession",
             this.handleSessionDataToProcess,
         );
     }
 
-    public setOnComplete(
-        callback: (result: {
-            success: boolean;
-            verified?: boolean;
-            error?: string;
-        }) => void,
-    ) {
-        this.onComplete = callback;
+    private stopListening() {
+        if (this.listener) {
+            this.listener.remove();
+            this.listener = undefined;
+        }
     }
 
     async handleSessionDataToProcess(params: {
         status: string;
         auditTrailCompressedBase64: string;
+        lowQualityAuditTrailCompressedBase64?: string;
         faceScanBase64: string;
         sessionId: string;
         ftUserAgentString: string;
@@ -42,37 +56,14 @@ class VerificationProcessor {
         const {
             status,
             auditTrailCompressedBase64,
+            lowQualityAuditTrailCompressedBase64,
             faceScanBase64,
-            sessionId,
             ftUserAgentString,
         } = params;
 
-        try {
-            await this.processSession(
-                status,
-                auditTrailCompressedBase64,
-                faceScanBase64,
-                sessionId,
-                ftUserAgentString,
-            );
-        } catch (error) {
-            console.error("Error processing session: ", error);
-            if (this.onComplete) {
-                this.onComplete({
-                    success: false,
-                    error: "Error processing session",
-                });
-            }
-        }
-    }
+        // Ensure we stop listening and clean up, regardless of the outcome.
+        this.stopListening();
 
-    async processSession(
-        status: string,
-        auditTrailCompressedBase64: string,
-        faceScanBase64: string,
-        sessionId: string,
-        ftUserAgentString: string,
-    ) {
         if (status !== "sessionCompletedSuccessfully") {
             FaceTecSDKModule.cancelFaceScan();
             if (this.onComplete) {
@@ -87,10 +78,14 @@ class VerificationProcessor {
         const parameters = {
             faceScanBase64: faceScanBase64,
             auditTrailBase64: auditTrailCompressedBase64,
+            lowQualityAuditTrailImage: lowQualityAuditTrailCompressedBase64,
         };
 
+        // This will be 'enroll', 'verify', or 'liveness'
+        const endpoint = `/facetec/${this.currentOperation}`;
+
         try {
-            const response = await api.post("/facetec/verify", parameters, {
+            const response = await api.post(endpoint, parameters, {
                 headers: {
                     "X-Device-Key": FaceTecConfig.deviceKeyIdentifier,
                     "X-User-Agent": ftUserAgentString,
@@ -98,8 +93,12 @@ class VerificationProcessor {
                 },
             });
 
-            if (response.data.result === "SUCCESS") {
-                this.success = true;
+            if (response.data.success && response.data.scanResultBlob) {
+                // On success, pass the blob to the SDK to trigger the next step in the native UI.
+                FaceTecSDKModule.onScanResultBlobReceived(
+                    response.data.scanResultBlob,
+                );
+
                 if (this.onComplete) {
                     this.onComplete({
                         success: true,
@@ -107,16 +106,25 @@ class VerificationProcessor {
                     });
                 }
             } else {
+                // If success is false or the blob is missing, cancel the native UI.
+                FaceTecSDKModule.cancelFaceScan();
                 if (this.onComplete) {
                     this.onComplete({
                         success: false,
                         verified: false,
-                        error: "Verification failed",
+                        error:
+                            response.data.error ||
+                            `${this.currentOperation} failed`,
                     });
                 }
             }
         } catch (error) {
-            console.error("Error issuing request to the API: ", error);
+            // On API failure, cancel the native UI.
+            FaceTecSDKModule.cancelFaceScan();
+            console.error(
+                `Error issuing request to the API for ${this.currentOperation}: `,
+                error,
+            );
             if (this.onComplete) {
                 this.onComplete({
                     success: false,
@@ -126,10 +134,6 @@ class VerificationProcessor {
             }
         }
     }
-
-    public isSuccess(): boolean {
-        return this.success;
-    }
 }
 
-export default new VerificationProcessor();
+export default new FaceTecProcessor();

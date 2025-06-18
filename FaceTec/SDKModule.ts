@@ -34,22 +34,6 @@ interface FaceTecSDKModuleInterface {
     cancelFaceScan: () => void;
 
     onScanResultBlobReceived: (scanResultBlob: string) => void;
-
-    enrollUser: (
-        sessionToken: string,
-        callback: (
-            result: FaceTecSessionResult,
-            reason: FaceTecCancelReason,
-        ) => void,
-    ) => void;
-
-    authenticateUser: (
-        sessionToken: string,
-        callback: (
-            result: FaceTecSessionResult,
-            reason: FaceTecCancelReason,
-        ) => void,
-    ) => void;
 }
 
 // Ensure the module matches the expected type
@@ -87,26 +71,6 @@ export const FaceTecSDK: FaceTecSDKModuleInterface = {
 
     onScanResultBlobReceived: (scanResultBlob: string) => {
         FaceTecSDKModule.onScanResultBlobReceived(scanResultBlob);
-    },
-
-    enrollUser: (
-        sessionToken: string,
-        callback: (
-            result: FaceTecSessionResult,
-            reason: FaceTecCancelReason,
-        ) => void,
-    ) => {
-        FaceTecSDKModule.enrollUser(sessionToken, callback);
-    },
-
-    authenticateUser: (
-        sessionToken: string,
-        callback: (
-            result: FaceTecSessionResult,
-            reason: FaceTecCancelReason,
-        ) => void,
-    ) => {
-        FaceTecSDKModule.authenticateUser(sessionToken, callback);
     },
 };
 

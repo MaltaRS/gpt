@@ -1,6 +1,7 @@
 import { useFaceTec } from "@/Context/FaceTecProvider";
 import { FaceTecSDK } from "./SDKModule";
 import { FaceTecConfig } from "./Config";
+import FaceTecProcessor, { OnCompleteCallback } from "./FaceTecProcessor";
 
 export function useFaceTecActions() {
     const { isInitialized, isLoading, error } = useFaceTec();
@@ -8,7 +9,6 @@ export function useFaceTecActions() {
     // Obtém o session token da API FaceTec
     const getSessionToken = async (): Promise<string> => {
         const userAgent = await FaceTecSDK.getAPIUserAgentString();
-        const xUserAgent = await FaceTecSDK.getAPIUserAgentString();
         const endpoint = `${FaceTecConfig.baseURL}/session-token`;
 
         return new Promise((resolve, reject) => {
@@ -19,8 +19,9 @@ export function useFaceTecActions() {
                     "X-Device-Key",
                     FaceTecConfig.deviceKeyIdentifier,
                 );
-                xhr.setRequestHeader("User-Agent", userAgent);
-                xhr.setRequestHeader("X-User-Agent", xUserAgent);
+                // The User-Agent header is automatically set by the browser and cannot be set programmatically.
+                // The X-User-Agent header is a custom header used by FaceTec.
+                xhr.setRequestHeader("X-User-Agent", userAgent);
                 xhr.onreadystatechange = function () {
                     if (this.readyState === XMLHttpRequest.DONE) {
                         try {
@@ -35,7 +36,7 @@ export function useFaceTecActions() {
                                     new Error("Session token is not valid."),
                                 );
                             }
-                        } catch (error) {
+                        } catch (e) {
                             xhr.abort();
                             reject(new Error("Error parsing response JSON"));
                         }
@@ -46,7 +47,7 @@ export function useFaceTecActions() {
                     reject(new Error("Network error occurred."));
                 };
                 xhr.send();
-            } catch (error) {
+            } catch (e) {
                 reject(
                     new Error(
                         "Could not fetch session token. Check to make sure your device key is correct.",
@@ -56,19 +57,34 @@ export function useFaceTecActions() {
         });
     };
 
-    // Inicia o liveness
-    const startLiveness = async () => {
+    const startEnrollment = async (onComplete: OnCompleteCallback) => {
         const sessionToken = await getSessionToken();
         if (!sessionToken) throw new Error("Session token is undefined.");
+
+        FaceTecProcessor.start("enroll", onComplete);
         FaceTecSDK.startLiveness(sessionToken);
     };
 
-    // Cancela o scan
+    const startVerification = async (onComplete: OnCompleteCallback) => {
+        const sessionToken = await getSessionToken();
+        if (!sessionToken) throw new Error("Session token is undefined.");
+
+        FaceTecProcessor.start("verify", onComplete);
+        FaceTecSDK.startLiveness(sessionToken);
+    };
+
+    const startLivenessCheck = async (onComplete: OnCompleteCallback) => {
+        const sessionToken = await getSessionToken();
+        if (!sessionToken) throw new Error("Session token is undefined.");
+
+        FaceTecProcessor.start("liveness", onComplete);
+        FaceTecSDK.startLiveness(sessionToken);
+    };
+
     const cancelFaceScan = () => {
         FaceTecSDK.cancelFaceScan();
     };
 
-    // Obtém o user agent
     const getAPIUserAgentString = async () => {
         return FaceTecSDK.getAPIUserAgentString();
     };
@@ -78,7 +94,9 @@ export function useFaceTecActions() {
         isLoading,
         error,
         getSessionToken,
-        startLiveness,
+        startEnrollment,
+        startVerification,
+        startLivenessCheck,
         cancelFaceScan,
         getAPIUserAgentString,
     };
