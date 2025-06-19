@@ -1,4 +1,7 @@
+import { Alert } from "react-native";
+
 import { useState, useEffect } from "react";
+
 import {
     VStack,
     Text,
@@ -10,7 +13,6 @@ import {
 } from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";
-import { Alert } from "react-native";
 import { CheckCircle, AlertCircle, Camera } from "lucide-react-native";
 import { useFormContext } from "react-hook-form";
 

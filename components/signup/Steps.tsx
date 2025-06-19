@@ -227,11 +227,7 @@ export const StepEmailCode = memo(
                         watch("email"),
                     );
 
-                    const verifiedEmail =
-                        SecureStoreUnencrypted.getItem("verified_email");
-
                     if (handleChangeStep && revalidateEmail) {
-                        console.log("Email verificado: ", verifiedEmail);
                         revalidateEmail(true);
                         handleChangeStep();
                     }

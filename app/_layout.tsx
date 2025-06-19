@@ -141,7 +141,7 @@ const RootLayout = () => {
                 <Stack.Screen name="(auth)/password" />
                 <Stack.Screen name="(auth)/reset-password" />
                 <Stack.Screen name="(auth)/signup" />
-
+                <Stack.Screen name="(auth)/signup-welcome" />
                 {/* Config */}
                 {/* Account */}
                 <Stack.Screen name="(config)/(account)/accountType" />

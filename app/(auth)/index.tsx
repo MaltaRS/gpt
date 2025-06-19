@@ -176,6 +176,7 @@ const WelcomeScreen = () => {
                                             )}
                                             value={value}
                                             onChangeText={onChange}
+                                            autoCapitalize="none"
                                         />
                                     </Input>
                                 )}

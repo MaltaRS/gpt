@@ -32,8 +32,6 @@ import {
     StepFaceValidation,
 } from "@/components/signup/Steps";
 
-import { ProfessionalWelcome } from "@/components/signup/ProfessionalWelcome";
-
 import { Alert, Pressable } from "react-native";
 
 import { z } from "zod";
@@ -186,7 +184,7 @@ const SignUp = () => {
 
     const [previewImage, setPreviewImage] = useState("");
 
-    const { signIn } = useAuth();
+    const { signIn, user: loggedUser } = useAuth();
 
     const [steps, setSteps] = useState<{ steps: Step[]; activeStep: number }>({
         steps: [
@@ -235,17 +233,6 @@ const SignUp = () => {
                 ),
                 active: false,
                 fields: ["faceValidation"],
-            },
-            {
-                component: (
-                    <ProfessionalWelcome
-                        userName=""
-                        hasCompletedFaceValidation={false}
-                        onFinish={() => router.replace("/(tabs)/explore")}
-                    />
-                ),
-                active: false,
-                fields: [],
             },
         ],
         activeStep: verifiedEmail ? 2 : 0,
@@ -297,23 +284,10 @@ const SignUp = () => {
         return userType === "PROFESSIONAL";
     }, [getValues]);
 
-    const getNextStep = useCallback(() => {
-        let nextStep = steps.activeStep + 1;
-
-        if (nextStep === steps.steps.length - 2) {
-            if (!shouldShowFaceValidation()) {
-                return steps.steps.length - 1;
-            }
-        }
-
-        if (nextStep === steps.steps.length - 1) {
-            if (!shouldShowFaceValidation()) {
-                return steps.steps.length;
-            }
-        }
-
-        return nextStep;
-    }, [steps.activeStep, steps.steps.length, shouldShowFaceValidation]);
+    const getNextStep = useCallback(
+        () => steps.activeStep + 1,
+        [steps.activeStep],
+    );
 
     const HandleChangeStep = useCallback(async () => {
         if (isGlobalLoading) return;
@@ -398,10 +372,9 @@ const SignUp = () => {
             SecureStoreUnencrypted.deleteItem("verified_email");
 
             if (data.type === "REGULAR") {
-                router.replace("/(tabs)/explore");
+                router.replace("/signup-welcome");
             } else {
-                // PROFESSIONAL: salva flag de validação facial pendente
-                SecureStoreUnencrypted.setItem("needsFaceValidation", "true");
+                SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
                 setCreatedUser(userDataToSend);
                 setCreatedUserPassword(data.password);
                 const nextStep = steps.steps.findIndex((step) =>
@@ -432,19 +405,7 @@ const SignUp = () => {
             setFaceValidated(true);
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
             // Avança para o step de boas-vindas
-            const nextStep = steps.steps.findIndex(
-                (step) =>
-                    step.component &&
-                    step.component.type &&
-                    step.component.type.name === "ProfessionalWelcome",
-            );
-            setSteps({
-                steps: steps.steps.map((step, index) => ({
-                    ...step,
-                    active: index === nextStep,
-                })),
-                activeStep: nextStep,
-            });
+            router.replace("/signup-welcome");
         } catch (error: any) {
             Alert.alert(
                 "Erro",
@@ -460,6 +421,91 @@ const SignUp = () => {
         [timeLeft],
     );
 
+    // Função para montar steps dinamicamente
+    const getSteps = (type: "REGULAR" | "PROFESSIONAL") => {
+        const baseSteps: Step[] = [
+            { component: <StepEmail />, active: false, fields: ["email"] },
+            { component: <StepEmailCode />, active: false, fields: [] },
+            {
+                component: <StepPassword />,
+                active: false,
+                fields: ["password"],
+            },
+            { component: <StepName />, active: false, fields: ["name"] },
+            { component: <StepAccountType />, active: false, fields: ["type"] },
+            {
+                component: <StepUsername />,
+                active: false,
+                fields: ["username"],
+            },
+            { component: <StepBio />, active: false, fields: ["bio", "icon"] },
+        ];
+        if (type === "PROFESSIONAL") {
+            baseSteps.push({
+                component: (
+                    <StepFaceValidation
+                        onValidationComplete={handleFaceValidationSuccess}
+                        setGlobalLoading={setIsGlobalLoading}
+                        setGlobalError={setGlobalError}
+                    />
+                ),
+                active: false,
+                fields: ["faceValidation"],
+            });
+        }
+        return baseSteps;
+    };
+
+    // Estado para o tipo selecionado
+    const [selectedType, setSelectedType] = useState<
+        "REGULAR" | "PROFESSIONAL"
+    >("REGULAR");
+
+    // Atualiza steps dinamicamente quando o tipo muda
+    useEffect(() => {
+        const type = getValues("type") as "REGULAR" | "PROFESSIONAL";
+        setSelectedType(type);
+        setSteps((prev) => {
+            const newSteps = getSteps(type);
+            // Mantém o step ativo se possível
+            let activeStep = prev.activeStep;
+            if (activeStep >= newSteps.length) activeStep = 0;
+            return {
+                steps: newSteps.map((step, idx) => ({
+                    ...step,
+                    active: idx === activeStep,
+                })),
+                activeStep,
+            };
+        });
+    }, [getValues("type"), faceValidated]);
+
+    useEffect(() => {
+        const needsFaceValidation = SecureStoreUnencrypted.getItem(
+            "needsFaceValidation",
+        );
+        if (
+            (loggedUser &&
+                loggedUser.type === "PROFESSIONAL" &&
+                !loggedUser.hasEnrollment) ||
+            needsFaceValidation === "true"
+        ) {
+            formProps.setValue("type", "PROFESSIONAL");
+            const stepsArr = getSteps("PROFESSIONAL");
+            const faceStep = stepsArr.findIndex((step) =>
+                step.fields.includes("faceValidation"),
+            );
+            setSteps({
+                steps: stepsArr.map((step, idx) => ({
+                    ...step,
+                    active: idx === faceStep,
+                })),
+                activeStep: faceStep,
+            });
+            setSelectedType("PROFESSIONAL");
+        }
+    }, []);
+
     return (
         <BaseContainer
             justifyContent="space-between"
@@ -472,11 +518,20 @@ const SignUp = () => {
         >
             <VStack gap="$4">
                 <HStack alignItems="center" justifyContent="space-between">
-                    <BackLeft
-                        step={steps.activeStep}
-                        setSteps={setSteps}
-                        email={verifiedEmail}
-                    />
+                    {!(
+                        shouldShowFaceValidation() &&
+                        steps.steps[steps.activeStep].fields.includes(
+                            "faceValidation",
+                        )
+                    ) ? (
+                        <BackLeft
+                            step={steps.activeStep}
+                            setSteps={setSteps}
+                            email={verifiedEmail}
+                        />
+                    ) : (
+                        <VStack></VStack>
+                    )}
                     <HStack gap="$1">
                         {steps.steps.map((step, index) => (
                             <Box
@@ -499,6 +554,13 @@ const SignUp = () => {
                             <StepEmail
                                 setGlobalLoading={setIsGlobalLoading}
                                 setGlobalError={setGlobalError}
+                            />
+                        ) : steps.steps[steps.activeStep].fields.length ===
+                          0 ? (
+                            <StepEmailCode
+                                setGlobalError={setGlobalError}
+                                handleChangeStep={HandleChangeStep}
+                                revalidateEmail={setRevalidateEmail}
                             />
                         ) : steps.steps[steps.activeStep].fields.includes(
                               "username",
@@ -524,22 +586,6 @@ const SignUp = () => {
                                 setGlobalLoading={setIsGlobalLoading}
                                 setGlobalError={setGlobalError}
                             />
-                        ) : steps.activeStep === steps.steps.length - 1 &&
-                          shouldShowFaceValidation() ? (
-                            <ProfessionalWelcome
-                                userName={getValues("name") || ""}
-                                hasCompletedFaceValidation={faceValidated}
-                                onFinish={() =>
-                                    router.replace("/(tabs)/explore")
-                                }
-                            />
-                        ) : steps.steps[steps.activeStep].fields.length ===
-                          0 ? (
-                            <StepEmailCode
-                                setGlobalError={setGlobalError}
-                                handleChangeStep={HandleChangeStep}
-                                revalidateEmail={setRevalidateEmail}
-                            />
                         ) : (
                             steps.steps[steps.activeStep].component
                         )}
@@ -555,29 +601,29 @@ const SignUp = () => {
                 }
             >
                 {steps.activeStep === 0 && <Terms />}
-                {!shouldShowFaceValidation() &&
-                    steps.activeStep === steps.steps.length - 3 && (
-                        <Button
-                            mt="$4"
-                            onPress={handleSubmit(OnSubmit)}
-                            isDisabled={isGlobalLoading || globalError}
-                        >
-                            {isGlobalLoading && (
-                                <ButtonIcon>
-                                    <Spinner />
-                                </ButtonIcon>
-                            )}
-                            {!isGlobalLoading && (
-                                <ButtonText textAlign="center" size="md">
-                                    Finalizar
-                                </ButtonText>
-                            )}
-                        </Button>
-                    )}
+                {steps.steps[steps.activeStep].fields.includes("bio") && (
+                    <Button
+                        mt="$4"
+                        onPress={handleSubmit(OnSubmit)}
+                        isDisabled={isGlobalLoading || globalError}
+                    >
+                        {isGlobalLoading && (
+                            <ButtonIcon>
+                                <Spinner />
+                            </ButtonIcon>
+                        )}
+                        {!isGlobalLoading && (
+                            <ButtonText textAlign="center" size="md">
+                                Finalizar
+                            </ButtonText>
+                        )}
+                    </Button>
+                )}
                 {steps.steps[steps.activeStep].fields.length > 0 &&
                     !steps.steps[steps.activeStep].fields.includes(
                         "faceValidation",
-                    ) && (
+                    ) &&
+                    !steps.steps[steps.activeStep].fields.includes("bio") && (
                         <Button
                             mt="$4"
                             onPress={HandleChangeStep}

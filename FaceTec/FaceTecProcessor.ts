@@ -93,6 +93,10 @@ class FaceTecProcessor {
                 },
             });
 
+            console.log("response", response.data);
+
+            console.log("onComplete", this.onComplete);
+
             if (response.data.success && response.data.scanResultBlob) {
                 // On success, pass the blob to the SDK to trigger the next step in the native UI.
                 FaceTecSDKModule.onScanResultBlobReceived(
