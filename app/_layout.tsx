@@ -1,5 +1,7 @@
 import { Fragment, useEffect } from "react";
 
+import { Alert } from "react-native";
+
 import { Box, GluestackUIProvider } from "@/gluestackComponents";
 
 import { useFonts as useFontsExpo } from "expo-font";
@@ -21,29 +23,33 @@ import {
 } from "@expo-google-fonts/inter";
 
 import { Stack } from "expo-router";
+
 import * as SplashScreen from "expo-splash-screen";
 
-import "react-native-reanimated";
-import "react-native-gesture-handler";
-
-import { AuthProvider, useAuth } from "@/Context/AuthProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { SocketProvider } from "@/Context/SocketProvider";
 
 import { StripeProvider } from "@stripe/stripe-react-native";
 
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
+
+import { AuthProvider, useAuth } from "@/Context/AuthProvider";
+import { SocketProvider } from "@/Context/SocketProvider";
 import { GoogleAuthProvider } from "@/Context/GoogleAuthProvider";
 import { ChatProvider } from "@/Context/ChatProvider";
-import { BalanceProvider } from "@/providers/BalanceProvider";
-import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
-import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
-import { LanguageProvider } from "@/providers/LanguageProvider";
 import { FaceTecProvider } from "@/Context/FaceTecProvider";
 
+import { BalanceProvider } from "@/providers/BalanceProvider";
+import { LanguageProvider } from "@/providers/LanguageProvider";
+
+import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
+import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
+import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
+import { BaseContainer } from "@/components/BaseContainer";
+
+import "react-native-reanimated";
+import "react-native-gesture-handler";
+
 import "../src/i18n";
-import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
-import { useRouter } from "expo-router";
 
 GoogleSignin.configure({
     webClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
@@ -82,28 +88,13 @@ const RootLayout = () => {
         ArialBold: require("../assets/fonts/static/Arial/arialBold.ttf"),
     });
 
-    const { isAuthenticated, loading, user } = useAuth();
-    const router = useRouter();
+    const { isAuthenticated, loading } = useAuth();
 
     useEffect(() => {
         if (loaded && !loading && loadedExpo && loadedInter) {
             SplashScreen.hideAsync();
         }
     }, [loaded, loading, loadedExpo, loadedInter]);
-
-    useEffect(() => {
-        if (!loading && isAuthenticated && user) {
-            const needsFaceValidation = SecureStoreUnencrypted.getItem(
-                "needsFaceValidation",
-            );
-            if (
-                user.type === "PROFESSIONAL" &&
-                needsFaceValidation === "true"
-            ) {
-                router.replace("/(auth)/signup");
-            }
-        }
-    }, [isAuthenticated, loading, user, router]);
 
     if (!loaded || loading || !loadedExpo || !loadedInter) {
         return (

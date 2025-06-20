@@ -4,6 +4,7 @@ import { DefaultEventsMap } from "@socket.io/component-emitter";
 import api from "./api";
 
 import { SecureStoreEncrypted } from "./SecureStorage";
+import authEventEmitter from "./auth-event-emitter";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
@@ -44,6 +45,8 @@ const createSocket = async (): Promise<
                         refreshToken: refreshToken,
                     });
 
+                    console.log("Token renovado com sucesso", response.data);
+
                     const newAccessToken = response.data.access_token;
                     SecureStoreEncrypted.saveItem(
                         "accessToken",
@@ -53,10 +56,13 @@ const createSocket = async (): Promise<
                     (socket.auth as { token: string }).token =
                         `Bearer ${newAccessToken}`;
                     socket.connect();
+                } else {
+                    console.log("Token não encontrado, forçando logout");
+                    authEventEmitter.emit("force-logout");
                 }
             } catch (refreshError) {
                 console.error("Erro ao tentar renovar o token:", refreshError);
-                socket.disconnect();
+                authEventEmitter.emit("force-logout");
             }
         }
     });

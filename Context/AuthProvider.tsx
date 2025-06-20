@@ -10,6 +10,8 @@ import { removeAuthorizationHeader, setAuthorizationHeader } from "@/utils/api";
 import { useSocket } from "./SocketProvider";
 
 import { fetchUser } from "@/connection/auth/UserConnection";
+import api from "@/utils/api";
+import authEventEmitter from "@/utils/auth-event-emitter";
 
 export type User = {
     id: string;
@@ -45,7 +47,7 @@ type AuthContextData = {
     isAuthenticated: boolean;
     isSigningOut: boolean;
     loading: boolean;
-    signIn: (accessToken: string, refreshToken: string) => Promise<void>;
+    signIn: (accessToken: string, refreshToken: string) => Promise<User>;
     signOut: () => Promise<void>;
 };
 
@@ -65,6 +67,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         queryFn: fetchUser,
         retry: false,
     });
+
+    useEffect(() => {
+        const handleForceLogout = () => {
+            console.log("force-logout", isSigningOut);
+
+            if (!isSigningOut) {
+                signOut();
+            }
+        };
+
+        authEventEmitter.on("force-logout", handleForceLogout);
+
+        return () => {
+            authEventEmitter.removeListener("force-logout", handleForceLogout);
+        };
+    }, [isSigningOut]);
 
     useEffect(() => {
         if (
@@ -104,14 +122,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         },
     });
 
-    const signIn = async (accessToken: string, refreshToken: string) => {
-        await signInMutation.mutateAsync({ accessToken, refreshToken });
+    const signIn = async (
+        accessToken: string,
+        refreshToken: string,
+    ): Promise<User> => {
+        const user = await signInMutation.mutateAsync({
+            accessToken,
+            refreshToken,
+        });
+        return user;
     };
 
-    const signOut = async () => {
-        setIsSigningOut(true);
-
-        try {
+    const signOutMutation = useMutation({
+        mutationFn: async () => {
+            try {
+                await api.post("/auth/logout");
+            } catch (error) {
+                console.error(
+                    "Erro durante o logout no servidor, prosseguindo com o logout local:",
+                    error,
+                );
+            }
+        },
+        onSettled: async () => {
             if (socket) {
                 socket.io.opts.reconnection = false;
 
@@ -141,6 +174,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
             // @ts-expect-error
             router.replace("(auth)/");
+        },
+    });
+
+    const signOut = async () => {
+        setIsSigningOut(true);
+        try {
+            await signOutMutation.mutateAsync();
         } catch (error) {
             console.error("Erro durante o signOut:", error);
         } finally {

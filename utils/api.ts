@@ -1,5 +1,6 @@
 import axios from "axios";
 import { SecureStoreEncrypted } from "./SecureStorage";
+import authEventEmitter from "./auth-event-emitter";
 
 const api = axios.create({
     baseURL: process.env.EXPO_PUBLIC_BACKEND_URL,
@@ -10,7 +11,7 @@ api.interceptors.response.use(
     async (error) => {
         if (
             error.response &&
-            error.response.status === 401 &&
+            error.response.status === "401" &&
             error.config &&
             !error.config.__isRetryRequest
         ) {
@@ -36,11 +37,12 @@ api.interceptors.response.use(
                         `Bearer ${newAccessToken}`;
 
                     return api(error.config);
+                } else {
+                    console.log("Token não encontrado, forçando logout");
+                    authEventEmitter.emit("force-logout");
                 }
             } catch (refreshError) {
-                SecureStoreEncrypted.deleteItem("accessToken");
-                SecureStoreEncrypted.deleteItem("refreshToken");
-
+                authEventEmitter.emit("force-logout");
                 console.error("Erro ao tentar renovar o token:", refreshError);
                 return Promise.reject(refreshError);
             }
