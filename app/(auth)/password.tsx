@@ -35,7 +35,6 @@ import { Colors } from "@/constants/Colors";
 
 import { useTranslation } from "react-i18next";
 import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
-import { User } from "@/Context/AuthProvider";
 
 const passwordSchema = z.object({
     password: z

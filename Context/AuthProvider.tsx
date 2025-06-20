@@ -75,12 +75,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             }
         };
 
+        const handleFacialVerification = () => {
+            router.push("/(auth)/facial-verification");
+        };
+
         authEventEmitter.on("force-logout", handleForceLogout);
+        authEventEmitter.on(
+            "facial-verification-required",
+            handleFacialVerification,
+        );
 
         return () => {
             authEventEmitter.removeListener("force-logout", handleForceLogout);
+            authEventEmitter.removeListener(
+                "facial-verification-required",
+                handleFacialVerification,
+            );
         };
-    }, [isSigningOut]);
+    }, [isSigningOut, router]);
 
     useEffect(() => {
         if (
