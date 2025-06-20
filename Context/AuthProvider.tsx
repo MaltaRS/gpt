@@ -70,8 +70,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
     useEffect(() => {
         const handleForceLogout = () => {
-            console.log("force-logout", isSigningOut);
-
             if (!isSigningOut) {
                 signOut();
             }
@@ -137,30 +135,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         mutationFn: async () => {
             try {
                 await api.post("/auth/logout");
-            } catch (error) {
+            } catch (error: any) {
                 console.error(
-                    "Erro durante o logout no servidor, prosseguindo com o logout local:",
-                    error,
+                    "Server-side logout failed, proceeding with client cleanup:",
+                    error.response.data,
                 );
             }
         },
         onSettled: async () => {
             if (socket) {
                 socket.io.opts.reconnection = false;
-
-                await new Promise<void>((resolve, reject) => {
-                    socket.on("disconnect", () => {
-                        console.log(
-                            "Socket desconectado com sucesso no cliente",
-                        );
-                        resolve();
-                    });
-                    socket.on("connect_error", (err) => {
-                        console.error("Erro na desconexão:", err);
-                        reject(err);
-                    });
-                    socket.disconnect();
-                });
+                socket.disconnect();
+                console.log("Socket disconnect commanded.");
             }
 
             SecureStoreEncrypted.deleteItem("accessToken");

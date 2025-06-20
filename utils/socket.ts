@@ -36,7 +36,6 @@ const createSocket = async (): Promise<
 
         if (error && error.message.indexOf("Invalid access token") !== -1) {
             try {
-                console.log("Tentando renovar o token...");
                 const refreshToken =
                     SecureStoreEncrypted.getItem("refreshToken");
 
@@ -56,9 +55,6 @@ const createSocket = async (): Promise<
                     (socket.auth as { token: string }).token =
                         `Bearer ${newAccessToken}`;
                     socket.connect();
-                } else {
-                    console.log("Token não encontrado, forçando logout");
-                    authEventEmitter.emit("force-logout");
                 }
             } catch (refreshError) {
                 console.error("Erro ao tentar renovar o token:", refreshError);

@@ -20,6 +20,7 @@ api.interceptors.response.use(
             try {
                 const refreshToken =
                     SecureStoreEncrypted.getItem("refreshToken");
+
                 if (refreshToken) {
                     const response = await api.post("/auth/refresh-token", {
                         refreshToken: refreshToken,
@@ -37,13 +38,10 @@ api.interceptors.response.use(
                         `Bearer ${newAccessToken}`;
 
                     return api(error.config);
-                } else {
-                    console.log("Token não encontrado, forçando logout");
-                    authEventEmitter.emit("force-logout");
                 }
             } catch (refreshError) {
-                authEventEmitter.emit("force-logout");
                 console.error("Erro ao tentar renovar o token:", refreshError);
+                authEventEmitter.emit("force-logout");
                 return Promise.reject(refreshError);
             }
         }
