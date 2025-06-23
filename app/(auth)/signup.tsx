@@ -184,7 +184,7 @@ const SignUp = () => {
 
     const [previewImage, setPreviewImage] = useState("");
 
-    const { signIn, user: loggedUser } = useAuth();
+    const { signIn, isEnrollmentRequired } = useAuth();
 
     const [steps, setSteps] = useState<{ steps: Step[]; activeStep: number }>({
         steps: [
@@ -484,12 +484,7 @@ const SignUp = () => {
         const needsFaceValidation = SecureStoreUnencrypted.getItem(
             "needsFaceValidation",
         );
-        if (
-            (loggedUser &&
-                loggedUser.type === "PROFESSIONAL" &&
-                !loggedUser.hasEnrollment) ||
-            needsFaceValidation === "true"
-        ) {
+        if (isEnrollmentRequired || needsFaceValidation === "true") {
             formProps.setValue("type", "PROFESSIONAL");
             const stepsArr = getSteps("PROFESSIONAL");
             const faceStep = stepsArr.findIndex((step) =>

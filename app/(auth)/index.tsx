@@ -41,8 +41,13 @@ const WelcomeScreen = () => {
     const { t } = useTranslation();
 
     const { user: googleUser, signIn: googleSignIn } = useGoogleAuth();
-    const { user, isSigningOut, loading, isFacialVerificationRequired } =
-        useAuth();
+    const {
+        user,
+        isSigningOut,
+        loading,
+        isFacialVerificationRequired,
+        isEnrollmentRequired,
+    } = useAuth();
 
     const isKeyboardVisible = useKeyboardVisibility();
     const router = useRouter();
@@ -117,14 +122,15 @@ const WelcomeScreen = () => {
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
 
-    if (isFacialVerificationRequired) {
-        return <Redirect href="/(auth)/facial-verification" />;
-    }
-
     if (isAuthenticated) {
-        if (user.type === "PROFESSIONAL" && user.hasEnrollment === false) {
+        if (isEnrollmentRequired) {
             return <Redirect href="/(auth)/signup" />;
         }
+
+        if (isFacialVerificationRequired) {
+            return <Redirect href="/(auth)/facial-verification" />;
+        }
+
         return <Redirect href="/(tabs)/explore" />;
     }
 

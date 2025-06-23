@@ -46,6 +46,7 @@ type AuthContextData = {
     isSigningOut: boolean;
     loading: boolean;
     isFacialVerificationRequired: boolean;
+    isEnrollmentRequired: boolean;
     signIn: (accessToken: string, refreshToken: string) => Promise<User | null>;
     signOut: () => Promise<void>;
 };
@@ -61,6 +62,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const [isSigningOut, setIsSigningOut] = useState(false);
     const [isFacialVerificationRequired, setIsFacialVerificationRequired] =
         useState(false);
+    const [isEnrollmentRequired, setIsEnrollmentRequired] = useState(false);
 
     const { data: user, isLoading } = useQuery<User | null>({
         queryKey: ["authenticatedUser"],
@@ -71,10 +73,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             const { user, session } = data;
 
             if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.hasEnrollment === false
+            ) {
+                setIsEnrollmentRequired(true);
+                return null;
+            }
+
+            if (
                 session.isFacialVerificationNeeded &&
                 !session.isFacialVerificationCompleted
             ) {
-                console.log("facial-verification-required");
                 setIsFacialVerificationRequired(true);
                 return null;
             }
@@ -99,14 +109,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }, [isSigningOut, router]);
 
     useEffect(() => {
-        if (
-            user &&
-            user.type === "PROFESSIONAL" &&
-            user.hasEnrollment === false
-        ) {
+        if (isEnrollmentRequired) {
             router.replace("/(auth)/signup");
         }
-    }, [user, router]);
+    }, [isEnrollmentRequired, router]);
 
     const signInMutation = useMutation<
         User | null,
@@ -180,6 +186,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             // Emitimos o evento de desautenticação antes de limpar
             authEventEmitter.emit("unauthenticated");
             setIsFacialVerificationRequired(false); // Reseta o estado
+            setIsEnrollmentRequired(false); // Reseta o estado
 
             SecureStoreEncrypted.deleteItem("accessToken");
             SecureStoreEncrypted.deleteItem("refreshToken");
@@ -216,6 +223,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 isSigningOut,
                 loading: isLoading,
                 isFacialVerificationRequired,
+                isEnrollmentRequired,
                 signIn,
                 signOut,
             }}
