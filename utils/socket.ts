@@ -44,8 +44,6 @@ const createSocket = async (): Promise<
                         refreshToken: refreshToken,
                     });
 
-                    console.log("Token renovado com sucesso", response.data);
-
                     const newAccessToken = response.data.access_token;
                     SecureStoreEncrypted.saveItem(
                         "accessToken",
@@ -58,7 +56,6 @@ const createSocket = async (): Promise<
                 }
             } catch (refreshError) {
                 console.error("Erro ao tentar renovar o token:", refreshError);
-                authEventEmitter.emit("force-logout");
             }
         }
     });

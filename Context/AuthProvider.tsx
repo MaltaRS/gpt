@@ -7,8 +7,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { SecureStoreEncrypted } from "@/utils/SecureStorage";
 import { removeAuthorizationHeader, setAuthorizationHeader } from "@/utils/api";
 
-import { useSocket } from "./SocketProvider";
-
 import { fetchUser } from "@/connection/auth/UserConnection";
 import api from "@/utils/api";
 import authEventEmitter from "@/utils/auth-event-emitter";
@@ -47,7 +45,8 @@ type AuthContextData = {
     isAuthenticated: boolean;
     isSigningOut: boolean;
     loading: boolean;
-    signIn: (accessToken: string, refreshToken: string) => Promise<User>;
+    isFacialVerificationRequired: boolean;
+    signIn: (accessToken: string, refreshToken: string) => Promise<User | null>;
     signOut: () => Promise<void>;
 };
 
@@ -58,13 +57,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
     const router = useRouter();
     const queryClient = useQueryClient();
-    const { socket, recreate } = useSocket();
 
     const [isSigningOut, setIsSigningOut] = useState(false);
+    const [isFacialVerificationRequired, setIsFacialVerificationRequired] =
+        useState(false);
 
     const { data: user, isLoading } = useQuery<User | null>({
         queryKey: ["authenticatedUser"],
-        queryFn: fetchUser,
+        queryFn: async () => {
+            const data = await fetchUser();
+            if (!data) return null;
+
+            const { user, session } = data;
+
+            if (
+                session.isFacialVerificationNeeded &&
+                !session.isFacialVerificationCompleted
+            ) {
+                console.log("facial-verification-required");
+                setIsFacialVerificationRequired(true);
+                return null;
+            }
+
+            return user;
+        },
         retry: false,
     });
 
@@ -75,22 +91,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             }
         };
 
-        const handleFacialVerification = () => {
-            router.push("/(auth)/facial-verification");
-        };
-
         authEventEmitter.on("force-logout", handleForceLogout);
-        authEventEmitter.on(
-            "facial-verification-required",
-            handleFacialVerification,
-        );
 
         return () => {
             authEventEmitter.removeListener("force-logout", handleForceLogout);
-            authEventEmitter.removeListener(
-                "facial-verification-required",
-                handleFacialVerification,
-            );
         };
     }, [isSigningOut, router]);
 
@@ -104,7 +108,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         }
     }, [user, router]);
 
-    const signInMutation = useMutation({
+    const signInMutation = useMutation<
+        User | null,
+        Error,
+        { accessToken: string; refreshToken: string }
+    >({
         mutationFn: async ({
             accessToken,
             refreshToken,
@@ -116,15 +124,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             SecureStoreEncrypted.saveItem("refreshToken", refreshToken);
 
             await setAuthorizationHeader();
-            const user = await fetchUser();
-            if (!user) {
+            const data = await fetchUser();
+            if (!data) {
                 throw new Error("Failed to fetch user");
             }
-            await recreate();
+
+            const { user, session } = data;
+
+            if (
+                session.isFacialVerificationNeeded &&
+                !session.isFacialVerificationCompleted
+            ) {
+                setIsFacialVerificationRequired(true);
+            }
+
+            // Apenas retornamos o usuário, sem interagir com o socket
             return user;
         },
-        onSuccess: async (user: User) => {
-            queryClient.setQueryData(["authenticatedUser"], user);
+        onSuccess: async (user: User | null) => {
+            if (user) {
+                queryClient.setQueryData(["authenticatedUser"], user);
+                // Emitimos o evento SÓ QUANDO o usuário é validado com sucesso
+                authEventEmitter.emit("authenticated");
+            }
             queryClient.invalidateQueries({
                 queryKey: ["balance"],
                 exact: true,
@@ -135,7 +157,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const signIn = async (
         accessToken: string,
         refreshToken: string,
-    ): Promise<User> => {
+    ): Promise<User | null> => {
         const user = await signInMutation.mutateAsync({
             accessToken,
             refreshToken,
@@ -155,11 +177,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             }
         },
         onSettled: async () => {
-            if (socket) {
-                socket.io.opts.reconnection = false;
-                socket.disconnect();
-                console.log("Socket disconnect commanded.");
-            }
+            // Emitimos o evento de desautenticação antes de limpar
+            authEventEmitter.emit("unauthenticated");
+            setIsFacialVerificationRequired(false); // Reseta o estado
 
             SecureStoreEncrypted.deleteItem("accessToken");
             SecureStoreEncrypted.deleteItem("refreshToken");
@@ -195,6 +215,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 isAuthenticated,
                 isSigningOut,
                 loading: isLoading,
+                isFacialVerificationRequired,
                 signIn,
                 signOut,
             }}

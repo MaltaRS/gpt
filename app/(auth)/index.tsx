@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect } from "react";
 
 import { Link, Redirect, useRouter } from "expo-router";
 
@@ -36,13 +36,13 @@ import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import api from "@/utils/api";
 
 import { z } from "zod";
-import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 
 const WelcomeScreen = () => {
     const { t } = useTranslation();
 
     const { user: googleUser, signIn: googleSignIn } = useGoogleAuth();
-    const { user, isSigningOut, loading } = useAuth();
+    const { user, isSigningOut, loading, isFacialVerificationRequired } =
+        useAuth();
 
     const isKeyboardVisible = useKeyboardVisibility();
     const router = useRouter();
@@ -117,19 +117,14 @@ const WelcomeScreen = () => {
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
 
-    if (user && !loading && !isSigningOut) {
-        if (user.type === "PROFESSIONAL" && user.hasEnrollment === false) {
-            return <Redirect href="/(auth)/signup" />;
-        }
-        const needsFaceValidation = SecureStoreUnencrypted.getItem(
-            "needsFaceValidation",
-        );
-        if (user.type === "PROFESSIONAL" && needsFaceValidation === "true") {
-            return <Redirect href="/(auth)/signup" />;
-        }
+    if (isFacialVerificationRequired) {
+        return <Redirect href="/(auth)/facial-verification" />;
     }
 
     if (isAuthenticated) {
+        if (user.type === "PROFESSIONAL" && user.hasEnrollment === false) {
+            return <Redirect href="/(auth)/signup" />;
+        }
         return <Redirect href="/(tabs)/explore" />;
     }
 

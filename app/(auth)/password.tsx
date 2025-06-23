@@ -34,7 +34,6 @@ import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 
 import { useTranslation } from "react-i18next";
-import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
 
 const passwordSchema = z.object({
     password: z
@@ -72,7 +71,6 @@ const PasswordScreen = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     const [showPassword, setShowPassword] = useState(false);
-    const [showFaceTec, setShowFaceTec] = useState(false);
 
     const HandleLogin = async (data: PasswordSchema) => {
         setIsLoading(true);
@@ -92,10 +90,10 @@ const PasswordScreen = () => {
             const { access_token, refresh_token } = response.data;
 
             const user = await signIn(access_token, refresh_token);
-            if (user.type === "PROFESSIONAL" && user.hasEnrollment) {
-                setShowFaceTec(true);
-            } else {
+            if (user) {
                 router.replace("/(tabs)/explore");
+            } else {
+                router.replace("/(auth)/facial-verification");
             }
         } catch (error: any) {
             console.error("Erro durante o login:", error);
@@ -110,29 +108,6 @@ const PasswordScreen = () => {
     };
 
     const PasswordShowIcon = showPassword ? EyeOff : Eye;
-
-    if (showFaceTec) {
-        return (
-            <BaseContainer>
-                <FaceTecFlow
-                    mode="authentication"
-                    onComplete={() => {
-                        router.replace("/(tabs)/explore");
-                    }}
-                    onLoadingChange={setIsLoading}
-                    onError={(error) => {
-                        console.error("FaceTec Error:", error);
-                        setShowFaceTec(false);
-                        setError("password", {
-                            type: "manual",
-                            message:
-                                "Falha na validação facial. Tente novamente o login.",
-                        });
-                    }}
-                />
-            </BaseContainer>
-        );
-    }
 
     return (
         <BaseContainer justifyContent="space-between" pb="$4">

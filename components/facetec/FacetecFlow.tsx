@@ -272,7 +272,9 @@ export const FaceTecFlow = ({
                     <ButtonIcon>
                         <Camera size={20} color="white" />
                     </ButtonIcon>
-                    <ButtonText ml="$2">Iniciar Verificação</ButtonText>
+                    <ButtonText ml="$3" textAlign="center">
+                        Iniciar Verificação
+                    </ButtonText>
                 </Button>
             )}
 

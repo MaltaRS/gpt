@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { Socket } from "socket.io-client";
 import { DefaultEventsMap } from "@socket.io/component-emitter";
 import { getSocket } from "@/utils/socket";
+import authEventEmitter from "@/utils/auth-event-emitter";
 
 interface SocketContextProps {
     socket: Socket<DefaultEventsMap, DefaultEventsMap> | null;
@@ -37,19 +38,36 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
     };
 
     useEffect(() => {
-        const setupSocket = async () => {
-            if (!socket) {
-                const socketInstance = await getSocket();
-                setSocket(socketInstance);
-            }
+        const handleAuthenticated = () => {
+            recreate();
         };
 
-        setupSocket();
-
-        return () => {
+        const handleUnauthenticated = () => {
             disconnect();
         };
+
+        authEventEmitter.on("authenticated", handleAuthenticated);
+        authEventEmitter.on("unauthenticated", handleUnauthenticated);
+
+        return () => {
+            authEventEmitter.removeListener(
+                "authenticated",
+                handleAuthenticated,
+            );
+            authEventEmitter.removeListener(
+                "unauthenticated",
+                handleUnauthenticated,
+            );
+        };
     }, []);
+
+    useEffect(() => {
+        if (socket) {
+            socket.on("request-facial-verification", () => {
+                socket.off("request-facial-verification");
+            });
+        }
+    }, [socket]);
 
     return (
         <SocketContext.Provider value={{ socket, recreate, disconnect }}>

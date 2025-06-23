@@ -10,15 +10,17 @@ api.interceptors.response.use(
     (response) => response,
     async (error) => {
         if (
-            error.response?.status == 403 &&
+            error.response?.status === "403" &&
             error.response?.data?.message === "Verificação facial pendente."
         ) {
             authEventEmitter.emit("facial-verification-required");
+            return Promise.reject(error);
         }
 
         if (
             error.response &&
-            error.response.status == 401 &&
+            error.response.status === "401" &&
+            error.response.data.message.toLowerCase() === "token inválido" &&
             error.config &&
             !error.config.__isRetryRequest
         ) {
@@ -45,16 +47,11 @@ api.interceptors.response.use(
                         `Bearer ${newAccessToken}`;
 
                     return api(error.config);
-                } else {
-                    authEventEmitter.emit("force-logout");
                 }
             } catch (refreshError) {
                 console.error("Erro ao tentar renovar o token:", refreshError);
-                authEventEmitter.emit("force-logout");
                 return Promise.reject(refreshError);
             }
-        } else if (error.response?.status === 401) {
-            authEventEmitter.emit("force-logout");
         }
         return Promise.reject(error);
     },

@@ -1,6 +1,7 @@
 import { User } from "@/Context/AuthProvider";
 
 import api, { setAuthorizationHeader } from "@/utils/api";
+import authEventEmitter from "@/utils/auth-event-emitter";
 
 type FetchUserByIdResponse = {
     user: User;
@@ -26,23 +27,39 @@ type UpdateProfileData = {
     }[];
 };
 
-export const fetchUser = async (): Promise<User | null> => {
+export type SessionState = {
+    user: User | null;
+    session: {
+        isFacialVerificationNeeded: boolean;
+        isFacialVerificationCompleted: boolean;
+    };
+};
+
+export const fetchUser = async (): Promise<SessionState | null> => {
     try {
         await setAuthorizationHeader();
-        const response = await api.get<any>("/user");
-        const user = response.data;
-        // Mapear subcategorias selecionadas
-        if (user.UserSubcategory) {
+
+        console.log(api.defaults.headers.common["Authorization"]);
+
+        const { data } = await api.get<SessionState>("/session/me");
+
+        const { user } = data;
+
+        // @ts-expect-error
+        if (user?.UserSubcategory) {
+            // @ts-expect-error
             user.subcategories = user.UserSubcategory.map((s: any) => {
                 return {
                     id: s.subcategory.id,
                     name: s.subcategory.name,
                 };
             });
+            // @ts-expect-error
             delete user.UserSubcategory;
         }
-        return user;
-    } catch (_) {
+        return data;
+    } catch (error: any) {
+        console.log("error", error.response.data);
         return null;
     }
 };

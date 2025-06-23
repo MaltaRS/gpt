@@ -1,7 +1,5 @@
 import { Fragment, useEffect } from "react";
 
-import { Alert } from "react-native";
-
 import { Box, GluestackUIProvider } from "@/gluestackComponents";
 
 import { useFonts as useFontsExpo } from "expo-font";
@@ -43,8 +41,6 @@ import { LanguageProvider } from "@/providers/LanguageProvider";
 
 import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
 import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
-import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
-import { BaseContainer } from "@/components/BaseContainer";
 
 import "react-native-reanimated";
 import "react-native-gesture-handler";
