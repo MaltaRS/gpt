@@ -10,9 +10,10 @@ export const CreatePendingUser = async (
         });
         return response.status === 201 ? true : false;
     } catch (error: any) {
+        console.log("error", error);
         console.error(
             "Erro ao enviar o codigo de verificação:",
-            error.response.message,
+            error.response.data,
         );
         return null;
     }

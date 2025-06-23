@@ -145,6 +145,7 @@ export const StepEmail = memo(
                                 ref={ref}
                                 keyboardType="email-address"
                                 autoCapitalize="none"
+                                textTransform="lowercase"
                             />
                             <InputSlot pr="$3">
                                 <InputIcon>
