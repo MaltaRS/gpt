@@ -39,8 +39,6 @@ export const fetchUser = async (): Promise<SessionState | null> => {
     try {
         await setAuthorizationHeader();
 
-        console.log(api.defaults.headers.common["Authorization"]);
-
         const { data } = await api.get<SessionState>("/session/me");
 
         const { user } = data;
