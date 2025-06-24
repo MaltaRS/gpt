@@ -1,7 +1,6 @@
 import { User } from "@/Context/AuthProvider";
 
 import api, { setAuthorizationHeader } from "@/utils/api";
-import authEventEmitter from "@/utils/auth-event-emitter";
 
 type FetchUserByIdResponse = {
     user: User;
@@ -27,6 +26,14 @@ type UpdateProfileData = {
     }[];
 };
 
+export type SignInData = {
+    email?: string;
+    username?: string;
+    password: string;
+    providerName?: string;
+    providerToken?: string;
+};
+
 export type SessionState = {
     user: User | null;
     session: {
@@ -37,7 +44,7 @@ export type SessionState = {
 
 export const fetchUser = async (): Promise<SessionState | null> => {
     try {
-        await setAuthorizationHeader();
+        await setAuthorizationHeader(true);
 
         const { data } = await api.get<SessionState>("/session/me");
 
@@ -77,6 +84,22 @@ export const GetUserProfile = async (
     }
 };
 
+export const signInApi = async (
+    data: SignInData,
+): Promise<{
+    access_token: string;
+    refresh_token: string;
+}> => {
+    const response = await api.post("/auth/token", {
+        email: data.email,
+        username: data.username,
+        password: data.password,
+        providerName: data.providerName,
+        providerToken: data.providerToken,
+    });
+    return response.data;
+};
+
 export const isUserBlocked = async (blockedId: string): Promise<boolean> => {
     const { data } = await api.get(`/user/blocked/${blockedId}`);
     return data.isBlocked;
@@ -108,6 +131,14 @@ export const updateUserAccountType = async (
     await setAuthorizationHeader();
     const response = await api.put("/user/account-type", { type });
     return response.data;
+};
+
+export const completeFacialVerification = async (): Promise<{
+    message: string;
+}> => {
+    await setAuthorizationHeader();
+    const { data } = await api.post("/auth/session/verify-facial");
+    return data;
 };
 
 export const getBlockedUsers = async (): Promise<User[]> => {

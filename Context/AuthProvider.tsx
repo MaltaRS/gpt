@@ -5,11 +5,17 @@ import { useRouter } from "expo-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { SecureStoreEncrypted } from "@/utils/SecureStorage";
-import { removeAuthorizationHeader, setAuthorizationHeader } from "@/utils/api";
-
-import { fetchUser } from "@/connection/auth/UserConnection";
-import api from "@/utils/api";
+import api, {
+    removeAuthorizationHeader,
+    setAuthorizationHeader,
+} from "@/utils/api";
 import authEventEmitter from "@/utils/auth-event-emitter";
+
+import {
+    fetchUser,
+    SignInData,
+    signInApi,
+} from "@/connection/auth/UserConnection";
 
 export type User = {
     id: string;
@@ -47,7 +53,7 @@ type AuthContextData = {
     loading: boolean;
     isFacialVerificationRequired: boolean;
     isEnrollmentRequired: boolean;
-    signIn: (accessToken: string, refreshToken: string) => Promise<User | null>;
+    signIn: (data: SignInData) => Promise<User | null>;
     signOut: () => Promise<void>;
 };
 
@@ -114,34 +120,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         }
     }, [isEnrollmentRequired, router]);
 
-    const signInMutation = useMutation<
-        User | null,
-        Error,
-        { accessToken: string; refreshToken: string }
-    >({
-        mutationFn: async ({
-            accessToken,
-            refreshToken,
-        }: {
-            accessToken: string;
-            refreshToken: string;
-        }) => {
-            SecureStoreEncrypted.saveItem("accessToken", accessToken);
-            SecureStoreEncrypted.saveItem("refreshToken", refreshToken);
+    const signInMutation = useMutation<User | null, Error, SignInData>({
+        mutationFn: async (data: SignInData) => {
+            const { access_token, refresh_token } = await signInApi(data);
+
+            console.log("access_token", access_token);
+
+            SecureStoreEncrypted.saveItem("accessToken", access_token);
+            SecureStoreEncrypted.saveItem("refreshToken", refresh_token);
 
             await setAuthorizationHeader();
-            const data = await fetchUser();
-            if (!data) {
+            const userData = await fetchUser();
+
+            if (!userData) {
                 throw new Error("Failed to fetch user");
             }
 
-            const { user, session } = data;
+            const { user, session } = userData;
 
             if (
                 session.isFacialVerificationNeeded &&
                 !session.isFacialVerificationCompleted
             ) {
                 setIsFacialVerificationRequired(true);
+                return null;
             }
 
             // Apenas retornamos o usuário, sem interagir com o socket
@@ -160,14 +162,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         },
     });
 
-    const signIn = async (
-        accessToken: string,
-        refreshToken: string,
-    ): Promise<User | null> => {
-        const user = await signInMutation.mutateAsync({
-            accessToken,
-            refreshToken,
-        });
+    const signIn = async (data: SignInData): Promise<User | null> => {
+        const user = await signInMutation.mutateAsync(data);
         return user;
     };
 

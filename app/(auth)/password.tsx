@@ -80,16 +80,13 @@ const PasswordScreen = () => {
                 emailOrUsername ?? "",
             );
 
-            const response = await api.post("/auth/token", {
+            const user = await signIn({
                 ...(isEmail
-                    ? { email: emailOrUsername }
-                    : { username: emailOrUsername }),
+                    ? { email: emailOrUsername ?? "" }
+                    : { username: emailOrUsername ?? "" }),
                 password: data.password,
             });
 
-            const { access_token, refresh_token } = response.data;
-
-            const user = await signIn(access_token, refresh_token);
             if (user) {
                 router.replace("/(tabs)/explore");
             } else {
