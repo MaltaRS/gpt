@@ -61,7 +61,7 @@ export const MessageText = ({
                 <Text
                     key={index}
                     size={preview ? "sm" : "md"}
-                    color={preview ? "$gray800" : "$gray900"}
+                    color={preview ? "$gray600" : "$gray900"}
                     style={{
                         fontWeight: part.bold ? "bold" : "normal",
                     }}

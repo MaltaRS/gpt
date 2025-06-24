@@ -1,6 +1,8 @@
 import { useRef, useState, Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 
+import { Colors } from "@/constants/Colors";
+ 
 import {
     ScrollView,
     TouchableOpacity,
@@ -65,7 +67,9 @@ const TermsScreen = () => {
     };
 
     return (
-        <BaseContainer backgroundColor="$gray50">
+        <BaseContainer>
+           <HeaderContainer title={t("Termos de Serviço do Dimber")} />
+
             <ScrollView
                 ref={scrollViewRef}
                 onScroll={handleScroll}
@@ -73,8 +77,7 @@ const TermsScreen = () => {
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
             >
-                <HeaderContainer title={t("Termos de Serviço do Dimber")} />
-                <Text fontSize="$md" fontWeight="$bold" mb="$1" px="$4" mt="$2">
+                <Text size="md" fontFamily="Inter_700Bold" mb="$1" px="$1" mt="$6">
                     {t("Índice")}
                 </Text>
                 {loading ? (
@@ -83,16 +86,17 @@ const TermsScreen = () => {
                     <Text color="red">Erro ao carregar termos de serviço</Text>
                 ) : (
                     <Fragment>
-                        <Box mb="$2" px="$4">
+                        <Box mb="$2" px="$1">
                             {sections.map((section) => (
                                 <TouchableOpacity
                                     key={section.id}
                                     onPress={() => handlePress(section.id)}
-                                    style={{ paddingVertical: 8 }}
+                                    style={{ paddingVertical: 4 }}
                                 >
                                     <Text
-                                        fontSize="$sm"
-                                        color="#007AFF"
+                                        size="sm"
+                                        fontFamily="Inter_400Regular"
+                                        color="#0097E6"
                                         lineHeight="$sm"
                                     >
                                         {section.title}
@@ -107,9 +111,9 @@ const TermsScreen = () => {
                                     handleLayout(event, section.id)
                                 }
                                 mb="$2"
-                                px="$4"
+                                px="$1"
                             >
-                                <Text fontSize="$md" fontWeight="$bold" mb="$3">
+                                <Text size="sm" fontFamily="Inter_700Bold" color="$gray800" mb="$3">
                                     {section.title}
                                 </Text>
                                 {section.contents
@@ -122,16 +126,20 @@ const TermsScreen = () => {
                                             mb="$2"
                                         >
                                             <Text
-                                                fontSize="$sm"
+                                                size="sm"
+                                                fontFamily="Inter_400Regular"
                                                 lineHeight="$xl"
                                                 mr="$2"
+                                                color="$gray700"
                                             >
                                                 {"•"}
                                             </Text>
                                             <Text
                                                 flex={1}
-                                                fontSize="$sm"
+                                                size="sm"
+                                                fontFamily="Inter_400Regular"
                                                 lineHeight="$sm"
+                                                color="$gray700"
                                             >
                                                 {paragraph}
                                             </Text>
@@ -149,7 +157,7 @@ const TermsScreen = () => {
                         position: "absolute",
                         bottom: 30,
                         right: 20,
-                        backgroundColor: "#007AFF",
+                        backgroundColor: Colors.primaryDefault,
                         paddingVertical: 10,
                         paddingHorizontal: 12,
                         borderRadius: 20,
@@ -157,7 +165,7 @@ const TermsScreen = () => {
                     }}
                     onPress={scrollToTop}
                 >
-                    <Text color="#FFF" fontSize="$sm">
+                    <Text color="#FFF" size="sm" fontFamily="Inter_500Medium">
                         {t("Voltar ao topo")}
                     </Text>
                 </TouchableOpacity>

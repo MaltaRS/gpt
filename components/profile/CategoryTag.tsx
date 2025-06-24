@@ -14,11 +14,11 @@ export const CategoryTag: React.FC<CategoryTagProps> = ({ name }) => {
                     px="$3"
                     borderRadius="$full"
                     borderWidth={1}
-                    borderColor="$gray400"
+                    borderColor="$gray300"
                 >
                     <Text
                         color="$gray600"
-                        fontSize={12}
+                        fontSize="$sm"
                         textAlign="center"
                     >
                         {name}

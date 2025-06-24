@@ -2,6 +2,8 @@ import { View } from "react-native";
 
 import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
 
+import { Colors } from "@/constants/Colors";
+
 type TabButtonProps = {
     title: string;
     isActive: boolean;
@@ -23,10 +25,10 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
             )}
             <Text
                 textAlign="center"
-                fontSize={16}
+                size="md"
                 fontFamily="$Inter_600SemiBold"
-                lineHeight={24}
-                color={isActive ? "#00a8ff" : "$gray500"}
+                lineHeight="$lg"
+                color={isActive ? Colors.primaryDefault : Colors.gray500}
             >
                 {title}
             </Text>

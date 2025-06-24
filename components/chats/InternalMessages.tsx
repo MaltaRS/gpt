@@ -46,6 +46,7 @@ type InternalMessage = {
         content?: string;
         color: any;
         fontSize: number;
+        fontFamily: string;
     };
     items?: {
         name: string;
@@ -140,16 +141,19 @@ export const InternalMessages = ({
                             "Ao confirmar, será acrescentado um valor de 10% (R$10,00) e o destinatário será obrigado a responder. Caso não pague a resposta ficará ao critério do destinatário.",
                         color: "$gray700",
                         fontSize: 16,
+                       
                     },
                     buttons: [
                         {
+                          
+                                            
                             type: "positive",
                             text: "Garantir resposta",
                             action: () => likeToAnswer(true),
                         },
                         {
                             type: "negative",
-                            textColor: "$gray600",
+                            textColor: "$primaryDefault",
                             text: "Sem garantia",
                             action: () => likeToAnswer(false),
                         },
@@ -556,8 +560,13 @@ export const InternalMessages = ({
                                             onPress={button.action}
                                         >
                                             <ButtonText
-                                                size="md"
-                                                textAlign="center"
+                                     
+                                                                      textAlign="center"
+                                                                      fontFamily="$Inter_600SemiBold"
+                                                                      size="xl"
+                                                                      lineHeight={24}
+                                                                      letterSpacing={0.2}
+                                                                  
                                                 color={
                                                     button.textColor
                                                         ? button.textColor
@@ -565,8 +574,7 @@ export const InternalMessages = ({
                                                             "positive"
                                                           ? "$primaryDefault"
                                                           : "$negative"
-                                                }
-                                                fontWeight="$bold"
+                                                }      
                                             >
                                                 {button.text}
                                             </ButtonText>
@@ -601,24 +609,19 @@ export const InternalMessages = ({
                                     <VStack gap="$2" w="$full">
                                         {msg.text.title && (
                                             <Text
-                                                mt="$1"
-                                                textAlign="center"
-                                                fontFamily="$arialHeading"
-                                                fontWeight="$bold"
-                                                fontSize={19}
-                                                color="$black"
-                                                mb="$1"
+                                                fontFamily="$Inter_600SemiBold"
+                                                mb="$4"
+                                                color="$gray800"
+                                                fontSize="$lg"
                                             >
                                                 {msg.text.title}
                                             </Text>
                                         )}
                                         {msg.text.content && (
                                             <Text
-                                                textAlign="center"
-                                                fontFamily="$arialHeading"
-                                                fontWeight="$bold"
-                                                fontSize={msg.text.fontSize}
-                                                color={msg.text.color}
+                                                fontSize="$md"
+                                                color="$gray800"
+                                                fontFamily="$Inter_400Regular"
                                                 lineHeight={22}
                                                 mb={
                                                     msg.buttons.length > 0

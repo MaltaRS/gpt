@@ -35,6 +35,7 @@ const interests = [
     "Religião",
     "Entretenimento",
     "Arte e cultura",
+    
 ];
 
 const InterestsScreen = () => {
@@ -59,6 +60,44 @@ const InterestsScreen = () => {
             });
         },
     });
+  const EditProfileHeader = ({ onSave, onBack, isLoading }) => (
+    <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
+      <HStack justifyContent="space-between" alignItems="center">
+        <Pressable onPress={onBack}>
+          <Text color="$primaryDefault" size="sm" fontFamily="$Inter_500Medium">
+            Voltar
+          </Text>
+        </Pressable>
+        <Text
+          flex={1}
+          textAlign="center"
+          fontFamily="$Inter_500Medium"
+          size="md"
+          color="$gray800"
+          lineHeight={24}
+        >
+          Editar perfil
+        </Text>
+        <Pressable onPress={onSave} disabled={isLoading}>
+          <Text
+            color={isLoading ? "$gray400" : "$primaryDefault"}
+            size="sm"
+            fontFamily="$Inter_500Medium"
+          >
+            Salvar
+          </Text>
+        </Pressable>
+      </HStack>
+    </Box>
+  );
+
+  const handleBack = () => {
+    if (isDirty) {
+      setIsBackModalOpen(true);
+    } else {
+      router.back();
+    }
+  };
 
     const handleSave = () => {
         if (selectedInterests.length < 3) {
@@ -81,14 +120,17 @@ const InterestsScreen = () => {
     return (
         <BaseContainer>
             <VStack flex={1}>
-                <HeaderContainer
-                    title={t("interests.title")}
-                    namebuttontab={t("interests.save")}
-                    onSave={handleSave}
-                    isLoading={isPending}
-                />
+        <EditProfileHeader
+          onSave={async () => {
+            if (await trigger()) setIsSaveModalOpen(true);
+          }}
+                     title={t("interests.title")}
+                           
+                            onSave={handleSave}
+                            isLoading={isPending}
+        />
 
-                <Text fontSize={18} color="$gray900" mt="$5" mb="$8">
+                <Text size="sm" color="$gray600" mt="$5" mb="$8">
                     {t("interests.instruction")}
                 </Text>
 
@@ -112,21 +154,22 @@ const InterestsScreen = () => {
                                     flex={1}
                                     py="$3"
                                     px="$3"
-                                    borderWidth={2}
+                                    borderWidth={1}
                                     borderColor={
                                         selectedInterests.includes(interest)
                                             ? "$primaryDefault"
-                                            : "$gray400"
+                                            : "$gray300"
                                     }
                                     borderRadius="$xl"
                                     justifyContent="flex-end"
                                 >
                                     <Text
-                                        fontSize={19}
+                                        size="md"
+                                        fontFamily="Inter_400Regular"
                                         color={
                                             selectedInterests.includes(interest)
                                                 ? "$primaryDefault"
-                                                : "$gray600"
+                                                : "$gray800"
                                         }
                                         textAlign="left"
                                     >

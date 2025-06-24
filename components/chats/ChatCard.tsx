@@ -85,7 +85,7 @@ export const ChatCard = ({
                     ml="-$1"
                     bgColor={
                         !false
-                            ? "$primaryDark"
+                            ? "$gray200"
                             : chat.priority === "HIGH"
                               ? "#E0A10A"
                               : "#bde6fd"
@@ -107,7 +107,7 @@ export const ChatCard = ({
                     {isOnline && <AvatarBadge bgColor="#339058" />}
                 </Avatar>
                 <VStack flex={1}>
-                    <Text fontFamily="$arialBody" size="lg" color="#000">
+                    <Text fontFamily="$Inter_500Medium" size="md" color="$gray900">
                         {!isProfessional || isCreator
                             ? name
                             : chat.paidPrice > 0
@@ -180,8 +180,8 @@ export const ChatCard = ({
                             <Fragment>
                                 {lastMessageRead && (
                                     <Read
-                                        width={16}
-                                        height={16}
+                                        width={12}
+                                        height={12}
                                         stroke={Colors.primaryDefault}
                                         style={{
                                             marginTop: 3,
@@ -202,7 +202,7 @@ export const ChatCard = ({
                         )}
                     </HStack>
                 </VStack>
-                <Text fontFamily="$heading" size="xs" color="#6B7280">
+                <Text fontFamily="$Inter_400Regular" size="xs" color="$gray600">
                     {newMessages.length > 0
                         ? formatMessageTime(
                               newMessages[newMessages.length - 1].createdAt,

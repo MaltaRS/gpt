@@ -24,7 +24,7 @@ const HeaderContainer = ({
   const router = useRouter();
 
   return (
-    <GlueBox bg="$white" px="$1" style={styles.header}>
+    <GlueBox bg="$white"  style={styles.header}>
       <HStack justifyContent="space-between" alignItems="center">
         <GoBack
           onPress={onBackPress ?? (() => router.back())}
@@ -35,7 +35,7 @@ const HeaderContainer = ({
           <Text
             flex={1}
             textAlign="center"
-            fontFamily="$Inter_500Medium"
+            fontFamily="$Inter_600SemiBold"
             fontSize={16}
             color="$gray800"
             lineHeight={24}
@@ -63,7 +63,7 @@ const HeaderContainer = ({
 const styles = StyleSheet.create({
   header: {
     borderBottomWidth: 0,
-    paddingVertical: 8,
+    paddingVertical: 0,
   },
   iconButton: {
     padding: 8,

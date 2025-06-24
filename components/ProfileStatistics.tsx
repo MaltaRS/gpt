@@ -1,167 +1,174 @@
-import { TouchableOpacity, View } from "react-native";
-
+import { StyleSheet } from "react-native";
 import {
     Text,
-    Heading,
     VStack,
     HStack,
-    Avatar,
-    AvatarImage,
-    AvatarFallbackText,
-    Box
+    Box as GlueBox,
 } from "@/gluestackComponents";
+import Entypo from '@expo/vector-icons/Entypo';
+import Feather from '@expo/vector-icons/Feather';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { Colors } from "@/constants/Colors";
+import TitleInfo from "@/components/utils/TitleInfo";
 
-import { useRouter } from "expo-router";
+import { Star, MessageCircle, Award, Clock, CheckCircle, XCircle, TrendingUp, TrendingDown } from "lucide-react-native";
 
-import FontAwesome from "@expo/vector-icons/FontAwesome";
 
-import TitleContainerProfile from "@/components/TitleContainerProfile";
-
-export default function ProfileStatistics(title) {
-    const TitleContainer = (title) => {
-        return (
-            <Heading style={{ marginTop: 30, marginBottom: 20 }} fontSize={17}>
-                {title.name}
-            </Heading>
-        );
-    };
-
-    const ComponentProfileStatistics = (title) => {
-        return (
-            <View
-                style={{
-                    width: "49%",
-                    height: 76,
-                    alignItems: "center",
-                    justifyContent: "center",
-
-                    margin: 5,
-                    borderRadius: 10,
-                    borderWidth: 0.8,
-                    borderColor: "#D1D5DB",
-                }}
-            >
-                <HStack
-                    style={{ alignItems: "center", justifyContent: "center" }}
-                >
-                    <FontAwesome
-                        name={title.nameicon}
-                        size={18}
-                        color="black"
-                        style={{ paddingRight: 8 }}
-                    />
-
-                    <Text style={{ fontSize: 16 }}>{title.number}</Text>
-                </HStack>
-
-                <Text semiBold size="sm">
-                    {title.name}
+const MetricCard = ({ title, number, change, icon: Icon, color = "#333333", isPositive = true }) => (
+    <GlueBox style={styles.metricCard}>
+        <HStack justifyContent="space-between" alignItems="flex-start">
+            <VStack flex={1}>
+                <Text fontSize={12} fontFamily="$Inter_500Medium" color="$gray500" mb="$1">
+                    {title}
                 </Text>
-            </View>
-        );
-    };
-
-
-
-    const ContainerStatistics = () => {
-        return (
-            <VStack>
-                <VStack>
-                           <HStack mt="$6">
-                             <Box
-                               width={4}
-                               height={20}
-                               borderRadius={14}
-                               backgroundColor="#00A8FF"
-                               marginRight={7}
-                             />
-                             <Text
-                               fontSize={16}
-                               fontFamily="$Inter_500Medium"
-                               color="$gray800"
-                               lineHeight={21}
-                               fontWeight="$bold"
-                               letterSpacing={0.5}
-                             >
-                               Estatísticas
-                             </Text>
-                           </HStack>
-                </VStack>
-
-                <HStack
-                    style={{
-                        width: "100%",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        marginTop: 10,
-                    }}
-                >
-                    <ComponentProfileStatistics
-                        name="Curtidas"
-                        number="398"
-                        nameicon="comment"
-                    />
-                    <ComponentProfileStatistics
-                        name="Estimativa de resposta"
-                        number="15"
-                        nameicon="comment-o"
-                    />
+                <Text fontSize={18} fontFamily="$Inter_600SemiBold" color="$gray700">
+                    {number}
+                </Text>
+                <HStack alignItems="center" space="xs" mt="$1">
+                    {isPositive ? (
+                        <TrendingUp size={12} color="#00C853" />
+                    ) : (
+                        <TrendingDown size={12} color="#FF3B30" />
+                    )}
+                    <Text 
+                        fontSize={11} 
+                        fontFamily="$Inter_500Medium" 
+                        color={isPositive ? "#00C853" : "#FF3B30"}
+                    >
+                        {change}
+                    </Text>
                 </HStack>
-
-                <HStack
-                    style={{
-                        width: "100%",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <ComponentProfileStatistics
-                        name="Conexoes"
-                        number="398"
-                        nameicon="comment"
-                    />
-                    <ComponentProfileStatistics
-                        name="Pendentes"
-                        number="15"
-                        nameicon="comment-o"
-                    />
-                </HStack>
-
-                <HStack
-                    style={{
-                        width: "100%",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <ComponentProfileStatistics
-                        name="Aceitas"
-                        number="398"
-                        nameicon="comment"
-                    />
-                    <ComponentProfileStatistics
-                        name="Recusadas"
-                        number="15"
-                        nameicon="comment-o"
-                    />
-                </HStack>
-
-                <VStack className="ml-4 mr-4">
-                    <View
-                        style={{
-                            marginTop: 25,
-                            width: "100%",
-                            height: 7,
-                            backgroundColor: "#f2f2f2",
-                            borderRadius: 10,
-                        }}
-                    />
-                </VStack>
             </VStack>
-        );
-    };
+            <GlueBox style={[styles.metricIconContainer, { backgroundColor: color + '15' }]}>
+                <Icon size={20} color={color} />
+            </GlueBox>
+        </HStack>
+    </GlueBox>
+);
 
-    const router = useRouter();
+const StatusCard = ({ title, favorite, messages, score }) => (
+    <GlueBox style={styles.statusCard}>
+        <Text fontSize={13} fontFamily="$Inter_600SemiBold" color="#333333" mb="$3">
+            {title}
+        </Text>
+        <VStack space="sm">
+            <HStack justifyContent="space-between" alignItems="center">
+                <HStack alignItems="center" space="xs">
+                    <Star name="star-outlined" size={14} color={Colors.gray500} />
+                    <Text fontSize={12} fontFamily="$Inter_400Regular" color="$gray700">
+                        Favoritado
+                    </Text>
+                </HStack>
+                <Text fontSize={14} fontFamily="$Inter_600SemiBold" color="$gray700">
+                    {favorite}
+                </Text>
+            </HStack>
+            <HStack justifyContent="space-between" alignItems="center">
+                <HStack alignItems="center" space="xs">
+                    <MessageCircle name="message-square" size={14} color={Colors.gray500} />
+                    <Text fontSize={12} fontFamily="$Inter_400Regular" color="$gray700">
+                        Mensagens
+                    </Text>
+                </HStack>
+                <Text fontSize={14} fontFamily="$Inter_600SemiBold" color="$gray700">
+                    {messages}
+                </Text>
+            </HStack>
+            <HStack justifyContent="space-between" alignItems="center">
+                <HStack alignItems="center" space="xs">
+                    <Award name="assessment" size={14} color={Colors.gray500} />
+                    <Text size="xs" fontFamily="$Inter_400Regular" color="$gray700">
+                        Nota
+                    </Text>
+                </HStack>
+                <Text size="sm" fontFamily="$Inter_600SemiBold" color="$gray700">
+                    {score}
+                </Text>
+            </HStack>
+        </VStack>
+    </GlueBox>
+);
 
-    return <ContainerStatistics />;
+export default function ProfileStatisticsLayout4() {
+    return (
+        <VStack gap="$4">
+            <TitleInfo title="Últimos 7 dias" />
+            
+            <VStack space="sm">
+                <HStack space="sm" justifyContent="space-between">
+                    <MetricCard
+                        title="Favoritado"
+                        number="398"
+                        change="+12%"
+                        icon={Star}
+                        color="#FFD700"
+                        isPositive={true}
+                    />
+                    <MetricCard
+                        title="Nota"
+                        number="4.8/5"
+                        change="+8%"
+                        icon={Award}
+                        color="#00C853"
+                        isPositive={true}
+                    />
+                </HStack>
+
+                <HStack space="sm" justifyContent="space-between">
+                    <MetricCard
+                        title="Resposta Média"
+                        number="15min"
+                        change="-5%"
+                        icon={Clock}
+                        color="#007AFF"
+                        isPositive={false}
+                    />
+                    <MetricCard
+                        title="Mensagens"
+                        number="89"
+                        change="+15%"
+                        icon={MessageCircle}
+                        color="#FF9500"
+                        isPositive={true}
+                    />
+                </HStack>
+            </VStack>    
+            <TitleInfo title="Geral" />
+            <VStack space="sm" >
+                <StatusCard
+                    title="Métricas desde 20/04/2025"
+                    favorite="342"
+                    messages="23"
+                    score="15"
+                />
+            </VStack>
+        </VStack>
+    );
 }
+
+const styles = StyleSheet.create({
+    metricCard: {
+        flex: 1,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: Colors.gray200,
+        paddingVertical: 16,
+        paddingHorizontal: 16,
+    },
+    statusCard: {
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: Colors.gray200,
+        paddingVertical: 16,
+        paddingHorizontal: 16,
+    },
+    metricIconContainer: {
+        width: 36,
+        height: 36,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+    }
+});

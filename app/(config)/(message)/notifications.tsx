@@ -6,33 +6,23 @@ import {
   HStack,
   Text,
   Pressable,
-  Box as GlueBox,
+  Box,
   Divider,
 } from "@/gluestackComponents";
 import HeaderContainer from "@/components/HeaderContainer";
 import { BaseContainer } from "@/components/BaseContainer";
 import { useSettings } from "@/hooks/SettingsHook";
+import TitleInfo from "@/components/utils/TitleInfo";
 import { SkeletonBox } from "@/components/utils/SkeletonBox";
-import { Bell, MessageCircle, CircleDollarSign, ShieldQuestion } from "lucide-react-native";
+import {
+  Bell,
+  MessageCircle,
+  CircleDollarSign,
+  ShieldQuestion,
+} from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 
-// Título de seção padronizado
-const SectionTitle = ({ title }: { title: string }) => (
-  <HStack alignItems="center" space="md" my="$3" px="$1">
-    <Text
-      fontSize={16}
-      fontFamily="$Inter_500Medium"
-      color="$gray700"
-      lineHeight={20}
-      fontWeight="$bold"
-      letterSpacing={0.5}
-    >
-      {title}
-    </Text>
-  </HStack>
-);
 
-// Item de configuração com ícone e switch
 const ConfigItem = ({
   title,
   Icon,
@@ -45,17 +35,26 @@ const ConfigItem = ({
   onToggle: (v: boolean) => void;
 }) => (
   <Pressable onPress={() => onToggle(!value)} style={styles.configItem}>
-    <HStack alignItems="center" space="md">
-      <GlueBox style={styles.iconContainer}>
-        <Icon size={18} color="#4A4A4A" />
-      </GlueBox>
-      <Text fontSize={16} fontFamily="$Inter_400Regular" color="$gray800" flex={1}>
+    <HStack gap="$4" alignItems="center" px="$1" >
+      <Box style={styles.iconContainer}>
+        <Icon size={18} color={Colors.gray800}  />
+      </Box>
+      <Text
+        size="md"
+        fontFamily="$Inter_400Regular"
+        color="$gray800"
+        flex={1}
+      >
         {title}
       </Text>
       <View
         style={[
           styles.switchContainer,
-          { backgroundColor: value ? Colors.primaryDefault : Colors.gray200 },
+          {
+            backgroundColor: value
+              ? Colors.primaryDefault
+              : Colors.gray200,
+          },
         ]}
       >
         <View
@@ -78,7 +77,12 @@ const LoadingSkeleton = () => (
         <VStack bgColor="$white" pl="$4" borderRadius="$xl" elevation={2}>
           {[1, 2].map((idx) => (
             <View key={idx}>
-              <HStack py="$4" pr="$4" alignItems="center" justifyContent="space-between">
+              <HStack
+                py="$4"
+                pr="$4"
+                alignItems="center"
+                justifyContent="space-between"
+              >
                 <SkeletonBox width={180} height={24} />
                 <SkeletonBox width={40} height={24} borderRadius="$full" />
               </HStack>
@@ -104,21 +108,29 @@ const ConfigNotifications = () => {
     supportNotifications: true,
   });
 
-  // Carrega configurações uma vez
+
   useEffect(() => {
     if (!hasInit.current && settings) {
       setLocal({
-        messageNotifications: settings.customSettings?.notifications?.messages ?? true,
-        messageSolicitationNotifications: settings.customSettings?.notifications?.messageSolicitation ?? true,
-        paymentNotifications: settings.customSettings?.notifications?.payments ?? true,
-        supportNotifications: settings.customSettings?.notifications?.support ?? true,
+        messageNotifications:
+          settings.customSettings?.notifications?.messages ?? true,
+        messageSolicitationNotifications:
+          settings.customSettings?.notifications
+            ?.messageSolicitation ?? true,
+        paymentNotifications:
+          settings.customSettings?.notifications?.payments ?? true,
+        supportNotifications:
+          settings.customSettings?.notifications?.support ?? true,
       });
       setLoading(false);
       hasInit.current = true;
     }
   }, [settings]);
 
-  const handleToggle = async (key: keyof typeof local, value: boolean) => {
+  const handleToggle = async (
+    key: keyof typeof local,
+    value: boolean
+  ) => {
     const updated = { ...local, [key]: value };
     setLocal(updated);
 
@@ -129,7 +141,8 @@ const ConfigNotifications = () => {
           notifications: {
             ...settings?.customSettings?.notifications,
             messages: updated.messageNotifications,
-            messageSolicitation: updated.messageSolicitationNotifications,
+            messageSolicitation:
+              updated.messageSolicitationNotifications,
             payments: updated.paymentNotifications,
             support: updated.supportNotifications,
           },
@@ -143,66 +156,60 @@ const ConfigNotifications = () => {
   };
 
   return (
-    <BaseContainer backgroundColor="$white">
-      <VStack flex={1}>
+    <BaseContainer>
+      <VStack flex={1} gap="$4">
         <HeaderContainer title={t("notifications.title")} />
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scrollContent}
-        >
-          {loading ? (
-            <LoadingSkeleton />
-          ) : (
-            <>
-              <GlueBox px="$1" py="$4">
-                <SectionTitle title={t("notifications.sectionMessages")} />
-                <ConfigItem
-                  title={t("notifications.showNotifications")}
-                  Icon={Bell}
-                  value={local.messageNotifications}
-                  onToggle={(v) => handleToggle("messageNotifications", v)}
-                />
-              </GlueBox>
-              <Divider bg="#F0F0F0" h={1} />
 
-              <GlueBox px="$1" py="$2">
-                <SectionTitle title={t("notifications.sectionEmail")} />
-                <VStack space="xs">
-                  <ConfigItem
-                    title={t("notifications.solicitation")}
-                    Icon={MessageCircle}
-                    value={local.messageSolicitationNotifications}
-                    onToggle={(v) => handleToggle("messageSolicitationNotifications", v)}
-                  />
-                  <ConfigItem
-                    title={t("notifications.payments")}
-                    Icon={CircleDollarSign}
-                    value={local.paymentNotifications}
-                    onToggle={(v) => handleToggle("paymentNotifications", v)}
-                  />
-                  <ConfigItem
-                    title={t("notifications.support")}
-                    Icon={ShieldQuestion}
-                    value={local.supportNotifications}
-                    onToggle={(v) => handleToggle("supportNotifications", v)}
-                  />
-                </VStack>
-              </GlueBox>
-            </>
-          )}
-        </ScrollView>
+        {loading ? (
+          <LoadingSkeleton />
+        ) : (
+          <>
+            <VStack gap="$4" mt="$2">
+              <TitleInfo title={t("notifications.sectionMessages")} />
+              <ConfigItem
+                title={t("notifications.showNotifications")}
+                Icon={Bell}
+                value={local.messageNotifications}
+                onToggle={(v) =>
+                  handleToggle("messageNotifications", v)
+                }
+              />
+              <Divider/>
+              <TitleInfo title={t("notifications.sectionEmail")} />
+              <ConfigItem
+                title={t("notifications.solicitation")}
+                Icon={MessageCircle}
+                value={local.messageSolicitationNotifications}
+                onToggle={(v) =>
+                  handleToggle("messageSolicitationNotifications", v)
+                }
+              />
+              <ConfigItem
+                title={t("notifications.payments")}
+                Icon={CircleDollarSign}
+                value={local.paymentNotifications}
+                onToggle={(v) =>
+                  handleToggle("paymentNotifications", v)
+                }
+              />
+              <ConfigItem
+                title={t("notifications.support")}
+                Icon={ShieldQuestion}
+                value={local.supportNotifications}
+                onToggle={(v) =>
+                  handleToggle("supportNotifications", v)
+                }
+              />
+            </VStack>
+          </>
+        )}
       </VStack>
     </BaseContainer>
   );
 };
 
 const styles = StyleSheet.create({
-  scrollContent: {
-    paddingBottom: 36,
-  },
-  configItem: {
-    paddingVertical: 12,
-  },
+  
   iconContainer: {
     width: 36,
     height: 36,

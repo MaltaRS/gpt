@@ -30,6 +30,8 @@ import { useNotifications } from "@/hooks/NotificationHook";
 
 import { findConversations } from "@/connection/conversations/ConversationConnection";
 
+import { Colors } from "@/constants/Colors";
+
 import EmptyChats from "@/assets/icons/appIcons/emptyChat.svg";
 
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -136,6 +138,7 @@ const ChatsScreen = () => {
             />
             <Input
                 mt="$2"
+                mb="$2"
                 variant="rounded"
                 bgColor="#E5E7EB"
                 size="xl"
@@ -143,19 +146,19 @@ const ChatsScreen = () => {
             >
                 <InputSlot bgColor="$gray100" pl="$5" pt="$1">
                     <InputIcon>
-                        <Search size={20} color="#6B7280" />
+                        <Search size={20} color={Colors.gray500}  />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
                     bgColor="$gray100"
                     placeholder="Pesquisar"
-                    placeholderTextColor="#6B7280"
+                    placeholderTextColor={Colors.gray500}
                     size="lg"
                     onChangeText={(text) => handleSearch(text)}
                 />
             </Input>
-            <VStack gap="$4" flex={1}>
+            <VStack gap="$2" flex={1}>
                 <CategoryTabs
                     categories={categories}
                     selectedCategory={selectedCategory}
@@ -168,10 +171,10 @@ const ChatsScreen = () => {
                             <EmptyChats width={180} height={180} />
                             <Box>
                                 <Text
-                                    fontSize={22}
+                                    size="md"
                                     textAlign="center"
-                                    color="#000"
-                                    fontFamily="$heading"
+                                    color="$gray800"
+                                    fontFamily="$Inter_700Bold"
                                 >
                                     Envie uma mensagem e aguarde o início de uma
                                     nova conexão.
@@ -240,7 +243,7 @@ const ChatsScreen = () => {
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar width={40} height={40} ml="$2">
+                                <Avatar width={80} height={40} ml="$2" >
                                     <AvatarFallbackText rounded="$lg">
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>

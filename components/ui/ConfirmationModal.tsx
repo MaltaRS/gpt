@@ -17,6 +17,9 @@ import {
 
 import { X } from "lucide-react-native";
 
+import { Colors } from "@/constants/Colors";
+
+
 type ConfirmationModalProps = {
     isOpen: boolean;
     onClose: () => void;
@@ -52,23 +55,25 @@ export const ConfirmationModal = ({
                         justifyContent="space-between"
                         width="100%"
                     >
-                        <Text fontSize={21} fontWeight="bold" color="$black">
+                        <Text fontSize="$lg" fontFamily="$Inter_600SemiBold" color="$gray800">
                             {title}
                         </Text>
                         <AlertDialogCloseButton
                             bg="$gray100"
                             borderRadius="$full"
                         >
-                            <X size={20} color="#000" />
+                            <X size={20} color={Colors.gray800} />
                         </AlertDialogCloseButton>
                     </HStack>
                 </AlertDialogHeader>
                 <AlertDialogBody mb="$1">
                     <Text
                         textAlign="center"
-                        fontSize={17}
-                        color="$gray700"
-                        lineHeight="$xl"
+                        fontSize="$md"
+                        color="$gray800"
+                        fontFamily="$Inter_400Regular"
+                        lineHeight="$sm"
+                        
                     >
                         {message}
                     </Text>
@@ -82,13 +87,14 @@ export const ConfirmationModal = ({
                                     action="negative"
                                     rounded="$full"
                                     onPress={onClose}
-                                    bg="$gray200"
-                                    $pressed={{ bg: "$gray300" }}
+                                    bg="$gray100"
+                                    $pressed={{ bg: "$gray200" }}
                                 >
                                     <ButtonText
                                         textAlign="center"
-                                        color="$gray700"
-                                        fontWeight="bold"
+                                        color="$gray600"
+                                        fontFamily="$Inter_600SemiBold"
+                                        letterSpacing={0.2}
                                     >
                                         Cancelar
                                     </ButtonText>
@@ -105,7 +111,8 @@ export const ConfirmationModal = ({
                                 >
                                     <ButtonText
                                         textAlign="center"
-                                        fontWeight="bold"
+                                        fontFamily="$Inter_600SemiBold"
+                                        letterSpacing={0.2}
                                     >
                                         Sim
                                     </ButtonText>
@@ -125,7 +132,8 @@ export const ConfirmationModal = ({
                                 >
                                     <ButtonText
                                         textAlign="center"
-                                        fontWeight="bold"
+                                        fontFamily="$Inter_600SemiBold"
+                                        letterSpacing={0.2}
                                     >
                                         Sim
                                     </ButtonText>
@@ -135,13 +143,14 @@ export const ConfirmationModal = ({
                                     action="negative"
                                     rounded="$full"
                                     onPress={onClose}
-                                    bg="$gray200"
-                                    $pressed={{ bg: "$gray300" }}
+                                    bg="$gray100"
+                                    $pressed={{ bg: "$gray200" }}
                                 >
                                     <ButtonText
                                         textAlign="center"
-                                        color="$gray700"
-                                        fontWeight="bold"
+                                        color="$gray600"
+                                        fontFamily="$Inter_600SemiBold"
+                                        letterSpacing={0.2}
                                     >
                                         Cancelar
                                     </ButtonText>

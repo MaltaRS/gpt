@@ -1,4 +1,4 @@
-import { HStack, VStack, Box, Text } from "@/gluestackComponents";
+import { HStack, VStack, Box, Text, Divider } from "@/gluestackComponents";
 
 import Answer from "@/assets/icons/appIcons/answer.svg";
 import Config from "@/assets/icons/appIcons/config.svg";
@@ -39,13 +39,12 @@ export const NotificationCard = ({
     };
 
     return (
-        <HStack
-            gap="$8"
+        <HStack 
+            gap="$4"
             alignItems="center"
-            py="$4"
-            px="$3"
-            borderBottomColor="$gray300"
-            borderBottomWidth="$1"
+            py="$1"
+            px="$4"
+
         >
             <Box position="relative">
                 <Box ml="-$2">{typeIcons[type as keyof typeof typeIcons]}</Box>
@@ -63,18 +62,18 @@ export const NotificationCard = ({
                     />
                 )}
             </Box>
-            <VStack flex={1} gap="$1">
+            <VStack flex={1} gap="$1" mt="$2">
                 <Text
-                    size="xl"
-                    fontFamily="$heading"
-                    fontWeight="$bold"
-                    color="#222"
+                    size="md"
+                    fontFamily="$Inter_600SemiBold"
+                    color="$gray800"
                 >
                     {title}
                 </Text>
-                <Text fontSize={17} fontFamily="$arialBody" color="$gray600">
+                <Text size="sm" fontFamily="$Inter_500Medium" color="$gray600">
                     {description}
                 </Text>
+                <Divider mt="$3"/>
             </VStack>
         </HStack>
     );

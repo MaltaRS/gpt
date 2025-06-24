@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet , } from "react-native";
 import { useTranslation } from 'react-i18next';
 import {
   Avatar,
@@ -35,6 +35,7 @@ import { Colors } from "@/constants/Colors";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
+import TitleInfo from "@/components/utils/TitleInfo";
 
 const ConfigScreen = () => {
   const router = useRouter();
@@ -48,20 +49,7 @@ const ConfigScreen = () => {
     await signOut();
   };
 
-  const SectionTitle = ({ title }) => (
-    <HStack alignItems="center" space="md" my="$3" px="$1">
-      <Text
-        fontSize={16}
-        fontFamily="$Inter_500Medium"
-        color="$gray800"
-        lineHeight={21}
-        fontWeight="$bold"
-        letterSpacing={0.5}
-      >
-        {title}
-      </Text>
-    </HStack>
-  );
+
 
   const ConfigItem = ({ title, icon: Icon, color = Colors.gray800, onPress }) => (
     <Pressable onPress={onPress} style={styles.configItem}>
@@ -85,21 +73,21 @@ const ConfigScreen = () => {
   );
 
   return (
-    <BaseContainer backgroundColor="#FFFFFF">
-      <VStack flex={1}>
+    <BaseContainer >
+      <VStack flex={1} gap="$4">
         <HeaderContainer title={t("config.title")} />
 
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 36 }}
         >
-          {/* Perfil */}
-          <GlueBox px="$1" py="$2" mt="$2">
+          <VStack gap="$2" >
+          <GlueBox >
             <Pressable
               onPress={() => router.push("/(profile)/myprofile")}
               style={styles.profileContainer}
             >
-              <HStack gap="$4" alignItems="center">
+              <HStack px="$1"  gap="$4" alignItems="center">
                 <Avatar width={82} height={82} borderRadius={41}>
                   <AvatarFallbackText>{user?.name}</AvatarFallbackText>
                   <AvatarImage
@@ -117,10 +105,10 @@ const ConfigScreen = () => {
                     {user?.name}
                   </Text>
                   <Text
-                    fontSize={12}
+                    fontSize="$sm"
                     color="$gray500"
                     fontFamily="$Inter_400Regular"
-                    lineHeight={12}
+                    lineHeight={18}
                   >
                     {t("config.viewProfile")}
                   </Text>
@@ -129,23 +117,10 @@ const ConfigScreen = () => {
               </HStack>
             </Pressable>
           </GlueBox>
-
-          <Divider bg="#F0F0F0" h={1} />
-
-  
+          <Divider/>
           <GlueBox px="$1" py="$2">
-            <HStack alignItems="center">
-              <GlueBox
-                width={4}
-                height={20}
-                borderRadius={14}
-                backgroundColor="#00A8FF"
-                marginRight={7}
-              />
-              <SectionTitle title={t("config.sections.messages")} />
-            </HStack>
-
-            <VStack space="xs">
+            <TitleInfo title={t("config.sections.messages")} />
+            <VStack space="xs" mt="$2">
               <ConfigItem
                 title={t("config.items.notifications")}
                 icon={Bell}
@@ -169,22 +144,14 @@ const ConfigScreen = () => {
             </VStack>
           </GlueBox>
 
-          <Divider bg="#F0F0F0" h={1} />
+          <Divider/>
 
-          {/* Conta */}
           <GlueBox px="$1" py="$2">
             <HStack alignItems="center">
-              <GlueBox
-                width={4}
-                height={20}
-                borderRadius={14}
-                backgroundColor="#00A8FF"
-                marginRight={7}
-              />
-              <SectionTitle title={t("config.sections.account")} />
+              <TitleInfo title={t("config.sections.account")} />
             </HStack>
 
-            <VStack space="xs">
+            <VStack space="xs" mt="$2">
               <ConfigItem
                 title={t("config.items.accountType")}
                 icon={User}
@@ -203,22 +170,14 @@ const ConfigScreen = () => {
             </VStack>
           </GlueBox>
 
-          <Divider bg="#F0F0F0" h={1} />
+          <Divider/>
 
-          {/* App */}
           <GlueBox px="$1" py="$2">
             <HStack alignItems="center">
-              <GlueBox
-                width={4}
-                height={20}
-                borderRadius={14}
-                backgroundColor="#00A8FF"
-                marginRight={7}
-              />
-              <SectionTitle title={t("config.sections.app")} />
+              <TitleInfo title={t("config.sections.app")} />
             </HStack>
 
-            <VStack space="xs">
+            <VStack space="xs" mt="$2">
               <ConfigItem
                 title={t("config.items.help")}
                 icon={HelpCircle}
@@ -254,6 +213,7 @@ const ConfigScreen = () => {
               />
             </VStack>
           </GlueBox>
+          </VStack>
         </ScrollView>
       </VStack>
 
@@ -273,7 +233,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   configItem: {
-    paddingVertical: 12,
+    paddingVertical: 8,
   },
   iconContainer: {
     width: 36,

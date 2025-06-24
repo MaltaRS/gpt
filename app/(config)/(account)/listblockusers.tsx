@@ -25,6 +25,7 @@ import { unblockUser } from "@/connection/auth/UserConnection";
 import { MaterialIcons } from "@expo/vector-icons";
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
+import { Colors } from "@/constants/Colors";
 
 const ListBlockUsersScreen = () => {
     const { t } = useTranslation();
@@ -103,30 +104,31 @@ const ListBlockUsersScreen = () => {
     );
 
     return (
-        <BaseContainer backgroundColor="$gray50">
+        <BaseContainer>
             <VStack gap="$4" flex={1}>
                 <HeaderContainer title={t("blocked.title")} />
 
-                <VStack p="$1" gap="$4" flex={1}>
+                <VStack mt="$2" gap="$4" flex={1}>
                     <Input variant="rounded" size="xl" borderWidth={0}>
-                        <InputSlot bgColor="$gray200" pl="$5" pt="$1">
+                        <InputSlot bgColor="$gray100" pl="$5" pt="$1">
                             <InputIcon>
-                                <Search size={20} color="#6B7280" />
+                                <Search size={20} color={Colors.gray500} />
                             </InputIcon>
                         </InputSlot>
                         <InputField
                             pl="$3"
-                            bgColor="$gray200"
+                            bgColor="$gray100"
                             placeholder={t("blocked.searchPlaceholder")}
-                            placeholderTextColor="#6B7280"
-                            size="lg"
+                            placeholderTextColor="$gray400"
+                            fontFamily="Inter_500Medim"
+                            size="md"
                             onChangeText={setSearchTerm}
                             value={searchTerm}
                         />
                         {searchTerm ? (
                             <InputSlot pr="$3">
                                 <Pressable onPress={() => setSearchTerm("")}>
-                                    <X size={20} color="#6B7280" />
+                                    <X size={20} color={Colors.gray500} />
                                 </Pressable>
                             </InputSlot>
                         ) : null}
@@ -137,9 +139,11 @@ const ListBlockUsersScreen = () => {
                     ) : filteredUsers.length === 0 ? (
                         <VStack alignItems="center" py="$8">
                             <Text
-                                fontSize={16}
-                                color="$gray500"
+                                fontSize="$md"
+                                color="$gray700"
                                 textAlign="center"
+                                fontFamily="Inter_400Regular"
+                                
                             >
                                 {searchTerm
                                     ? t("blocked.noSearchResults")

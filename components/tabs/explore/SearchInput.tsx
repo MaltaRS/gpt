@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 
+import TitleInfo from "@/components/utils/TitleInfo";
+
 import { useRouter } from "expo-router";
 
 import {
@@ -138,7 +140,7 @@ export const SearchInput = ({
                 title="Limpar histórico"
                 message="Você realmente deseja limpar o histórico de buscas?"
             />
-            <HStack gap="$2" alignItems="center">
+            <HStack gap="$2" mt="$3" alignItems="center" bg="#fff">
                 {isSearching && (
                     <Pressable
                         p="$1"
@@ -220,8 +222,8 @@ export const SearchInput = ({
                     </VStack>
                 ) : (
                     <VStack>
-                        <ScrollView showsVerticalScrollIndicator={false}>
-                            <VStack gap="$4" w="$full" mt="$1">
+                        <ScrollView showsVerticalScrollIndicator={false} style={{ marginBottom: 190 }} >
+                            <VStack gap="$4" w="$full" mt="$2">
                                 {recentSearchs.length === 0 && value === "" ? (
                                     <Fragment></Fragment>
                                 ) : value === "" ? (
@@ -231,16 +233,11 @@ export const SearchInput = ({
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
+                                        <TitleInfo title="Recentes" />
+                                            
                                         <Text
-                                            fontSize={23}
-                                            color="#000"
-                                            fontWeight="bold"
-                                        >
-                                            Recentes
-                                        </Text>
-                                        <Text
-                                            fontSize={19}
-                                            fontWeight="bold"
+                                            fontSize="$sm"
+                                            fontFamily="$Inter_500Medium"
                                             letterSpacing="$xl"
                                             color="$primaryDefault"
                                             mr="$1"
@@ -252,13 +249,27 @@ export const SearchInput = ({
                                         </Text>
                                     </HStack>
                                 ) : (
-                                    <Text
-                                        fontSize={23}
-                                        color="#000"
-                                        fontWeight="bold"
-                                    >
-                                        Resultado da pesquisa
-                                    </Text>
+                             
+                                  <HStack
+                                                                          w="$full"
+                                                                          gap="$2"
+                                                                          justifyContent="space-between"
+                                                                          alignItems="center"
+                                                                      >
+                                                                          <TitleInfo title="Resultado da pesquisa" />
+                                                                              
+                                                                          <Text
+                                                                              fontSize="$sm"
+                                                                              fontFamily="$Inter_500Medium"
+                                                                              letterSpacing="$xl"
+                                                                              color="$primaryDefault"
+                                                                              mr="$1"
+                                                                              
+                                                                          >
+                                                                              
+                                                                          </Text>
+                                                                      </HStack>
+                                 
                                 )}
                                 {value === "" ? (
                                     recentSearchs.length === 0 ? (

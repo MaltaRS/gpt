@@ -39,7 +39,7 @@ export const SavedSearchCard = ({
     onPress,
 }: SavedSearchCardProps) => {
     const queryClient = useQueryClient();
-    const sanitizedName = name.length > 14 ? `${name.slice(0, 14)}...` : name;
+    const sanitizedName = name.length > 20 ? `${name.slice(0, 20)}...` : name;
 
     const handleFavoritePress = () => {
         if (!id || !showFavorite) return;
@@ -64,9 +64,9 @@ export const SavedSearchCard = ({
                         width={64}
                         height={64}
                         rounded="$full"
-                        bgColor="$primaryDark"
+                        bgColor="$gray200"
                     >
-                        <AvatarFallbackText fontSize={30}>
+                        <AvatarFallbackText fontSize={24}>
                             {name}
                         </AvatarFallbackText>
                         {icon && (
@@ -82,7 +82,7 @@ export const SavedSearchCard = ({
                             />
                         )}
                     </Avatar>
-                    <VStack justifyContent="space-between" py={2} flex={1}>
+                    <VStack justifyContent="space-between" flex={1}>
                         <HStack
                             alignItems="center"
                             justifyContent="space-between"
@@ -93,10 +93,10 @@ export const SavedSearchCard = ({
                             <VStack gap={2} flex={1}>
                                 <HStack>
                                     <Text
-                                        fontFamily="$heading"
-                                        fontSize={22}
-                                        color="#000"
-                                        lineHeight="$lg"
+                                        size="md"
+                                        fontFamily="$Inter_600SemiBold"
+                                        color="$gray700"
+                                        lineHeight="$sm"
                                     >
                                         {sanitizedName}
                                     </Text>
@@ -111,9 +111,11 @@ export const SavedSearchCard = ({
                                 </HStack>
 
                                 <Text
-                                    fontSize={17}
+                                    fontSize={13}
                                     flexWrap="wrap"
-                                    color="$gray800"
+                                    color="$gray500"
+                                    lineHeight="$xs"
+                                    fontFamily="$Inter_400Regular"
                                 >
                                     {tags && tags.length > 0
                                         ? tags
@@ -126,26 +128,18 @@ export const SavedSearchCard = ({
                                         : "Nenhuma categoria"}
                                 </Text>
                             </VStack>
-                            {showFavorite && (
-                                <Pressable
-                                    onPress={handleFavoritePress}
-                                    borderRadius="$full"
-                                    alignItems="center"
-                                    justifyContent="center"
-                                    p="$2"
-                                    bgColor="$gray100"
+                            <HStack bg="#00a8ff">
+                                <Text
+                                    size="md"
+                                    fontFamily="$Inter_600SemiBold"
+                                    color="$gray800"
+                                    lineHeight="$sm"
                                 >
-                                    <Star
-                                        size={26}
-                                        color={
-                                            isFavorited ? "#FDD015" : "#A9B1BD"
-                                        }
-                                        fill={isFavorited ? "#FDD015" : "none"}
-                                    />
-                                </Pressable>
-                            )}
+                                    {sanitizedName}
+                                </Text>
+                            </HStack>
                         </HStack>
-                        <Divider bgColor="$gray300" mt={7} w="$full" />
+                        <Divider />
                     </VStack>
                 </HStack>
             </HStack>

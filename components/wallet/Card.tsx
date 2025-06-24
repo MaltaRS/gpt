@@ -122,23 +122,23 @@ export const Card = ({
 
                     <VStack>
                         {newCard ? (
-                            <Text fontSize={18} color="$gray800">
+                            <Text size="lg" color="$gray800" fontFamily="$Inter_400Regular">
                                 Adicionar novo cartão
                             </Text>
                         ) : (
                             <Fragment>
                                 <HStack alignItems="center" gap="$2">
-                                    <Text bold fontSize={20}>
+                                    <Text size="xl" color="$gray800" fontFamily="$Inter_600SemiBold">
                                         {name}
                                     </Text>
                                     {isDefault && !isSelected && (
-                                        <Text fontSize={14} color="$green500">
+                                        <Text size="xs" color="$green500"   fontFamily="$Inter_400Regular">
                                             Padrão
                                         </Text>
                                     )}
                                 </HStack>
 
-                                <Text fontSize={16} color="$gray600">
+                                <Text size="md" color="$gray600">
                                     {description}
                                 </Text>
                             </Fragment>

@@ -20,7 +20,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import AntDesign from '@expo/vector-icons/AntDesign';
 
 
-import { Star } from "lucide-react-native";
+import { Heart } from "lucide-react-native";
 
 import { formatLastAccess } from "@/utils/dateFormat";
 import { ProfileMenu } from "./ProfileMenu";
@@ -61,9 +61,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   const router = useRouter();
 
   return (
-    <VStack width="100%" gap="$1">
+    <VStack  width="100%" gap="$1">
       <HStack width="100%" justifyContent="space-between" alignItems="center">
-        <HStack flex={1} alignItems="center" gap="$4" >
+        <HStack  px="$1" flex={1} alignItems="center" gap="$4" >
           <Avatar width={82} height={82} >
             <AvatarFallbackText fontSize="$2xl">{name}</AvatarFallbackText>
             <AvatarImage source={{ uri: icon || undefined }} alt={name} />
@@ -119,10 +119,11 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               borderColor="$gray200"
               mx="$10"
             >
-              <Star
+
+              <Heart
                 size={18}
-                color={isFavorited ? "#FDD015" : Colors.gray400 }
-                fill={isFavorited ? "#FDD015" : "none"}
+                color={isFavorited ? "#ea5f82" : "#D1D5DB" }
+                fill={isFavorited ? "#ea5f82"  : "none"}
               />
             </Pressable>
         )}

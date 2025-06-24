@@ -1,197 +1,274 @@
 import {
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
-    Card,
-    HStack,
-    Text,
-    VStack,
-    Pressable,
+  Avatar,
+  AvatarFallbackText,
+  AvatarImage,
+  Card,
+  HStack,
+  Text,
+  VStack,
+  Pressable,
+  Box,
+  Image,
+  Badge,
+  BadgeText,
 } from "@/gluestackComponents";
 
-import { Star } from "lucide-react-native";
+import { Star, Heart, Crown } from "lucide-react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { formatCentsToMoney } from "@/utils/money";
+import DimberLogo2 from "@/assets/icons/icon.png";
+import React, { useState } from "react";
 
-export type ExploreCardProps = {
-    id: string;
-    icon: string;
-    name: string;
-    tags: string[];
-    price: string;
-    isChecked: boolean;
-    liked: boolean;
-    onLike: (id: string) => void;
-    onPress: () => void;
+import { Colors } from "@/constants/Colors";
+
+export type RatingExploreCardProps = {
+  id: string;
+  icon: string;
+  name: string;
+  tags: string[];
+  price: string;
+  isChecked: boolean;
+  liked: boolean;
+  rating?: number; // 0-5 (opcional para segurança)
+  reviewCount: number;
+  createdAt?: string; // Data de criação do usuário (ISO string ou timestamp)
+  onLike: (id: string, newLikedState: boolean) => Promise<void>;
+  onPress: () => void;
 };
 
-const CardAvatar = ({
-    name,
-    imageLink,
+const RatingCardAvatar = ({
+  name,
+  imageLink,
 }: {
-    name: string;
-    imageLink: string;
+  name: string;
+  imageLink: string;
 }) => (
-    <Avatar
-        margin="$3"
-        width={128}
-        rounded="$full"
-        height={128}
-        position="relative"
-    >
-        <AvatarFallbackText fontSize={60}>{name}</AvatarFallbackText>
-        <AvatarImage
-            width={128}
-            rounded="$full"
-            height={128}
-            position="relative"
-            source={imageLink ? { uri: imageLink } : undefined}
-            alt={`Foto de perfil de ${name}`}
-        />
-    </Avatar>
+  <Avatar width={96} height={96} mt="$1" mb="$2" bg="#00a8ff25" position="relative">
+    <AvatarFallbackText size="2xl">{name}</AvatarFallbackText>
+    <AvatarImage
+      width={96}
+      height={96}
+      source={imageLink ? { uri: imageLink } : undefined}
+      alt={`Foto de perfil de ${name}`}
+    />
+  </Avatar>
 );
 
-const CardTags = ({ tags }: { tags: string[] }) =>
-    tags.length > 0 ? (
-        <Text
-            size="md"
-            lineHeight={16}
-            flexWrap="wrap"
-            textAlign="center"
-            color="$gray600"
-            mt="$1"
-        >
-            {tags
-                .filter((_, i) => i <= 1)
-                .map((tag, index) => tag + (index === 1 ? "" : ", "))}
-        </Text>
-    ) : (
-        <Text
-            size="md"
-            lineHeight={16}
-            textAlign="center"
-            flexWrap="wrap"
-            color="$gray600"
-            mt="$1"
-        >
-            Sem categorias
-        </Text>
-    );
-
-const CardPrice = ({ price }: { price: string }) => (
-    <HStack
-        w="100%"
-        mt="$2"
-        alignItems="center"
-        justifyContent="center"
-        bgColor="#00A8FF"
-        borderWidth={0.9}
-        borderColor="#00A8FF"
-        borderBottomLeftRadius="$3xl"
-        borderBottomRightRadius="$3xl"
-        p="$2"
-    >
-        <Text size="lg" fontFamily="$heading" color="#fff" lineHeight={24}>
-            {formatCentsToMoney(price)}
-        </Text>
-    </HStack>
-);
-
-const ImageLikeButton = ({
-    liked,
-    onLike,
+const RatingStars = ({
+  rating = 4.3, // vira do servidor 
+  reviewCount = 12, // vira do servidor 
 }: {
-    liked: boolean;
-    onLike: () => void;
-}) => (
-    <Pressable
-        rounded="$full"
-        py={8}
-        px={19}
-        width={20}
-        height={20}
-        justifyContent="center"
-        alignItems="center"
-        onPress={onLike}
-        position="absolute"
-        top={6}
-        right={2}
-    >
+  rating?: number;
+  reviewCount: number;
+}) => {
+  const validRating = typeof rating === "number" && !isNaN(rating) ? rating : 0;
+
+  const renderStars = () => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
         <Star
-            size={22}
-            color={liked ? "#FDD015" : "#D1D5DB"}
-            fill={liked ? "#FDD015" : "none"}
+          key={i}
+          size={12}
+          color={i <= validRating ? "#FFD700" : "#D1D5DB"}
+          fill={i <= validRating ? "#FFD700" : "none"}
         />
-    </Pressable>
+      );
+    }
+    return stars;
+  };
+
+  return (
+    <VStack alignItems="center" space="$1" mt="$1">
+      <HStack space="xs">{renderStars()}</HStack>
+      <HStack alignItems="center" space="$1">
+        <Text size="xs" color="$gray700" fontWeight="$bold">
+          {validRating.toFixed(1)} 
+        </Text>
+        <Text size="xs" color="$gray500">
+          ({reviewCount} {reviewCount === 1 ? "avaliação" : "avaliações"})
+        </Text>
+      </HStack>
+    </VStack>
+  );
+};
+
+const RatingLikeButton = ({
+  liked,
+  onPress,
+}: {
+  liked: boolean;
+  onPress: () => void;
+}) => (
+  <Pressable
+    onPress={onPress}
+    position="absolute"
+    top={0}
+    right={6}
+    zIndex={10}
+    rounded="$full"
+    p="$1.5"
+    bgColor="$gray50"
+    shadow="2"
+  >
+    <Heart
+      size={15}
+      color={liked ? "#ea5f82" : "#D1D5DB"}
+      fill={liked ? "#ea5f82" : "none"}
+    />
+  </Pressable>
 );
+
+const NewUserBadge = () => (
+  <Box
+    position="absolute"
+    top={-2}
+    left={-2}
+    zIndex={15}
+    bg="#FF6B35"
+    borderRadius="$full"
+    px="$2"
+    py="$1"
+    shadow="3"
+  >
+    <Text
+      size="2xs"
+      color="white"
+      fontFamily="$Inter_600SemiBold"
+      textTransform="uppercase"
+    >
+      Novo
+    </Text>
+  </Box>
+);
+
+const RatingPrice = ({ price }: { price: string }) => (
+  <Box
+    bg="#00A8FF"
+    borderRadius="$lg"
+    py="8"
+    px="$1"
+    mt="$2"
+    mb="7"
+    w="$full"
+  >
+    <HStack
+      alignItems="center"
+      justifyContent="space-between"
+      paddingLeft={18}
+      paddingRight={18}
+    >
+      <Image
+        marginRight={15}
+        source={DimberLogo2}
+        style={{ width: 22, height: 16 }}
+      />
+      <HStack>
+        <Text fontSize="$xs" fontFamily="$Inter_600SemiBold" color="#FFF" marginRight={4}>
+          R$
+        </Text>
+        <Text fontSize="$xs" fontFamily="$Inter_600SemiBold" color="#FFF">
+          {price}
+        </Text>
+      </HStack>
+    </HStack>
+  </Box>
+);
+
+// Função para verificar se o usuário é novo (menos de 1 mês)
+const isNewUser = (createdAt?: string): boolean => {
+  if (!createdAt) return false;
+  
+  const userCreationDate = new Date(createdAt);
+  const currentDate = new Date();
+  const oneMonthAgo = new Date();
+  oneMonthAgo.setMonth(currentDate.getMonth() - 1);
+  
+  return userCreationDate > oneMonthAgo;
+};
 
 export const ExploreCard = ({
-    id,
-    icon,
-    name,
-    isChecked,
-    tags,
-    price,
-    liked,
-    onLike,
-    onPress,
-}: ExploreCardProps) => {
-    return (
-        <Pressable onPress={onPress} w="48.5%" mb="$3">
-            <Card
-                variant="ghost"
-                p="$0"
-                bgColor="#fff"
-                borderColor="#E5E7EB"
-                borderWidth={0.9}
-                rounded="$3xl"
-                elevation={6}
-            >
-                <VStack alignItems="center">
-                    <CardAvatar name={name} imageLink={icon} />
-                    <ImageLikeButton liked={liked} onLike={() => onLike(id)} />
-                    <VStack w="$full">
-                        <VStack w="$full">
-                            <HStack
-                                w="$full"
-                                marginLeft={4}
-                                alignItems="center"
-                                justifyContent="center"
-                            >
-                                <Text
-                                    mt="$1"
-                                    fontSize="$xl"
-                                    color="$gray900"
-                                    fontFamily="$novaTitle"
-                                    lineHeight={20}
-                                    maxWidth={140}
-                                    numberOfLines={1}
-                                >
-                                    {name}
-                                </Text>
-                                {isChecked && (
-                                    <MaterialIcons
-                                        name="verified"
-                                        size={13}
-                                        color="#00A8FF"
-                                        style={{ marginLeft: 4 }}
-                                    />
-                                )}
-                            </HStack>
-                            <HStack
-                                alignItems="center"
-                                gap="$1"
-                                justifyContent="center"
-                            >
-                                <CardTags tags={tags} />
-                            </HStack>
-                        </VStack>
-                        <HStack alignItems="center" justifyContent="center">
-                            <CardPrice price={price} />
-                        </HStack>
-                    </VStack>
-                </VStack>
-            </Card>
-        </Pressable>
-    );
+  id,
+  icon,
+  name,
+  isChecked,
+  tags,
+  price,
+  liked: initialLiked,
+  rating,
+  reviewCount,
+  createdAt,
+  onLike,
+  onPress,
+}: RatingExploreCardProps) => {
+  const [liked, setLiked] = useState(initialLiked);
+  const showNewBadge = isNewUser(createdAt);
+
+  const handleLike = async () => {
+    const previousLiked = liked;
+    setLiked(!previousLiked);
+
+    try {
+      await onLike(id, !previousLiked);
+    } catch (error) {
+      console.error("Failed to update like status:", error);
+      setLiked(previousLiked);
+    }
+  };
+
+  return (
+    <Pressable w="48.5%" mb="$3">
+      <Card
+        variant="ghost"
+        p="$2"
+        bgColor="#FFF"
+        borderColor="$gray200"
+        borderWidth={1}
+        rounded="$xl"
+        shadow="4"
+        overflow="hidden"
+        position="relative"
+      >
+        <VStack alignItems="center" mt="$1">
+          <Pressable onPress={onPress} px="$2" position="relative">
+            <RatingCardAvatar name={name} imageLink={icon} />
+            {showNewBadge && <NewUserBadge />}
+          </Pressable>
+
+          <RatingLikeButton liked={liked} onPress={handleLike} />
+
+          <VStack alignItems="center" w="$full" >
+            <HStack alignItems="center" justifyContent="center" gap="$1">
+              <Pressable onPress={onPress}>
+                <Text
+                  size="sm"
+                  fontFamily="$Inter_600SemiBold"
+                  color="$gray900"
+                  numberOfLines={1}
+                  maxWidth={250}
+                >
+                  {name}
+                </Text>
+              </Pressable>
+              {isChecked && (
+                <MaterialIcons name="verified" size={16} color="#00A8FF" />
+              )}
+            </HStack>
+
+            <Text size="xs" color="$gray600" textAlign="center" numberOfLines={1}>
+              {tags.length > 0 ? tags.slice(0, 2).join(", ") : "Sem categorias"}
+            </Text>
+
+            <RatingStars rating={rating} reviewCount={reviewCount} />
+          </VStack>
+        </VStack>
+
+        <HStack w="$full" justifyContent="center">
+          <Pressable onPress={onPress}>
+            <RatingPrice price={price} />
+          </Pressable>
+        </HStack>
+      </Card>
+    </Pressable>
+  );
 };
+

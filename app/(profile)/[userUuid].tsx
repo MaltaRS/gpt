@@ -93,9 +93,8 @@ export default function ProfileScreen() {
           } as ExtendedUser)
         : ({ ...user, price: user?.price || null } as ExtendedUser);
 
-    // Inline header
     const Header = () => (
-        <GlueBox bg="$white" px="$1" style={styles.header}>
+        <Box bg="$white" style={styles.header}>
             <HStack alignItems="center" justifyContent="space-between">
                 <GoBack onPress={() => router.back()} color="$primaryDefault" />
                 <Text flex={1} textAlign="center" fontSize={16} fontFamily="$Inter_500Medium" color="$gray800">
@@ -111,10 +110,10 @@ export default function ProfileScreen() {
                         onReport={() => {}}
                     />
                 ) : (
-                    <GlueBox style={styles.placeholder} />
+                    <Box style={styles.placeholder} />
                 )}
             </HStack>
-        </GlueBox>
+        </Box>
     );
 
     const handleCreateConversation = () => {
@@ -150,7 +149,7 @@ export default function ProfileScreen() {
 
     if (shouldGetUserData && userData == null && !isLoading) {
         return (
-            <BaseContainer>
+            <BaseContainer >
                 <Header/>
                 <VStack flex={1} alignItems="center" justifyContent="center">
                     <Text fontSize="$lg" fontWeight="$medium" textAlign="center">
@@ -163,7 +162,7 @@ export default function ProfileScreen() {
 
     if (isLoading) {
         return (
-            <BaseContainer>
+            <BaseContainer >
                 <VStack flex={1}>
                     <Header />
                     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
@@ -176,10 +175,10 @@ export default function ProfileScreen() {
 
     return (
         <BaseContainer>
-            <VStack flex={1}>
+            <VStack flex={1} gap="$4">
                 <Header/>
                 <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 86 }}>
-                    <VStack mt="$2">
+                    <VStack gap="$4">
                         <ProfileHeader
                             name={validatedUser.name}
                             username={validatedUser.username}
@@ -208,7 +207,7 @@ export default function ProfileScreen() {
                             onReport={() => {}}
                         />
 
-                        <HStack bg="$gray100" borderRadius="$full" mt="$4">
+                        <HStack bg="$gray100" borderRadius="$full" >
                             <HStack bg="$gray100" p={4} borderRadius="$full" alignItems="center" justifyContent="center" alignSelf="center" width="$full">
                                 <TabButton title={t("profile.about")} isActive={activeTab === "tab1"} onPress={() => setActiveTab("tab1")} />
                                 <TabButton title={t("profile.statistics")} isActive={activeTab === "tab2"} onPress={() => setActiveTab("tab2")} />
@@ -254,7 +253,6 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
     header: {
         borderBottomWidth: 0,
-        paddingVertical: 8,
     },
     placeholder: {
         width: 40,

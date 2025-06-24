@@ -7,6 +7,7 @@ type ButtonProps = React.ComponentProps<typeof ThemedButton> & {};
 export const Button = ({
     rounded = "$full",
     size = "xl",
+    marginBottom = "$4",
     bgColor = Colors.primaryDefault,
     children,
     ...props
@@ -16,6 +17,7 @@ export const Button = ({
             size={size}
             rounded={rounded}
             bgColor={bgColor}
+            marginBottom={marginBottom}
             {...props}
         >
             {children}

@@ -1,6 +1,8 @@
 import { VStack, HStack, Text, Box, Pressable } from "@/gluestackComponents";
 import { SvgProps } from "react-native-svg";
 
+import { Colors } from "@/constants/Colors";
+
 interface AccountTypeCardProps {
     title: string;
     description: string;
@@ -18,10 +20,10 @@ export const AccountTypeCard = ({
 }: AccountTypeCardProps) => {
     return (
         <Pressable onPress={onSelect}>
-            <VStack borderWidth={1} borderRadius="$lg" p="$4">
+            <VStack borderWidth={1} borderRadius="$lg" p="$4" borderColor="$gray300">
                 <HStack alignItems="center" gap="$4">
-                    <Icon width={29} height={29} />
-                    <Text fontSize={22} color="$black" fontFamily="novaTitle">
+                    <Icon width={26} height={26} color={Colors.gray800}  />
+                    <Text size="lg" color="$gray800" fontFamily="$Inter_500Medium">
                         {title}
                     </Text>
                 </HStack>
@@ -30,7 +32,7 @@ export const AccountTypeCard = ({
                     alignItems="center"
                     justifyContent="space-between"
                 >
-                    <Text fontSize={18} color="$gray800" flex={1} mr="$2">
+                    <Text size="md" color="$gray800" flex={1} mr="$2">
                         {description}
                     </Text>
                     <Box minWidth={30} alignItems="center">

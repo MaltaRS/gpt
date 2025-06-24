@@ -2,6 +2,8 @@ import { TouchableOpacity } from "react-native";
 
 import { Controller, useFormContext } from "react-hook-form";
 
+import { Colors } from "@/constants/Colors";
+ 
 import { Input, InputField, InputSlot, Text } from "@/gluestackComponents";
 
 interface MoneyInputProps {
@@ -30,7 +32,7 @@ export function MoneyInput({ name, onMaxPress }: MoneyInputProps) {
                 <Input
                     size="lg"
                     borderWidth={1}
-                    borderColor="#999"
+                    borderColor={Colors.gray300}
                     paddingVertical={10}
                     borderRadius={10}
                     alignItems="center"

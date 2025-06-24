@@ -1,7 +1,5 @@
 import { useState } from "react";
-
 import { Alert } from "react-native";
-
 import { useRouter } from "expo-router";
 
 import {
@@ -18,10 +16,9 @@ import {
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 
+import { Feather } from "@expo/vector-icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-
 import { updateProfile } from "@/connection/auth/UserConnection";
-
 import { useAuth } from "@/Context/AuthProvider";
 
 import Linkedin from "@/assets/icons/socialIcons/linkedin.svg";
@@ -33,7 +30,16 @@ import Tiktok from "@/assets/icons/socialIcons/tiktok.svg";
 
 import { toast } from "burnt";
 
-const socialNetworks = [
+import type { FC } from "react";
+import type { SvgProps } from "react-native-svg";
+
+type SocialIcon = {
+    name: string;
+    icon: FC<SvgProps>;
+    color: string;
+};
+
+const socialNetworks: SocialIcon[] = [
     { name: "Facebook", icon: Facebook, color: "#4267B2" },
     { name: "Instagram", icon: Instagram, color: "#C13584" },
     { name: "TikTok", icon: Tiktok, color: "#000000" },
@@ -70,7 +76,7 @@ const SocialScreen = () => {
         socialNetworks.map((network) => ({
             ...network,
             url:
-                user?.links.find((link) => link.name === network.name)?.url ||
+                (Array.isArray(user?.links) ? user.links.find((link) => link.name === network.name)?.url : undefined) ||
                 "",
         })),
     );
@@ -96,13 +102,15 @@ const SocialScreen = () => {
     const handleSave = () => {
         const validLinks = socialLinks.filter((link) => link.url.trim() !== "");
 
-        const hasInvalidLinks = validLinks.some(
-            (link) => !link.url.startsWith(getBaseUrl(link.name)),
-        );
+        const invalidLink = validLinks.find((link) => {
+            const trimmedUrl = link.url.trim().toLowerCase();
+            const expectedBase = getBaseUrl(link.name).toLowerCase();
+            return !trimmedUrl.startsWith(expectedBase);
+        });
 
-        if (hasInvalidLinks) {
+        if (invalidLink) {
             toast({
-                title: "URL inválida",
+                title: `URL inválida em ${invalidLink.name}`,
                 duration: 3000,
             });
             return;
@@ -110,12 +118,10 @@ const SocialScreen = () => {
 
         const links = validLinks.map((link) => ({
             name: link.name,
-            url: link.url,
+            url: link.url.trim(),
         }));
 
-        updateUserProfile({
-            links: links,
-        });
+        updateUserProfile({ links });
     };
 
     const updateSocialLink = (index: number, url: string) => {
@@ -146,50 +152,53 @@ const SocialScreen = () => {
                     }}
                 >
                     <VStack space="lg">
-                        {socialLinks.map((social, index) => (
-                            <Box key={index}>
-                                <Text
-                                    fontSize={18}
-                                    color="$gray900"
-                                    mb="$2"
-                                    fontWeight="$medium"
-                                >
-                                    {social.name}
-                                </Text>
-                                <Input
-                                    size="xl"
-                                    borderWidth={1}
-                                    height="$12"
-                                    borderColor="$gray400"
-                                    borderRadius="$lg"
-                                >
-                                    <InputSlot
-                                        alignItems="center"
-                                        justifyContent="center"
-                                        pl="$3"
+                        {socialLinks.map((social, index) => {
+                            const IconComponent = social.icon;
+                            return (
+                                <Box key={social.name}>
+                                    <Text
+                                        fontSize={18}
+                                        color="$gray900"
+                                        mb="$2"
+                                        fontWeight="$medium"
                                     >
-                                        <InputIcon>
-                                            <social.icon
-                                                width={23}
-                                                height={23}
-                                            />
-                                        </InputIcon>
-                                    </InputSlot>
-                                    <InputField
-                                        pl="$3"
-                                        fontSize={17}
-                                        placeholder={
-                                            getBaseUrl(social.name) +
-                                            "seu-perfil"
-                                        }
-                                        value={social.url}
-                                        onChangeText={(text) =>
-                                            updateSocialLink(index, text)
-                                        }
-                                    />
-                                </Input>
-                            </Box>
-                        ))}
+                                        {social.name}
+                                    </Text>
+                                    <Input
+                                        size="xl"
+                                        borderWidth={1}
+                                        height="$12"
+                                        borderColor="$gray400"
+                                        borderRadius="$lg"
+                                    >
+                                        <InputSlot
+                                            alignItems="center"
+                                            justifyContent="center"
+                                            pl="$3"
+                                        >
+                                            <InputIcon>
+                                                <IconComponent
+                                                    width={23}
+                                                    height={23}
+                                                />
+                                            </InputIcon>
+                                        </InputSlot>
+                                        <InputField
+                                            pl="$3"
+                                            fontSize={17}
+                                            placeholder={
+                                                getBaseUrl(social.name) +
+                                                "seu-perfil"
+                                            }
+                                            value={social.url}
+                                            onChangeText={(text) =>
+                                                updateSocialLink(index, text)
+                                            }
+                                        />
+                                    </Input>
+                                </Box>
+                            );
+                        })}
                     </VStack>
                 </ScrollView>
             </VStack>

@@ -45,7 +45,7 @@ const GenderScreen = () => {
             });
             queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
             toast({ title: "Gênero salvo com sucesso!", haptic: "success" });
-            router.push("/(profile)/interests");
+            router.push("/(profile)/categories");
         } catch (_) {
             toast({ title: "Erro ao salvar gênero", haptic: "error" });
         } finally {
@@ -68,24 +68,24 @@ const GenderScreen = () => {
             />
             <VStack
                 flex={1}
-                mt="$2"
+                mt="$6"
                 justifyContent="space-between"
                 alignItems="center"
             >
-                <VStack>
-                    <Text fontSize={18}>
+                <VStack >
+                    <Text size="sm">
                         Estamos quase lá! Preencha seu gênero
                     </Text>
                     <Controller
                         control={control}
                         name="gender"
                         render={({ field: { onChange, value } }) => (
-                            <HStack mt="$3" space="md">
+                            <HStack mt="$4" space="md">
                                 <TouchableOpacity
                                     onPress={() => onChange("masculino")}
                                     style={{
                                         flex: 1,
-                                        borderWidth: 2,
+                                        borderWidth: 1,
                                         borderColor:
                                             value === "masculino"
                                                 ? "#007AFF"
@@ -115,7 +115,7 @@ const GenderScreen = () => {
                                     onPress={() => onChange("feminino")}
                                     style={{
                                         flex: 1,
-                                        borderWidth: 2,
+                                        borderWidth: 1,
                                         borderColor:
                                             value === "feminino"
                                                 ? "#E040FB"

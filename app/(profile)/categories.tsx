@@ -2,6 +2,10 @@ import { useState } from "react";
 
 import { ActivityIndicator } from "react-native";
 
+import TitleInfo from "@/components/utils/TitleInfo";
+
+import { Colors } from "@/constants/Colors";
+
 import { useRouter } from "expo-router";
 
 import {
@@ -133,12 +137,12 @@ export default function CategoryScreen() {
             <Pressable
                 key="Todos"
                 onPress={() => setCategory("Todos")}
-                bg={category === "Todos" ? "#00A8FF" : "#E5E7EB"}
+                bg={category === "Todos" ? "#00A8FF25" : "$gray100"}
                 px="$3"
-                py="$1"
+                py="$2"
                 borderRadius="$full"
             >
-                <Text color={category === "Todos" ? "#fff" : "#111"}>
+                <Text size="sm"  fontFamily="$Inter_400Regular" color={category === "Todos" ? "$primaryDefault" : "$gray800"}>
                     Todos
                 </Text>
             </Pressable>
@@ -146,12 +150,12 @@ export default function CategoryScreen() {
                 <Pressable
                     key={cat.id}
                     onPress={() => setCategory(cat.name)}
-                    bg={category === cat.name ? "#00A8FF" : "#E5E7EB"}
+                    bg={category === cat.name ? "#00A8FF25" : "$gray100"}
                     px="$3"
-                    py="$1"
+                    py="$2"
                     borderRadius="$full"
                 >
-                    <Text color={category === cat.name ? "#fff" : "#111"}>
+                    <Text size="sm" fontFamily="$Inter_400Regular" color={category === cat.name ? "$primaryDefault" : "$gray800"}>
                         {cat.name}
                     </Text>
                 </Pressable>
@@ -170,15 +174,10 @@ export default function CategoryScreen() {
             <VStack space="md">
                 {Object.entries(grouped).map(([cat, subs]) => (
                     <VStack key={cat} space="sm" mb="$4">
-                        <Text
-                            fontSize={17}
-                            fontWeight="$bold"
-                            color="$gray800"
-                            mb="$1"
-                        >
-                            {cat}
-                        </Text>
                         <Divider />
+                        <HStack alignItems="center" space="sm">
+                   <TitleInfo title={cat}/>
+                        </HStack>
                         {subs.map((sub) => {
                             const isSelected = selectedSubcategories.some(
                                 (s) => s.id === sub.id,
@@ -204,7 +203,8 @@ export default function CategoryScreen() {
                                         alignItems="center"
                                     >
                                         <Text
-                                            fontSize={15}
+                                            size="md"
+                                            fontFamily="$Inter_400Regular"
                                             color={
                                                 disabled
                                                     ? "$gray500"
@@ -221,7 +221,7 @@ export default function CategoryScreen() {
                                             borderColor={
                                                 isSelected
                                                     ? "$primaryDefault"
-                                                    : "$gray400"
+                                                    : "$gray300"
                                             }
                                             bg={
                                                 isSelected
@@ -251,7 +251,7 @@ export default function CategoryScreen() {
     return (
         <BaseContainer>
             <HeaderContainer title="Categorias e Subcategorias" />
-            <VStack flex={1} px="$1" gap="$2" pt="$2">
+            <VStack flex={1} gap="$2" pt="$6">
                 <Input
                     w="$full"
                     variant="rounded"
@@ -262,14 +262,14 @@ export default function CategoryScreen() {
                 >
                     <InputSlot pl="$5" pt="$1">
                         <InputIcon>
-                            <Search size={20} color="#6B7280" />
+                            <Search size={20} color={Colors.gray800} />
                         </InputIcon>
                     </InputSlot>
                     <InputField
                         pl="$3"
                         bgColor="$gray100"
                         placeholder="Pesquisar subcategoria..."
-                        placeholderTextColor="#6B7280"
+                        placeholderTextColor="$gray500"
                         size="lg"
                         value={search}
                         onChangeText={setSearch}
@@ -281,7 +281,7 @@ export default function CategoryScreen() {
                             onPress={() => setSearch("")}
                         >
                             <InputIcon>
-                                <X size={20} color="#62656b" />
+                                <X size={20} color={Colors.gray800} />
                             </InputIcon>
                         </InputSlot>
                     )}
@@ -307,7 +307,7 @@ export default function CategoryScreen() {
                         mt="$2"
                         mb="$2"
                     >
-                        <Text fontSize={16} fontWeight="$semibold" mb="$2">
+                        <Text size="sm" fontWeight="$Inter_600SemiBold" mb="$2">
                             Subcategorias selecionadas (
                             {selectedSubcategories.length}/{MAX_SUBCATEGORIES}):
                         </Text>
@@ -318,7 +318,7 @@ export default function CategoryScreen() {
                                     justifyContent="space-between"
                                     alignItems="center"
                                 >
-                                    <Text fontSize={15} fontWeight="$medium">
+                                    <Text size="sm" fontWeight="$Inter_500Medium">
                                         {index + 1} - {sub.name}
                                     </Text>
                                     <Pressable
@@ -330,8 +330,9 @@ export default function CategoryScreen() {
                                         }
                                     >
                                         <Text
-                                            fontSize={14}
+                                            size="sm"
                                             color="$primaryDefault"
+                                            fontFamily="$Inter_400regular"
                                         >
                                             Remover
                                         </Text>
@@ -357,7 +358,7 @@ export default function CategoryScreen() {
                     {isPending ? (
                         <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                        <ButtonText textAlign="center">Salvar</ButtonText>
+                        <ButtonText size="lg" fontFamily="Inter_600SemiBold" textAlign="center">Salvar</ButtonText>
                     )}
                 </Button>
             </VStack>
@@ -376,41 +377,44 @@ export default function CategoryScreen() {
                         width={300}
                     >
                         <VStack space="md" p="$4">
-                            <HStack space="sm" alignItems="center">
+                            <HStack space="sm" alignItems="center" justifyContent="center" mr="$8">
                                 <Box
-                                    bg="$primaryLighter"
+                                    bg="$red100"
                                     p="$2"
                                     borderRadius="$full"
                                 >
                                     <AlertCircle
-                                        size={24}
-                                        color="$primaryDefault"
+                                        size={20}
+                                        color={Colors.red600}
                                     />
                                 </Box>
                                 <Text
-                                    fontSize={18}
-                                    fontWeight="$bold"
+                                    size="md"
+                                    fontFamily="$Inter_600SemiBold"
                                     color="$gray900"
                                 >
                                     Limite atingido
                                 </Text>
                             </HStack>
-                            <Text fontSize={16} color="$gray700">
+                            <Text size="sm"  fontFamily="$Inter_400Regular" textAlign="justify" color="$gray700">
                                 Você já selecionou {MAX_SUBCATEGORIES}{" "}
                                 subcategorias. Remova alguma antes de adicionar
                                 uma nova.
                             </Text>
                             <Button
-                                variant="solid"
-                                bg="$primaryDefault"
-                                borderRadius="$lg"
-                                py="$2.5"
-                                onPress={() => setShowLimitAlert(false)}
-                                alignSelf="flex-end"
-                                mt="$2"
+                            variant="solid"
+                            bg="$primaryDefault"
+                            borderRadius="$3xl"
+                            py="$2"
+                            alignSelf="flex-end"
+                            mt="$2"
+                            onPress={() => setShowLimitAlert(false)}
                             >
-                                <ButtonText color="$white">Entendi</ButtonText>
+                            <ButtonText size="lg" textAlign="center" color="$white" fontFamily="$Inter_600SemiBold">
+                                Entendi
+                            </ButtonText>
                             </Button>
+
                         </VStack>
                     </AlertDialogContent>
                 </AlertDialog>

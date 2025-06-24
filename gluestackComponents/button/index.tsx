@@ -650,7 +650,7 @@ const StyledText = styled(
     fontWeight: "$normal",
     fontFamily: "$body",
     fontStyle: "normal",
-    letterSpacing: "$md",
+    letterSpacing: "$2xl",
     variants: {
       isTruncated: {
         true: {
@@ -738,7 +738,8 @@ const StyledText = styled(
 const StyledButtonText = styled(
   StyledText,
   {
-    color: "$textLight0",
+    color: "#000",
+   
     _web: {
       userSelect: "none",
     },

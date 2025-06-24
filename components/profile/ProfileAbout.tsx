@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Pressable } from "react-native";
 import { VStack, Text, Box, HStack, Divider } from "@/gluestackComponents";
 import { CategoryTag } from "./CategoryTag";
+import TitleInfo from "../utils/TitleInfo";
 
 interface ProfileAboutProps {
   content: string | null | undefined;
@@ -27,80 +28,41 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
     subcategories.length > 0 || interests.length > 0;
 
   return (
-    <VStack>
-      <VStack>
-        <HStack mt="$6">
-          <Box
-            width={4}
-            height={20}
-            borderRadius={14}
-            backgroundColor="#00A8FF"
-            marginRight={7}
-          />
-          <Text
-            fontSize={16}
-            fontFamily="$Inter_500Medium"
-            color="$gray800"
-            lineHeight={21}
-            fontWeight="$bold"
-            letterSpacing={0.5}
-          >
-            Sobre mim
-          </Text>
-        </HStack>
-      </VStack>
+    <VStack gap="$4">
+      <TitleInfo title="Sobre mim" />
 
-      <VStack width="100%">
-        <Text
-          fontSize={14}
-          color="$gray700"
-          fontFamily="$Inter_400Regular"
-          textAlign="justify"
-          mt="$2"
-        >
-          {isExpanded ? displayContent : truncatedText}
-        </Text>
+      <Text
+        size="sm"
+        color="$gray600"
+        fontFamily="$Inter_400Regular"
+        textAlign="justify"
+      >
+        {isExpanded ? displayContent : truncatedText}
+      </Text>
 
+      <VStack >
         {shouldShowMore && (
           <Pressable onPress={() => setIsExpanded(!isExpanded)}>
-            <Text
-              color="#00a8ff"
+            <Text 
+              color="$primaryDefault"
               fontFamily="$Inter_400Regular"
               fontSize="$sm"
-              lineHeight={20}
-              mt="$2"
+              lineHeight={14}
             >
               {isExpanded ? "Ver menos" : "Ver mais"}
             </Text>
           </Pressable>
         )}
 
-        <Divider bg="#F0F0F0" h={1} my="$4" />
+      
       </VStack>
+        <Divider />
 
       {shouldShowCategories && (
-        <VStack>
-          <HStack>
-            <Box
-              width={4}
-              height={20}
-              borderRadius={14}
-              backgroundColor="#00A8FF"
-              marginRight={7}
-            />
-            <Text
-              fontSize={16}
-              fontFamily="$Inter_500Medium"
-              color="$gray800"
-              lineHeight={21}
-              fontWeight="$bold"
-              letterSpacing={0.5}
-            >
-              Categorias
-            </Text>
-          </HStack>
+        <VStack gap="$4">
+          <TitleInfo title="Categorias" />
 
-          <VStack mt="$6">
+          <VStack>
             <HStack flexWrap="wrap">
               {subcategories.map((subcategory, index) => (
                 <CategoryTag key={index} name={subcategory} />
@@ -112,7 +74,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
             </HStack>
           </VStack>
 
-          <Divider bg="#F0F0F0" h={1} my="$4" />
+          <Divider />
         </VStack>
       )}
     </VStack>

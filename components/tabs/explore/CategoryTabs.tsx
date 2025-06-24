@@ -25,16 +25,16 @@ export const CategoryTabs = ({
     type,
 }: CategoryTabsProps) => {
     return (
-        <Box mt="$1">
+        <Box>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <HStack gap="$4">
-                    {categories.map((category, i) => {
+                <HStack gap="$3">
+                    {categories.map((category) => {
                         const isSelectedCategory =
                             category.filterName === selectedCategory;
 
                         return (
                             <Pressable
-                                key={i}
+                                key={category.filterName} // Alterado de `key={i}` para `key={category.filterName}`
                                 bgColor={
                                     isSelectedCategory
                                         ? type === "darkBlue"
@@ -55,9 +55,10 @@ export const CategoryTabs = ({
                                             ? type === "darkBlue"
                                                 ? "$white"
                                                 : "$primaryDefault"
-                                            : "$black"
+                                            : "$gray400"
                                     }
                                     size="sm"
+                                    fontFamily="$Inter_500Medium"
                                 >
                                     {category.name}
                                 </Text>
@@ -69,3 +70,5 @@ export const CategoryTabs = ({
         </Box>
     );
 };
+
+

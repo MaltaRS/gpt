@@ -1,186 +1,251 @@
 import { useState } from "react";
-
 import {
-    Text,
-    VStack,
-    HStack,
-    Avatar,
-    AvatarImage,
-    AvatarFallbackText,
-    ButtonText,
-    ScrollView,
+  Text,
+  VStack,
+  HStack,
+  ButtonText,
+  ScrollView,
+  Box,
+  Divider,
+  Pressable,
+  View,
 } from "@/gluestackComponents";
-
+import { Linking, Alert } from "react-native";
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 import { TabButton } from "@/components/utils/TabButton";
+import { ProfileHeader } from "@/components/tabs/donation/ProfileDonation";
 
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import TitleInfo from "@/components/utils/TitleInfo";
 
-import { useRouter } from "expo-router";
+import { useQuery } from "@tanstack/react-query";
+import { getInstitutionById, Institution } from "@/connection/wallet/InstitutionConnection";
 
-export default function ProfileInstituition() {
-    const router = useRouter();
+export default function ProfileInstitution() {
+  const router = useRouter();
+  const { id } = useLocalSearchParams();
+  const [activeTab, setActiveTab] = useState<"sobre" | "doadores">("sobre");
 
-    const [activeTab, setActiveTab] = useState<"sobre" | "doadores">("sobre");
+  const {
+    data: institutionData,
+    isLoading,
+    error,
+  } = useQuery<Institution>({
+    queryKey: ["institution", id],
+    queryFn: () => getInstitutionById(id as string),
+    enabled: !!id,
+  });
 
-    const institutionData = {
-        id: "1",
-        name: "Instituto Neymar Jr.",
-        username: "@institutoneymarjr",
-        location: "Santos - SP",
-        lastSeen: "ontem às 21:30",
-        verified: true,
-        avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5z03a91O5qAqycFrTXVjaBcpy1rOjeBERaw&s",
-        description:
-            "Mais influente da América Latina pela Bloomberg | Investidora Shark Tank Brasil | Empreendedora | LinkedIn",
-        about: "O Instituto Projeto Neymar Jr. é uma organização sem fins lucrativos localizada em Praia Grande, no estado de São Paulo, Brasil. Fundado em dezembro de 2014 por Neymar Jr. e sua família, o instituto tem como principal objetivo oferecer suporte às comunidades em situação de vulnerabilidade social, promovendo oportunidades de educação, esporte, cultura e saúde para crianças, adolescentes e suas famílias.\n\nCom um espaço amplo e bem equipado, o instituto atende milhares de crianças entre 7 e 17 anos, oferecendo atividades esportivas, aulas educacionais e programas voltados ao desenvolvimento pessoal e social. Além disso, os familiares das crianças também são envolvidos em ações que buscam fortalecer os laços comunitários e proporcionar melhores condições de vida.",
-        categories: ["Esporte", "Crianças"],
-        stats: {
-            followers: "1.2M",
-            following: "1.5K",
-            donations: "10.5K",
-        },
-    };
-
-    const HeaderInfoProfile = () => {
-        return (
-            <VStack alignItems="center" space="md" pt="$4">
-                <HStack alignItems="center" space="md">
-                    <Avatar size="xl">
-                        <AvatarFallbackText>
-                            {institutionData.name}
-                        </AvatarFallbackText>
-                        <AvatarImage
-                            source={{ uri: institutionData.avatar }}
-                            alt={institutionData.name}
-                        />
-                    </Avatar>
-
-                    <VStack gap={2}>
-                        <HStack alignItems="center" space="xs">
-                            <Text
-                                fontFamily="$novaTitle"
-                                fontSize={22}
-                                color="$gray900"
-                                lineHeight={24}
-                            >
-                                {institutionData.name}
-                            </Text>
-                            {institutionData.verified && (
-                                <MaterialIcons
-                                    name="verified"
-                                    size={20}
-                                    color="#00A8FF"
-                                />
-                            )}
-                        </HStack>
-
-                        <Text fontSize={17} color="$black">
-                            {institutionData.username}
-                        </Text>
-
-                        <Text fontSize={15} color="$gray600" mt="$1">
-                            última conexão {institutionData.lastSeen}
-                        </Text>
-                    </VStack>
-                </HStack>
-                <VStack alignItems="center" width="100%">
-                    <Text
-                        fontSize={16.5}
-                        color="$black"
-                        lineHeight={24}
-                        width="100%"
-                    >
-                        {institutionData.description}
-                    </Text>
-                </VStack>
-            </VStack>
-        );
-    };
-
-    const AboutSection = () => {
-        return (
-            <VStack space="md" mt="$4">
-                <Text
-                    fontSize={21}
-                    color="$black"
-                    fontFamily="$heading"
-                    lineHeight={24}
-                >
-                    Sobre nós
-                </Text>
-                <Text fontSize="$md" color="$gray800" lineHeight={24}>
-                    {institutionData.about}
-                </Text>
-            </VStack>
-        );
-    };
-
-    const DoadoresSection = () => {
-        return (
-            <VStack space="md" mt="$4">
-                <Text fontSize="$md" color="$gray800" textAlign="center">
-                    Lista de doadores aparecerá aqui (não definida ainda)
-                </Text>
-            </VStack>
-        );
-    };
-
+  if (isLoading) {
     return (
-        <BaseContainer>
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 10 }}
-            >
-                <HeaderContainer title="Instituição" showTitle={false} />
-
-                <HeaderInfoProfile />
-
-                <HStack
-                    mt="$3"
-                    mb="$2"
-                    backgroundColor="$gray100"
-                    p={4}
-                    borderRadius="$full"
-                    alignItems="center"
-                    justifyContent="center"
-                    alignSelf="center"
-                    width="$full"
-                >
-                    <TabButton
-                        title="Sobre"
-                        isActive={activeTab === "sobre"}
-                        onPress={() => setActiveTab("sobre")}
-                    />
-                    <TabButton
-                        title="Doadores"
-                        isActive={activeTab === "doadores"}
-                        onPress={() => setActiveTab("doadores")}
-                    />
-                </HStack>
-
-                {activeTab === "sobre" ? <AboutSection /> : <DoadoresSection />}
-            </ScrollView>
-
-            <Button
-                onPress={() => {
-                    router.push("/(wallet)/(donation)/institution");
-                }}
-                mb="$4"
-                mt="$1"
-                disabled={false}
-            >
-                <ButtonText
-                    textAlign="center"
-                    fontFamily="$heading"
-                    size="xl"
-                    lineHeight={24}
-                >
-                    Fazer uma doação
-                </ButtonText>
-            </Button>
-        </BaseContainer>
+      <BaseContainer>
+        <HeaderContainer title="Instituição" />
+        <VStack flex={1} gap="$4" pt="$6">
+          <ProfileHeaderSkeleton />
+        </VStack>
+      </BaseContainer>
     );
+  }
+
+  if (error || !institutionData) {
+    return (
+      <BaseContainer>
+        <HeaderContainer title="Instituição" />
+        <VStack flex={1} justifyContent="center" alignItems="center">
+          <Text>
+            Erro ao carregar dados da instituição ou instituição não encontrada.
+          </Text>
+        </VStack>
+      </BaseContainer>
+    );
+  }
+
+    const handleOpenLink = (url: string) => {
+      if (!url) {
+        Alert.alert("Aviso", "Nenhum link informado.");
+        return;
+      }
+      Linking.canOpenURL(url).then((supported) => {
+        if (supported) {
+          Linking.openURL(url);
+        } else {
+          Alert.alert("Erro", "Não foi possível abrir o link.");
+        }
+      });
+    };
+const AboutSection = () => (
+    <View style={{ flex: 1}}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 16 }}>
+            <TitleInfo title="Sobre nós" />
+            <Text fontSize="$md" color="$gray800" lineHeight={24} style={{ marginTop: 12 }}>
+                {institutionData.description || "Nenhuma descrição disponível."}
+            </Text>
+        </ScrollView>
+    </View>
+);
+
+
+
+  const DonationsSection = () => (
+    <VStack mt="$4" gap="$4">
+      <VStack gap="4">
+        <TitleInfo title="Razão Social" />
+        <Text
+          fontFamily="$Inter_400Regular"
+          fontSize="$md"
+          color="$gray700"
+          lineHeight={20}
+        >
+          {institutionData.socialReason || "Razão Social não informada."}
+        </Text>
+      </VStack> 
+      <VStack gap="4">
+        <TitleInfo title="CNPJ" />
+        <Text
+          fontFamily="$Inter_400Regular"
+          fontSize="$md"
+          color="$gray700"
+          lineHeight={20}
+        >
+          {institutionData.document || "CNPJ não informado."}
+        </Text>
+      </VStack>           
+      <VStack gap="4">
+        <TitleInfo title="Endereço" />
+        <Text
+          fontFamily="$Inter_400Regular"
+          fontSize="$md"
+          color="$gray700"
+          lineHeight={20}
+        >
+          {institutionData.address || "Endereço não informado."}
+        </Text>
+      </VStack>
+      <VStack gap="4">
+        <TitleInfo title="Contatos" />
+        <Text
+          fontFamily="$Inter_400Regular"
+          fontSize="$md"
+          color="$gray700"
+          lineHeight={20}
+        >
+          {institutionData.email || "Email não informado."}
+        </Text>
+        <Text
+          fontFamily="$Inter_400Regular"
+          fontSize="$md"
+          color="$gray700"
+          lineHeight={20}
+        >
+          {institutionData.phone || "Telefone não informado"}
+        </Text>
+      </VStack>
+      <VStack gap="2">
+        <TitleInfo title="Site" />
+
+        <Pressable onPress={() => handleOpenLink(institutionData.link)}>
+          <Text
+            fontFamily="$Inter_400Regular"
+            fontSize="$md"
+            color="#0097E6"
+            lineHeight={20}
+          >
+            {institutionData.link || "Nenhum link informado."}
+          </Text>
+        </Pressable>
+      </VStack>
+    </VStack>
+  );
+
+  return (
+    <BaseContainer>
+      <VStack gap="$4">
+        <HeaderContainer title="Instituição" />
+
+        <ScrollView
+          mt="$2"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 10 }}
+        >
+          <ProfileHeader
+            name={institutionData.name}
+            image={institutionData.image}
+            bio={institutionData.bio}
+            categories={institutionData.tags}
+            city={institutionData.city}
+            state={institutionData.state}
+          />
+
+          <HStack
+            mt="$6"
+            mb="$2"
+            backgroundColor="$gray100"
+            p={4}
+            borderRadius="$full"
+            alignItems="center"
+            justifyContent="center"
+            alignSelf="center"
+            width="$full"
+          >
+            <TabButton
+              title="Sobre"
+              isActive={activeTab === "sobre"}
+              onPress={() => setActiveTab("sobre")}
+            />
+            <TabButton
+              title="Informações"
+              isActive={activeTab === "doadores"}
+              onPress={() => setActiveTab("doadores")}
+            />
+          </HStack>
+
+          {activeTab === "sobre" ? <AboutSection /> : <DonationsSection />}
+        </ScrollView>
+      </VStack>
+
+      <VStack
+        position="absolute"
+        bottom={0}
+        left={0}
+        right={0}
+        backgroundColor="$white"
+        p="$3"
+        pb="$6"
+      >
+        <Button
+          onPress={() => {
+            router.push(`/(wallet)/(donation)/institution?id=${id}`);
+          }}
+          disabled={false}
+        >
+          <ButtonText
+            textAlign="center"
+            fontFamily="$Inter_600SemiBold"
+            size="xl"
+            lineHeight={24}
+            letterSpacing={0.2}
+          >
+            Fazer uma doação
+          </ButtonText>
+        </Button>
+      </VStack>
+    </BaseContainer>
+  );
 }
+
+
+const ProfileHeaderSkeleton = () => (
+  <HStack width="100%" alignItems="center" gap="$3">
+    <Box height={72} width={72} borderRadius={10} backgroundColor="$gray200" />
+    <VStack flex={1} justifyContent="center" mt="1" gap="$2">
+      <Box height={16} width="70%" backgroundColor="$gray200" borderRadius="$sm" />
+      <Box height={12} width="90%" backgroundColor="$gray200" borderRadius="$sm" />
+      <Box height={12} width="50%" backgroundColor="$gray200" borderRadius="$sm" mb="$2" />
+      <Divider />
+    </VStack>
+  </HStack>
+);
+
+

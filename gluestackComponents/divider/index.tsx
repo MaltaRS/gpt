@@ -1,10 +1,12 @@
 import { createDivider } from "@gluestack-ui/divider";
 import { styled } from "@gluestack-style/react";
 import { View } from "react-native";
+import { Colors } from "@/constants/Colors";
+
 const StyledRoot = styled(
   View,
   {
-    bg: "$background200",
+    bg: "$gray200",
     variants: {
       orientation: {
         vertical: {

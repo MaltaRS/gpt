@@ -2,6 +2,8 @@ import { Linking } from "react-native";
 
 import { VStack, HStack, Text, Pressable, Box } from "@/gluestackComponents";
 
+import TitleInfo from "@/components/utils/TitleInfo";
+
 import Linkedin from "@/assets/icons/socialIcons/linkedin.svg";
 import Instagram from "@/assets/icons/socialIcons/instagram.svg";
 import Facebook from "@/assets/icons/socialIcons/facebook.svg";
@@ -30,22 +32,10 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links = [] }) => {
 
     return (
         <VStack>
-            <VStack >
-                 <HStack>
-                   <Box width={4} height={20} borderRadius={14} backgroundColor='#00A8FF' marginRight={7} /> 
-                <Text
-                  fontSize={16}
-                  fontFamily="$Inter_500Medium"
-                  color="$gray800"
-                  lineHeight={21}
-                  fontWeight="$bold"
-                  letterSpacing={0.5}
-                >
-                    Social
-                </Text>
-                                 </HStack>
+            <VStack gap="$4" >
+            <TitleInfo title="Social" />
 
-                <HStack mt="$4" flexWrap="wrap" gap="$4">
+                <HStack flexWrap="wrap" gap="$4">
                     {links != null &&
                         Array.isArray(links) &&
                         links.map((link, index) => {

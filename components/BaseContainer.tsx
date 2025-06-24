@@ -15,7 +15,7 @@ type BaseContainerProps = React.ComponentProps<typeof VStack> & {
 
 export const BaseContainer = ({
     children,
-    statusBarColor = Colors.primaryDefault,
+    statusBarColor = Colors.white,
     statusBarStyle = "auto",
     ...props
 }: BaseContainerProps) => {

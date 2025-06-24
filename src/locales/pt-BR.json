@@ -102,12 +102,14 @@
         "title": "Erro",
         "createConversation": "Falha ao iniciar a conversa, tente novamente mais tarde!"
     },
-    "explore": {
-        "title": "Explorar",
-        "favorites": "Favoritos",
-        "mostPopular": "Mais Populares",
-        "noUsersFound": "Nenhum usuário encontrado"
-    },
+    
+        "Explore": "Explorar",
+        "Highlights": "Destaques",
+        "Favorites": "Favoritos",
+        "Most Popular": "Mais Populares",
+        "No users found": "Nenhum usuário encontrado",
+        "Explore Dimber": "Explore o Dimber",
+   
     "help": {
         "title": "Ajuda"
     },
@@ -235,13 +237,13 @@
     },
     "wallet": {
         "title": "Carteira",
-        "totalBalance": "Saldo Total",
+        "totalBalance": "Detalhes do saldo",
         "available": "Disponível para uso",
         "withdraw": "Sacar",
         "cards": "Cartões",
         "donate": "Doar",
-        "statement": "Extrato",
-        "viewStatement": "Ver extrato",
+        "lastTransactions": "Últimas transações",
+        "viewAll": "Ver tudo",
         "noTransactions": "Nenhuma transação encontrada",
         "paidValue": "Valor pago",
         "sendTo": "Enviar para {{name}}",

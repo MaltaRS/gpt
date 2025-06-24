@@ -34,30 +34,30 @@ export const TabButton = forwardRef(
         const icons = {
             explore: (
                 <House
-                    width={24}
-                    height={24}
-                    stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
+                    width={22}
+                    height={22}
+                    stroke={isFocused ? Colors.gray800 : Colors.gray500}
                 />
             ),
             chats: (
                 <MessageSquareMore
-                    width={24}
-                    height={24}
-                    stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
+                    width={22}
+                    height={22}
+                    stroke={isFocused ? Colors.gray800 : Colors.gray500}
                 />
             ),
             wallet: (
                 <WalletMinimal
-                    width={24}
-                    height={24}
-                    stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
+                    width={22}
+                    height={22}
+                    stroke={isFocused ? Colors.gray800 : Colors.gray500}
                 />
             ),
             config: (
                 <Settings
-                    width={24}
-                    height={24}
-                    stroke={isFocused ? Colors.primaryDefault : "#A9B1BD"}
+                    width={22}
+                    height={22}
+                    stroke={isFocused ? Colors.gray800 : Colors.gray500}
                 />
             ),
         };
