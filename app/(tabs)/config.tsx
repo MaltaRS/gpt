@@ -12,7 +12,7 @@ import {
     Box as GlueBox,
     Divider,
 } from "@/gluestackComponents";
-import { useRouter } from "expo-router";
+import { router, useRouter } from "expo-router";
 import {
     ChevronRight,
     Bell,
