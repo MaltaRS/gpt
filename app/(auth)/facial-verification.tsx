@@ -3,18 +3,48 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 
 import { useAuth } from "@/Context/AuthProvider";
+import { completeFacialVerification } from "@/connection/auth/UserConnection";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { BaseContainer } from "@/components/BaseContainer";
 import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
 import { Button } from "@/components/ui/Button";
+
 import { ButtonText } from "@/gluestackComponents";
+import { toast } from "burnt";
 
 const FacialVerificationScreen = () => {
-    const [isLoading, setIsLoading] = useState(false);
+    const [isFaceTecLoading, setIsFaceTecLoading] = useState(false);
     const { signOut } = useAuth();
     const router = useRouter();
+    const queryClient = useQueryClient();
+
+    const {
+        mutate: completeVerification,
+        isPending: isCompletingVerification,
+    } = useMutation({
+        mutationFn: completeFacialVerification,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey: ["authenticatedUser"],
+            });
+            router.replace("/(tabs)/explore");
+        },
+        onError: (error) => {
+            console.error("Failed to complete facial verification", error);
+            toast({
+                title: "Erro!",
+                message:
+                    "Erro ao completar a verificação facial, tente novamente mais tarde.",
+                haptic: "error",
+                duration: 3000,
+                preset: "error",
+            });
+        },
+    });
 
     const handleCompletion = () => {
-        router.replace("/(tabs)/explore");
+        completeVerification();
     };
 
     const handleError = (error: any) => {
@@ -26,10 +56,15 @@ const FacialVerificationScreen = () => {
             <FaceTecFlow
                 mode="authentication"
                 onComplete={handleCompletion}
-                onLoadingChange={setIsLoading}
+                onLoadingChange={setIsFaceTecLoading}
                 onError={handleError}
             />
-            <Button onPress={() => signOut()} w="100%" bgColor="$negative">
+            <Button
+                onPress={() => signOut()}
+                w="100%"
+                bgColor="$negative"
+                disabled={isFaceTecLoading || isCompletingVerification}
+            >
                 <ButtonText textAlign="center">Sair</ButtonText>
             </Button>
         </BaseContainer>

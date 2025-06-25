@@ -119,24 +119,6 @@ export type Step = {
     fields: (keyof CreateUserForm | "faceValidation")[];
 };
 
-// Função utilitária para retry de login
-async function tryLogin(
-    email: string,
-    password: string,
-    retries = 3,
-    delay = 500,
-) {
-    for (let i = 0; i < retries; i++) {
-        try {
-            const response = await api.post("/auth/token", { email, password });
-            return response.data;
-        } catch (err) {
-            if (i === retries - 1) throw err;
-            await new Promise((res) => setTimeout(res, delay));
-        }
-    }
-}
-
 const SignUp = () => {
     const router = useRouter();
     const { user } = useGoogleAuth();
@@ -363,12 +345,10 @@ const SignUp = () => {
 
             const { data: userData } = await api.post("/user", userDataToSend);
 
-            // Sempre faz login após criar o usuário
-            const { access_token, refresh_token } = await tryLogin(
-                userData.email,
-                data.password,
-            );
-            await signIn(access_token, refresh_token);
+            await signIn({
+                email: userData.email,
+                password: data.password,
+            });
             SecureStoreUnencrypted.deleteItem("verified_email");
 
             if (data.type === "REGULAR") {

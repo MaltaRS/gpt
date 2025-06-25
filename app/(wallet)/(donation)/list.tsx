@@ -106,12 +106,11 @@ export default function ListInstitution() {
     >
       <VStack mt="$2">
         <HStack width="100%" alignItems="center" gap="$3">
-        
-        <Image
-          source={institution.image} 
-          alt={institution.name}
-          style={{ height: 72, width: 72, borderRadius: 10 }}
-        />
+          <Image
+            source={{ uri: institution.image }}
+            alt={institution.name}
+            style={{ height: 72, width: 72, borderRadius: 10 }}
+          />
 
           <VStack flex={1} justifyContent="center" mt="1">
             <HStack alignItems="center">

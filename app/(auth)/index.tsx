@@ -127,11 +127,11 @@ const WelcomeScreen = () => {
             return <Redirect href="/(auth)/signup" />;
         }
 
-        if (isFacialVerificationRequired) {
-            return <Redirect href="/(auth)/facial-verification" />;
-        }
-
         return <Redirect href="/(tabs)/explore" />;
+    }
+
+    if (isFacialVerificationRequired) {
+        return <Redirect href="/(auth)/facial-verification" />;
     }
 
     if (googleUser) {

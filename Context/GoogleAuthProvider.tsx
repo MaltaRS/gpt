@@ -9,9 +9,8 @@ import {
 
 import { toast } from "burnt";
 
-import api from "@/utils/api";
-import { router } from "expo-router";
 import { useAuth } from "./AuthProvider";
+import { router } from "expo-router";
 
 type GoogleAuthContextData = {
     user: GoogleUser["user"] | null;
@@ -54,15 +53,12 @@ export const GoogleAuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 const { user, idToken } = response.data;
 
                 try {
-                    const loginResponse = await api.post("/auth/token", {
+                    await internalSignIn({
                         email: user.email,
+                        password: "",
                         providerName: "google",
-                        providerToken: idToken,
+                        providerToken: idToken ?? undefined,
                     });
-
-                    const { access_token, refresh_token } = loginResponse.data;
-
-                    await internalSignIn(access_token, refresh_token);
 
                     router.replace("/(tabs)/explore");
 

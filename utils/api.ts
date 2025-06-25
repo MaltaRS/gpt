@@ -57,8 +57,8 @@ api.interceptors.response.use(
     },
 );
 
-export const setAuthorizationHeader = async () => {
-    if (!api.defaults.headers.common["Authorization"]) {
+export const setAuthorizationHeader = async (force = false) => {
+    if (!api.defaults.headers.common["Authorization"] || force) {
         const token = SecureStoreEncrypted.getItem("accessToken");
         if (token) {
             api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
