@@ -108,7 +108,7 @@ const WelcomeScreen = () => {
                 "/(auth)/password?emailOrUsername=" + data.emailOrUsername,
             );
         } catch (error: any) {
-            console.error("Erro durante o login:", error);
+            console.error("Erro durante o login:", error.response.data);
             setError("emailOrUsername", {
                 type: "manual",
                 message: t("welcome.userNotFound"),

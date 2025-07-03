@@ -4,7 +4,6 @@ import { DefaultEventsMap } from "@socket.io/component-emitter";
 import api from "./api";
 
 import { SecureStoreEncrypted } from "./SecureStorage";
-import authEventEmitter from "./auth-event-emitter";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 

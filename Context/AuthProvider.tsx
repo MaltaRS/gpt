@@ -74,6 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         queryKey: ["authenticatedUser"],
         queryFn: async () => {
             const data = await fetchUser();
+
             if (!data) return null;
 
             const { user, session } = data;
@@ -123,8 +124,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const signInMutation = useMutation<User | null, Error, SignInData>({
         mutationFn: async (data: SignInData) => {
             const { access_token, refresh_token } = await signInApi(data);
-
-            console.log("access_token", access_token);
 
             SecureStoreEncrypted.saveItem("accessToken", access_token);
             SecureStoreEncrypted.saveItem("refreshToken", refresh_token);

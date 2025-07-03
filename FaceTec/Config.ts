@@ -1,7 +1,7 @@
 export const FaceTecConfig = {
     // Add your account's Device Key Identifier here, which you can find at
     // https://dev.facetec.com/account
-    deviceKeyIdentifier: "djaD3LsPOecLgJKSuHeg4Btyh1HqxKjk",
+    deviceKeyIdentifier: "dHxkh1AAD2BqMUyqxaSWGj5nwBCmVl7J",
 
     baseURL: "https://api.facetec.com/api/v3.1/biometrics",
 

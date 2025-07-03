@@ -64,7 +64,6 @@ export const fetchUser = async (): Promise<SessionState | null> => {
         }
         return data;
     } catch (error: any) {
-        console.log("error", error.response.data);
         return null;
     }
 };

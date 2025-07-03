@@ -129,7 +129,7 @@ export const SearchInput = ({
     }, []);
 
     return (
-        <VStack gap="$2" mt="$2">
+        <VStack gap="$2" mt="$2" zIndex={9999}>
             <ConfirmationModal
                 isOpen={showConfirmation}
                 onClose={() => setShowConfirmation(false)}
@@ -222,7 +222,10 @@ export const SearchInput = ({
                     </VStack>
                 ) : (
                     <VStack>
-                        <ScrollView showsVerticalScrollIndicator={false} style={{ marginBottom: 190 }} >
+                        <ScrollView
+                            showsVerticalScrollIndicator={false}
+                            style={{ marginBottom: 190 }}
+                        >
                             <VStack gap="$4" w="$full" mt="$2">
                                 {recentSearchs.length === 0 && value === "" ? (
                                     <Fragment></Fragment>
@@ -234,7 +237,7 @@ export const SearchInput = ({
                                         alignItems="center"
                                     >
                                         <TitleInfo title="Recentes" />
-                                            
+
                                         <Text
                                             fontSize="$sm"
                                             fontFamily="$Inter_500Medium"
@@ -249,27 +252,22 @@ export const SearchInput = ({
                                         </Text>
                                     </HStack>
                                 ) : (
-                             
-                                  <HStack
-                                                                          w="$full"
-                                                                          gap="$2"
-                                                                          justifyContent="space-between"
-                                                                          alignItems="center"
-                                                                      >
-                                                                          <TitleInfo title="Resultado da pesquisa" />
-                                                                              
-                                                                          <Text
-                                                                              fontSize="$sm"
-                                                                              fontFamily="$Inter_500Medium"
-                                                                              letterSpacing="$xl"
-                                                                              color="$primaryDefault"
-                                                                              mr="$1"
-                                                                              
-                                                                          >
-                                                                              
-                                                                          </Text>
-                                                                      </HStack>
-                                 
+                                    <HStack
+                                        w="$full"
+                                        gap="$2"
+                                        justifyContent="space-between"
+                                        alignItems="center"
+                                    >
+                                        <TitleInfo title="Resultado da pesquisa" />
+
+                                        <Text
+                                            fontSize="$sm"
+                                            fontFamily="$Inter_500Medium"
+                                            letterSpacing="$xl"
+                                            color="$primaryDefault"
+                                            mr="$1"
+                                        ></Text>
+                                    </HStack>
                                 )}
                                 {value === "" ? (
                                     recentSearchs.length === 0 ? (

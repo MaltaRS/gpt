@@ -160,7 +160,7 @@ const RootLayout = () => {
                 <Stack.Screen name="(wallet)/totalbalance" />
                 {/* Donation */}
                 <Stack.Screen name="(wallet)/(donation)/list" />
-                <Stack.Screen name="(wallet)/(donation)/instituition" />
+                <Stack.Screen name="(wallet)/(donation)/institution" />
                 <Stack.Screen name="(wallet)/(donation)/profile" />
                 {/* card */}
                 <Stack.Screen name="(wallet)/(card)/cards" />

@@ -20,6 +20,15 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
         DefaultEventsMap
     > | null>(null);
 
+    const setupSocket = async () => {
+        if (!socket) {
+            const socketInstance = await getSocket();
+            setSocket(socketInstance);
+        }
+    };
+
+    setupSocket();
+
     const recreate = async () => {
         if (socket) {
             socket.disconnect();
@@ -58,6 +67,7 @@ export const SocketProvider: React.FC<{ children: React.ReactNode }> = ({
                 "unauthenticated",
                 handleUnauthenticated,
             );
+            disconnect();
         };
     }, []);
 

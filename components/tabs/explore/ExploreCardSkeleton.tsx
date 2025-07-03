@@ -1,12 +1,13 @@
 import React from "react";
+import { ViewStyle } from "react-native";
 
 import { VStack, HStack, Card, Pressable } from "@/gluestackComponents";
 
 import { SkeletonBox } from "@/components/utils/SkeletonBox";
 
-export const ExploreCardSkeleton = () => {
+export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
     return (
-        <Pressable w="48.5%" mb="$3">
+        <Pressable w="48.5%" mb="$3" style={style}>
             <Card
                 variant="ghost"
                 p="$0"

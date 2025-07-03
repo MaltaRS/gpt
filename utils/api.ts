@@ -10,7 +10,8 @@ api.interceptors.response.use(
     (response) => response,
     async (error) => {
         if (
-            error.response?.status === "403" &&
+            // eslint-disable-next-line eqeqeq
+            error.response.status == 403 &&
             error.response?.data?.message === "Verificação facial pendente."
         ) {
             authEventEmitter.emit("facial-verification-required");
@@ -19,12 +20,15 @@ api.interceptors.response.use(
 
         if (
             error.response &&
-            error.response.status === "401" &&
-            error.response.data.message.toLowerCase() === "token inválido" &&
+            // eslint-disable-next-line eqeqeq
+            error.response.status == 401 &&
+            error.response.data.message.toLowerCase() === "unauthorized" &&
             error.config &&
             !error.config.__isRetryRequest
         ) {
             error.config.__isRetryRequest = true;
+
+            console.log("refresh token");
 
             try {
                 const refreshToken =

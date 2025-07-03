@@ -93,7 +93,7 @@ const PasswordScreen = () => {
                 router.replace("/(auth)/facial-verification");
             }
         } catch (error: any) {
-            console.error("Erro durante o login:", error);
+            console.error("Erro durante o login:", error.response.data);
 
             setError("password", {
                 type: "manual",

@@ -16,7 +16,7 @@ type BaseContainerProps = React.ComponentProps<typeof VStack> & {
 export const BaseContainer = ({
     children,
     statusBarColor = Colors.white,
-    statusBarStyle = "auto",
+    statusBarStyle = "dark",
     ...props
 }: BaseContainerProps) => {
     const insets = useSafeAreaInsets();
