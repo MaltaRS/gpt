@@ -8,7 +8,7 @@ import {
     Star,
     MessageCircle,
     Award,
-    Clock,
+    Eye,
     TrendingUp,
     TrendingDown,
 } from "lucide-react-native";
@@ -211,7 +211,7 @@ export const ProfileStatistics = ({
                         title="Visualizações"
                         number={last7Days?.views.toString() ?? "0"}
                         change="-5%"
-                        icon={Clock}
+                        icon={Eye}
                         color="#007AFF"
                         isPositive={false}
                     />
