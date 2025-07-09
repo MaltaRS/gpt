@@ -1,6 +1,11 @@
-import { Fragment, useState, useRef } from "react";
+import { Fragment, useState } from "react";
+
 import { Alert, StyleSheet } from "react-native";
+
 import { useLocalSearchParams, useRouter } from "expo-router";
+
+import { useTranslation } from "react-i18next";
+
 import {
     Text,
     VStack,
@@ -10,19 +15,25 @@ import {
     Pressable,
     Spinner,
 } from "@/gluestackComponents";
+
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
 import { BlockUser } from "@/components/tabs/conversations/BlockUser";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ProfileAbout } from "@/components/profile/ProfileAbout";
-import ProfileStatistics from "@/components/ProfileStatistics";
+import { ProfileStatistics } from "@/components/ProfileStatistics";
+import { ProfileMenu } from "@/components/profile/ProfileMenu";
 import { SocialLinks } from "@/components/profile/SocialLinks";
 import { BaseContainer } from "@/components/BaseContainer";
 import { TabButton } from "@/components/utils/TabButton";
 import { GoBack } from "@/components/utils/GoBack";
+
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
+
 import { useBlockUser } from "@/hooks/BlockUser";
+
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+
 import {
     GetUserProfile,
     isUserBlocked,
@@ -30,14 +41,19 @@ import {
 
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
+
 import { toast } from "burnt";
-import { useTranslation } from "react-i18next";
-import { ProfileMenu } from "@/components/profile/ProfileMenu";
 
 interface ExtendedUser extends User {
     isFavorited?: boolean;
     price: number | null;
     isBlocked?: boolean;
+    last7Days?: {
+        favorites: number;
+        rating: number;
+        views: number;
+        messages: number;
+    };
 }
 
 export default function ProfileScreen() {
@@ -75,6 +91,7 @@ export default function ProfileScreen() {
               price: userData?.user?.price || null,
               verifiedAt: userData?.user?.verifiedAt || null,
               isBlocked: !!isBlocked,
+              last7Days: userData?.last7Days,
           } as ExtendedUser)
         : ({ ...user, price: user?.price || null } as ExtendedUser);
 
@@ -108,8 +125,6 @@ export default function ProfileScreen() {
     );
 
     const handleCreateConversation = () => {
-        console.log(socket);
-
         if (!socket || !validatedUser || creatingConversation) return;
         setCreatingConversation(true);
         socket.emit(
@@ -147,6 +162,7 @@ export default function ProfileScreen() {
                 haptic: "success",
             });
         };
+        // eslint-disable-next-line no-unused-expressions
         validatedUser.isBlocked
             ? unblock.mutate(id, { onSuccess })
             : block.mutate(id, { onSuccess });
@@ -261,7 +277,9 @@ export default function ProfileScreen() {
                                 <SocialLinks links={validatedUser.links} />
                             </Fragment>
                         ) : (
-                            <ProfileStatistics />
+                            <ProfileStatistics
+                                last7Days={validatedUser.last7Days}
+                            />
                         )}
                     </VStack>
                 </ScrollView>

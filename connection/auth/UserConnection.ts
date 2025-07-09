@@ -6,6 +6,12 @@ type FetchUserByIdResponse = {
     user: User;
     isBlocked: boolean;
     isFavorited: boolean;
+    last7Days: {
+        favorites: number;
+        rating: number;
+        views: number;
+        messages: number;
+    };
 };
 
 type UpdateProfileData = {
