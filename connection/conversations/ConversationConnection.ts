@@ -49,6 +49,7 @@ export type MessagesPayload = {
     isPresenting: boolean;
     isCreator: boolean;
     isFinished: boolean;
+    isReviewed: boolean;
     priority: ConversationPriority;
     needReply: boolean;
     contactSettings: {

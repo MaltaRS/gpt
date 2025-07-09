@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
+
+import { ViewStyle } from "react-native";
 
 import {
     Avatar,
@@ -13,10 +15,13 @@ import {
     Image,
 } from "@/gluestackComponents";
 
-import { Star, Heart } from "lucide-react-native";
+import { Heart } from "lucide-react-native";
+import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
+
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+
 import DimberLogo2 from "@/assets/icons/icon.png";
-import { ViewStyle } from "react-native";
+
 import { formatCentsToMoney } from "@/utils/money";
 
 export type RatingExploreCardProps = {
@@ -27,9 +32,9 @@ export type RatingExploreCardProps = {
     price: string;
     isChecked: boolean;
     liked: boolean;
-    rating?: number; // 0-5 (opcional para segurança)
-    reviewCount: number;
-    createdAt?: string; // Data de criação do usuário (ISO string ou timestamp)
+    averageRating?: number;
+    ratingCount: number;
+    createdAt?: string;
     onLike: (id: string, newLikedState: boolean) => Promise<void>;
     onPress: () => void;
     style?: ViewStyle;
@@ -61,31 +66,80 @@ const RatingCardAvatar = ({
     </Avatar>
 );
 
+// SVG de estrela igual ao ReviewStars, mas para React Native
+const StarIcon = ({
+    filled,
+    half,
+    size = 12,
+}: {
+    filled: boolean;
+    half: boolean;
+    size?: number;
+}) => {
+    if (half) {
+        return (
+            <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+                <Defs>
+                    <ClipPath id="halfClipSmall">
+                        <Rect x="0" y="0" width="12" height="24" />
+                    </ClipPath>
+                </Defs>
+                {/* Fundo cinza */}
+                <Path
+                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                    fill="#E5E7EB"
+                />
+                {/* Metade esquerda preenchida */}
+                <G clipPath="url(#halfClipSmall)">
+                    <Path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                        fill="#FFD700"
+                    />
+                </G>
+            </Svg>
+        );
+    }
+    if (filled) {
+        return (
+            <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+                <Path
+                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                    fill="#FFD700"
+                />
+            </Svg>
+        );
+    }
+    return (
+        <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+            <Path
+                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                fill="#E5E7EB"
+            />
+        </Svg>
+    );
+};
+
 const RatingStars = ({
-    rating = 4.3, // vira do servidor
-    reviewCount = 12, // vira do servidor
+    rating,
+    reviewCount,
 }: {
     rating?: number;
     reviewCount: number;
 }) => {
     const validRating =
         typeof rating === "number" && !isNaN(rating) ? rating : 0;
-
     const renderStars = () => {
         const stars = [];
-        for (let i = 1; i <= 5; i++) {
+        for (let i = 0; i < 5; i++) {
+            const starValue = i + 1;
+            let filled = validRating >= starValue;
+            let half = !filled && validRating >= i + 0.5;
             stars.push(
-                <Star
-                    key={i}
-                    size={12}
-                    color={i <= validRating ? "#FFD700" : "#D1D5DB"}
-                    fill={i <= validRating ? "#FFD700" : "none"}
-                />,
+                <StarIcon key={i} filled={filled} half={half} size={12} />,
             );
         }
         return stars;
     };
-
     return (
         <VStack alignItems="center" space="$1" mt="$1">
             <HStack space="xs">{renderStars()}</HStack>
@@ -206,8 +260,8 @@ export const ExploreCard = ({
     tags,
     price,
     liked: initialLiked,
-    rating,
-    reviewCount,
+    averageRating,
+    ratingCount,
     createdAt,
     onLike,
     onPress,
@@ -288,8 +342,8 @@ export const ExploreCard = ({
                         </Text>
 
                         <RatingStars
-                            rating={rating}
-                            reviewCount={reviewCount}
+                            rating={averageRating}
+                            reviewCount={ratingCount}
                         />
                     </VStack>
                 </VStack>

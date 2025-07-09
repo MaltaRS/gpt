@@ -5,6 +5,8 @@ export interface ExploreUser {
     uuid: string;
     name: string;
     username: string;
+    averageRating: number;
+    ratingCount: number;
     icon?: string;
     tags?: string[];
     price?: string;

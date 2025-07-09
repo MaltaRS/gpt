@@ -401,16 +401,20 @@ const ExploreScreen = () => {
                                                 liked={
                                                     user.isFavorited ?? false
                                                 }
-                                                reviewCount={
-                                                    user.reviewCount ?? 0
+                                                averageRating={
+                                                    (user.averageRating ?? 0) /
+                                                    2
                                                 }
-                                                createdAt={user.createdAt}
+                                                ratingCount={
+                                                    user.ratingCount ?? 0
+                                                }
                                                 onLike={(id) => HandleLike(id)}
                                                 onPress={() =>
                                                     router.push(
                                                         `/(profile)/${user.uuid}`,
                                                     )
                                                 }
+                                                createdAt={user.createdAt}
                                                 style={{
                                                     width: CARD_WIDTH,
                                                     marginBottom:
