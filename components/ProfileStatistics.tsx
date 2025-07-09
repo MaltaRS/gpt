@@ -12,6 +12,7 @@ import {
     TrendingUp,
     TrendingDown,
 } from "lucide-react-native";
+import { Last7Days } from "@/connection/auth/UserConnection";
 
 const MetricCard = ({
     title,
@@ -172,16 +173,7 @@ const StatusCard = ({
     </GlueBox>
 );
 
-export const ProfileStatistics = ({
-    last7Days,
-}: {
-    last7Days?: {
-        favorites: number;
-        rating: number;
-        views: number;
-        messages: number;
-    };
-}) => {
+export const ProfileStatistics = ({ last7Days }: { last7Days?: Last7Days }) => {
     return (
         <VStack gap="$4">
             <TitleInfo title="Últimos 7 dias" />
@@ -191,7 +183,7 @@ export const ProfileStatistics = ({
                     <MetricCard
                         title="Favoritado"
                         number={last7Days?.favorites.toString() ?? "0"}
-                        change="+12%"
+                        change={last7Days?.favoritesVariation.toString() ?? "0"}
                         icon={Star}
                         color="#FFD700"
                         isPositive={true}
@@ -199,7 +191,7 @@ export const ProfileStatistics = ({
                     <MetricCard
                         title="Nota"
                         number={last7Days?.rating.toString() ?? "0"}
-                        change="+8%"
+                        change={last7Days?.ratingVariation.toString() ?? "0"}
                         icon={Award}
                         color="#00C853"
                         isPositive={true}
@@ -210,7 +202,7 @@ export const ProfileStatistics = ({
                     <MetricCard
                         title="Visualizações"
                         number={last7Days?.views.toString() ?? "0"}
-                        change="-5%"
+                        change={last7Days?.viewsVariation.toString() ?? "0"}
                         icon={Eye}
                         color="#007AFF"
                         isPositive={false}
@@ -218,7 +210,7 @@ export const ProfileStatistics = ({
                     <MetricCard
                         title="Mensagens"
                         number={last7Days?.messages.toString() ?? "0"}
-                        change="+15%"
+                        change={last7Days?.messagesVariation.toString() ?? "0"}
                         icon={MessageCircle}
                         color="#FF9500"
                         isPositive={true}

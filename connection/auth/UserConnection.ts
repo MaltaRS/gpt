@@ -6,12 +6,7 @@ type FetchUserByIdResponse = {
     user: User;
     isBlocked: boolean;
     isFavorited: boolean;
-    last7Days: {
-        favorites: number;
-        rating: number;
-        views: number;
-        messages: number;
-    };
+    last7Days: Last7Days;
 };
 
 type UpdateProfileData = {
@@ -46,6 +41,17 @@ export type SessionState = {
         isFacialVerificationNeeded: boolean;
         isFacialVerificationCompleted: boolean;
     };
+};
+
+export type Last7Days = {
+    favorites: number;
+    favoritesVariation: number;
+    rating: number;
+    ratingVariation: number;
+    views: number;
+    viewsVariation: number;
+    messages: number;
+    messagesVariation: number;
 };
 
 export const fetchUser = async (): Promise<SessionState | null> => {

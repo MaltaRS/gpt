@@ -37,6 +37,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     GetUserProfile,
     isUserBlocked,
+    Last7Days,
 } from "@/connection/auth/UserConnection";
 
 import { formatCentsToMoney } from "@/utils/money";
@@ -48,12 +49,7 @@ interface ExtendedUser extends User {
     isFavorited?: boolean;
     price: number | null;
     isBlocked?: boolean;
-    last7Days?: {
-        favorites: number;
-        rating: number;
-        views: number;
-        messages: number;
-    };
+    last7Days?: Last7Days;
 }
 
 export default function ProfileScreen() {
