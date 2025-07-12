@@ -1,5 +1,9 @@
+import type { FC } from "react";
 import { useState } from "react";
+
 import { Alert } from "react-native";
+import type { SvgProps } from "react-native-svg";
+
 import { useRouter } from "expo-router";
 
 import {
@@ -16,9 +20,10 @@ import {
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 
-import { Feather } from "@expo/vector-icons";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { updateProfile } from "@/connection/auth/UserConnection";
+
 import { useAuth } from "@/Context/AuthProvider";
 
 import Linkedin from "@/assets/icons/socialIcons/linkedin.svg";
@@ -29,9 +34,7 @@ import Youtube from "@/assets/icons/socialIcons/youtube.svg";
 import Tiktok from "@/assets/icons/socialIcons/tiktok.svg";
 
 import { toast } from "burnt";
-
-import type { FC } from "react";
-import type { SvgProps } from "react-native-svg";
+import { HeaderEdit } from "@/components/HeaderEdit";
 
 type SocialIcon = {
     name: string;
@@ -76,8 +79,9 @@ const SocialScreen = () => {
         socialNetworks.map((network) => ({
             ...network,
             url:
-                (Array.isArray(user?.links) ? user.links.find((link) => link.name === network.name)?.url : undefined) ||
-                "",
+                (Array.isArray(user?.links)
+                    ? user.links.find((link) => link.name === network.name)?.url
+                    : undefined) || "",
         })),
     );
 
@@ -133,11 +137,16 @@ const SocialScreen = () => {
     return (
         <BaseContainer>
             <VStack flex={1}>
-                <HeaderContainer
-                    title="Social"
-                    namebuttontab="Salvar"
-                    onSave={handleSave}
+                <HeaderEdit
                     isLoading={isPending}
+                    title="Social"
+                    backButton={{
+                        onPress: () => router.back(),
+                    }}
+                    saveButton={{
+                        text: "Salvar",
+                        onPress: handleSave,
+                    }}
                 />
 
                 <Text fontSize={18} color="$gray900" mt="$5" mb="$8">

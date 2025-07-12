@@ -18,10 +18,9 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateProfile } from "@/connection/auth/UserConnection";
 import { BaseContainer } from "@/components/BaseContainer";
 
-import HeaderContainer from "@/components/HeaderContainer";
-
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
+import { HeaderEdit } from "@/components/HeaderEdit";
 
 const interests = [
     "Finanças e Economia",
@@ -35,7 +34,6 @@ const interests = [
     "Religião",
     "Entretenimento",
     "Arte e cultura",
-    
 ];
 
 const InterestsScreen = () => {
@@ -59,45 +57,18 @@ const InterestsScreen = () => {
                 duration: 3000,
             });
         },
+        onError: (error: any) => {
+            console.error(error.response.data.message);
+            Alert.alert(
+                "Erro",
+                `Não foi possível atualizar os interesses: ${error.response.data.message}`,
+            );
+        },
     });
-  const EditProfileHeader = ({ onSave, onBack, isLoading }) => (
-    <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
-      <HStack justifyContent="space-between" alignItems="center">
-        <Pressable onPress={onBack}>
-          <Text color="$primaryDefault" size="sm" fontFamily="$Inter_500Medium">
-            Voltar
-          </Text>
-        </Pressable>
-        <Text
-          flex={1}
-          textAlign="center"
-          fontFamily="$Inter_500Medium"
-          size="md"
-          color="$gray800"
-          lineHeight={24}
-        >
-          Editar perfil
-        </Text>
-        <Pressable onPress={onSave} disabled={isLoading}>
-          <Text
-            color={isLoading ? "$gray400" : "$primaryDefault"}
-            size="sm"
-            fontFamily="$Inter_500Medium"
-          >
-            Salvar
-          </Text>
-        </Pressable>
-      </HStack>
-    </Box>
-  );
 
-  const handleBack = () => {
-    if (isDirty) {
-      setIsBackModalOpen(true);
-    } else {
-      router.back();
-    }
-  };
+    const handleBack = () => {
+        router.back();
+    };
 
     const handleSave = () => {
         if (selectedInterests.length < 3) {
@@ -120,15 +91,15 @@ const InterestsScreen = () => {
     return (
         <BaseContainer>
             <VStack flex={1}>
-        <EditProfileHeader
-          onSave={async () => {
-            if (await trigger()) setIsSaveModalOpen(true);
-          }}
-                     title={t("interests.title")}
-                           
-                            onSave={handleSave}
-                            isLoading={isPending}
-        />
+                <HeaderEdit
+                    isLoading={isPending}
+                    title="Editar Perfil"
+                    backButton={{ onPress: handleBack }}
+                    saveButton={{
+                        text: "Salvar",
+                        onPress: handleSave,
+                    }}
+                />
 
                 <Text size="sm" color="$gray600" mt="$5" mb="$8">
                     {t("interests.instruction")}

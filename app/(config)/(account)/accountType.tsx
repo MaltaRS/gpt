@@ -134,17 +134,17 @@ const AccountType = () => {
                     haptic: "success",
                 });
 
-                // TODO: Redirecionar para a página após usar o convite
                 setTimeout(() => {
                     if (user?.gender) {
-                        router.push("/gender");
+                        router.push("/(profile)/gender");
                     } else {
-                        router.push("/categories");
+                        router.push("/(profile)/categories");
                     }
                 }, 1000);
             } catch (err: any) {
                 setCodeError(
-                    err?.response?.data?.message || "Código de convite inválido."
+                    err?.response?.data?.message ||
+                        "Código de convite inválido.",
                 );
             } finally {
                 setIsValidatingCode(false);
@@ -200,16 +200,32 @@ const AccountType = () => {
                     <Fragment key={i}>
                         <VStack borderWidth={1} borderRadius="$lg" p="$4">
                             <HStack alignItems="center" gap="$4">
-                                <SkeletonBox width={29} height={29} borderRadius={4} />
-                                <SkeletonBox width={180} height={22} borderRadius={4} />
+                                <SkeletonBox
+                                    width={29}
+                                    height={29}
+                                    borderRadius={4}
+                                />
+                                <SkeletonBox
+                                    width={180}
+                                    height={22}
+                                    borderRadius={4}
+                                />
                             </HStack>
                             <HStack
                                 mt="$3"
                                 alignItems="center"
                                 justifyContent="space-between"
                             >
-                                <SkeletonBox width={250} height={18} borderRadius={4} />
-                                <SkeletonBox width={20} height={20} borderRadius="$full" />
+                                <SkeletonBox
+                                    width={250}
+                                    height={18}
+                                    borderRadius={4}
+                                />
+                                <SkeletonBox
+                                    width={20}
+                                    height={20}
+                                    borderRadius="$full"
+                                />
                             </HStack>
                         </VStack>
                     </Fragment>
@@ -232,7 +248,8 @@ const AccountType = () => {
                             fontFamily="$Inter_400Regular"
                             color="$gray600"
                         >
-                            Defina o tipo de conta ideal para a sua experiência no Dimber.
+                            Defina o tipo de conta ideal para a sua experiência
+                            no Dimber.
                         </Text>
 
                         {selectedAccountType == null ? (
@@ -244,15 +261,26 @@ const AccountType = () => {
                                         title="Conta Comum"
                                         description="Seu perfil será privado e não estará visível para receber mensagens pagas."
                                         icon={Globe}
-                                        isSelected={selectedAccountType === "REGULAR"}
-                                        onSelect={() => handleSelectAccountType("REGULAR")}
+                                        isSelected={
+                                            selectedAccountType === "REGULAR"
+                                        }
+                                        onSelect={() =>
+                                            handleSelectAccountType("REGULAR")
+                                        }
                                     />
                                     <AccountTypeCard
                                         title="Conta Profissional"
                                         description="Seu perfil será exibido na página de exploração, permitindo receber mensagens pagas."
                                         icon={UserProfessional}
-                                        isSelected={selectedAccountType === "PROFESSIONAL"}
-                                        onSelect={() => handleSelectAccountType("PROFESSIONAL")}
+                                        isSelected={
+                                            selectedAccountType ===
+                                            "PROFESSIONAL"
+                                        }
+                                        onSelect={() =>
+                                            handleSelectAccountType(
+                                                "PROFESSIONAL",
+                                            )
+                                        }
                                     />
                                 </VStack>
 
@@ -267,13 +295,19 @@ const AccountType = () => {
                                                 justifyContent="center"
                                             >
                                                 <Pressable
-                                                    onPress={() => setHasInvite(true)}
+                                                    onPress={() =>
+                                                        setHasInvite(true)
+                                                    }
                                                     w="50%"
                                                     ml="$3"
                                                 >
                                                     <Text
                                                         size="sm"
-                                                        color={hasInvite ? "$gray800" : "$gray400"}
+                                                        color={
+                                                            hasInvite
+                                                                ? "$gray800"
+                                                                : "$gray400"
+                                                        }
                                                         fontFamily={
                                                             hasInvite
                                                                 ? "$Inter_500Medium"
@@ -283,10 +317,19 @@ const AccountType = () => {
                                                         Possuo convite
                                                     </Text>
                                                 </Pressable>
-                                                <Pressable onPress={() => setHasInvite(false)} w="50%">
+                                                <Pressable
+                                                    onPress={() =>
+                                                        setHasInvite(false)
+                                                    }
+                                                    w="50%"
+                                                >
                                                     <Text
                                                         size="sm"
-                                                        color={!hasInvite ? "$gray800" : "$gray400"}
+                                                        color={
+                                                            !hasInvite
+                                                                ? "$gray800"
+                                                                : "$gray400"
+                                                        }
                                                         fontFamily={
                                                             !hasInvite
                                                                 ? "$Inter_500Medium"
@@ -304,7 +347,8 @@ const AccountType = () => {
                                                         variant="outline"
                                                         size="md"
                                                         isDisabled={
-                                                            isValidatingCode || codeSuccess
+                                                            isValidatingCode ||
+                                                            codeSuccess
                                                         }
                                                         isInvalid={!!codeError}
                                                         height={48}
@@ -314,7 +358,9 @@ const AccountType = () => {
                                                         <InputField
                                                             placeholder="Digite o código de convite"
                                                             value={inviteCode}
-                                                            onChangeText={setInviteCode}
+                                                            onChangeText={
+                                                                setInviteCode
+                                                            }
                                                             size="sm"
                                                             fontFamily="$Inter_400Regular"
                                                             maxLength={8}
@@ -323,7 +369,9 @@ const AccountType = () => {
                                                             {codeSuccess && (
                                                                 <InputIcon>
                                                                     <CheckCircle
-                                                                        size={20}
+                                                                        size={
+                                                                            20
+                                                                        }
                                                                         color="green"
                                                                     />
                                                                 </InputIcon>
@@ -332,19 +380,38 @@ const AccountType = () => {
                                                     </Input>
 
                                                     {codeError && (
-                                                        <HStack alignItems="center" space="xs">
-                                                            <AlertCircle size={16} color="red" />
-                                                            <Text fontSize={14} color="$error600">
+                                                        <HStack
+                                                            alignItems="center"
+                                                            space="xs"
+                                                        >
+                                                            <AlertCircle
+                                                                size={16}
+                                                                color="red"
+                                                            />
+                                                            <Text
+                                                                fontSize={14}
+                                                                color="$error600"
+                                                            >
                                                                 {codeError}
                                                             </Text>
                                                         </HStack>
                                                     )}
 
                                                     {codeSuccess && (
-                                                        <HStack alignItems="center" space="xs">
-                                                            <CheckCircle size={16} color="green" />
-                                                            <Text fontSize={14} color="$success600">
-                                                                Código válido! Redirecionando...
+                                                        <HStack
+                                                            alignItems="center"
+                                                            space="xs"
+                                                        >
+                                                            <CheckCircle
+                                                                size={16}
+                                                                color="green"
+                                                            />
+                                                            <Text
+                                                                fontSize={14}
+                                                                color="$success600"
+                                                            >
+                                                                Código válido!
+                                                                Redirecionando...
                                                             </Text>
                                                         </HStack>
                                                     )}
@@ -359,17 +426,26 @@ const AccountType = () => {
                                                             !inviteCode ||
                                                             codeSuccess
                                                         }
-                                                        onPress={handleVerifyCode}
+                                                        onPress={
+                                                            handleVerifyCode
+                                                        }
                                                     >
                                                         {isValidatingCode ? (
-                                                            <HStack space="sm" alignItems="center">
+                                                            <HStack
+                                                                space="sm"
+                                                                alignItems="center"
+                                                            >
                                                                 <Spinner color="white" />
                                                                 <ButtonText
                                                                     textAlign="center"
                                                                     fontFamily="$Inter_600SemiBold"
                                                                     size="xl"
-                                                                    lineHeight={24}
-                                                                    letterSpacing={0.2}
+                                                                    lineHeight={
+                                                                        24
+                                                                    }
+                                                                    letterSpacing={
+                                                                        0.2
+                                                                    }
                                                                 >
                                                                     Verificando...
                                                                 </ButtonText>
@@ -380,7 +456,9 @@ const AccountType = () => {
                                                                 fontFamily="$Inter_600SemiBold"
                                                                 size="xl"
                                                                 lineHeight={24}
-                                                                letterSpacing={0.2}
+                                                                letterSpacing={
+                                                                    0.2
+                                                                }
                                                             >
                                                                 Verificar
                                                             </ButtonText>
@@ -395,8 +473,10 @@ const AccountType = () => {
                                                         color="$gray700"
                                                         mb="$1"
                                                     >
-                                                        Digite o seu CPF para solicitar o convite, ele
-                                                        é essencial para futuros saques bancários.
+                                                        Digite o seu CPF para
+                                                        solicitar o convite, ele
+                                                        é essencial para futuros
+                                                        saques bancários.
                                                     </Text>
                                                     <Input
                                                         variant="outline"
@@ -407,21 +487,46 @@ const AccountType = () => {
                                                     >
                                                         <MaskInput
                                                             value={cpf}
-                                                            onChangeText={(text) => {
+                                                            onChangeText={(
+                                                                text,
+                                                            ) => {
                                                                 setCpf(text);
-                                                                const cleanCpf = text.replace(/\D/g, "");
+                                                                const cleanCpf =
+                                                                    text.replace(
+                                                                        /\D/g,
+                                                                        "",
+                                                                    );
                                                                 if (
-                                                                    cleanCpf.length === 11 &&
-                                                                    !validateDocument(cleanCpf)
+                                                                    cleanCpf.length ===
+                                                                        11 &&
+                                                                    !validateDocument(
+                                                                        cleanCpf,
+                                                                    )
                                                                 ) {
-                                                                    setCpfError("CPF inválido");
+                                                                    setCpfError(
+                                                                        "CPF inválido",
+                                                                    );
                                                                 } else {
-                                                                    setCpfError(null);
+                                                                    setCpfError(
+                                                                        null,
+                                                                    );
                                                                 }
                                                             }}
                                                             mask={[
-                                                                /\d/, /\d/, /\d/, ".", /\d/, /\d/, /\d/, ".",
-                                                                /\d/, /\d/, /\d/, "-", /\d/, /\d/,
+                                                                /\d/,
+                                                                /\d/,
+                                                                /\d/,
+                                                                ".",
+                                                                /\d/,
+                                                                /\d/,
+                                                                /\d/,
+                                                                ".",
+                                                                /\d/,
+                                                                /\d/,
+                                                                /\d/,
+                                                                "-",
+                                                                /\d/,
+                                                                /\d/,
                                                             ]}
                                                             placeholder="000.000.000-00"
                                                             keyboardType="numeric"
@@ -435,31 +540,50 @@ const AccountType = () => {
                                                     </Input>
 
                                                     {cpfError && (
-                                                        <HStack alignItems="center" space="xs">
-                                                            <AlertCircle size={16} color="red" />
-                                                            <Text fontSize={14} color="$error600">
+                                                        <HStack
+                                                            alignItems="center"
+                                                            space="xs"
+                                                        >
+                                                            <AlertCircle
+                                                                size={16}
+                                                                color="red"
+                                                            />
+                                                            <Text
+                                                                fontSize={14}
+                                                                color="$error600"
+                                                            >
                                                                 {cpfError}
                                                             </Text>
                                                         </HStack>
                                                     )}
 
                                                     <Button
-
                                                         size="xl"
                                                         variant="solid"
                                                         action="primary"
-                                                        isDisabled={!cpf || !!cpfError}
-                                                        onPress={handleVerifyCode}
+                                                        isDisabled={
+                                                            !cpf || !!cpfError
+                                                        }
+                                                        onPress={
+                                                            handleVerifyCode
+                                                        }
                                                     >
                                                         {isUpdatingProfile ? (
-                                                            <HStack space="sm" alignItems="center">
+                                                            <HStack
+                                                                space="sm"
+                                                                alignItems="center"
+                                                            >
                                                                 <Spinner color="white" />
                                                                 <ButtonText
                                                                     textAlign="center"
                                                                     fontFamily="$Inter_600SemiBold"
                                                                     size="xl"
-                                                                    lineHeight={24}
-                                                                    letterSpacing={0.2}
+                                                                    lineHeight={
+                                                                        24
+                                                                    }
+                                                                    letterSpacing={
+                                                                        0.2
+                                                                    }
                                                                 >
                                                                     Salvando...
                                                                 </ButtonText>
@@ -470,9 +594,12 @@ const AccountType = () => {
                                                                 fontFamily="$Inter_600SemiBold"
                                                                 size="xl"
                                                                 lineHeight={24}
-                                                                letterSpacing={0.2}
+                                                                letterSpacing={
+                                                                    0.2
+                                                                }
                                                             >
-                                                                Solicitar convite
+                                                                Solicitar
+                                                                convite
                                                             </ButtonText>
                                                         )}
                                                     </Button>
@@ -495,7 +622,9 @@ const AccountType = () => {
                         mb="$8"
                         variant="solid"
                         action="primary"
-                        isDisabled={isSaving || selectedAccountType === user?.type}
+                        isDisabled={
+                            isSaving || selectedAccountType === user?.type
+                        }
                         onPress={handleSave}
                     >
                         {isSaving ? (
@@ -507,7 +636,9 @@ const AccountType = () => {
                                     size="xl"
                                     lineHeight={24}
                                     letterSpacing={0.2}
-                                >Salvando...</ButtonText>
+                                >
+                                    Salvando...
+                                </ButtonText>
                             </HStack>
                         ) : (
                             <ButtonText

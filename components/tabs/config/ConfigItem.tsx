@@ -1,13 +1,39 @@
-import React from 'react';
-import { Pressable, HStack, Text, Box, VStack } from '@/gluestackComponents';
-import { ChevronRight } from 'lucide-react-native';
-import { Colors } from '@/constants/Colors';
+import React from "react";
+
+import { Pressable, HStack, Text, Box, VStack } from "@/gluestackComponents";
+
+import { ChevronRight, LucideIcon } from "lucide-react-native";
+
+import { Colors } from "@/constants/Colors";
 
 // Importar os ícones necessários para as categorias
-import { Bell, Shield, MessageCircle, HandCoins, User, UserPlus, HelpCircle, LogOut, Lock, ShieldCheck, Globe, CircleAlert, BadgePercent } from "lucide-react-native";
+import {
+    Bell,
+    Shield,
+    MessageCircle,
+    HandCoins,
+    User,
+    UserPlus,
+    HelpCircle,
+    LogOut,
+    Lock,
+    ShieldCheck,
+    Globe,
+    CircleAlert,
+    BadgePercent,
+} from "lucide-react-native";
+
+export type Category = {
+    iconColor: string;
+    backgroundColor: string;
+    iconComponent:
+        | LucideIcon
+        | React.ComponentType<{ size: number; color: string }>;
+    label?: string;
+};
 
 // Mapeamento de estilos para as categorias
-const categoryStyles = {
+const categoryStyles: Record<string, Category> = {
     notifications: {
         iconColor: "#1890FF", // Azul
         backgroundColor: "#E6F7FF",
@@ -72,59 +98,84 @@ const categoryStyles = {
         iconColor: "#FF3B30", // Vermelho padrão para sair
         backgroundColor: "#FFF1F0",
         iconComponent: LogOut,
-    }
+    },
 };
 
-export const ConfigItem = ({ title, icon: OriginalIcon, onPress, category }) => {
-  const itemStyle = categoryStyles[category] || {};
-  const IconComponent = itemStyle.iconComponent || OriginalIcon; // Usar o ícone da categoria se existir, senão o original
+export const ConfigItem = ({
+    title,
+    icon: OriginalIcon,
+    onPress,
+    category,
+}: {
+    title: string;
+    icon: React.ComponentType<{ size: number; color: string }> | LucideIcon;
+    onPress: () => void;
+    category?: keyof typeof categoryStyles;
+}) => {
+    const itemStyle = category ? categoryStyles[category] : undefined;
+    const IconComponent =
+        itemStyle && "iconComponent" in itemStyle && itemStyle.iconComponent
+            ? itemStyle.iconComponent
+            : OriginalIcon;
 
-  return (
-    <Pressable onPress={onPress}>
-      <HStack gap="$4" alignItems="center" px="$1" >
-        <Box
-          width={36}
-          height={36}
-          borderRadius={18}
-          alignItems="center"
-          justifyContent="center"
-          backgroundColor={itemStyle.backgroundColor || Colors.gray100}
-          style={{
-            shadowColor: itemStyle.iconColor || "#000",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 3,
-            elevation: 0,
-          }}
-        >
-          {IconComponent && <IconComponent size={20} color={itemStyle.iconColor || Colors.gray800} />}
-        </Box>
-        <VStack flex={1}>
-            <HStack alignItems="center" space="xs">
-                <Text size="md" fontFamily="$Inter_400Regular" color="$gray800">
-                    {title}
-                </Text>
-                {itemStyle.label && (
-                    <Box
-                        px="$1.5"
-                        py="$0.5"
-                        borderRadius={4}
-                        backgroundColor={`${itemStyle.iconColor || Colors.gray800}20`} // 20% de opacidade
-                    >
+    return (
+        <Pressable onPress={onPress}>
+            <HStack gap="$4" alignItems="center" px="$1">
+                <Box
+                    width={36}
+                    height={36}
+                    borderRadius={18}
+                    alignItems="center"
+                    justifyContent="center"
+                    backgroundColor={
+                        itemStyle?.backgroundColor || Colors.gray100
+                    }
+                    style={{
+                        shadowColor: itemStyle?.iconColor || "#000",
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.2,
+                        shadowRadius: 3,
+                        elevation: 0,
+                    }}
+                >
+                    {IconComponent && (
+                        <IconComponent
+                            size={20}
+                            color={itemStyle?.iconColor || Colors.gray800}
+                        />
+                    )}
+                </Box>
+                <VStack flex={1}>
+                    <HStack alignItems="center" space="xs">
                         <Text
-                            size="2xs"
-                            color={itemStyle.iconColor || Colors.gray800}
-                            fontFamily="$Inter_500Medium"
+                            size="md"
+                            fontFamily="$Inter_400Regular"
+                            color="$gray800"
                         >
-                            {itemStyle.label}
+                            {title}
                         </Text>
-                    </Box>
-                )}
+                        {itemStyle?.label && (
+                            <Box
+                                px="$1.5"
+                                py="$0.5"
+                                borderRadius={4}
+                                backgroundColor={`${itemStyle.iconColor || Colors.gray800}20`} // 20% de opacidade
+                            >
+                                <Text
+                                    size="2xs"
+                                    color={
+                                        itemStyle.iconColor || Colors.gray800
+                                    }
+                                    fontFamily="$Inter_500Medium"
+                                >
+                                    {itemStyle?.label}
+                                </Text>
+                            </Box>
+                        )}
+                    </HStack>
+                </VStack>
+                <ChevronRight size={20} color={Colors.gray300} />
             </HStack>
-        </VStack>
-        <ChevronRight size={20} color={Colors.gray300} />
-      </HStack>
-    </Pressable>
-  );
+        </Pressable>
+    );
 };
-

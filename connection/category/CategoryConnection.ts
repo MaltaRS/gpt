@@ -1,11 +1,17 @@
 import api from "@/utils/api";
 
+export interface SubcategoryMetadata {
+    maleSuffix?: boolean;
+    femaleSuffix?: boolean;
+}
+
 export interface Subcategory {
     id: number;
     name: string;
     categoryId: number;
     createdAt: string;
     updatedAt: string;
+    metadata?: SubcategoryMetadata;
 }
 
 export interface Category {

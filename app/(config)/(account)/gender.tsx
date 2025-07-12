@@ -45,9 +45,14 @@ const GenderScreen = () => {
             });
             queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
             toast({ title: "Gênero salvo com sucesso!", haptic: "success" });
-            router.push("/(profile)/categories");
-        } catch (_) {
-            toast({ title: "Erro ao salvar gênero", haptic: "error" });
+            router.replace("/(profile)/categories");
+        } catch (e: any) {
+            console.error(e.response.data.message);
+            toast({
+                title: `Ocorreu um erro ao salvar gênero, tente novamente.`,
+                preset: "error",
+                haptic: "error",
+            });
         } finally {
             setIsSaving(false);
         }
@@ -63,7 +68,7 @@ const GenderScreen = () => {
                 isOpen={modalVisible}
                 onClose={() => setModalVisible(false)}
                 onConfirm={() => router.back()}
-                title="Tem certeza que deseja voltar?"
+                title="Realmente deseja sair?"
                 message="Suas alterações não salvas serão perdidas."
             />
             <VStack
@@ -72,15 +77,15 @@ const GenderScreen = () => {
                 justifyContent="space-between"
                 alignItems="center"
             >
-                <VStack >
-                    <Text size="sm">
+                <VStack>
+                    <Text size="sm" textAlign="center">
                         Estamos quase lá! Preencha seu gênero
                     </Text>
                     <Controller
                         control={control}
                         name="gender"
                         render={({ field: { onChange, value } }) => (
-                            <HStack mt="$4" space="md">
+                            <HStack mt="$4" space="md" width="100%">
                                 <TouchableOpacity
                                     onPress={() => onChange("masculino")}
                                     style={{

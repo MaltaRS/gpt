@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { ActivityIndicator } from "react-native";
 
@@ -44,6 +44,8 @@ import { BaseContainer } from "@/components/BaseContainer";
 import { Button } from "@/components/ui/Button";
 
 import { toast } from "burnt";
+import { applyGenderSuffix } from "@/utils/genderUtils";
+import { SubcategoryMetadata } from "@/connection/category/CategoryConnection";
 
 const MAX_SUBCATEGORIES = 4;
 
@@ -51,6 +53,13 @@ export default function CategoryScreen() {
     const router = useRouter();
     const { user } = useAuth();
     const queryClient = useQueryClient();
+
+    // Verificar se o usuário tem gênero definido
+    useEffect(() => {
+        if (user && !user.gender) {
+            router.replace("/(config)/(account)/gender");
+        }
+    }, [user, router]);
 
     const { data: categories, isLoading: isLoadingCategories } = useQuery({
         queryKey: ["categories"],
@@ -132,6 +141,15 @@ export default function CategoryScreen() {
         }
     };
 
+    // Função para aplicar sufixo de gênero ao nome da subcategoria
+    const getDisplayName = (
+        subcategoryName: string,
+        metadata?: SubcategoryMetadata,
+    ) => {
+        if (!user?.gender) return subcategoryName;
+        return applyGenderSuffix(subcategoryName, user.gender, metadata);
+    };
+
     const CategoryTabs = () => (
         <HStack flexWrap="wrap" gap="$2" mb="$2">
             <Pressable
@@ -142,7 +160,13 @@ export default function CategoryScreen() {
                 py="$2"
                 borderRadius="$full"
             >
-                <Text size="sm"  fontFamily="$Inter_400Regular" color={category === "Todos" ? "$primaryDefault" : "$gray800"}>
+                <Text
+                    size="sm"
+                    fontFamily="$Inter_400Regular"
+                    color={
+                        category === "Todos" ? "$primaryDefault" : "$gray800"
+                    }
+                >
                     Todos
                 </Text>
             </Pressable>
@@ -155,7 +179,15 @@ export default function CategoryScreen() {
                     py="$2"
                     borderRadius="$full"
                 >
-                    <Text size="sm" fontFamily="$Inter_400Regular" color={category === cat.name ? "$primaryDefault" : "$gray800"}>
+                    <Text
+                        size="sm"
+                        fontFamily="$Inter_400Regular"
+                        color={
+                            category === cat.name
+                                ? "$primaryDefault"
+                                : "$gray800"
+                        }
+                    >
                         {cat.name}
                     </Text>
                 </Pressable>
@@ -176,7 +208,7 @@ export default function CategoryScreen() {
                     <VStack key={cat} space="sm" mb="$4">
                         <Divider />
                         <HStack alignItems="center" space="sm">
-                   <TitleInfo title={cat}/>
+                            <TitleInfo title={cat} />
                         </HStack>
                         {subs.map((sub) => {
                             const isSelected = selectedSubcategories.some(
@@ -211,7 +243,10 @@ export default function CategoryScreen() {
                                                     : "$gray800"
                                             }
                                         >
-                                            {sub.name}
+                                            {getDisplayName(
+                                                sub.name,
+                                                sub.metadata,
+                                            )}
                                         </Text>
                                         <Box
                                             width="$5"
@@ -247,6 +282,11 @@ export default function CategoryScreen() {
             </VStack>
         );
     };
+
+    // Se o usuário não tem gênero definido, não renderizar a tela
+    if (user && !user.gender) {
+        return null;
+    }
 
     return (
         <BaseContainer>
@@ -312,33 +352,47 @@ export default function CategoryScreen() {
                             {selectedSubcategories.length}/{MAX_SUBCATEGORIES}):
                         </Text>
                         <VStack space="sm">
-                            {selectedSubcategories.map((sub, index) => (
-                                <HStack
-                                    key={sub.id}
-                                    justifyContent="space-between"
-                                    alignItems="center"
-                                >
-                                    <Text size="sm" fontWeight="$Inter_500Medium">
-                                        {index + 1} - {sub.name}
-                                    </Text>
-                                    <Pressable
-                                        onPress={() =>
-                                            handleToggleSubcategory(
-                                                sub.id,
-                                                sub.name,
-                                            )
-                                        }
+                            {selectedSubcategories.map((sub, index) => {
+                                // Encontrar a subcategoria original para obter o metadata
+                                const originalSub =
+                                    getFilteredSubcategories().find(
+                                        (s) => s.id === sub.id,
+                                    );
+                                return (
+                                    <HStack
+                                        key={sub.id}
+                                        justifyContent="space-between"
+                                        alignItems="center"
                                     >
                                         <Text
                                             size="sm"
-                                            color="$primaryDefault"
-                                            fontFamily="$Inter_400regular"
+                                            fontWeight="$Inter_500Medium"
                                         >
-                                            Remover
+                                            {index + 1} -{" "}
+                                            {getDisplayName(
+                                                sub.name,
+                                                originalSub?.metadata,
+                                            )}
                                         </Text>
-                                    </Pressable>
-                                </HStack>
-                            ))}
+                                        <Pressable
+                                            onPress={() =>
+                                                handleToggleSubcategory(
+                                                    sub.id,
+                                                    sub.name,
+                                                )
+                                            }
+                                        >
+                                            <Text
+                                                size="sm"
+                                                color="$primaryDefault"
+                                                fontFamily="$Inter_400regular"
+                                            >
+                                                Remover
+                                            </Text>
+                                        </Pressable>
+                                    </HStack>
+                                );
+                            })}
                         </VStack>
                     </VStack>
                 )}
@@ -358,7 +412,13 @@ export default function CategoryScreen() {
                     {isPending ? (
                         <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                        <ButtonText size="lg" fontFamily="Inter_600SemiBold" textAlign="center">Salvar</ButtonText>
+                        <ButtonText
+                            size="lg"
+                            fontFamily="Inter_600SemiBold"
+                            textAlign="center"
+                        >
+                            Salvar
+                        </ButtonText>
                     )}
                 </Button>
             </VStack>
@@ -377,12 +437,13 @@ export default function CategoryScreen() {
                         width={300}
                     >
                         <VStack space="md" p="$4">
-                            <HStack space="sm" alignItems="center" justifyContent="center" mr="$8">
-                                <Box
-                                    bg="$red100"
-                                    p="$2"
-                                    borderRadius="$full"
-                                >
+                            <HStack
+                                space="sm"
+                                alignItems="center"
+                                justifyContent="center"
+                                mr="$8"
+                            >
+                                <Box bg="$red100" p="$2" borderRadius="$full">
                                     <AlertCircle
                                         size={20}
                                         color={Colors.red600}
@@ -396,25 +457,34 @@ export default function CategoryScreen() {
                                     Limite atingido
                                 </Text>
                             </HStack>
-                            <Text size="sm"  fontFamily="$Inter_400Regular" textAlign="justify" color="$gray700">
+                            <Text
+                                size="sm"
+                                fontFamily="$Inter_400Regular"
+                                textAlign="justify"
+                                color="$gray700"
+                            >
                                 Você já selecionou {MAX_SUBCATEGORIES}{" "}
                                 subcategorias. Remova alguma antes de adicionar
                                 uma nova.
                             </Text>
                             <Button
-                            variant="solid"
-                            bg="$primaryDefault"
-                            borderRadius="$3xl"
-                            py="$2"
-                            alignSelf="flex-end"
-                            mt="$2"
-                            onPress={() => setShowLimitAlert(false)}
+                                variant="solid"
+                                bg="$primaryDefault"
+                                borderRadius="$3xl"
+                                py="$2"
+                                alignSelf="flex-end"
+                                mt="$2"
+                                onPress={() => setShowLimitAlert(false)}
                             >
-                            <ButtonText size="lg" textAlign="center" color="$white" fontFamily="$Inter_600SemiBold">
-                                Entendi
-                            </ButtonText>
+                                <ButtonText
+                                    size="lg"
+                                    textAlign="center"
+                                    color="$white"
+                                    fontFamily="$Inter_600SemiBold"
+                                >
+                                    Entendi
+                                </ButtonText>
                             </Button>
-
                         </VStack>
                     </AlertDialogContent>
                 </AlertDialog>
