@@ -24,7 +24,8 @@ api.interceptors.response.use(
             error.response.status == 401 &&
             error.response.data.message.toLowerCase() === "unauthorized" &&
             error.config &&
-            !error.config.__isRetryRequest
+            !error.config.__isRetryRequest &&
+            api.defaults.headers.common["Authorization"] != null
         ) {
             error.config.__isRetryRequest = true;
 

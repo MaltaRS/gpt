@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Pressable, GestureResponderEvent } from "react-native";
 
@@ -12,7 +11,10 @@ import { Button } from "./ui/Button";
 import { Box, ButtonText, Text, VStack } from "@/gluestackComponents";
 
 import { useMutation } from "@tanstack/react-query";
-import { createReview, CreateReviewPayload } from "@/connection/review";
+import {
+    createReview,
+    CreateReviewPayload,
+} from "@/connection/review/ReviewConnection";
 import { ActivityIndicator } from "react-native";
 import { toast } from "burnt";
 
