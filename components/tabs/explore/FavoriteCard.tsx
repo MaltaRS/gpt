@@ -20,16 +20,11 @@ export const FavoriteCard = ({
     icon,
     name,
     isOnline,
-    positionRank= 5,
+    positionRank = 5,
     onPress,
 }: FavoriteCardProps) => {
     return (
-        <Pressable
-            onPress={onPress}
-            width={80}
-            height={96}
-            alignItems="center"
-        >
+        <Pressable onPress={onPress} width={80} height={96} alignItems="center">
             <Box position="relative">
                 <Avatar width={76} height={76} rounded="$full" bg="$gray200">
                     <AvatarFallbackText size="xl">{name}</AvatarFallbackText>

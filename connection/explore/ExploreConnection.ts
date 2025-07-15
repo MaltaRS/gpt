@@ -12,6 +12,29 @@ export interface ExploreUser {
     price?: string;
     isChecked?: boolean;
     isFavorited?: boolean;
+    createdAt?: string;
+}
+
+export interface RankingUser {
+    position: number;
+    value: number;
+    user: {
+        id: number;
+        uuid: string;
+        name: string;
+        username: string;
+        icon: string | null;
+        verifiedAt: Date | null;
+    };
+}
+
+export interface RankingResponse {
+    success: boolean;
+    data: {
+        criteria: string;
+        rankings: RankingUser[];
+        hasMore: boolean;
+    };
 }
 
 export interface PopularUsersResponse {
@@ -23,6 +46,14 @@ export const GetFavorites = async () => {
     const { data } =
         await api.get<Omit<ExploreUser, "isFavorited">[]>("/user/favorites");
     return data;
+};
+
+export const GetRankingTop10 = async (): Promise<RankingUser[]> => {
+    const { data } = await api.get<RankingResponse>("/rankings", {
+        params: { limit: 10, offset: 0 },
+    });
+
+    return data.data.rankings;
 };
 
 export const GetMostPopular = async ({

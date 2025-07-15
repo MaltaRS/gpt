@@ -33,8 +33,8 @@ import {
 import { Search } from "lucide-react-native";
 
 import {
-    GetFavorites,
     GetMostPopular,
+    GetRankingTop10,
 } from "@/connection/explore/ExploreConnection";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
@@ -60,9 +60,10 @@ const ExploreScreen = () => {
 
     const { notificationsCount } = useNotifications();
 
-    const { data: userFavorites, isLoading: isLoadingFavorites } = useQuery({
-        queryKey: ["userFavorites"],
-        queryFn: GetFavorites,
+    const { data: rankingUsers, isLoading: isLoadingRanking } = useQuery({
+        queryKey: ["rankingTop10"],
+        queryFn: GetRankingTop10,
+        refetchInterval: 15 * 60 * 1000, // 15 minutes in milliseconds
     });
 
     const {
@@ -236,9 +237,9 @@ const ExploreScreen = () => {
                 {!isSearching && (
                     <Fragment>
                         <VStack mt="$2">
-                            {userFavorites &&
-                            userFavorites?.length !== 0 &&
-                            !isLoadingFavorites ? (
+                            {rankingUsers &&
+                            rankingUsers?.length !== 0 &&
+                            !isLoadingRanking ? (
                                 <Fragment>
                                     <Text
                                         fontFamily="$Inter_700Bold"
@@ -246,9 +247,6 @@ const ExploreScreen = () => {
                                         color="$gray800"
                                         lineHeight={28}
                                         letterSpacing={0.2}
-                                        onPress={() =>
-                                            router.push("/facetec-test")
-                                        }
                                     >
                                         {t("Highlights")}
                                     </Text>
@@ -261,25 +259,34 @@ const ExploreScreen = () => {
                                         showsHorizontalScrollIndicator={false}
                                     >
                                         <HStack gap="$4">
-                                            {userFavorites.map(
-                                                (item, index) => {
+                                            {rankingUsers.map(
+                                                (ranking, index) => {
                                                     const isOnline =
                                                         onlineUsers.includes(
-                                                            Number(item?.id),
+                                                            Number(
+                                                                ranking.user.id,
+                                                            ),
                                                         );
 
                                                     return (
                                                         <FavoriteCard
                                                             key={index}
-                                                            name={item.name}
+                                                            name={
+                                                                ranking.user
+                                                                    .name
+                                                            }
                                                             icon={
-                                                                item.icon || ""
+                                                                ranking.user
+                                                                    .icon || ""
                                                             }
                                                             isOnline={isOnline}
                                                             onPress={() =>
                                                                 router.push(
-                                                                    `/(profile)/${item.uuid}`,
+                                                                    `/(profile)/${ranking.user.uuid}`,
                                                                 )
+                                                            }
+                                                            positionRank={
+                                                                ranking.position
                                                             }
                                                         />
                                                     );
@@ -302,7 +309,7 @@ const ExploreScreen = () => {
                                         </Text>
                                     </Pressable>
                                 </Fragment>
-                            ) : userFavorites?.length === 0 ? null : (
+                            ) : rankingUsers?.length === 0 ? null : (
                                 <Fragment>
                                     <Text
                                         pt="$1"
@@ -433,6 +440,9 @@ const ExploreScreen = () => {
                             onRefresh={() => {
                                 queryClient.invalidateQueries({
                                     queryKey: ["popularUsers"],
+                                });
+                                queryClient.invalidateQueries({
+                                    queryKey: ["rankingTop10"],
                                 });
                             }}
                             onEndReached={GetPopularUsers}
