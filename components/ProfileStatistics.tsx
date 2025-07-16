@@ -13,6 +13,8 @@ import {
     TrendingDown,
 } from "lucide-react-native";
 import { Last7Days } from "@/connection/auth/UserConnection";
+import { User } from "@/Context/AuthProvider";
+import { formatDate } from "@/utils/formatters";
 
 const MetricCard = ({
     title,
@@ -173,7 +175,13 @@ const StatusCard = ({
     </GlueBox>
 );
 
-export const ProfileStatistics = ({ last7Days }: { last7Days?: Last7Days }) => {
+export const ProfileStatistics = ({
+    last7Days,
+    user,
+}: {
+    last7Days?: Last7Days;
+    user: User;
+}) => {
     return (
         <VStack gap="$4">
             <TitleInfo title="Últimos 7 dias" />
@@ -220,10 +228,10 @@ export const ProfileStatistics = ({ last7Days }: { last7Days?: Last7Days }) => {
             <TitleInfo title="Geral" />
             <VStack space="sm">
                 <StatusCard
-                    title="Métricas desde 20/04/2025"
-                    favorite="342"
-                    messages="23"
-                    score="15"
+                    title={`Métricas desde ${formatDate(user.createdAt)}`}
+                    favorite={user.favoriteCount.toString()}
+                    messages={user.messageCount.toString()}
+                    score={user.averageRating?.toString() ?? "0"}
                 />
             </VStack>
         </VStack>

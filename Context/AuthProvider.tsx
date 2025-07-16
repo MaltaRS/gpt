@@ -38,6 +38,9 @@ export type User = {
         id: number;
         name: string;
     }[];
+    favoriteCount: number;
+    messageCount: number;
+    averageRating: number | null;
     verifiedAt: string | null;
     createdAt: string;
     lastAccessAt: string;

@@ -275,6 +275,7 @@ export default function ProfileScreen() {
                         ) : (
                             <ProfileStatistics
                                 last7Days={validatedUser.last7Days}
+                                user={validatedUser}
                             />
                         )}
                     </VStack>
