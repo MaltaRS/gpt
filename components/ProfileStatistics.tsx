@@ -198,7 +198,7 @@ export const ProfileStatistics = ({
                     />
                     <MetricCard
                         title="Nota"
-                        number={last7Days?.rating.toString() ?? "0"}
+                        number={((last7Days?.rating ?? 0) / 2).toString()}
                         change={last7Days?.ratingVariation.toString() ?? "0"}
                         icon={Award}
                         color="#00C853"
@@ -229,9 +229,9 @@ export const ProfileStatistics = ({
             <VStack space="sm">
                 <StatusCard
                     title={`Métricas desde ${formatDate(user.createdAt)}`}
-                    favorite={user.favoriteCount.toString()}
-                    messages={user.messageCount.toString()}
-                    score={user.averageRating?.toString() ?? "0"}
+                    favorite={user.favoriteCount?.toString() ?? "0"}
+                    messages={user.messageCount?.toString() ?? "0"}
+                    score={((user.averageRating ?? 0) / 2).toString()}
                 />
             </VStack>
         </VStack>

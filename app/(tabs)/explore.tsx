@@ -309,7 +309,7 @@ const ExploreScreen = () => {
                                         </Text>
                                     </Pressable>
                                 </Fragment>
-                            ) : rankingUsers?.length === 0 ? null : (
+                            ) : isLoadingRanking ? (
                                 <Fragment>
                                     <Text
                                         pt="$1"
@@ -336,7 +336,7 @@ const ExploreScreen = () => {
                                         </HStack>
                                     </ScrollView>
                                 </Fragment>
-                            )}
+                            ) : null}
                         </VStack>
                     </Fragment>
                 )}
