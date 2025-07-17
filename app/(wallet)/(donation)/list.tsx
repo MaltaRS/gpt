@@ -1,20 +1,22 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { View, TouchableOpacity, ScrollView } from "react-native";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { TouchableOpacity } from "react-native";
+
 import { useRouter } from "expo-router";
 
+import { useQuery } from "@tanstack/react-query";
+
 import {
-  Text,
-  VStack,
-  HStack,
-  Image,
-  InputSlot,
-  Input,
-  InputField,
-  InputIcon,
-  FlatList,
-  Divider,
-  Box,
+    Text,
+    VStack,
+    HStack,
+    Image,
+    InputSlot,
+    Input,
+    InputField,
+    InputIcon,
+    FlatList,
+    Divider,
+    Box,
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/BaseContainer";
@@ -24,230 +26,341 @@ import { CategoryTabs } from "@/components/tabs/explore/CategoryTabs";
 import { Search, X } from "lucide-react-native";
 
 import {
-  getInstitutions,
-  Institution,
-  getTabs,
-  Tabs,
+    getInstitutions,
+    Institution,
+    getTabs,
+    Tabs,
+    InstitutionSearchParams,
 } from "@/connection/wallet/InstitutionConnection";
 
-
-
 export default function ListInstitution() {
-  const router = useRouter();
+    const router = useRouter();
 
-  const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Geral");
+    const [search, setSearch] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("Geral");
+    const [allInstitutions, setAllInstitutions] = useState<Institution[]>([]);
+    const [isLoadingMore, setIsLoadingMore] = useState(false);
+    const [hasMore, setHasMore] = useState(true);
+    const [totalItems, setTotalItems] = useState(0);
+    const [currentPage, setCurrentPage] = useState(0);
+    const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  const {
-    data: institutions = [],
-    isLoading: loading,
-    error,
-  } = useQuery<Institution[]>({
-    queryKey: ["institutions"],
-    queryFn: getInstitutions,
-  });
+    const searchTimeoutRef = useRef<NodeJS.Timeout>();
+    const ITEMS_PER_PAGE = 20;
 
-  const {
-    data: tabs = [],
-    isLoading: tabsLoading,
-    error: tabsError,
-  } = useQuery<Tabs[]>({
-    queryKey: ["institution-tabs"],
-    queryFn: getTabs,
-  });
+    // Debounced search
+    useEffect(() => {
+        if (searchTimeoutRef.current) {
+            clearTimeout(searchTimeoutRef.current);
+        }
 
-  // formata as tags para exibição em português
-  const formatTagForDisplay = (tag: string): string => {
-    switch (tag) {
-      case "CHILDREN":
-        return "Crianças";
-      case "ANIMALS":
-        return "Animais";
-      case "EDUCATION":
-        return "Educação";
-      case "HEALTH":
-        return "Saúde";
-      case "ENVIRONMENT":
-        return "Meio Ambiente";
-      case "OTHER":
-        return "Outros";
-      default:
-        return tag.charAt(0) + tag.slice(1).toLowerCase();
-    }
-  };
+        searchTimeoutRef.current = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 500);
 
-  const filteredInstitutions = institutions.filter((inst) => {
-    const searchLower = search.trim().toLowerCase();
-    const nameLower = inst.name.toLowerCase();
-    const descLower = inst.description?.toLowerCase() ?? "";
-    const instTags = Array.isArray(inst.tags) ? inst.tags : [];
+        return () => {
+            if (searchTimeoutRef.current) {
+                clearTimeout(searchTimeoutRef.current);
+            }
+        };
+    }, [search]);
 
-    const matchesSearch =
-      searchLower === "" ||
-      nameLower.includes(searchLower) ||
-      descLower.includes(searchLower);
+    // Reset when search or category changes
+    useEffect(() => {
+        setAllInstitutions([]);
+        setCurrentPage(0);
+        setHasMore(true);
+        setIsLoadingMore(false);
+    }, [debouncedSearch, selectedCategory]);
 
-    const matchesCategory =
-      selectedCategory === "Geral" ||
-      instTags.includes(selectedCategory);
+    // Build current query parameters
+    const queryParams: InstitutionSearchParams = {
+        offset: currentPage * ITEMS_PER_PAGE,
+        limit: ITEMS_PER_PAGE,
+        search: debouncedSearch || undefined,
+        tags: selectedCategory === "Geral" ? undefined : [selectedCategory],
+    };
 
-    return matchesSearch && matchesCategory;
-  });
+    // Main query for institutions
+    const {
+        data: institutionsResponse,
+        isLoading,
+        error,
+        isFetching,
+    } = useQuery({
+        queryKey: ["institutions", queryParams],
+        queryFn: () => getInstitutions(queryParams),
+        enabled: hasMore || currentPage === 0,
+        staleTime: 5 * 60 * 1000, // 5 minutes
+        refetchOnWindowFocus: false,
+    });
 
-  const ItemListProfile = ({ institution }: { institution: Institution }) => (
-    <TouchableOpacity
-      onPress={() =>
-        router.push({
-          pathname: "/(wallet)/(donation)/profile",
-          params: { id: institution.id },
-        })
-      }
-      style={{ width: "100%" }}
-    >
-      <VStack mt="$2">
-        <HStack width="100%" alignItems="center" gap="$3">
-          <Image
-            source={{ uri: institution.image }}
-            alt={institution.name}
-            style={{ height: 72, width: 72, borderRadius: 10 }}
-          />
+    // Handle response data
+    useEffect(() => {
+        if (institutionsResponse?.data) {
+            const newInstitutions = institutionsResponse.data;
 
-          <VStack flex={1} justifyContent="center" mt="1">
-            <HStack alignItems="center">
-              <Text
-                size="md"
-                fontFamily="$Inter_600SemiBold"
-                color="$gray800"
-              >
-                {institution.name}
-              </Text>
-            </HStack>
+            if (currentPage === 0) {
+                // First page - replace all data
+                setAllInstitutions(newInstitutions);
+            } else {
+                // Subsequent pages - append to existing data
+                setAllInstitutions((prev) => [...prev, ...newInstitutions]);
+            }
 
-            <Text
-              size="xs"
-              color="$gray600"
-              lineHeight="$sm"
-              fontFamily="$Inter_500Medium"
-            >
-              {institution.tags.length > 0
-                ? institution.tags
-                    .map((tag) => formatTagForDisplay(tag))
-                    .join(", ")
-                : ""}
-            </Text>
-            <Text
-              size="xs"
-              color="$gray500"
-              fontFamily="$Inter_400Regular"
-              mb="$2"
-            >
-              {institution.city}
-              {institution.state ? ` - ${institution.state}` : ""}
-            </Text>
-            <Divider />
-          </VStack>
-        </HStack>
-      </VStack>
-    </TouchableOpacity>
-  );
+            setHasMore(institutionsResponse.pagination.hasMore);
+            setTotalItems(institutionsResponse.pagination.total);
+            setIsLoadingMore(false);
+        }
+    }, [institutionsResponse, currentPage]);
 
-  const InlineSkeletonCard = () => (
-    <VStack mt="$2">
-      <HStack width="100%" alignItems="center" gap="$3">
-        <Box height={72} width={72} borderRadius={10} backgroundColor="$gray200" />
-        <VStack flex={1} justifyContent="center" mt="1" gap="$2">
-          <Box height={16} width="70%" backgroundColor="$gray200" borderRadius="$sm" />
-          <Box height={12} width="90%" backgroundColor="$gray200" borderRadius="$sm" />
-          <Box height={12} width="50%" backgroundColor="$gray200" borderRadius="$sm" mb="$2" />
-          <Divider />
-        </VStack>
-      </HStack>
-    </VStack>
-  );
+    // Tabs query
+    const {
+        data: tabs = [],
+        isLoading: tabsLoading,
+        error: tabsError,
+    } = useQuery<Tabs[]>({
+        queryKey: ["institution-tabs"],
+        queryFn: getTabs,
+        staleTime: 10 * 60 * 1000, // 10 minutes
+        refetchOnWindowFocus: false,
+    });
 
-  return (
-    <BaseContainer>
-      <HeaderContainer title="Doação" />
+    // Load more function for pagination
+    const loadMore = useCallback(() => {
+        if (
+            hasMore &&
+            !isFetching &&
+            !isLoadingMore &&
+            allInstitutions.length > 0
+        ) {
+            setIsLoadingMore(true);
+            setCurrentPage((prev) => prev + 1);
+        }
+    }, [hasMore, isFetching, isLoadingMore, allInstitutions.length]);
 
-      <VStack gap="$4" width="100%" pt="$6" flex={1}>
-        <Input
-          w="$full"
-          variant="rounded"
-          bgColor="$gray100"
-          size="xl"
-          borderWidth={0}
-          alignItems="center"
+    // Handle category change
+    const handleCategoryChange = useCallback((newCategory: string) => {
+        setSelectedCategory(newCategory);
+    }, []);
+
+    // formata as tags para exibição em português
+    const formatTagForDisplay = (tag: string): string => {
+        switch (tag) {
+            case "CHILDREN":
+                return "Crianças";
+            case "ANIMALS":
+                return "Animais";
+            case "EDUCATION":
+                return "Educação";
+            case "HEALTH":
+                return "Saúde";
+            case "ENVIRONMENT":
+                return "Meio Ambiente";
+            case "OTHER":
+                return "Outros";
+            default:
+                return tag.charAt(0) + tag.slice(1).toLowerCase();
+        }
+    };
+
+    const ItemListProfile = ({ institution }: { institution: Institution }) => (
+        <TouchableOpacity
+            onPress={() =>
+                router.push({
+                    pathname: "/(wallet)/(donation)/profile",
+                    params: { id: institution.id },
+                })
+            }
+            style={{ width: "100%" }}
         >
-          <InputSlot bgColor="$gray100" pl="$5" pt="$1">
-            <InputIcon>
-              <Search size={20} color="#6B7280" />
-            </InputIcon>
-          </InputSlot>
-          <InputField
-            pl="$3"
-            bgColor="$gray100"
-            placeholder="Pesquisar"
-            placeholderTextColor="#6B7280"
-            size="lg"
-            value={search}
-            onChangeText={setSearch}
-          />
-          {search.trim() !== "" && (
-            <InputSlot
-              bgColor="$gray100"
-              pr="$3"
-              pt="$1"
-              onPress={() => setSearch("")}
-            >
-              <InputIcon>
-                <X size={20} color="#62656b" />
-              </InputIcon>
-            </InputSlot>
-          )}
-        </Input>
+            <VStack mt="$2">
+                <HStack width="100%" alignItems="center" gap="$3">
+                    <Image
+                        source={{ uri: institution.image }}
+                        alt={institution.name}
+                        style={{ height: 72, width: 72, borderRadius: 10 }}
+                    />
 
-        {tabsLoading ? (
-          <Text color="$gray500">Carregando categorias...</Text>
-        ) : tabsError ? (
-          <Text color="red">Erro ao carregar categorias</Text>
-        ) : (
-          <CategoryTabs
-            categories={tabs}
-            selectedCategory={selectedCategory}
-            onSelectCategory={setSelectedCategory}
-            type="lightBlue"
-          />
-        )}
+                    <VStack flex={1} justifyContent="center" mt="$1">
+                        <HStack alignItems="center">
+                            <Text
+                                size="md"
+                                fontFamily="$Inter_600SemiBold"
+                                color="$gray800"
+                            >
+                                {institution.name}
+                            </Text>
+                        </HStack>
 
-        {loading ? (
-          <FlatList
-            data={Array(6).fill(null)}
-            keyExtractor={(_, idx) => `skeleton-${idx}`}
-            renderItem={() => <InlineSkeletonCard />}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{
-              gap: 16,
-              marginTop: 8,
-              marginLeft: 4,
-              paddingBottom: 20,
-            }}
-          />
-        ) : error ? (
-          <Text color="red">Erro ao carregar instituições</Text>
-        ) : (
-          <FlatList
-            data={filteredInstitutions}
-            keyExtractor={(item) => item.id.toString()}
-            renderItem={({ item }) => <ItemListProfile institution={item} />}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{
-              gap: 16,
-              marginTop: 8,
-              paddingBottom: 20,
-            }}
-          />
-        )}
-      </VStack>
-    </BaseContainer>
-  );
+                        <Text
+                            size="xs"
+                            color="$gray600"
+                            lineHeight="$sm"
+                            fontFamily="$Inter_500Medium"
+                        >
+                            {institution.tags.length > 0
+                                ? institution.tags
+                                      .map((tag) => formatTagForDisplay(tag))
+                                      .join(", ")
+                                : ""}
+                        </Text>
+                        <Text
+                            size="xs"
+                            color="$gray500"
+                            fontFamily="$Inter_400Regular"
+                            mb="$2"
+                        >
+                            {institution.city}
+                            {institution.state ? ` - ${institution.state}` : ""}
+                        </Text>
+                        <Divider />
+                    </VStack>
+                </HStack>
+            </VStack>
+        </TouchableOpacity>
+    );
+
+    const InlineSkeletonCard = () => (
+        <VStack mt="$2">
+            <HStack width="100%" alignItems="center" gap="$3">
+                <Box
+                    height={72}
+                    width={72}
+                    borderRadius={10}
+                    backgroundColor="$gray200"
+                />
+                <VStack flex={1} justifyContent="center" mt="$1" gap="$2">
+                    <Box
+                        height={16}
+                        width="70%"
+                        backgroundColor="$gray200"
+                        borderRadius="$sm"
+                    />
+                    <Box
+                        height={12}
+                        width="90%"
+                        backgroundColor="$gray200"
+                        borderRadius="$sm"
+                    />
+                    <Box
+                        height={12}
+                        width="50%"
+                        backgroundColor="$gray200"
+                        borderRadius="$sm"
+                        mb="$2"
+                    />
+                    <Divider />
+                </VStack>
+            </HStack>
+        </VStack>
+    );
+
+    // Determine loading states
+    const isInitialLoading = isLoading && allInstitutions.length === 0;
+    const isChangingFilters =
+        isFetching && currentPage === 0 && allInstitutions.length > 0;
+    const showLoadMoreIndicator =
+        isLoadingMore && allInstitutions.length > 0 && !isChangingFilters;
+
+    return (
+        <BaseContainer>
+            <HeaderContainer title="Doação" />
+
+            <VStack gap="$4" width="100%" pt="$6" flex={1}>
+                <Input
+                    w="$full"
+                    variant="rounded"
+                    bgColor="$gray100"
+                    size="xl"
+                    borderWidth={0}
+                    alignItems="center"
+                >
+                    <InputSlot bgColor="$gray100" pl="$5" pt="$1">
+                        <InputIcon>
+                            <Search size={20} color="#6B7280" />
+                        </InputIcon>
+                    </InputSlot>
+                    <InputField
+                        pl="$3"
+                        bgColor="$gray100"
+                        placeholder="Pesquisar"
+                        placeholderTextColor="#6B7280"
+                        size="lg"
+                        value={search}
+                        onChangeText={setSearch}
+                    />
+                    {search.trim() !== "" && (
+                        <InputSlot
+                            bgColor="$gray100"
+                            pr="$3"
+                            pt="$1"
+                            onPress={() => setSearch("")}
+                        >
+                            <InputIcon>
+                                <X size={20} color="#62656b" />
+                            </InputIcon>
+                        </InputSlot>
+                    )}
+                </Input>
+
+                {tabsLoading ? (
+                    <Text color="$gray500">Carregando categorias...</Text>
+                ) : tabsError ? (
+                    <Text color="red">Erro ao carregar categorias</Text>
+                ) : (
+                    <CategoryTabs
+                        categories={tabs}
+                        selectedCategory={selectedCategory}
+                        onSelectCategory={handleCategoryChange}
+                        type="lightBlue"
+                    />
+                )}
+
+                {isInitialLoading || isChangingFilters ? (
+                    <FlatList
+                        data={Array(6).fill(null)}
+                        keyExtractor={(_, idx) => `skeleton-${idx}`}
+                        renderItem={() => <InlineSkeletonCard />}
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{
+                            gap: 16,
+                            marginTop: 8,
+                            marginLeft: 4,
+                            paddingBottom: 20,
+                        }}
+                    />
+                ) : error ? (
+                    <Text color="red">Erro ao carregar instituições</Text>
+                ) : (
+                    <FlatList
+                        data={allInstitutions as any}
+                        keyExtractor={(item: any) => item.id.toString()}
+                        renderItem={({ item }: any) => (
+                            <ItemListProfile
+                                institution={item as Institution}
+                            />
+                        )}
+                        showsVerticalScrollIndicator={false}
+                        onEndReached={loadMore}
+                        onEndReachedThreshold={0.5}
+                        ListFooterComponent={() =>
+                            showLoadMoreIndicator ? (
+                                <Box p="$4">
+                                    <Text color="$gray500" textAlign="center">
+                                        Carregando mais...
+                                    </Text>
+                                </Box>
+                            ) : null
+                        }
+                        contentContainerStyle={{
+                            gap: 16,
+                            marginTop: 8,
+                            paddingBottom: 20,
+                        }}
+                    />
+                )}
+            </VStack>
+        </BaseContainer>
+    );
 }
