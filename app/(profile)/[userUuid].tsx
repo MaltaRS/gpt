@@ -45,18 +45,28 @@ import { handleFavorite } from "@/utils/favorites";
 
 import { toast } from "burnt";
 
-interface ExtendedUser extends User {
+type ExtendedUser = User & {
     isFavorited?: boolean;
     price: number | null;
     isBlocked?: boolean;
     last7Days?: Last7Days;
-}
+};
+
+type SearchParams = {
+    userUuid: string;
+    search?: string;
+};
 
 export default function ProfileScreen() {
     const { t } = useTranslation();
+
     const router = useRouter();
     const queryClient = useQueryClient();
-    const { userUuid } = useLocalSearchParams<{ userUuid: string }>();
+
+    const { userUuid, search } = useLocalSearchParams<SearchParams>();
+
+    console.log(search);
+
     const { user } = useAuth();
     const { block, unblock } = useBlockUser();
     const { socket } = useSocket();
@@ -70,7 +80,7 @@ export default function ProfileScreen() {
 
     const { data: userData, isLoading } = useQuery({
         queryKey: ["user", userUuid],
-        queryFn: () => GetUserProfile(userUuid),
+        queryFn: () => GetUserProfile(userUuid, search ?? undefined),
         enabled: shouldGetUserData,
     });
 

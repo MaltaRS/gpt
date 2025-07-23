@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { Link, Redirect, useRouter } from "expo-router";
 
 import { Controller, useForm } from "react-hook-form";

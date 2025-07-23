@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import TitleInfo from "@/components/utils/TitleInfo";
 
@@ -21,7 +21,7 @@ import { useSocket } from "@/Context/SocketProvider";
 
 import { ArrowLeft, Search, SlidersHorizontal, X } from "lucide-react-native";
 
-import { SavedSearchCard } from "../search/savedSearchs";
+import { SavedSearchCard } from "../search/savedCard";
 import { Filter } from "./Filter";
 
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
@@ -33,25 +33,32 @@ import {
 } from "@/connection/explore/ExploreConnection";
 
 import { useQuery } from "@tanstack/react-query";
+import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
+import { TextInput } from "react-native";
 
 type ExtendedUser = ExploreUser;
 
 type SearchInputProps = {
     isSearching: boolean;
+    hasFilters: boolean;
     onFocus: () => void;
     onCancel: () => void;
 };
 
 export const SearchInput = ({
     isSearching,
+    hasFilters,
     onFocus,
     onCancel,
 }: SearchInputProps) => {
     const router = useRouter();
+    const isKeyboardVisible = useKeyboardVisibility();
     const { socket } = useSocket();
 
     const [value, setValue] = useState("");
     const [debouncedValue, setDebouncedValue] = useState("");
+
+    const inputRef = useRef<TextInput>(null);
 
     const { data: searchResults = [], isLoading } = useQuery({
         queryKey: ["search", debouncedValue],
@@ -111,7 +118,7 @@ export const SearchInput = ({
 
         SaveRecentUserSearch(user);
 
-        router.push(`/(profile)/${user.uuid}`);
+        router.push(`/(profile)/${user.uuid}?search=true`);
     };
 
     useEffect(() => {
@@ -163,6 +170,8 @@ export const SearchInput = ({
                     size="xl"
                     borderWidth={0}
                     alignItems="center"
+                    ref={inputRef as any}
+                    zIndex={9999}
                 >
                     <InputSlot bgColor="$gray100" pl="$5" pt="$1">
                         <InputIcon>
@@ -178,8 +187,13 @@ export const SearchInput = ({
                         value={value}
                         onChangeText={setValue}
                         onFocus={onFocus}
+                        onPress={() => {
+                            if (!isKeyboardVisible) {
+                                inputRef.current?.focus();
+                            }
+                        }}
                     />
-                    {!isSearching ? (
+                    {!isSearching && hasFilters ? (
                         <InputSlot
                             bgColor="$gray100"
                             pr="$3"
@@ -293,8 +307,23 @@ export const SearchInput = ({
                                                             recentSearch.icon ??
                                                             ""
                                                         }
-                                                        tags={recentSearch.tags}
                                                         index={index}
+                                                        tags={
+                                                            recentSearch.tags ??
+                                                            []
+                                                        }
+                                                        ratingCount={
+                                                            recentSearch.ratingCount ??
+                                                            0
+                                                        }
+                                                        price={Number(
+                                                            recentSearch.price ??
+                                                                6000,
+                                                        )}
+                                                        averageRating={
+                                                            (recentSearch.averageRating ??
+                                                                0) / 2
+                                                        }
                                                         isFavorited={
                                                             recentSearch.isFavorited ??
                                                             false
@@ -338,7 +367,21 @@ export const SearchInput = ({
                                                         searchResult.isFavorited ??
                                                         false
                                                     }
-                                                    tags={searchResult.tags}
+                                                    averageRating={
+                                                        (searchResult.averageRating ??
+                                                            0) / 2
+                                                    }
+                                                    ratingCount={
+                                                        searchResult.ratingCount ??
+                                                        0
+                                                    }
+                                                    price={Number(
+                                                        searchResult.price ??
+                                                            6000,
+                                                    )}
+                                                    tags={
+                                                        searchResult.tags ?? []
+                                                    }
                                                     index={index}
                                                     showFavorite={true}
                                                     onPress={() =>

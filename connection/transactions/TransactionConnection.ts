@@ -40,8 +40,8 @@ export const findTransactions = async (
         );
 
         return data;
-    } catch (error) {
-        console.error("Error fetching transactions:", error);
+    } catch (error: any) {
+        console.error("Error fetching transactions:", error.response.data);
         return {
             transactions: [],
             totalTransactions: 0,

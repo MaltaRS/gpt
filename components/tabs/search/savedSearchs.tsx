@@ -1,3 +1,5 @@
+import React from "react";
+
 import {
     HStack,
     Avatar,
@@ -10,8 +12,6 @@ import {
 } from "@/gluestackComponents";
 
 import { MaterialIcons } from "@expo/vector-icons";
-import React from "react";
-import { Star } from "lucide-react-native";
 import { handleFavorite } from "@/utils/favorites";
 import { useQueryClient } from "@tanstack/react-query";
 

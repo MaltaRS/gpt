@@ -146,7 +146,7 @@ const ChatsScreen = () => {
             >
                 <InputSlot bgColor="$gray100" pl="$5" pt="$1">
                     <InputIcon>
-                        <Search size={20} color={Colors.gray500}  />
+                        <Search size={20} color={Colors.gray500} />
                     </InputIcon>
                 </InputSlot>
                 <InputField
@@ -243,7 +243,7 @@ const ChatsScreen = () => {
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar width={80} height={40} ml="$2" >
+                                <Avatar width={80} height={40} ml="$2">
                                     <AvatarFallbackText rounded="$lg">
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>

@@ -82,11 +82,14 @@ export const fetchUser = async (): Promise<SessionState | null> => {
 
 export const GetUserProfile = async (
     userId: string,
+    search?: string,
 ): Promise<FetchUserByIdResponse | null> => {
     try {
         await setAuthorizationHeader();
         const response = await api.get<FetchUserByIdResponse>(
-            `/user/details/${userId}`,
+            `/user/${search ? "search" : "details"}/${userId}${
+                search ? "/profile-views" : ""
+            }`,
         );
         return response.data;
         // eslint-disable-next-line @typescript-eslint/no-unused-vars

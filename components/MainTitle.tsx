@@ -1,13 +1,13 @@
-import { Box, HStack, Text } from "@/gluestackComponents";
+import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
+
 import { Bell } from "lucide-react-native";
-import { Pressable } from "react-native";
 
 type MainTitleProps = {
     title?: string;
     onPress: () => void;
     notificationsCount: number;
     hide?: boolean;
-    logo: React.ReactNode; // <- novo
+    logo?: React.ReactNode;
 };
 
 export const MainTitle = ({
@@ -33,7 +33,7 @@ export const MainTitle = ({
             </HStack>
 
             {!hide && (
-                <Pressable onPress={onPress}>
+                <Pressable onPress={onPress} pr={6}>
                     <Box position="relative">
                         <Bell size={24} color="black" />
                         {notificationsCount > 0 && (
