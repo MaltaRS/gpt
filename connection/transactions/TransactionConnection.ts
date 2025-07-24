@@ -2,18 +2,41 @@ import api from "@/utils/api";
 
 export type Transaction = {
     id: string;
-    uuid: string;
     amount: number;
     description: string;
     type: "PAYMENT" | "DEPOSIT" | "WITHDRAWAL" | "REFUND";
     destinationName: string;
     status: string;
+    statusHistory?: { event: string; at: string }[];
     intention: "CHAT_APRESENTATION";
+    createdAt: string;
+    providerName?: string;
+    cardBrand?: string;
+    last4?: string;
+    availability:
+        | "AVAILABLE"
+        | "WAITING"
+        | "PENDING"
+        | "ANALYSIS"
+        | "CANCELLED";
+    availableAt?: string;
+    metadata?: {
+        conversationId?: string;
+        [key: string]: any;
+    };
+    installments?: number;
+    items?: {
+        name: string;
+        amount: number;
+        quantity: number;
+    }[];
+    paymentMethods?: any;
+    conversationId?: string;
     destination?: {
         name: string;
-        username: string;
+        username?: string;
         icon: string | null;
-        email: string;
+        email?: string;
     };
 };
 
@@ -26,6 +49,7 @@ export type TransactionsResponse = {
 export const findTransactions = async (
     pageParam: number,
     filter?: string,
+    availabilityFilter?: string,
 ): Promise<TransactionsResponse> => {
     try {
         const { data } = await api.get<TransactionsResponse>(
@@ -35,6 +59,7 @@ export const findTransactions = async (
                     offset: pageParam,
                     limit: 10,
                     ...(filter && { filter }),
+                    ...(availabilityFilter && { availabilityFilter }),
                 },
             },
         );

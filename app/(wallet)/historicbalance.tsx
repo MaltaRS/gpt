@@ -1,75 +1,92 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { View, TouchableOpacity, StyleSheet } from "react-native";
+import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { Ionicons } from "@expo/vector-icons";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { FontAwesome5 } from "@expo/vector-icons";
-import { MaterialIcons } from "@expo/vector-icons";
-import { SimpleLineIcons } from "@expo/vector-icons";
 import { Feather } from "@expo/vector-icons";
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-
-
-import Icon from "react-native-vector-icons/MaterialCommunityIcons";
-import { View, TouchableOpacity, StyleSheet, Animated } from "react-native";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 import {
     Text,
     VStack,
     HStack,
-    Input,
-    ScrollView,
-    InputSlot,
-    InputIcon,
-    InputField,
-    Modal,
-    Image,
     Spinner,
     FlatList,
     Box,
-    Divider,
 } from "@/gluestackComponents";
 
-import { Calendar, Search } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { findTransactions } from "@/connection/transactions/TransactionConnection";
 
 import {
-    findTransactions,
-    Transaction,
-} from "@/connection/transactions/TransactionConnection";
-
-import { formatCurrency } from "@/utils/formatters";
+    TransactionCard,
+    TransactionCardSkeleton,
+    EmptyTransactions,
+} from "@/components/transactions";
 
 import HeaderContainer from "@/components/HeaderContainer";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
-import { BaseContainer } from "@/components/BaseContainer";
 
-const iconlistpay = require("@/assets/images/iconlistpay.png");
+import { BaseContainer } from "@/components/BaseContainer";
+import { useBalance } from "@/providers/BalanceProvider";
+import { formatCurrency } from "@/utils/formatters";
 
 export default function HistoricBalanceScreen() {
-    const [modalVisible, setModalVisible] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+
     const [selectedPeriod, setSelectedPeriod] = useState<number | null>(null);
+
     const [activeTab, setActiveTab] = useState("all");
-    const [tabIndicatorAnim] = useState(new Animated.Value(0));
+
+    const { balance } = useBalance();
+
+    const formattedBalance =
+        balance !== null ? formatCurrency(balance / 100) : "R$ 0,00";
 
     const {
         data: queryTransactions,
+
         fetchNextPage: fetchNextTransactions,
+
         isLoading,
     } = useInfiniteQuery({
-        queryKey: ["transactions", searchQuery, selectedPeriod],
-        queryFn: ({ pageParam }) => findTransactions(pageParam, searchQuery),
+        queryKey: ["transactions", searchQuery, selectedPeriod, activeTab],
+
+        queryFn: ({ pageParam }) => {
+            let availabilityFilter: string | undefined;
+
+            switch (activeTab) {
+                case "all":
+                    availabilityFilter = "available";
+                    break;
+                case "receipt":
+                    availabilityFilter = "waiting";
+                    break;
+                case "refunds":
+                    availabilityFilter = "pending";
+                    break;
+                case "payments":
+                    availabilityFilter = "analysis";
+                    break;
+                default:
+                    availabilityFilter = undefined;
+            }
+
+            return findTransactions(pageParam, searchQuery, availabilityFilter);
+        },
+
         initialPageParam: 0,
+
         getNextPageParam: (lastPage) => {
             return lastPage?.nextPage !== null ? lastPage.nextPage : undefined;
         },
+
         staleTime: 1000 * 60 * 5,
     });
 
     const transactions =
         queryTransactions?.pages
+
             ?.filter((page) => page && page.transactions)
+
             .flatMap((page) => page.transactions) ?? [];
 
     const hasMore =
@@ -78,65 +95,71 @@ export default function HistoricBalanceScreen() {
 
     const fetchMoreTransactions = async () => {
         if (!hasMore || isLoading) return;
+
         await fetchNextTransactions();
     };
 
-    // Filtrar transações com base na tab ativa
-    const filteredTransactions = transactions.filter(transaction => {
-        if (activeTab === "all") return true;
-        if (activeTab === "payments" && transaction.type === "PAYMENT") return true;
-        if (activeTab === "refunds" && transaction.type === "REFUND") return true;
-        if (activeTab === "receipt" && 
-            (transaction.type === "DEPOSIT" || 
-             (transaction.description && transaction.description.toLowerCase().includes("depósito")))) 
-            return true;
-        return false;
-    });
+    const filteredTransactions = transactions;
 
-
-
-
-     const ValueContainer = () => {
+    const ValueContainer = () => {
         return (
-            <View style={styles.balanceCard} >
+            <View style={styles.balanceCard}>
+                <Text style={styles.balanceLabel}>Saldo Disponível</Text>
+                <Text style={styles.balanceAmount}>{formattedBalance}</Text>
 
-              <Text style={styles.balanceLabel}>Saldo Disponível</Text>           
-              <Text style={styles.balanceAmount}>R$ 400,00 </Text>         
+                <View style={styles.balanceActions}>
+                    <TouchableOpacity style={styles.balanceAction}>
+                        <Feather
+                            name="refresh-cw"
+                            size={16}
+                            color={Colors.gray500}
+                        />
 
-            <View style={styles.balanceActions}>
-                <TouchableOpacity style={styles.balanceAction}><Icon name="refresh" size={16} color={Colors.gray500} />
-                    <Text style={styles.balanceActionText}>Atualizar</Text>
-                </TouchableOpacity>
-            </View>
-
+                        <Text style={styles.balanceActionText}>Atualizar</Text>
+                    </TouchableOpacity>
+                </View>
             </View>
         );
     };
- 
-    const TabButton = ({ title, icon, isActive, onPress, tabKey }) => {
+
+    const TabButton = ({
+        title,
+        icon,
+        isActive,
+        onPress,
+        tabKey,
+    }: {
+        title: string;
+        icon: React.ReactNode;
+        isActive: boolean;
+        onPress: (tabKey: string) => void;
+        tabKey: string;
+    }) => {
         return (
-            <TouchableOpacity 
+            <TouchableOpacity
                 onPress={() => onPress(tabKey)}
-                style={[
-                    styles.tabButton,
-                    isActive && styles.activeTabButton
-                ]}
+                style={[styles.tabButton, isActive && styles.activeTabButton]}
                 activeOpacity={0.7}
             >
                 <VStack alignItems="center" space="xs">
-                    <Box 
-                        width={44} 
-                        height={44} 
-                        borderRadius={22} 
-                        alignItems="center" 
-                        justifyContent="center" 
+                    <Box
+                        width={44}
+                        height={44}
+                        borderRadius={22}
+                        alignItems="center"
+                        justifyContent="center"
                         backgroundColor={isActive ? "#00A8FF20" : "$gray100"}
                     >
                         {icon}
                     </Box>
-                    <Text 
-                        size="xs" 
-                        fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"} 
+
+                    <Text
+                        size="xs"
+                        fontFamily={
+                            isActive
+                                ? "$Inter_600SemiBold"
+                                : "$Inter_400Regular"
+                        }
                         color={isActive ? "#00A8FF" : Colors.gray500}
                     >
                         {title}
@@ -145,38 +168,80 @@ export default function HistoricBalanceScreen() {
             </TouchableOpacity>
         );
     };
+
     const TabsContainer = () => {
-        const handleTabPress = (tab) => {
+        const handleTabPress = (tab: string) => {
             setActiveTab(tab);
         };
+
         return (
             <VStack mt="$4">
                 <HStack justifyContent="space-between" position="relative">
-                    <TabButton 
-                        title="Disponivel" 
-                        icon={<Feather name="check-circle" size={24} color={activeTab === "all" ? "#00A8FF" : Colors.gray500} />}
-                        isActive={activeTab === "all"} 
+                    <TabButton
+                        title="Disponivel"
+                        icon={
+                            <Feather
+                                name="check-circle"
+                                size={24}
+                                color={
+                                    activeTab === "all"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "all"}
                         onPress={handleTabPress}
                         tabKey="all"
                     />
-                    <TabButton 
-                        title="A receber" 
-                        icon={<FontAwesome6 name="money-bill-trend-up" size={24} color={activeTab === "receipt" ? "#00A8FF" : Colors.gray500} />}
-                        isActive={activeTab === "receipt"} 
+                    <TabButton
+                        title="A receber"
+                        icon={
+                            <FontAwesome6
+                                name="money-bill-trend-up"
+                                size={24}
+                                color={
+                                    activeTab === "receipt"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "receipt"}
                         onPress={handleTabPress}
                         tabKey="receipt"
                     />
-                    <TabButton 
-                        title="Pendentes" 
-                        icon={<FontAwesome6 name="money-bills" size={24} color={activeTab === "refunds" ? "#00A8FF" : Colors.gray500} />}
-                        isActive={activeTab === "refunds"} 
+                    <TabButton
+                        title="Pendentes"
+                        icon={
+                            <FontAwesome6
+                                name="money-bills"
+                                size={24}
+                                color={
+                                    activeTab === "refunds"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "refunds"}
                         onPress={handleTabPress}
                         tabKey="refunds"
                     />
-                    <TabButton 
-                        title="Em mediação" 
-                        icon={<FontAwesome6 name="money-bill-transfer" size={24} color={activeTab === "payments" ? "#00A8FF" : Colors.gray500} />}
-                        isActive={activeTab === "payments"} 
+                    <TabButton
+                        title="Em mediação"
+                        icon={
+                            <FontAwesome6
+                                name="money-bill-transfer"
+                                size={24}
+                                color={
+                                    activeTab === "payments"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "payments"}
                         onPress={handleTabPress}
                         tabKey="payments"
                     />
@@ -184,258 +249,14 @@ export default function HistoricBalanceScreen() {
             </VStack>
         );
     };
-   
-
-    // Função para determinar o tipo de transação e retornar os dados visuais correspondentes
-    const getTransactionCategory = (transaction) => {
-        // Categorias de transação com estilos visuais específicos
-        const categories = {
-            payment: {
-                icon: <MaterialIcons name="attach-money" size={24} color="#fff" />,
-                backgroundColor: "#00a8ff",
-                gradient: ["#00a8ff", "#00a8ff"]
-            },
-            refund: {
-                icon: <MaterialIcons name="assignment-return" size={18} color="#FFFFFF" />,
-                backgroundColor: "#FA8C16",
-                gradient: ["#FA8C16", "#D46B08"]
-            },
-            chat: {   
-                icon: <MaterialCommunityIcons name="bank-transfer-in"  size={18} color="#FFFFFF" />,
-                backgroundColor: "#13C2C2",
-                gradient: ["#13C2C2", "#08979C"]
-            },
-            receipt: {
-                icon: <MaterialCommunityIcons name="bank-transfer-out" size={18} color="#FFFFFF" />,
-                backgroundColor: "#52C41A",
-                gradient: ["#52C41A", "#389E0D"]
-            },
-            withdrawal: {
-                icon: <FontAwesome5 name="money-bill-wave" size={16} color="#FFFFFF" />,
-                backgroundColor: "#F5222D",
-                gradient: ["#F5222D", "#CF1322"]
-            },
-            expense: {
-                icon: <SimpleLineIcons name="arrow-down" size={18} color="#FFFFFF" />,
-                backgroundColor: "#722ED1",
-                gradient: ["#722ED1", "#531DAB"]
-            },
-            income: {
-                icon: <SimpleLineIcons name="arrow-up" size={18} color="#FFFFFF" />,
-                backgroundColor: "#52C41A",
-                gradient: ["#52C41A", "#389E0D"]
-            }
-        };
-
-        // Determinar a categoria com base nos dados da transação
-        if (transaction.type === "PAYMENT") {
-            return categories.payment;
-        } else if (transaction.type === "REFUND") {
-            return categories.refund;
-        } else if (transaction.intention === "CHAT_APRESENTATION") {
-            return categories.chat;
-        } else if (transaction.description && transaction.description.toLowerCase().includes("depósito")) {
-            return categories.receipt;
-        } else if (transaction.description && transaction.description.toLowerCase().includes("saque")) {
-            return categories.withdrawal;
-        } else if (transaction.amount < 0) {
-            return categories.expense;
-        } else {
-            return categories.income;
-        }
-    };
-
-    const TransactionCard = ({ transaction }: { transaction: Transaction }) => {
-        if (!transaction) return null;
-
-        const isNegative = transaction.type !== "DEPOSIT";
-        const formattedAmount = formatCurrency(
-            Math.abs(transaction.amount / 100 || 0),
-        );
-
-        // Obter categoria e estilo visual para esta transação
-        const category = getTransactionCategory(transaction);
-
-        return (
-            <VStack gap="$4" mr="$1" >
-                <HStack mt="$4"
-                 alignItems= "center"
-                 width="100%"
-                 justifyContent="space-between"
-               >
-                    <HStack justifyContent="space-between" alignItems="center">
-                        <Box 
-                            width={36} 
-                            height={36} 
-                            borderRadius={18} 
-                            alignItems="center" 
-                            justifyContent="center" 
-                            backgroundColor={category.backgroundColor}
-                            style={{
-                                shadowColor: category.backgroundColor,
-                                shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.3,
-                                shadowRadius: 3,
-                                elevation: 3
-                            }}
-                        >
-                            {category.icon}           
-                        </Box>
-
-                        <VStack px="$3">
-                            <HStack alignItems="center" >
-                                <Text  maxWidth={250} size="md" lineHeight="$xs" fontFamily="$Inter_500Medium" color="$gray900">
-                                    {transaction.intention === "CHAT_APRESENTATION"
-                                        ? transaction.type === "PAYMENT"
-                                            ? "Pagamento para " +
-                                            (transaction.destinationName || "")
-                                            : transaction.description.toLowerCase() ===
-                                                "depósito automático para pagamento"
-                                            ? "Saldo provisionado"
-                                            : "Recebimento de " +
-                                                (transaction.destinationName || "")
-                                        : transaction.description}
-                                </Text>
-
-                            </HStack>
-
-                            <Text
-                                maxWidth={250}
-                                size="sm"
-                                lineHeight="$xs"
-                                color="$gray600"
-                                fontFamily="$Inter_400Regular"
-                            >
-                                {transaction.description || "Transação"}
-                            </Text>
-                            
-                        </VStack>
-                    </HStack>
-                        
-                    <VStack alignItems="flex-end" >
-                        <Text
-                            fontFamily="$Inter_500Medium"
-                            size="sm"
-                            color={isNegative ? "$red900" : "$gray800"}
-                        >
-                            {isNegative
-                                ? `- ${formattedAmount}`
-                                : `+ ${formattedAmount}`}
-                        </Text>
-                       <Text
-                         size="xs"
-                         color="$gray500"
-                         fontFamily="$Inter_400Regular" >
-                        {transaction.createdAt} 
-                       </Text>
-
-                    </VStack>
-                </HStack>
-                <Divider/>
-     
-            </VStack>
-        );
-    };
-
-    const TransactionCardSkeleton = () => {
-        return (
-            <View>
-                <HStack
-                    style={{
-                        alignItems: "center",
-                        width: "100%",
-                        justifyContent: "space-between",
-                        marginTop: 20,
-                    }}
-                    className="bg-white mr-4"
-                >
-                    <HStack
-                        style={{
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                        }}
-                    >
-                        <SkeletonBox
-                            width={25}
-                            height={25}
-                            style={{ marginRight: 2 }}
-                        />
-                        <VStack style={{ marginLeft: 12 }} gap="$2">
-                            <SkeletonBox width={120} height={20} />
-                            <SkeletonBox
-                                width={150}
-                                height={16}
-                                style={{ marginTop: 4 }}
-                            />
-                        </VStack>
-                    </HStack>
-                    <SkeletonBox width={80} height={20} />
-                </HStack>
-                <View style={styles.divider} />
-            </View>
-        );
-    };
-
-    const handlePeriodSelect = (days: number) => {
-        setSelectedPeriod(days);
-        setModalVisible(false);
-    };
-
-    // Componente para exibir mensagem quando não há transações
-    const EmptyTransactions = () => (
-        <VStack
-            alignItems="center"
-            justifyContent="center"
-            flex={1}
-            mt="$8"
-            gap="$4"
-        >
-            <Box 
-                width={56} 
-                height={56} 
-                borderRadius={40} 
-                backgroundColor="$gray100"
-                alignItems="center"
-                justifyContent="center"
-            >
-                <Feather name="inbox" size={28} color={Colors.gray500}  />
-            </Box>
-            <VStack alignItems="center" gap="$2">
-                <Text size="md" fontFamily="$Inter_600SemiBold" textAlign="center" color="$gray500">
-                    Nenhuma transação encontrada
-                </Text>
-                <Text size="sm" textAlign="center" color="$gray500" maxWidth={250}>
-                    Não encontramos transações com os filtros selecionados
-                </Text>
-            </VStack>
-            {(searchQuery || selectedPeriod) && (
-                <TouchableOpacity 
-                    onPress={() => {
-                        setSearchQuery("");
-                        setSelectedPeriod(null);
-                        setActiveTab("all");
-                    }}
-                    style={styles.clearFiltersButton}
-                >
-                    <Text color="$primaryDefault" fontFamily="$Inter_500Medium" size="sm">
-                        Limpar filtros
-                    </Text>
-                </TouchableOpacity>
-            )}
-        </VStack>
-    );
 
     return (
-        <BaseContainer >
-            
-        <HeaderContainer title="Saldo a receber" />
+        <BaseContainer>
+            <HeaderContainer title="Saldo a receber" />
 
-         <ValueContainer />
-    
-         <TabsContainer />
-            
+            <ValueContainer />
 
-            
+            <TabsContainer />
 
             <VStack flex={1} mt="$4">
                 {isLoading && filteredTransactions.length === 0 ? (
@@ -445,7 +266,14 @@ export default function HistoricBalanceScreen() {
                         ))}
                     </VStack>
                 ) : filteredTransactions.length === 0 ? (
-                    <EmptyTransactions />
+                    <EmptyTransactions
+                        showClearFilters={!!(searchQuery || selectedPeriod)}
+                        onClearFilters={() => {
+                            setSearchQuery("");
+                            setSelectedPeriod(null);
+                            setActiveTab("all");
+                        }}
+                    />
                 ) : (
                     <FlatList
                         data={filteredTransactions}
@@ -473,7 +301,6 @@ export default function HistoricBalanceScreen() {
                     />
                 )}
             </VStack>
-            
         </BaseContainer>
     );
 }
@@ -484,68 +311,74 @@ const styles = StyleSheet.create({
     },
 
     // Estilos para as tabs
+
     tabButton: {
         alignItems: "center",
+
         justifyContent: "center",
+
         paddingVertical: 8,
+
         width: 86,
     },
-    
+
     activeTabButton: {
         borderBottomWidth: 0,
     },
-    
-
 
     // Estilos para os chips de filtro
+
     filterChip: {
         borderRadius: 20,
+
         borderColor: Colors.gray300,
+
         borderWidth: 1,
+
         backgroundColor: "#fff",
+
         paddingHorizontal: 12,
+
         paddingVertical: 6,
+
         alignItems: "center",
+
         justifyContent: "center",
     },
-    
+
     activeFilterChip: {
         borderColor: "#00A8FF",
+
         backgroundColor: "#00A8FF10",
     },
 
     // Estilos para opções de período
+
     periodOption: {
         paddingVertical: 12,
+
         paddingHorizontal: 16,
+
         borderRadius: 8,
     },
-    
+
     selectedPeriodOption: {
         backgroundColor: "#00A8FF10",
     },
 
-    // Botão para limpar filtros
-    clearFiltersButton: {
-        paddingVertical: 4,
-        paddingHorizontal: 12,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: Colors.primaryDefault ,
-        marginTop: 16,
-
-
-    },
-
     itemContainer: {
         alignItems: "center",
+
         width: "100%",
+
         justifyContent: "space-between",
+
         marginTop: 20,
     },
 
     itemIcon: {
         width: 28,
+
         height: 28,
     },
 
@@ -553,66 +386,100 @@ const styles = StyleSheet.create({
         marginLeft: 12,
     },
 
-    divider: {
-        marginTop: 15,
-        width: "100%",
-        height: 2,
-        backgroundColor: "#f1f1f1",
-        borderRadius: 10,
-    },
-
     modalBottom: {
         position: "absolute",
+
         bottom: 0,
+
         paddingTop: 12,
+
         width: "100%",
+
         backgroundColor: "white",
+
         borderTopLeftRadius: 20,
+
         borderTopRightRadius: 20,
+
         paddingHorizontal: 16,
     },
 
     modalTitle: {
         fontSize: 20,
+
         fontWeight: "bold",
+
         textAlign: "center",
     },
 
     modalBody: {
         fontSize: 16,
+
         margin: 2,
     },
 
     confirmButton: {
         width: "100%",
+
         height: 48,
+
         alignItems: "center",
+
         justifyContent: "center",
+
         backgroundColor: "#00A8FF",
+
         borderRadius: 24,
+
         marginVertical: 8,
     },
 
     cancelButton: {
         color: "#00A8FF",
+
         marginTop: 10,
+
         textAlign: "center",
+
         fontFamily: "Inter_500Medium",
+
         marginBottom: 16,
     },
 
+    balanceCard: {
+        backgroundColor: Colors.gray100,
+        borderRadius: 12,
+        padding: 14,
+        marginTop: 24,
+    },
 
-    balanceCard: { backgroundColor: Colors.gray100, borderRadius: 12, padding: 14, marginTop: 24 },
-    balanceLabel: { color: Colors.gray700, fontSize: 14, opacity: 0.9, fontFamily: "Inter_400Regular" },
-    balanceAmount: { color: Colors.gray700, fontSize: 24, fontFamily: "Inter_600SemiBold", marginVertical: 4 },
+    balanceLabel: {
+        color: Colors.gray700,
+        fontSize: 14,
+        opacity: 0.9,
+        fontFamily: "Inter_400Regular",
+    },
+
+    balanceAmount: {
+        color: Colors.gray700,
+        fontSize: 24,
+        fontFamily: "Inter_600SemiBold",
+        marginVertical: 4,
+    },
+
     balanceActions: { flexDirection: "row", marginTop: 8 },
-    balanceAction: { flexDirection: "row", alignItems: "center", marginRight: 20 },
-    balanceActionText: { color: Colors.gray600, marginLeft: 4, fontSize: 14, opacity: 0.9, fontFamily: "Inter_400Regular" },
-  
 
+    balanceAction: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginRight: 20,
+    },
 
-
-
-
+    balanceActionText: {
+        color: Colors.gray600,
+        marginLeft: 4,
+        fontSize: 14,
+        opacity: 0.9,
+        fontFamily: "Inter_400Regular",
+    },
 });
-

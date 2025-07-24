@@ -7,17 +7,16 @@ import { Colors } from "@/constants/Colors";
 type GoBackProps = {
     onPress: () => void;
     transparent?: boolean;
-    style?: any;
     iconSize?: number;
     icon?: "arrow" | "close";
+    style?: any;
 };
 
 export const GoBack = ({
     onPress,
     transparent = false,
     style,
-    iconSize = 18
-    ,
+    iconSize = 18,
     icon = "arrow",
 }: GoBackProps) => {
     const Icon = icon === "arrow" ? ArrowLeft : X;

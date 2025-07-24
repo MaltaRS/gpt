@@ -65,8 +65,6 @@ export default function ProfileScreen() {
 
     const { userUuid, search } = useLocalSearchParams<SearchParams>();
 
-    console.log(search);
-
     const { user } = useAuth();
     const { block, unblock } = useBlockUser();
     const { socket } = useSocket();
@@ -104,7 +102,7 @@ export default function ProfileScreen() {
     const Header = () => (
         <Box bg="$white" style={styles.header}>
             <HStack alignItems="center" justifyContent="space-between">
-                <GoBack onPress={() => router.back()} color="$primaryDefault" />
+                <GoBack onPress={() => router.back()} />
                 <Text
                     flex={1}
                     textAlign="center"

@@ -7,12 +7,14 @@ import { PaymentMethods } from "./PaymentMethodSelection";
 import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 
 export const PaymentMethodsDetails = ({
+    showTitle = true,
     selectedPaymentMethods,
     paymentMethodsData,
     formattedBalance,
     totalAmount,
     selectedInstallments,
 }: {
+    showTitle?: boolean;
     selectedPaymentMethods: PaymentMethods;
     paymentMethodsData: PaymentMethodsResponse | undefined;
     formattedBalance: string;
@@ -25,14 +27,16 @@ export const PaymentMethodsDetails = ({
 
     return (
         <Fragment>
-            <Text
-                fontFamily="$heading"
-                color="$black"
-                size="xl"
-                lineHeight={20}
-            >
-                Forma de pagamento
-            </Text>
+            {showTitle && (
+                <Text
+                    fontFamily="$heading"
+                    color="$black"
+                    size="xl"
+                    lineHeight={20}
+                >
+                    Forma de pagamento
+                </Text>
+            )}
             <VStack>
                 {selectedPaymentMethods.balance && (
                     <HStack justifyContent="space-between">
