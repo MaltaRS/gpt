@@ -150,7 +150,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
             {bio && (
                 <Text
-                    mt="4"
+                    mt={4}
                     fontFamily="$Inter_400Regular"
                     fontSize="$sm"
                     color="$gray700"

@@ -85,12 +85,12 @@ export const GetUserProfile = async (
     search?: string,
 ): Promise<FetchUserByIdResponse | null> => {
     try {
+        const url = `/user/${search ? "search" : "details"}/${userId}${
+            search ? "/profile-views" : ""
+        }`;
+
         await setAuthorizationHeader();
-        const response = await api.get<FetchUserByIdResponse>(
-            `/user/${search ? "search" : "details"}/${userId}${
-                search ? "/profile-views" : ""
-            }`,
-        );
+        const response = await api.get<FetchUserByIdResponse>(url);
         return response.data;
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (_) {
@@ -112,6 +112,11 @@ export const signInApi = async (
         providerToken: data.providerToken,
     });
     return response.data;
+};
+
+export const getUserStatistics = async (): Promise<any> => {
+    const { data } = await api.get(`/user/statistics`);
+    return data;
 };
 
 export const isUserBlocked = async (blockedId: string): Promise<boolean> => {

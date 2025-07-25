@@ -36,6 +36,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
     GetUserProfile,
+    getUserStatistics,
     isUserBlocked,
     Last7Days,
 } from "@/connection/auth/UserConnection";
@@ -88,6 +89,12 @@ export default function ProfileScreen() {
         enabled: shouldGetUserData,
     });
 
+    const { data: statistics } = useQuery({
+        queryKey: ["statistics"],
+        queryFn: () => getUserStatistics(),
+        enabled: !shouldGetUserData,
+    });
+
     const validatedUser: ExtendedUser = shouldGetUserData
         ? ({
               ...userData?.user,
@@ -97,7 +104,11 @@ export default function ProfileScreen() {
               isBlocked: !!isBlocked,
               last7Days: userData?.last7Days,
           } as ExtendedUser)
-        : ({ ...user, price: user?.price || null } as ExtendedUser);
+        : ({
+              ...user,
+              price: user?.price || null,
+              last7Days: statistics?.last7Days,
+          } as ExtendedUser);
 
     const Header = () => (
         <Box bg="$white" style={styles.header}>
@@ -113,7 +124,7 @@ export default function ProfileScreen() {
                     {t("profile.title")}
                 </Text>
 
-                {validatedUser.id ? (
+                {validatedUser.id && shouldGetUserData ? (
                     <ProfileMenu
                         userId={validatedUser.id.toString()}
                         isBlocked={validatedUser.isBlocked}

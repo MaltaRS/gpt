@@ -12,7 +12,7 @@ import {
     Box as GlueBox,
     Divider,
 } from "@/gluestackComponents";
-import { router, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import {
     ChevronRight,
     Bell,
@@ -93,7 +93,7 @@ const ConfigScreen = () => {
                         <GlueBox>
                             <Pressable
                                 onPress={() =>
-                                    router.push("/(profile)/myprofile")
+                                    router.push(`/(profile)/${user?.uuid}`)
                                 }
                                 style={styles.profileContainer}
                             >
