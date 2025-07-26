@@ -7,12 +7,14 @@ interface MaskedInputProps {
     placeholder: string;
     mask: (string | RegExp)[];
     keyboardType?: "default" | "numeric";
+    rightElement?: React.ReactNode;
 }
 
 export function MaskedInput({
     name,
     placeholder,
     mask,
+    rightElement = null,
     keyboardType = "default",
 }: MaskedInputProps) {
     const { control } = useFormContext();
@@ -44,6 +46,7 @@ export function MaskedInput({
                             paddingHorizontal: 12,
                         }}
                     />
+                    {rightElement}
                 </Input>
             )}
         />

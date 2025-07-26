@@ -83,6 +83,12 @@
             "kotlinVersion": "1.9.24"
           }
         }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Permita que a dimber acesse seu calendário"
+        }
       ]
     ],
     "experiments": {

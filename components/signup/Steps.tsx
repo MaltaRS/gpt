@@ -7,9 +7,17 @@ import React, {
     useState,
 } from "react";
 
+import { Platform } from "react-native";
+
 import { Controller, useFormContext } from "react-hook-form";
 
-import { CheckCircle, XCircle, Eye, EyeOff } from "lucide-react-native";
+import {
+    CheckCircle,
+    XCircle,
+    Eye,
+    EyeOff,
+    Calendar as CalendarIcon,
+} from "lucide-react-native";
 
 import {
     Pressable,
@@ -21,6 +29,8 @@ import {
     InputSlot,
     InputIcon,
     VStack,
+    HStack,
+    Box,
     AvatarFallbackText,
     Avatar,
     AvatarImage,
@@ -30,6 +40,7 @@ import {
 } from "@/gluestackComponents";
 
 import * as ImagePicker from "expo-image-picker";
+import DateTimePicker from "@react-native-community/datetimepicker";
 
 import { useMutation } from "@tanstack/react-query";
 
@@ -41,6 +52,9 @@ import api from "@/utils/api";
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 
 import { Input } from "../ui/Input";
+import { MaskedInput } from "../ui/MaskedInput";
+
+import LogoDimber from "@/assets/icons/LogoDimber.svg";
 
 export const StepEmail = memo(
     ({
@@ -890,5 +904,426 @@ export const StepBio = memo(
 
 StepBio.displayName = "StepBio";
 
-// Export StepFaceValidation from its own file
+export const StepCountry = memo(() => {
+    const {
+        control,
+        formState: { errors },
+    } = useFormContext();
+
+    const countries = [
+        { value: "BR", label: "Brasil" },
+        { value: "AR", label: "Argentina" },
+        { value: "CN", label: "China" },
+        { value: "ES", label: "Espanha" },
+        { value: "US", label: "Estados Unidos da América" },
+        { value: "FR", label: "França" },
+        { value: "IT", label: "Itália" },
+        { value: "PT", label: "Portugal" },
+    ];
+
+    return (
+        <>
+            <Heading size="xl">Qual é o seu país de residência?</Heading>
+            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                Selecione o país onde você mora, ele é essencial para facilitar
+                pagamentos, recebimentos e verificação do seu cadastro.
+            </Text>
+            <ScrollView showsVerticalScrollIndicator={false}>
+                <Controller
+                    control={control}
+                    name="country"
+                    defaultValue="BR"
+                    render={({ field: { onChange, value } }) => (
+                        <VStack gap="$3" mt="$4">
+                            {countries.map((country) => (
+                                <Pressable
+                                    key={country.value}
+                                    onPress={() => onChange(country.value)}
+                                >
+                                    <HStack
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                        py="$3"
+                                    >
+                                        <Text
+                                            fontSize="$lg"
+                                            color="$pureBlack"
+                                            fontWeight={
+                                                value === country.value
+                                                    ? "$bold"
+                                                    : "$normal"
+                                            }
+                                        >
+                                            {country.label}
+                                        </Text>
+                                        <Box
+                                            w="$5"
+                                            h="$5"
+                                            borderRadius="$full"
+                                            borderWidth={2}
+                                            borderColor={
+                                                value === country.value
+                                                    ? "$primaryDefault"
+                                                    : "$gray400"
+                                            }
+                                            alignItems="center"
+                                            justifyContent="center"
+                                        >
+                                            {value === country.value && (
+                                                <Box
+                                                    w="$3"
+                                                    h="$3"
+                                                    borderRadius="$full"
+                                                    backgroundColor="$primaryDefault"
+                                                />
+                                            )}
+                                        </Box>
+                                    </HStack>
+                                </Pressable>
+                            ))}
+                        </VStack>
+                    )}
+                />
+            </ScrollView>
+            {errors.country?.message &&
+                typeof errors.country.message === "string" && (
+                    <Text color="$negative" fontSize="$md" mt="$2">
+                        {errors.country.message}
+                    </Text>
+                )}
+        </>
+    );
+});
+
+StepCountry.displayName = "StepCountry";
+
+export const StepBirthAndGender = memo(() => {
+    const {
+        control,
+        formState: { errors },
+        watch,
+        setValue,
+        trigger,
+    } = useFormContext();
+
+    const selectedGender = watch("gender");
+    const [showDatePicker, setShowDatePicker] = useState(false);
+
+    const genderOptions = [
+        { value: "MALE", label: "Masculino" },
+        { value: "FEMALE", label: "Feminino" },
+        { value: "TRANS_MALE", label: "Trans Masculino" },
+        { value: "TRANS_FEMALE", label: "Trans Feminino" },
+        { value: "NON_BINARY", label: "Não Binário" },
+    ];
+
+    const openCalendar = (onChange: (date: string) => void) => {
+        setShowDatePicker(true);
+    };
+
+    const onDateChange = (event: any, selectedDate?: Date) => {
+        setShowDatePicker(Platform.OS === "ios");
+
+        if (selectedDate) {
+            const formattedDate = formatDate(selectedDate);
+            setValue("birthDate", formattedDate);
+            trigger("birthDate");
+        }
+    };
+
+    const formatDate = (date: Date) => {
+        const day = date.getDate().toString().padStart(2, "0");
+        const month = (date.getMonth() + 1).toString().padStart(2, "0");
+        const year = date.getFullYear();
+        return `${day}/${month}/${year}`;
+    };
+
+    const parseDate = (dateString: string) => {
+        if (!dateString) return new Date();
+        const [day, month, year] = dateString.split("/");
+        return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    };
+
+    return (
+        <>
+            <Heading size="xl">Informações pessoais</Heading>
+            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                Precisamos de algumas informações para completar seu perfil.
+            </Text>
+
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                style={{ maxHeight: 500 }}
+            >
+                <VStack gap="$4">
+                    <VStack gap="$2">
+                        <Text fontWeight="$bold">Data de nascimento</Text>
+                        <Controller
+                            control={control}
+                            name="birthDate"
+                            render={({ field: { onChange } }) => (
+                                <VStack gap="$2">
+                                    <MaskedInput
+                                        mask={[
+                                            /\d/,
+                                            /\d/,
+                                            "/",
+                                            /\d/,
+                                            /\d/,
+                                            "/",
+                                            /\d/,
+                                            /\d/,
+                                            /\d/,
+                                            /\d/,
+                                        ]}
+                                        placeholder="DD/MM/AAAA"
+                                        name="birthDate"
+                                        keyboardType="numeric"
+                                        rightElement={
+                                            <Pressable
+                                                mr="$2"
+                                                onPress={() =>
+                                                    openCalendar(onChange)
+                                                }
+                                            >
+                                                <CalendarIcon
+                                                    size={20}
+                                                    color="gray"
+                                                />
+                                            </Pressable>
+                                        }
+                                    />
+                                    <Pressable
+                                        onPress={() => openCalendar(onChange)}
+                                    >
+                                        <Text
+                                            color="$primaryDefault"
+                                            fontSize="$sm"
+                                            textAlign="center"
+                                        >
+                                            Ou toque aqui para selecionar no
+                                            calendário
+                                        </Text>
+                                    </Pressable>
+                                </VStack>
+                            )}
+                        />
+                        {errors.birthDate?.message &&
+                            typeof errors.birthDate.message === "string" && (
+                                <Text color="$negative" fontSize="$md" mt="-$2">
+                                    {errors.birthDate.message}
+                                </Text>
+                            )}
+                    </VStack>
+
+                    <VStack gap="$2">
+                        <Text fontWeight="$bold">Sexo</Text>
+                        <Controller
+                            control={control}
+                            name="gender"
+                            render={({ field: { onChange, value } }) => (
+                                <VStack gap="$2">
+                                    {genderOptions.map((option) => (
+                                        <Pressable
+                                            key={option.value}
+                                            onPress={() =>
+                                                onChange(option.value)
+                                            }
+                                        >
+                                            <VStack
+                                                bg={
+                                                    value === option.value
+                                                        ? "$primaryDefault"
+                                                        : "transparent"
+                                                }
+                                                p="$2"
+                                                borderRadius="$xl"
+                                                borderWidth={1}
+                                                borderColor={
+                                                    value === option.value
+                                                        ? "$primaryDefault"
+                                                        : "$gray300"
+                                                }
+                                            >
+                                                <Text
+                                                    color={
+                                                        value === option.value
+                                                            ? "$white"
+                                                            : "$pureBlack"
+                                                    }
+                                                    textAlign="center"
+                                                >
+                                                    {option.label}
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+                                    ))}
+                                </VStack>
+                            )}
+                        />
+                        {errors.gender?.message &&
+                            typeof errors.gender.message === "string" && (
+                                <Text color="$negative" fontSize="$md" mt="-$2">
+                                    {errors.gender.message}
+                                </Text>
+                            )}
+                    </VStack>
+
+                    {selectedGender === "NON_BINARY" && (
+                        <VStack gap="$2">
+                            <Text fontWeight="$bold">
+                                Como gostaria de ser tratado(a)?
+                            </Text>
+                            <Controller
+                                control={control}
+                                name="pronouns"
+                                render={({ field: { onChange, value } }) => (
+                                    <VStack gap="$2">
+                                        <Pressable
+                                            onPress={() => onChange("HE")}
+                                        >
+                                            <VStack
+                                                bg={
+                                                    value === "HE"
+                                                        ? "$primaryDefault"
+                                                        : "transparent"
+                                                }
+                                                p="$2"
+                                                borderRadius="$xl"
+                                                borderWidth={1}
+                                                borderColor={
+                                                    value === "HE"
+                                                        ? "$primaryDefault"
+                                                        : "$gray300"
+                                                }
+                                            >
+                                                <Text
+                                                    color={
+                                                        value === "HE"
+                                                            ? "$white"
+                                                            : "$pureBlack"
+                                                    }
+                                                    textAlign="center"
+                                                >
+                                                    Ele
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+                                        <Pressable
+                                            onPress={() => onChange("SHE")}
+                                        >
+                                            <VStack
+                                                bg={
+                                                    value === "SHE"
+                                                        ? "$primaryDefault"
+                                                        : "transparent"
+                                                }
+                                                p="$2"
+                                                borderRadius="$xl"
+                                                borderWidth={1}
+                                                borderColor={
+                                                    value === "SHE"
+                                                        ? "$primaryDefault"
+                                                        : "$gray300"
+                                                }
+                                            >
+                                                <Text
+                                                    color={
+                                                        value === "SHE"
+                                                            ? "$white"
+                                                            : "$pureBlack"
+                                                    }
+                                                    textAlign="center"
+                                                >
+                                                    Ela
+                                                </Text>
+                                            </VStack>
+                                        </Pressable>
+                                    </VStack>
+                                )}
+                            />
+                            {errors.pronouns?.message &&
+                                typeof errors.pronouns.message === "string" && (
+                                    <Text
+                                        color="$negative"
+                                        fontSize="$md"
+                                        mt="-$2"
+                                    >
+                                        {errors.pronouns.message}
+                                    </Text>
+                                )}
+                        </VStack>
+                    )}
+                </VStack>
+            </ScrollView>
+
+            {showDatePicker && (
+                <DateTimePicker
+                    value={parseDate(watch("birthDate"))}
+                    mode="date"
+                    display={Platform.OS === "ios" ? "spinner" : "default"}
+                    onChange={onDateChange}
+                    maximumDate={
+                        new Date(Date.now() - 16 * 365 * 24 * 60 * 60 * 1000)
+                    } // 16 anos atrás
+                    minimumDate={
+                        new Date(Date.now() - 120 * 365 * 24 * 60 * 60 * 1000)
+                    } // 120 anos atrás
+                />
+            )}
+        </>
+    );
+});
+
+StepBirthAndGender.displayName = "StepBirthAndGender";
+
+export const StepBasicFlowComplete = memo(() => {
+    return (
+        <VStack gap="$6" alignItems="center" justifyContent="center" flex={1}>
+            <VStack gap="$4" alignItems="center">
+                <Box>
+                    <LogoDimber height={40} width={160} />
+                </Box>
+                <Heading size="2xl" textAlign="center" color="$black">
+                    Tudo pronto!
+                </Heading>
+
+                <VStack gap="$3" alignItems="center">
+                    <Text textAlign="center" size="md" lineHeight="$md">
+                        Você completou seu{" "}
+                        <Text fontWeight="$bold" color="$textDark900">
+                            cadastro básico
+                        </Text>{" "}
+                        com sucesso e está pronto(a) para usar o{" "}
+                        <Text color="$primaryDefault" fontWeight="$bold">
+                            Dimber
+                        </Text>
+                        .
+                    </Text>
+
+                    <Text textAlign="center" size="md" lineHeight="$md">
+                        Gostaria de continuar e completar o{" "}
+                        <Text fontWeight="$bold" color="$textDark900">
+                            cadastro avançado
+                        </Text>
+                        ?
+                    </Text>
+
+                    <Text
+                        textAlign="center"
+                        color="$textDark600"
+                        size="sm"
+                        lineHeight="$sm"
+                    >
+                        Cadastros completos facilitam na hora de se conectar.
+                        Ideal na hora de receber e enviar mensagens.
+                    </Text>
+                </VStack>
+            </VStack>
+        </VStack>
+    );
+});
+
+StepBasicFlowComplete.displayName = "StepBasicFlowComplete";
+
 export { StepFaceValidation } from "./StepFaceValidation";
