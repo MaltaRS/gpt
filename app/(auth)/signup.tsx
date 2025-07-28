@@ -676,9 +676,18 @@ const SignUp = () => {
 
                 <VStack gap="$4" flex={1}>
                     <FormProvider {...formProps}>
-                        {steps.steps.length > 0 && steps.steps[steps.activeStep]
-                            ? steps.steps[steps.activeStep].component
-                            : null}
+                        {steps.steps.length > 0 &&
+                        steps.steps[steps.activeStep] ? (
+                            steps.activeStep === 1 ? (
+                                <StepEmailCode
+                                    setGlobalError={setGlobalError}
+                                    handleChangeStep={HandleChangeStep}
+                                    revalidateEmail={setRevalidateEmail}
+                                />
+                            ) : (
+                                steps.steps[steps.activeStep].component
+                            )
+                        ) : null}
                     </FormProvider>
                 </VStack>
             </VStack>
