@@ -143,7 +143,7 @@ export default function ExtractsPay() {
         };
 
         return (
-            <VStack mt="$4">
+            <VStack>
             <ScrollView
                 horizontal={true}
                 showsHorizontalScrollIndicator={false}
@@ -336,19 +336,19 @@ export default function ExtractsPay() {
     };
 
     return (
-        <BaseContainer>
+        <BaseContainer gap="$4">
             <HeaderContainer title="Extrato" />
 
             <Input
-                mt="$6"
+                mt="$2"
                 variant="rounded"
                 bgColor="$gray100"
-                size="xl"
+                size="md"
                 borderWidth={0}
             >
-                <InputSlot bgColor="$gray100" pl="$5" pt="$1">
+                <InputSlot bgColor="$gray100" pl="$5" >
                     <InputIcon>
-                        <Search size={20} color={Colors.gray700} />
+                        <Search size={18} color={Colors.gray400} />
                     </InputIcon>
                 </InputSlot>
 
@@ -356,8 +356,8 @@ export default function ExtractsPay() {
                     pl="$3"
                     bgColor="$gray100"
                     placeholder="Pesquisar"
-                    placeholderTextColor="$gray500"
-                    size="lg"
+                    placeholderTextColor="$gray400"
+                    size="md"
                     value={searchQuery}
                     onChangeText={(text) => {
                         setSearchQuery(text);
@@ -464,7 +464,7 @@ export default function ExtractsPay() {
                 </Modal.Content>
             </Modal>
 
-            <VStack flex={1} mt="$4">
+            <VStack flex={1} >
                 {isLoading && filteredTransactions.length === 0 ? (
                     <VStack flex={1} mt="$4">
                         {[1, 2, 3].map((index) => (
@@ -513,7 +513,7 @@ export default function ExtractsPay() {
 
 const styles = StyleSheet.create({
     scrollContainer: {
-        marginTop: 12,
+        marginTop: 0,
     },
 
     tabButton: {

@@ -143,10 +143,10 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                                 removeFilter(type);
                             }}
                         >
-                            <X size={14} color="#666" />
+                            <X size={14} color={Colors.primaryDefault} />
                         </TouchableOpacity>
                     ) : (
-                        <ChevronDown size={16} color="#666" />
+                        <ChevronDown size={16} color={Colors.gray400} />
                     )}
                 </View>
             </TouchableOpacity>
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
         borderColor: Colors.gray200,
     },
     filterTabActive: {
-        backgroundColor: '#00a8ff25',
+        backgroundColor: '#00a8ff10',
         borderColor: Colors.primaryDefault,
     },
     filterTabContent: {
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     },
     filterTabText: {
         fontSize: 14,
-        color: '#666',
+        color: Colors.gray400,
         marginRight: 6,
     },
     filterTabTextActive: {

@@ -140,21 +140,21 @@ const ChatsScreen = () => {
                 mt="$2"
                 mb="$2"
                 variant="rounded"
-                bgColor="#E5E7EB"
-                size="xl"
+                bgColor="$gray100"
+                size="md"
                 borderWidth={0}
             >
-                <InputSlot bgColor="$gray100" pl="$5" pt="$1">
+                <InputSlot bgColor="$gray100" pl="$5" >
                     <InputIcon>
-                        <Search size={20} color={Colors.gray500} />
+                        <Search size={18} color={Colors.gray400} />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
                     bgColor="$gray100"
                     placeholder="Pesquisar"
-                    placeholderTextColor={Colors.gray500}
-                    size="lg"
+                    placeholderTextColor={Colors.gray400}
+                    size="md"
                     onChangeText={(text) => handleSearch(text)}
                 />
             </Input>
