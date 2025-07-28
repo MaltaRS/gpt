@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { Feather } from "@expo/vector-icons";
@@ -176,7 +176,11 @@ export default function HistoricBalanceScreen() {
 
         return (
             <VStack mt="$4">
-                <HStack justifyContent="space-between" position="relative">
+                <ScrollView
+                    horizontal={true}
+                    showsHorizontalScrollIndicator={false}
+                >
+                    <HStack justifyContent="space-between" position="relative">
                     <TabButton
                         title="Disponivel"
                         icon={
@@ -212,7 +216,7 @@ export default function HistoricBalanceScreen() {
                         tabKey="receipt"
                     />
                     <TabButton
-                        title="Pendentes"
+                        title="Vínculado"
                         icon={
                             <FontAwesome6
                                 name="money-bills"
@@ -229,7 +233,7 @@ export default function HistoricBalanceScreen() {
                         tabKey="refunds"
                     />
                     <TabButton
-                        title="Em mediação"
+                        title="Mediação"
                         icon={
                             <FontAwesome6
                                 name="money-bill-transfer"
@@ -245,7 +249,25 @@ export default function HistoricBalanceScreen() {
                         onPress={handleTabPress}
                         tabKey="payments"
                     />
+                    <TabButton
+                        title="Processando"
+                        icon={
+                            <FontAwesome6
+                                name="money-bill-transfer"
+                                size={24}
+                                color={
+                                    activeTab === "processing"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "processing"}
+                        onPress={handleTabPress}
+                        tabKey="processing"
+                    />
                 </HStack>
+                </ScrollView>
             </VStack>
         );
     };
@@ -319,7 +341,7 @@ const styles = StyleSheet.create({
 
         paddingVertical: 8,
 
-        width: 86,
+        width: 80,
     },
 
     activeTabButton: {

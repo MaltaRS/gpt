@@ -144,6 +144,10 @@ export default function ExtractsPay() {
 
         return (
             <VStack mt="$4">
+            <ScrollView
+                horizontal={true}
+                showsHorizontalScrollIndicator={false}
+            >
                 <HStack justifyContent="space-between" position="relative">
                     <TabButton
                         title="Todos"
@@ -166,7 +170,7 @@ export default function ExtractsPay() {
                         title="Recebimentos"
                         icon={
                             <MaterialCommunityIcons
-                                name="bank-transfer-in"
+                                name="bank-plus"
                                 size={22}
                                 color={
                                     activeTab === "receipt"
@@ -179,11 +183,45 @@ export default function ExtractsPay() {
                         onPress={handleTabPress}
                         tabKey="receipt"
                     />
+                        <TabButton
+                            title="Pagamentos"
+                            icon={
+                                <MaterialCommunityIcons
+                                    name="bank-minus"
+                                    size={22}
+                                    color={
+                                        activeTab === "payments"
+                                            ? "#00A8FF"
+                                            : Colors.gray500
+                                    }
+                                />
+                            }
+                            isActive={activeTab === "payments"}
+                            onPress={handleTabPress}
+                            tabKey="payments"
+                        />
+                            <TabButton
+                                title="Saques"
+                                icon={
+                                    <MaterialCommunityIcons
+                                        name="bank-transfer"
+                                        size={22}
+                                        color={
+                                            activeTab === "withdraw"
+                                                ? "#00A8FF"
+                                                : Colors.gray500
+                                        }
+                                    />
+                                }
+                                isActive={activeTab === "withdraw"}
+                                onPress={handleTabPress}
+                                tabKey="withdraw"
+                            />
                     <TabButton
                         title="Estornos"
                         icon={
-                            <MaterialIcons
-                                name="assignment-return"
+                            <MaterialCommunityIcons
+                                name="bank-off"
                                 size={20}
                                 color={
                                     activeTab === "refunds"
@@ -196,29 +234,30 @@ export default function ExtractsPay() {
                         onPress={handleTabPress}
                         tabKey="refunds"
                     />
+
                     <TabButton
-                        title="Pagamentos"
+                        title="Mediações"
                         icon={
                             <MaterialCommunityIcons
-                                name="bank-transfer-out"
+                                name="bank-remove"
                                 size={22}
                                 color={
-                                    activeTab === "payments"
+                                    activeTab === "mediation"
                                         ? "#00A8FF"
                                         : Colors.gray500
                                 }
                             />
                         }
-                        isActive={activeTab === "payments"}
+                        isActive={activeTab === "mediation"}
                         onPress={handleTabPress}
-                        tabKey="payments"
+                        tabKey="mediation"
                     />
                 </HStack>
+                </ScrollView>
             </VStack>
         );
     };
 
-    // Componente de filtros rápidos (chips)
     const FilterChips = () => (
         <HStack>
             <ScrollView
@@ -477,7 +516,6 @@ const styles = StyleSheet.create({
         marginTop: 12,
     },
 
-    // Estilos para as tabs
     tabButton: {
         alignItems: "center",
         justifyContent: "center",

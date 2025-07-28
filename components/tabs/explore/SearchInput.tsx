@@ -1,9 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-
+import { Colors } from "@/constants/Colors";
 import TitleInfo from "@/components/utils/TitleInfo";
 
 import { useRouter } from "expo-router";
-
 import {
     HStack,
     Input,
@@ -18,7 +17,6 @@ import {
 } from "@/gluestackComponents";
 
 import { useSocket } from "@/Context/SocketProvider";
-
 import { ArrowLeft, Search, SlidersHorizontal, X } from "lucide-react-native";
 
 import { SavedSearchCard } from "../search/savedCard";
@@ -54,7 +52,7 @@ export const SearchInput = ({
     const router = useRouter();
     const isKeyboardVisible = useKeyboardVisibility();
     const { socket } = useSocket();
-
+    
     const [value, setValue] = useState("");
     const [debouncedValue, setDebouncedValue] = useState("");
 
@@ -65,7 +63,6 @@ export const SearchInput = ({
         queryFn: () => SearchUsers(debouncedValue),
         enabled: debouncedValue.length > 0,
     });
-
     const [recentSearchs, setRecentSearchs] = useState<ExtendedUser[]>([]);
 
     const [showConfirmation, setShowConfirmation] = useState(false);
@@ -136,7 +133,8 @@ export const SearchInput = ({
     }, []);
 
     return (
-        <VStack gap="$2" mt="$2" zIndex={9999}>
+        <VStack gap="$2" zIndex={9999} mt="$2">
+
             <ConfirmationModal
                 isOpen={showConfirmation}
                 onClose={() => setShowConfirmation(false)}
@@ -147,43 +145,29 @@ export const SearchInput = ({
                 title="Limpar histórico"
                 message="Você realmente deseja limpar o histórico de buscas?"
             />
-            <HStack gap="$2" mt="$3" alignItems="center" bg="#fff">
-                {isSearching && (
-                    <Pressable
-                        p="$1"
-                        w={isSearching ? "10%" : "auto"}
-                        alignItems="center"
-                        justifyContent="center"
-                        rounded="$full"
-                        onPress={() => {
-                            setValue("");
-                            onCancel();
-                        }}
-                    >
-                        <ArrowLeft size={20} color="black" />
-                    </Pressable>
-                )}
+            <HStack gap="$2" alignItems="center" bg="#fff">
+ 
                 <Input
-                    w={isSearching ? "90%" : "$full"}
+                    w={isSearching ? "100%" : "$full"}
                     variant="rounded"
                     bgColor="$gray100"
-                    size="xl"
+                    size="md"
                     borderWidth={0}
                     alignItems="center"
                     ref={inputRef as any}
                     zIndex={9999}
                 >
-                    <InputSlot bgColor="$gray100" pl="$5" pt="$1">
+                    <InputSlot bgColor="$gray100" pl="$5" pt="0">
                         <InputIcon>
-                            <Search size={20} color="#6B7280" />
+                            <Search size={18} color={Colors.gray400}/>
                         </InputIcon>
                     </InputSlot>
                     <InputField
                         pl="$3"
                         bgColor="$gray100"
                         placeholder="Pesquisar"
-                        placeholderTextColor="#6B7280"
-                        size="lg"
+                        placeholderTextColor={Colors.gray400}
+                        size="md"
                         value={value}
                         onChangeText={setValue}
                         onFocus={onFocus}
@@ -210,15 +194,15 @@ export const SearchInput = ({
                         value.trim() !== "" && (
                             <InputSlot
                                 bgColor="$gray100"
-                                pr="$3"
-                                pt="$1"
+                                pr="$4"
+                                pb="$1"
                                 onPress={() => {
                                     setValue("");
                                     setDebouncedValue("");
                                 }}
                             >
                                 <InputIcon>
-                                    <X size={20} color="#62656b" />
+                                    <X size={20} color={Colors.gray600} />
                                 </InputIcon>
                             </InputSlot>
                         )
@@ -287,12 +271,14 @@ export const SearchInput = ({
                                     recentSearchs.length === 0 ? (
                                         <Text
                                             textAlign="center"
-                                            color="#000"
-                                            mt="$3"
+                                            color="$gray500"
+                                            mt="$1"
                                             px="$4"
+                                            fontSize="$sm"
+                                            fontFamily="$Inter_400Regular"
                                         >
                                             Tente buscar por nomes de usuários,
-                                            emails ou nomes
+                                            emails, nomes completos ou apelidos.
                                         </Text>
                                     ) : (
                                         <VStack gap="$2">

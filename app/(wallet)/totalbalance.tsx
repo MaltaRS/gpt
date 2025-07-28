@@ -20,7 +20,7 @@ const BalanceCard = ({
   const getStatusColor = (status: string) => {
     const lowerStatus = status.toLowerCase();
     if (lowerStatus === "disponível") return Colors.green500;
-    if (lowerStatus === "pendente") return Colors.yellow600;
+    if (lowerStatus === "vinculado") return Colors.yellow600;
     if (lowerStatus === "bloqueado") return Colors.red600;
     if (lowerStatus === "aguardando") return Colors.orange500;
     return Colors.gray500;
@@ -29,7 +29,7 @@ const BalanceCard = ({
   const getStatusIcon = (status: string) => {
     const lowerStatus = status.toLowerCase();
     if (lowerStatus === "disponível") return "checkmark-circle-outline";
-    if (lowerStatus === "pendente") return "time-outline";
+    if (lowerStatus === "vinculado") return "time-outline";
     if (lowerStatus === "bloqueado") return "close-circle-outline";
     if (lowerStatus === "aguardando") return "hourglass-outline";
     return "alert-circle-outline";
@@ -120,7 +120,7 @@ export default function TotalBalanceScreen() {
 
         <BalanceCard
           amount="R$ 800,00"
-          status="Pendente"
+          status="Vinculado"
           description="Aguardando liberação. Este valor estará disponível em breve."
           onPress={handlePress}
         />

@@ -1,11 +1,10 @@
 import { Fragment, useState } from "react";
 import { Keyboard, Pressable, useWindowDimensions, View } from "react-native";
 import { useRouter } from "expo-router";
-
-import { HStack, ScrollView, VStack, Text } from "@/gluestackComponents";
-
+import { Colors } from "@/constants/Colors";
+import { HStack, ScrollView, VStack, Text, Box } from "@/gluestackComponents";
+import { TabButton } from "@/components/utils/TabButton";
 import { BaseContainer } from "@/components/BaseContainer";
-import { MainTitle } from "@/components/MainTitle";
 import { FavoriteCard } from "@/components/tabs/explore/FavoriteCard";
 import { SearchInput } from "@/components/tabs/explore/SearchInput";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
@@ -13,7 +12,8 @@ import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkelet
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
 
 import { useNotifications } from "@/hooks/NotificationHook";
-
+import { Bell } from "lucide-react-native";
+import FilterTabs, { FilterState } from "@/components/tabs/explore/FilterTabs";
 import { useTranslation } from "react-i18next";
 
 import Animated, {
@@ -29,7 +29,7 @@ import {
     useInfiniteQuery,
 } from "@tanstack/react-query";
 
-import { Search } from "lucide-react-native";
+import { Search, Home, Compass, Heart, Grid3X3, List } from "lucide-react-native";
 
 import {
     GetMostPopular,
@@ -42,27 +42,45 @@ import { handleFavorite } from "@/utils/favorites";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 
+// Importações dos componentes CardExplorerGrid e SavedCardList
+// Assumindo que estes componentes existem no projeto
+import { CardExplorerGrid } from "@/components/tabs/explore/CardExplorerGrid";
+import { SavedCardList } from "@/components/tabs/explore/SavedCardList";
+
 function groupInPairs<T>(arr: T[], size: number): T[][] {
     const result = [];
     for (let i = 0; i < arr.length; i += size) {
         result.push(arr.slice(i, i + size));
     }
     return result;
-}
+};
+
+// Tipo para o modo de visualização
+type ViewMode = 'grid' | 'list';
 
 const ExploreScreen = () => {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const [activeTab, setActiveTab] = useState("tab1");
+    const [activeNavTab, setActiveNavTab] = useState("home");
+
+    // NOVO ESTADO: Controle do modo de visualização
+    const [viewMode, setViewMode] = useState<ViewMode>('grid');
 
     const scrollY = useSharedValue(0);
 
     const { notificationsCount } = useNotifications();
 
-    const { data: rankingUsers, isLoading: isLoadingRanking } = useQuery({
-        queryKey: ["rankingTop10"],
-        queryFn: GetRankingTop10,
-        refetchInterval: 15 * 60 * 1000, // 15 minutes in milliseconds
+    const [activeFiltersCount, setActiveFiltersCount] = useState(1);
+
+    // Estado para os filtros
+    const [currentFilters, setCurrentFilters] = useState<FilterState>({
+        country: 'BR',
+        category: '',
+        subcategory: '',
+        age: '',
+        gender: '',
     });
 
     const {
@@ -70,16 +88,35 @@ const ExploreScreen = () => {
         fetchNextPage: fetchNextPopularPage,
         isLoading: isLoadingPopularUsers,
     } = useInfiniteQuery({
-        queryKey: ["popularUsers"],
-        queryFn: GetMostPopular,
+        queryKey: ["popularUsers", currentFilters], // Incluir filtros na query key
+        queryFn: () => GetMostPopular(currentFilters), // Passar filtros para a função
         initialPageParam: 0,
         getNextPageParam: (lastPage) => lastPage.nextPage,
     });
 
-    const popularUsers =
-        popularData?.pages.map((page) => page.popularUsers).flat() ?? [];
+    // ======== CORREÇÃO AQUI ===========
+    const popularUsers = popularData?.pages
+        ? popularData.pages.flatMap(page => page.data || [])
+        : [];
+    // ===================================
+
+    const handleFiltersChange = (filters: FilterState, activeCount: number) => {
+        setCurrentFilters(filters);
+        setActiveFiltersCount(activeCount);
+
+        queryClient.invalidateQueries({
+            queryKey: ["popularUsers"],
+        });
+    };
+
+    const { data: rankingUsers, isLoading: isLoadingRanking } = useQuery({
+        queryKey: ["rankingTop10"],
+        queryFn: GetRankingTop10,
+        refetchInterval: 15 * 60 * 1000, // 15 minutes in milliseconds
+    });
 
     const [isSearching, setIsSearching] = useState(false);
+    const [likedIds, setLikedIds] = useState<string[]>([]);
 
     const HEADER_HEIGHT = 310;
     const SCROLL_THRESHOLD = 280;
@@ -114,33 +151,77 @@ const ExploreScreen = () => {
         zIndex: 9999,
     }));
 
-    const [likedIds, setLikedIds] = useState<string[]>([]);
+    type MainTitleProps = {
+        title?: string;
+        onPressNotifications: () => void;
+        onPressSearch: () => void;
+        notificationsCount: number;
+        hide?: boolean;
+        logo?: React.ReactNode;
+    };
 
-    // const categories: Category[] = [
-    //     {
-    //         name: "Geral",
-    //         filterName: "Geral",
-    //     },
-    //     {
-    //         name: "Beleza",
-    //         filterName: "Beleza",
-    //     },
-    //     {
-    //         name: "Tecnologia",
-    //         filterName: "Tecnologia",
-    //     },
-    //     {
-    //         name: "Finanças e Investimentos",
-    //         filterName: "Finanças e Investimentos",
-    //     },
-    // ];
-
-    // const [selectedCategory, setSelectedCategory] = useState<string>(
-    //     categories[0].filterName,
-    // );
+    const MainTitle = ({
+        title,
+        logo,
+        onPressNotifications,
+        onPressSearch,
+        notificationsCount,
+        hide,
+    }: MainTitleProps) => {
+        return (
+            <HStack justifyContent="space-between" alignItems="center" zIndex={3}>
+                <HStack alignItems="center" gap="$2">
+                    {logo}
+                    {title && (
+                        <Text
+                            fontSize={26}
+                            fontFamily="$Inter_700Bold"
+                            color={!hide ? "$gray800" : "#00000000"}
+                        >
+                            {title}
+                        </Text>
+                    )}
+                </HStack>
+                <HStack gap="$4">
+                    <Pressable onPress={onPressSearch}>
+                        <Search size={24} color="black" />
+                    </Pressable>
+                    <Pressable onPress={onPressNotifications} pr={6}>
+                        <Box position="relative">
+                            <Bell size={24} color="black" />
+                            {notificationsCount > 0 && (
+                                <Box
+                                    position="absolute"
+                                    top={-6}
+                                    right={-6}
+                                    backgroundColor="$primaryDefault"
+                                    borderRadius={9999}
+                                    h={18}
+                                    w={18}
+                                    justifyContent="center"
+                                    alignItems="center"
+                                    zIndex={999}
+                                >
+                                    <Text
+                                        color="white"
+                                        fontSize={10}
+                                        fontWeight="$bold"
+                                    >
+                                        {notificationsCount > 9
+                                            ? "9+"
+                                            : notificationsCount}
+                                    </Text>
+                                </Box>
+                            )}
+                        </Box>
+                    </Pressable>
+                </HStack>
+            </HStack>
+        );
+    };
 
     const hasMorePopularUsers =
-        popularData?.pages[popularData.pages.length - 1].nextPage !== null;
+        popularData?.pages[popularData.pages.length - 1]?.nextPage !== null;
 
     const GetPopularUsers = async () => {
         if (!hasMorePopularUsers) return;
@@ -179,288 +260,410 @@ const ExploreScreen = () => {
     const NUM_CARDS = 2;
     const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS; // 32 = paddingHorizontal total (16px de cada lado)
 
+    // NOVO COMPONENTE: Seletor de modo de visualização
+    const ViewModeSelector = () => {
+        return (
+            <HStack gap="$2" alignItems="center" justifyContent="flex-end" mb="$1" mt="-$5">
+                <Pressable
+                    onPress={() => setViewMode('grid')}
+                    style={{
+                        padding: 4,
+                        borderRadius: 8,
+                        backgroundColor: viewMode === 'grid' ? '#00A8FF' : 'transparent',
+                    }}
+                >
+                    <Grid3X3 
+                        size={20} 
+                        color={viewMode === 'grid' ? 'white' : '#666'}
+
+                    />
+                </Pressable>
+                <Pressable
+                    onPress={() => setViewMode('list')}
+                    style={{
+                        padding: 4,
+                        borderRadius: 8,
+                        backgroundColor: viewMode === 'list' ? '#00A8FF' : 'transparent',
+                    }}
+                >
+                    <List 
+                        size={20} 
+                        color={viewMode === 'list' ? 'white' : '#666'} 
+                    />
+                </Pressable>
+            </HStack>
+        );
+    };
+
+    const NavigationTabs = () => {
+        const NavTabButton = ({
+            id,
+            icon,
+            label,
+            isActive,
+            onPress
+        }: {
+            id: string;
+            icon: React.ReactNode;
+            label: string;
+            isActive: boolean;
+            onPress: () => void;
+        }) => (
+            <Pressable
+                onPress={onPress}
+                style={{
+                    flex: 1,
+                    alignItems: 'center',
+                    paddingHorizontal: 4,
+                }}
+            >
+
+                <Text
+                    fontSize="$sm"
+                    fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"}
+                    color={isActive ? "#00A8FF" : "$gray500"}
+                >
+                    {label}
+                </Text>
+                {isActive && (
+                    <View
+                        style={{
+                            bottom: 0,
+                            width: '40%',
+                            height: 2,
+                            backgroundColor: '#00A8FF',
+                            borderRadius: 1,
+                            marginTop: 8,
+                        }}
+                    />
+                )}
+            </Pressable>
+        );
+
+
+        return (
+            <VStack mb="-$1">
+                <HStack >
+                    <NavTabButton
+                        id="Destaques"
+                        label="Destaques"
+                        isActive={activeNavTab === "home"}
+                        onPress={() => {
+                            setActiveNavTab("home");
+                            setIsSearching(false);
+                        }}
+                    />
+                    <NavTabButton
+                        id="explore"
+                        label="Explorar"
+                        isActive={activeNavTab === "explore"}
+                        onPress={() => {
+                            setActiveNavTab("explore");
+                            setIsSearching(false);
+                        }}
+                    />
+                    <NavTabButton
+                        id="news"
+                        label="Novidades"
+                        isActive={activeNavTab === "news"}
+                        onPress={() => {
+                            setActiveNavTab("news");
+                            setIsSearching(false);
+                        }}
+                    />
+                    <NavTabButton
+                        id="favorites"
+                        label="Favoritos"
+                        isActive={activeNavTab === "favorites"}
+                        onPress={() => {
+                            setActiveNavTab("favorites");
+                            setIsSearching(false);
+                        }}
+                    />
+                </HStack>
+            </VStack>
+        );
+    };
+
     const NUM_ROWS = 2; // 2 linhas verticais
     const groupedUsers = groupInPairs(
         isLoadingPopularUsers ? Array(6).fill(null) : popularUsers,
         NUM_ROWS,
     );
 
-    return (
-        <BaseContainer gap="$4">
-            <ScrollView
-                contentContainerStyle={{
-                    flex: 1,
-                }}
-                showsVerticalScrollIndicator={false}
-                scrollEventThrottle={16}
-            >
-                <MainTitle
-                    onPress={() => router.push("/notifications")}
-                    notificationsCount={notificationsCount}
-                    hide={isSearching}
-                    logo={
-                        <LogoDimber
-                            width={160}
-                            height={36}
-                            style={{
-                                opacity: isSearching ? 0 : 1,
-                                zIndex: isSearching ? 0 : 9999,
-                            }}
-                        />
-                    }
+    const renderContent = () => {
+        if (isSearching) {
+            return (
+                <SearchInput
+                    isSearching={isSearching}
+                    hasFilters={false}
+                    onFocus={() => {
+                        setIsSearching(true);
+                    }}
+                    onCancel={() => {
+                        Keyboard.dismiss();
+                        setIsSearching(false);
+                        setActiveNavTab("home");
+                    }}
                 />
-                <Animated.View style={[animatedHeaderStyle, { zIndex: 9999 }]}>
-                    <Animated.View
-                        style={[
-                            animatedSearchStyle,
-                            {
-                                marginTop: isSearching ? 0 : -12,
-                                marginBottom: 8,
-                            },
-                        ]}
-                    >
-                        <SearchInput
-                            isSearching={isSearching}
-                            hasFilters={false}
-                            onFocus={() => {
-                                setIsSearching(true);
-                            }}
-                            onCancel={() => {
-                                Keyboard.dismiss();
-                                setIsSearching(false);
-                            }}
-                        />
-                    </Animated.View>
-                    {!isSearching && (
-                        <Fragment>
-                            <VStack mt="$0">
-                                {rankingUsers &&
-                                rankingUsers?.length !== 0 &&
-                                !isLoadingRanking ? (
-                                    <Fragment>
-                                        <Text
-                                            fontFamily="$Inter_700Bold"
-                                            fontSize="$lg"
-                                            color="$gray800"
-                                            lineHeight={28}
-                                            letterSpacing={0.2}
-                                        >
-                                            {t("Highlights")}
-                                        </Text>
-                                        <ScrollView
-                                            style={{
-                                                marginTop: 12,
-                                                marginBottom: 12,
-                                            }}
-                                            horizontal
-                                            showsHorizontalScrollIndicator={
-                                                false
-                                            }
-                                        >
-                                            <HStack gap="$4">
-                                                {rankingUsers.map(
-                                                    (ranking, index) => {
-                                                        const isOnline =
-                                                            onlineUsers.includes(
-                                                                Number(
-                                                                    ranking.user
-                                                                        .id,
-                                                                ),
-                                                            );
-
-                                                        return (
-                                                            <FavoriteCard
-                                                                key={index}
-                                                                name={
-                                                                    ranking.user
-                                                                        .name
-                                                                }
-                                                                icon={
-                                                                    ranking.user
-                                                                        .icon ||
-                                                                    ""
-                                                                }
-                                                                isOnline={
-                                                                    isOnline
-                                                                }
-                                                                onPress={() =>
-                                                                    router.push(
-                                                                        `/(profile)/${ranking.user.uuid}`,
-                                                                    )
-                                                                }
-                                                                positionRank={
-                                                                    ranking.position
-                                                                }
-                                                            />
-                                                        );
-                                                    },
-                                                )}
-                                            </HStack>
-                                        </ScrollView>
-                                        <Pressable
-                                            onPress={() =>
-                                                router.push("/(profile)/1234")
-                                            }
-                                        >
-                                            <Text
-                                                fontFamily="$Inter_700Bold"
-                                                fontSize="$lg"
-                                                color="$gray800"
-                                                lineHeight={28}
-                                            >
-                                                {t("Explore Dimber")}
-                                            </Text>
-                                        </Pressable>
-                                    </Fragment>
-                                ) : isLoadingRanking ? (
-                                    <Fragment>
-                                        <Text
-                                            pt="$1"
-                                            fontFamily="$Inter_700Bold"
-                                            fontSize="$lg"
-                                            color="$gray800"
-                                            lineHeight={28}
-                                            letterSpacing={0.2}
-                                        >
-                                            {t("Highlights")}
-                                        </Text>
-                                        <ScrollView
-                                            horizontal
-                                            showsHorizontalScrollIndicator={
-                                                false
-                                            }
-                                        >
-                                            <HStack gap="$4">
-                                                {Array(4)
-                                                    .fill(null)
-                                                    .map((_, index) => (
-                                                        <FavoriteCardSkeleton
-                                                            key={index}
-                                                        />
-                                                    ))}
-                                            </HStack>
-                                        </ScrollView>
-                                    </Fragment>
-                                ) : null}
-                            </VStack>
-                        </Fragment>
-                    )}
-                </Animated.View>
-                {!isSearching && (
-                    <VStack flex={1} mt="$2">
-                        {popularUsers.length === 0 && !isLoadingPopularUsers ? (
-                            <VStack
-                                flex={1}
-                                py="$10"
-                                alignItems="center"
-                                justifyContent="center"
-                            >
-                                <Search size={24} color="#9CA3AF" />
+            );
+        } else if (activeNavTab === "home") {
+            return (
+                <Fragment>
+                    <VStack >
+                        {rankingUsers &&
+                        rankingUsers?.length !== 0 &&
+                        !isLoadingRanking ? (
+                            <Fragment>
                                 <Text
-                                    fontFamily="$heading"
-                                    size="lg"
-                                    color="#9CA3AF"
-                                    fontWeight="$bold"
-                                    mt="$4"
+                                    fontFamily="$Inter_700Bold"
+                                    fontSize="$lg"
+                                    color="$gray800"
+                                    lineHeight={28}
+                                    letterSpacing={0.2}
                                 >
-                                    {t("explore.noUsersFound")}
+                                    {t("Tops da semana")}
                                 </Text>
-                            </VStack>
-                        ) : (
-                            <Animated.FlatList
-                                data={groupedUsers}
-                                keyExtractor={(_, index) => index.toString()}
-                                horizontal
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={{
-                                    paddingRight: 16,
-                                }}
-                                ItemSeparatorComponent={() => (
-                                    <View style={{ width: CARD_GAP }} />
-                                )}
-                                renderItem={({ item: pair }) => (
-                                    <View
-                                        style={{
-                                            flexDirection: "column",
-                                            justifyContent: "space-between",
-                                        }}
-                                    >
-                                        {pair.map((user, idx) =>
-                                            isLoadingPopularUsers ? (
-                                                <ExploreCardSkeleton
-                                                    key={idx}
-                                                    style={{
-                                                        width: CARD_WIDTH,
-                                                        marginBottom:
-                                                            idx === 0
-                                                                ? CARD_GAP
-                                                                : 0,
-                                                    }}
-                                                />
-                                            ) : (
-                                                <ExploreCard
-                                                    key={user.uuid}
-                                                    id={user.id}
-                                                    icon={user.icon || ""}
-                                                    name={user.name}
-                                                    tags={user.tags ?? []}
-                                                    price={user.price ?? 6000}
-                                                    isChecked={
-                                                        user.isChecked ?? false
-                                                    }
-                                                    liked={
-                                                        user.isFavorited ??
-                                                        false
-                                                    }
-                                                    averageRating={
-                                                        (user.averageRating ??
-                                                            0) / 2
-                                                    }
-                                                    ratingCount={
-                                                        user.ratingCount ?? 0
-                                                    }
-                                                    onLike={(id) =>
-                                                        HandleLike(id)
-                                                    }
-                                                    onPress={() =>
-                                                        router.push(
-                                                            `/(profile)/${user.uuid}`,
-                                                        )
-                                                    }
-                                                    createdAt={user.createdAt}
-                                                    style={{
-                                                        width: CARD_WIDTH,
-                                                        marginBottom:
-                                                            idx === 0
-                                                                ? CARD_GAP
-                                                                : 0,
-                                                    }}
-                                                />
+                                <ScrollView
+                                    style={{
+                                        marginTop: 12,
+                                        marginBottom: 12,
+                                    }}
+                                    horizontal
+                                    showsHorizontalScrollIndicator={
+                                        false
+                                    }
+                                >
+                                    <HStack gap="$4">
+                                        {rankingUsers.map(
+                                            (ranking, index) => {
+                                                const isOnline =
+                                                    onlineUsers.includes(
+                                                        Number(
+                                                            ranking.user.id,
+                                                        ),
+                                                    );
+
+                                                return (
+                                                    <FavoriteCard
+                                                        key={index}
+                                                        name={
+                                                            ranking.user.name
+                                                        }
+                                                        icon={
+                                                            ranking.user.icon ||
+                                                            ""
+                                                        }
+                                                        isOnline={isOnline}
+                                                        onPress={() =>
+                                                            router.push(
+                                                                `/(profile)/${ranking.user.uuid}`,
+                                                            )
+                                                        }
+                                                        positionRank={
+                                                            ranking.position
+                                                        }
+                                                    />
+                                                );
+                                            },
+                                        )}
+                                    </HStack>
+                                </ScrollView>
+                            </Fragment>
+                        ) : isLoadingRanking ? (
+                            <Fragment>
+                                <Text
+                                    pt="$1"
+                                    fontFamily="$Inter_700Bold"
+                                    fontSize="$lg"
+                                    color="$gray800"
+                                    lineHeight={28}
+                                    letterSpacing={0.2}
+                                >
+                                    {t("Highlights")}
+                                </Text>
+                                <ScrollView
+                                    horizontal
+                                    showsHorizontalScrollIndicator={
+                                        false
+                                    }
+                                >
+                                    <HStack gap="$4">
+                                        {Array.from(
+                                            { length: 3 },
+                                            (_, i) => (
+                                                <FavoriteCardSkeleton key={i} />
                                             ),
                                         )}
-                                    </View>
-                                )}
-                                refreshing={
-                                    isLoadingPopularUsers &&
-                                    popularUsers.length > 0
-                                }
-                                onRefresh={() => {
-                                    queryClient.invalidateQueries({
-                                        queryKey: ["popularUsers"],
-                                    });
-                                    queryClient.invalidateQueries({
-                                        queryKey: ["rankingTop10"],
-                                    });
-                                }}
-                                onEndReached={GetPopularUsers}
-                                onEndReachedThreshold={0.5}
-                            />
+                                    </HStack>
+                                </ScrollView>
+                                <Text
+                                    fontFamily="$Inter_700Bold"
+                                    fontSize="$lg"
+                                    color="$gray800"
+                                    lineHeight={28}
+                                >
+                                    {t("Explore Dimber")}
+                                </Text>
+                            </Fragment>
+                        ) : null}
+                    </VStack>
+
+                    <VStack>
+                        <Text
+                            fontFamily="$Inter_700Bold"
+                            fontSize="$lg"
+                            color="$gray800"
+                            lineHeight={28}
+                            letterSpacing={0.2}
+                        >
+                            {t("Popular users")}
+                        </Text>
+
+                        <VStack mt="$4" gap="$4">
+                            {groupedUsers.map((pair, index) => (
+                                <HStack key={index} gap="$4">
+                                    {pair.map((user, userIndex) => {
+                                        if (!user) {
+                                            return (
+                                                <ExploreCardSkeleton
+                                                    key={userIndex}
+                                                    cardWidth={CARD_WIDTH}
+                                                />
+                                            );
+                                        }
+                                        return (
+                                            <ExploreCard
+                                                key={userIndex}
+                                                id={user.id}
+                                                icon={user.icon || ""}
+                                                name={user.name}
+                                                isChecked={user.isChecked}
+                                                tags={user.tags || []}
+                                                price={user.price}
+                                                liked={user.isFavorited}
+                                                averageRating={user.averageRating}
+                                                ratingCount={user.ratingCount}
+                                                createdAt={user.createdAt}
+                                                onLike={HandleLike}
+                                                onPress={() => router.push(`/(profile)/${user.uuid}`)}
+                                                cardWidth={CARD_WIDTH}
+                                                onlineUsers={onlineUsers}
+                                            />
+                                        );
+                                    })}
+                                </HStack>
+                            ))}
+                        </VStack>
+
+                        {hasMorePopularUsers && (
+                            <Pressable
+                                onPress={GetPopularUsers}
+                                mt="$4"
+                                alignItems="center"
+                            >
+                                <Text
+                                    fontFamily="$Inter_700Bold"
+                                    fontSize="$md"
+                                    color="$primaryDefault"
+                                >
+                                    {t("Load more")}
+                                </Text>
+                            </Pressable>
                         )}
                     </VStack>
-                )}
-            </ScrollView>
+                </Fragment>
+            );
+        } else if (activeNavTab === "explore") {
+            return (
+                <VStack mt="$1">
+                    <HStack>
+                        <FilterTabs onFiltersChange={handleFiltersChange} />
+                    </HStack>
+                    
+                    {/* NOVO: Seletor de modo de visualização */}
+                    <ViewModeSelector />
+                    
+                    {/* NOVO: Renderização condicional baseada no modo de visualização */}
+                    {viewMode === 'grid' ? (
+                        <CardExplorerGrid 
+                            users={popularUsers}
+                            isLoading={isLoadingPopularUsers}
+                            onLike={HandleLike}
+                            onPress={(uuid: string) => router.push(`/(profile)/${uuid}`)}
+                            onlineUsers={onlineUsers}
+                            hasMore={hasMorePopularUsers}
+                            onLoadMore={GetPopularUsers}
+                        />
+                    ) : (
+                        <SavedCardList 
+                            users={popularUsers}
+                            isLoading={isLoadingPopularUsers}
+                            onLike={HandleLike}
+                            onPress={(uuid: string) => router.push(`/(profile)/${uuid}`)}
+                            onlineUsers={onlineUsers}
+                            hasMore={hasMorePopularUsers}
+                            onLoadMore={GetPopularUsers}
+                        />
+                    )}
+                </VStack>
+            );
+        } else if (activeNavTab === "news") {
+            return (
+                <VStack >
+                    <Text
+                        fontFamily="$Inter_700Bold"
+                        fontSize="$lg"
+                        color="$gray800"
+                        lineHeight={28}
+                        letterSpacing={0.2}
+                    >
+                        Conteúdo da aba Novidades
+                    </Text>
+                    {/* Adicione aqui o conteúdo específico para a aba Novidades */}
+                </VStack>
+            );
+        } else if (activeNavTab === "favorites") {
+            return (
+                <VStack >
+                    <Text
+                        fontFamily="$Inter_700Bold"
+                        fontSize="$lg"
+                        color="$gray800"
+                        lineHeight={28}
+                        letterSpacing={0.2}
+                    >
+                        Conteúdo da aba Favoritos
+                    </Text>
+                    {/* Adicione aqui o conteúdo específico para a aba Favoritos */}
+                </VStack>
+            );
+        }
+        return null; // Retorna null se nenhuma aba estiver ativa
+    };
+
+    return (
+        <BaseContainer gap="$4">
+            <MainTitle
+                onPressNotifications={() => router.push("/notifications")}
+                onPressSearch={() => {
+                    setIsSearching(true);
+                    setActiveNavTab("search");
+                }}
+                notificationsCount={notificationsCount}
+                hide={isSearching}
+                logo={
+                    <LogoDimber
+                        width={160}
+                        height={36}
+                    />
+                }
+            />
+            <NavigationTabs />
+            {renderContent()}
         </BaseContainer>
     );
 };
 
 export default ExploreScreen;
+

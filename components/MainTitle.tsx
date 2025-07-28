@@ -1,10 +1,11 @@
 import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
 
-import { Bell } from "lucide-react-native";
+import { Bell, Search } from "lucide-react-native";
 
 type MainTitleProps = {
     title?: string;
-    onPress: () => void;
+    onPressNotifications: () => void;
+    onPressSearch: () => void;
     notificationsCount: number;
     hide?: boolean;
     logo?: React.ReactNode;
@@ -13,7 +14,8 @@ type MainTitleProps = {
 export const MainTitle = ({
     title,
     logo,
-    onPress,
+    onPressNotifications,
+    onPressSearch,
     notificationsCount,
     hide = false,
 }: MainTitleProps) => {
@@ -31,11 +33,14 @@ export const MainTitle = ({
                     </Text>
                 )}
             </HStack>
-
             {!hide && (
-                <Pressable onPress={onPress} pr={6}>
+                <HStack gap="$4">
+                    <Pressable onPress={onPressSearch}>
+                        <Search size={24} color="$gray800" />
+                    </Pressable>
+                    <Pressable onPress={onPressNotifications} pr={6}>
                     <Box position="relative">
-                        <Bell size={24} color="black" />
+                        <Bell size={24} color="$gray800" />
                         {notificationsCount > 0 && (
                             <Box
                                 position="absolute"
@@ -57,12 +62,14 @@ export const MainTitle = ({
                                     {notificationsCount > 9
                                         ? "9+"
                                         : notificationsCount}
-                                </Text>
-                            </Box>
-                        )}
-                    </Box>
-                </Pressable>
+                                    </Text>
+                                </Box>
+                            )}
+                        </Box>
+                    </Pressable>
+                </HStack>
             )}
         </HStack>
     );
 };
+
