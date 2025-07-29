@@ -20,9 +20,11 @@ import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
+// @ts-ignore
 import DimberLogo2 from "@/assets/icons/icon.png";
 
 import { formatCentsToMoney } from "@/utils/money";
+import { useQueryClient } from "@tanstack/react-query";
 
 export type RatingExploreCardProps = {
     id: string;
@@ -141,9 +143,9 @@ const RatingStars = ({
         return stars;
     };
     return (
-        <VStack alignItems="center" space="$1" mt="$1">
-            <HStack space="xs">{renderStars()}</HStack>
-            <HStack alignItems="center" space="$1">
+        <VStack alignItems="center" gap="$1" mt="$1">
+            <HStack gap="xs">{renderStars()}</HStack>
+            <HStack alignItems="center" gap="$1">
                 <Text size="xs" color="$gray700" fontWeight="$bold">
                     {validRating.toFixed(1)}
                 </Text>
@@ -172,7 +174,7 @@ const RatingLikeButton = ({
         rounded="$full"
         p="$1.5"
         bgColor="$gray50"
-        shadow="2"
+        elevation={2}
     >
         <Heart
             size={15}
@@ -192,7 +194,7 @@ const NewUserBadge = () => (
         borderRadius="$full"
         px="$2"
         py="$1"
-        shadow="3"
+        elevation={3}
     >
         <Text
             size="2xs"
@@ -209,10 +211,10 @@ const RatingPrice = ({ price }: { price: string }) => (
     <Box
         bg="#00A8FF"
         borderRadius="$lg"
-        py="8"
+        py={8}
         px="$1"
         mt="$2"
-        mb="7"
+        mb={7}
         w="$full"
     >
         <HStack
@@ -268,12 +270,18 @@ export const ExploreCard = ({
     style,
     ...rest
 }: RatingExploreCardProps) => {
+    const queryClient = useQueryClient();
+
     const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
 
     const handleLike = async () => {
         const previousLiked = liked;
         setLiked(!previousLiked);
+
+        queryClient.invalidateQueries({
+            queryKey: ["favoritesUsers"],
+        });
 
         try {
             await onLike(id, !previousLiked);
@@ -292,7 +300,7 @@ export const ExploreCard = ({
                 borderColor="$gray200"
                 borderWidth={1}
                 rounded="$xl"
-                shadow="4"
+                elevation={4}
                 overflow="hidden"
                 position="relative"
             >

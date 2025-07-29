@@ -21,15 +21,17 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
                         width={128}
                         height={128}
                         borderRadius={100}
-                        marginTop={12}
+                        style={{ marginTop: 12 }}
                     />
                     <SkeletonBox
                         width={24}
                         height={24}
                         borderRadius={100}
-                        position="absolute"
-                        top={6}
-                        right={5}
+                        style={{
+                            position: "absolute",
+                            top: 6,
+                            right: 5,
+                        }}
                     />
                     <VStack w="$full" mt="$2">
                         <VStack w="$full" gap="$1">
@@ -43,7 +45,7 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
                                     width={140}
                                     height={30}
                                     borderRadius={4}
-                                    mt="$1"
+                                    style={{ marginTop: 4 }}
                                 />
                             </HStack>
                             <HStack
@@ -55,7 +57,7 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
                                     width={120}
                                     height={16}
                                     borderRadius={4}
-                                    mt="$1"
+                                    style={{ marginTop: 4 }}
                                 />
                             </HStack>
                         </VStack>
@@ -69,8 +71,10 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
                                 width={180}
                                 height={40}
                                 borderRadius={0}
-                                borderBottomLeftRadius={24}
-                                borderBottomRightRadius={24}
+                                style={{
+                                    borderBottomLeftRadius: 24,
+                                    borderBottomRightRadius: 24,
+                                }}
                             />
                         </HStack>
                     </VStack>

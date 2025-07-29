@@ -1,6 +1,13 @@
-import React from 'react';
-import { useWindowDimensions, Pressable as RNPressable } from 'react-native';
-import { HStack, VStack, Text, Pressable, Box, Image } from "@/gluestackComponents";
+import React from "react";
+import { Pressable as RNPressable } from "react-native";
+import {
+    HStack,
+    VStack,
+    Text,
+    Pressable,
+    Box,
+    Image,
+} from "@/gluestackComponents";
 import { useTranslation } from "react-i18next";
 import { Heart, Star } from "lucide-react-native";
 
@@ -35,7 +42,7 @@ const SavedCardListItem: React.FC<{
     onlineUsers: number[];
 }> = ({ user, onLike, onPress, onlineUsers }) => {
     const isOnline = onlineUsers.includes(Number(user.id));
-    
+
     return (
         <Pressable
             onPress={() => onPress(user.uuid)}
@@ -53,7 +60,9 @@ const SavedCardListItem: React.FC<{
                 {/* Avatar com indicador online */}
                 <Box position="relative">
                     <Image
-                        source={{ uri: user.icon || 'https://via.placeholder.com/60' }}
+                        source={{
+                            uri: user.icon || "https://via.placeholder.com/60",
+                        }}
                         alt={user.name}
                         width={60}
                         height={60}
@@ -76,7 +85,10 @@ const SavedCardListItem: React.FC<{
 
                 {/* Informações do usuário */}
                 <VStack flex={1} gap="$1">
-                    <HStack justifyContent="space-between" alignItems="flex-start">
+                    <HStack
+                        justifyContent="space-between"
+                        alignItems="flex-start"
+                    >
                         <VStack flex={1}>
                             <Text
                                 fontFamily="$Inter_600SemiBold"
@@ -86,7 +98,7 @@ const SavedCardListItem: React.FC<{
                             >
                                 {user.name}
                             </Text>
-                            
+
                             {/* Tags */}
                             {user.tags && user.tags.length > 0 && (
                                 <HStack gap="$1" flexWrap="wrap" mt="$1">
@@ -121,13 +133,19 @@ const SavedCardListItem: React.FC<{
                             <Heart
                                 size={20}
                                 color={user.isFavorited ? "#FF6B6B" : "#9CA3AF"}
-                                fill={user.isFavorited ? "#FF6B6B" : "transparent"}
+                                fill={
+                                    user.isFavorited ? "#FF6B6B" : "transparent"
+                                }
                             />
                         </RNPressable>
                     </HStack>
 
                     {/* Rating e preço */}
-                    <HStack justifyContent="space-between" alignItems="center" mt="$2">
+                    <HStack
+                        justifyContent="space-between"
+                        alignItems="center"
+                        mt="$2"
+                    >
                         <HStack alignItems="center" gap="$1">
                             <Star size={14} color="#FFD700" fill="#FFD700" />
                             <Text
@@ -135,10 +153,11 @@ const SavedCardListItem: React.FC<{
                                 color="$gray600"
                                 fontFamily="$Inter_400Regular"
                             >
-                                {user.averageRating.toFixed(1)} ({user.ratingCount})
+                                {user.averageRating.toFixed(1)} (
+                                {user.ratingCount})
                             </Text>
                         </HStack>
-                        
+
                         <Text
                             fontSize="$md"
                             fontFamily="$Inter_700Bold"
@@ -209,7 +228,7 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
     onPress,
     onlineUsers,
     hasMore,
-    onLoadMore
+    onLoadMore,
 }) => {
     const { t } = useTranslation();
 
@@ -227,31 +246,25 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
             </Text>
 
             <VStack>
-                {isLoading ? (
-                    // Skeleton loading
-                    Array.from({ length: 6 }, (_, index) => (
-                        <SavedCardListSkeleton key={index} />
-                    ))
-                ) : (
-                    // Lista de usuários
-                    users.map((user) => (
-                        <SavedCardListItem
-                            key={user.id}
-                            user={user}
-                            onLike={onLike}
-                            onPress={onPress}
-                            onlineUsers={onlineUsers}
-                        />
-                    ))
-                )}
+                {isLoading
+                    ? // Skeleton loading
+                      Array.from({ length: 6 }, (_, index) => (
+                          <SavedCardListSkeleton key={index} />
+                      ))
+                    : // Lista de usuários
+                      users.map((user) => (
+                          <SavedCardListItem
+                              key={user.id}
+                              user={user}
+                              onLike={onLike}
+                              onPress={onPress}
+                              onlineUsers={onlineUsers}
+                          />
+                      ))}
             </VStack>
 
             {hasMore && (
-                <Pressable
-                    onPress={onLoadMore}
-                    mt="$4"
-                    alignItems="center"
-                >
+                <Pressable onPress={onLoadMore} mt="$4" alignItems="center">
                     <Text
                         fontFamily="$Inter_700Bold"
                         fontSize="$md"
@@ -264,4 +277,3 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
         </VStack>
     );
 };
-

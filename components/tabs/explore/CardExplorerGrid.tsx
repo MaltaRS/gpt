@@ -1,5 +1,5 @@
-import React from 'react';
-import { useWindowDimensions } from 'react-native';
+import React from "react";
+import { useWindowDimensions } from "react-native";
 import { HStack, VStack, Text, Pressable } from "@/gluestackComponents";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
@@ -44,15 +44,15 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
     onPress,
     onlineUsers,
     hasMore,
-    onLoadMore
+    onLoadMore,
 }) => {
     const { t } = useTranslation();
     const { width } = useWindowDimensions();
-    
+
     const CARD_GAP = 16;
     const NUM_CARDS = 2;
     const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
-    
+
     const NUM_ROWS = 2;
     const groupedUsers = groupInPairs(
         isLoading ? Array(6).fill(null) : users,
@@ -74,13 +74,13 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
 
             <VStack gap="$4">
                 {groupedUsers.map((pair, index) => (
-                    <HStack key={index} gap="$4">
+                    <HStack key={index} gap="$2">
                         {pair.map((user, userIndex) => {
                             if (!user) {
                                 return (
                                     <ExploreCardSkeleton
                                         key={userIndex}
-                                        cardWidth={CARD_WIDTH}
+                                        style={{ width: CARD_WIDTH }}
                                     />
                                 );
                             }
@@ -109,11 +109,7 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
             </VStack>
 
             {hasMore && (
-                <Pressable
-                    onPress={onLoadMore}
-                    mt="$4"
-                    alignItems="center"
-                >
+                <Pressable onPress={onLoadMore} mt="$4" alignItems="center">
                     <Text
                         fontFamily="$Inter_700Bold"
                         fontSize="$md"
@@ -126,4 +122,3 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
         </VStack>
     );
 };
-

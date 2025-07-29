@@ -13,6 +13,24 @@ export interface ExploreUser {
     isChecked?: boolean;
     isFavorited?: boolean;
     createdAt?: string;
+    verifiedAt?: string;
+}
+
+export interface FavoriteUser {
+    id: number;
+    uuid: string;
+    name: string;
+    username: string;
+    averageRating: number;
+    ratingCount: number;
+    email: string;
+    icon: string | null;
+    isChecked?: boolean;
+    tags?: string[];
+    price?: string;
+    isFavorited?: boolean;
+    createdAt?: string;
+    verifiedAt?: string;
 }
 
 export interface RankingUser {
@@ -39,12 +57,31 @@ export interface RankingResponse {
 
 export interface PopularUsersResponse {
     popularUsers: ExploreUser[];
+    total: number;
     nextPage: number | null;
 }
 
-export const GetFavorites = async () => {
-    const { data } =
-        await api.get<Omit<ExploreUser, "isFavorited">[]>("/user/favorites");
+export interface RecentUsersResponse {
+    recentUsers: ExploreUser[];
+    total: number;
+    nextPage: number | null;
+}
+
+export interface FavoriteUsersResponse {
+    favoriteUsers: FavoriteUser[];
+    total: number;
+    nextPage: number | null;
+}
+
+export const GetFavorites = async ({
+    pageParam,
+}: {
+    pageParam?: number;
+}): Promise<FavoriteUsersResponse> => {
+    const { data } = await api.get<FavoriteUsersResponse>("/user/favorites", {
+        params: { offset: pageParam },
+    });
+
     return data;
 };
 
@@ -58,8 +95,22 @@ export const GetRankingTop10 = async (): Promise<RankingUser[]> => {
 
 export const GetMostPopular = async ({
     pageParam,
-}: any): Promise<PopularUsersResponse> => {
+}: {
+    pageParam?: number;
+}): Promise<PopularUsersResponse> => {
     const { data } = await api.get<PopularUsersResponse>("/user/popular", {
+        params: { offset: pageParam },
+    });
+
+    return data;
+};
+
+export const GetRecentUsers = async ({
+    pageParam,
+}: {
+    pageParam?: number;
+}): Promise<RecentUsersResponse> => {
+    const { data } = await api.get<RecentUsersResponse>("/user/recent", {
         params: { offset: pageParam },
     });
 
