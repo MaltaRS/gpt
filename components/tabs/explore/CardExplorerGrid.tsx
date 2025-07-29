@@ -60,16 +60,15 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
     );
 
     return (
-        <VStack>
+        <VStack mt="$4" gap="$4" >
             <Text
                 fontFamily="$Inter_700Bold"
                 fontSize="$lg"
                 color="$gray800"
-                lineHeight={28}
+                lineHeight={18}
                 letterSpacing={0.2}
-                mb="$4"
             >
-                {t("Explore Dimber")} - Grade
+                {t("Explore Dimber")}
             </Text>
 
             <VStack gap="$4">
@@ -107,18 +106,6 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
                     </HStack>
                 ))}
             </VStack>
-
-            {hasMore && (
-                <Pressable onPress={onLoadMore} mt="$4" alignItems="center">
-                    <Text
-                        fontFamily="$Inter_700Bold"
-                        fontSize="$md"
-                        color="$primaryDefault"
-                    >
-                        {t("Load more")}
-                    </Text>
-                </Pressable>
-            )}
         </VStack>
     );
 };

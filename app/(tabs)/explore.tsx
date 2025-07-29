@@ -53,8 +53,10 @@ import {
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
 import { handleFavorite } from "@/utils/favorites";
+import { Colors } from "@/constants/Colors";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
+import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 
 function groupInPairs<T>(arr: T[], size: number): T[][] {
     const result = [];
@@ -191,24 +193,32 @@ const ExploreScreen = () => {
         notificationsCount: number;
         hide?: boolean;
         logo?: React.ReactNode;
+        iconLogo?: React.ReactNode;
     };
 
     const MainTitle = ({
         title,
         logo,
+        iconLogo,
         onPressNotifications,
         onPressSearch,
         notificationsCount,
         hide,
     }: MainTitleProps) => {
         return (
-            <HStack
+            <HStack  mb="$2"
                 justifyContent="space-between"
-                alignItems="center"
+                alignItems="flex-end"
                 zIndex={3}
             >
-                <HStack alignItems="center" gap="$2">
-                    {logo}
+                <HStack alignItems="flex-end" gap="$2" >
+                    <HStack alignItems="flex-end" gap="6"  >
+                        <Box mb={-2}>
+                           {typeof iconLogo === "string" ? <Text>{iconLogo}</Text> : iconLogo}
+                        </Box> {typeof logo === "string" ? <Text>{logo}</Text> : logo}
+
+                    </HStack>
+                    
                     {title && (
                         <Text
                             fontSize={26}
@@ -303,8 +313,7 @@ const ExploreScreen = () => {
                 gap="$2"
                 alignItems="center"
                 justifyContent="flex-end"
-                mb="$1"
-                mt="-$5"
+                mt="-$6"
             >
                 <Pressable
                     onPress={() => setViewMode("grid")}
@@ -352,16 +361,19 @@ const ExploreScreen = () => {
             isActive: boolean;
             onPress: () => void;
         }) => (
-            <Pressable
+            <Pressable  
                 onPress={onPress}
                 style={{
                     flex: 1,
                     alignItems: "center",
                     paddingHorizontal: 4,
+
                 }}
             >
                 <Text
-                    fontSize="$sm"
+                    fontSize="$md"
+                    lineHeight={16}
+                    letterSpacing={-0.2}
                     fontFamily={
                         isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"
                     }
@@ -386,7 +398,7 @@ const ExploreScreen = () => {
 
         return (
             <VStack mb="-$1">
-                <HStack>
+                <HStack justifyContent="space-between" mr="$2" ml="$2">
                     <NavTabButton
                         id="Destaques"
                         label="Destaques"
@@ -452,7 +464,7 @@ const ExploreScreen = () => {
                     />
                 ) : activeNavTab === "home" ? (
                     <Fragment>
-                        <VStack>
+                        <VStack  mt="$1">
                             {rankingUsers &&
                             rankingUsers?.length !== 0 &&
                             !isLoadingRanking ? (
@@ -461,15 +473,15 @@ const ExploreScreen = () => {
                                         fontFamily="$Inter_700Bold"
                                         fontSize="$lg"
                                         color="$gray800"
-                                        lineHeight={28}
+                                        lineHeight={18}
                                         letterSpacing={0.2}
                                     >
                                         {t("Tops da semana")}
                                     </Text>
                                     <ScrollView
                                         style={{
-                                            marginTop: 12,
-                                            marginBottom: 12,
+                                            marginTop: 16,
+                                            marginBottom: 0,
                                         }}
                                         horizontal
                                         showsHorizontalScrollIndicator={false}
@@ -521,9 +533,9 @@ const ExploreScreen = () => {
                                         lineHeight={28}
                                         letterSpacing={0.2}
                                     >
-                                        {t("Mais pesquisados")}
+                                        {t("Mais pesquisadoss")}
                                     </Text>
-                                    <ScrollView
+                                    <ScrollView 
                                         horizontal
                                         showsHorizontalScrollIndicator={false}
                                     >
@@ -545,12 +557,12 @@ const ExploreScreen = () => {
                             ) : null}
                         </VStack>
 
-                        <VStack>
+                        <VStack gap="$4" mt="$4">
                             <Text
                                 fontFamily="$Inter_700Bold"
                                 fontSize="$lg"
                                 color="$gray800"
-                                lineHeight={28}
+                                lineHeight={20}
                                 letterSpacing={0.2}
                             >
                                 {t("Mais pesquisados")}
@@ -559,7 +571,7 @@ const ExploreScreen = () => {
                             <ScrollView
                                 horizontal
                                 showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={{ paddingRight: 16 }}
+                                contentContainerStyle={{ paddingRight: 16}}
                             >
                                 <HStack gap="$4">
                                     {isLoadingPopularUsers
@@ -603,13 +615,12 @@ const ExploreScreen = () => {
                                 </HStack>
                             </ScrollView>
 
-                            <Text
+                            <Text mt="-$2"
                                 fontFamily="$Inter_700Bold"
                                 fontSize="$lg"
                                 color="$gray800"
-                                lineHeight={28}
+                                lineHeight={20}
                                 letterSpacing={0.2}
-                                mt="$4"
                             >
                                 {t("Mais rápidos")}
                             </Text>
@@ -617,7 +628,7 @@ const ExploreScreen = () => {
                             <ScrollView
                                 horizontal
                                 showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={{ paddingRight: 16 }}
+                                contentContainerStyle={{ paddingRight: 16, marginBottom: 24 }}
                             >
                                 <HStack gap="$4">
                                     {isLoadingPopularUsers
@@ -661,7 +672,7 @@ const ExploreScreen = () => {
                         </VStack>
                     </Fragment>
                 ) : activeNavTab === "explore" ? (
-                    <VStack mt="$1">
+                    <VStack >
                         <HStack>
                             <FilterTabs onFiltersChange={handleFiltersChange} />
                         </HStack>
@@ -709,18 +720,18 @@ const ExploreScreen = () => {
                         )}
                     </VStack>
                 ) : activeNavTab === "news" ? (
-                    <VStack>
+                    <VStack  gap="$4" >
                         <Text
                             fontFamily="$Inter_700Bold"
                             fontSize="$lg"
                             color="$gray800"
-                            lineHeight={28}
+                            lineHeight={18}
                             letterSpacing={0.2}
                         >
-                            Conteúdo da aba Novidades
+                            Novidades do Dimber
                         </Text>
                         <ScrollView showsVerticalScrollIndicator={false}>
-                            <VStack gap="$4">
+                            <VStack >
                                 <HStack flexWrap="wrap" gap="$4">
                                     {isLoadingRecentUsers
                                         ? Array.from({ length: 6 }, (_, i) => (
@@ -763,18 +774,18 @@ const ExploreScreen = () => {
                         </ScrollView>
                     </VStack>
                 ) : activeNavTab === "favorites" ? (
-                    <VStack>
+                    <VStack gap="$4" >
                         <Text
                             fontFamily="$Inter_700Bold"
                             fontSize="$lg"
                             color="$gray800"
-                            lineHeight={28}
+                            lineHeight={18}
                             letterSpacing={0.2}
                         >
-                            Conteúdo da aba Favoritos
+                            Meus favoritos
                         </Text>
                         <ScrollView showsVerticalScrollIndicator={false}>
-                            <VStack gap="$4">
+                            <VStack >
                                 <HStack flexWrap="wrap" gap="$4">
                                     {isLoadingFavorites
                                         ? Array.from({ length: 6 }, (_, i) => (
@@ -831,7 +842,8 @@ const ExploreScreen = () => {
                 }}
                 notificationsCount={notificationsCount}
                 hide={isSearching}
-                logo={<LogoDimber width={160} height={36} />}
+                iconLogo={<IconLogoDimber width={36} height={25} />}
+                logo={<LogoDimber width={117} height={28} />}
             />
             <NavigationTabs />
             {renderContent()}

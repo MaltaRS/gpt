@@ -281,7 +281,7 @@ export const SearchInput = ({
                                             emails, nomes completos ou apelidos.
                                         </Text>
                                     ) : (
-                                        <VStack gap="$2">
+                                        <VStack gap="$4">
                                             {recentSearchs.map(
                                                 (recentSearch, index) => (
                                                     <SavedSearchCard

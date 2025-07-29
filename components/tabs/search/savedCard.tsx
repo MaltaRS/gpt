@@ -214,7 +214,7 @@ export const SavedSearchCard = ({
                 gap="$2"
                 justifyContent="center"
                 alignItems="center"
-                pr="$1"
+                pr="$0"
                 pl="$0"
             >
                 <HStack gap="$3" alignItems="center" flex={1}>

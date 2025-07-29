@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { HStack, VStack } from "@/gluestackComponents";
+import { HStack, VStack, Text} from "@/gluestackComponents";
 
 import {
     View,
-    Text,
     TouchableOpacity,
     ScrollView,
     StyleSheet,
@@ -141,7 +140,9 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                 onPress={() => openFilterModal(type)}
             >
                 <View style={styles.filterTabContent}>
-                    <Text
+                    <Text 
+                        fontSize="$xs"
+                        color="$gray400"
                         style={[
                             styles.filterTabText,
                             hasValue && styles.filterTabTextActive,
@@ -168,7 +169,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
     };
 
     return (
-        <VStack gap="$4">
+        <VStack gap="$4" mb="-$1">
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -183,14 +184,13 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                 {renderFilterTab("gender", "Sexo")}
             </ScrollView>
 
-            <HStack
-                mt="$1"
+            <HStack 
                 w="100%"
                 justifyContent="space-between"
                 alignItems="center"
             >
                 <View style={styles.headerLeft}>
-                    <SlidersHorizontal size={20} color="#666" />
+                    <SlidersHorizontal marginRight={8}  size={18} color={Colors.gray600}  />
                     {activeFiltersCount > 0 && (
                         <View style={styles.badge}>
                             <Text style={styles.badgeText}>
@@ -198,7 +198,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                             </Text>
                         </View>
                     )}
-                    <Text style={styles.headerTitle}>Filtros</Text>
+                    <Text fontSize="$md" fontFamily="$Inter_600SemiBold" color="$gray700">Filtros</Text>
                 </View>
             </HStack>
 
@@ -277,6 +277,7 @@ const styles = StyleSheet.create({
     headerLeft: {
         flexDirection: "row",
         alignItems: "center",
+       
     },
     headerTitle: {
         fontSize: 16,
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
         height: 16,
         alignItems: "center",
         justifyContent: "center",
-        marginLeft: -8,
+        marginLeft: -16,
         marginTop: -8,
     },
     badgeText: {
@@ -323,8 +324,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     filterTabText: {
-        fontSize: 14,
-        color: Colors.gray400,
+
         marginRight: 6,
     },
     filterTabTextActive: {

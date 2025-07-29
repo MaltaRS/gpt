@@ -197,7 +197,7 @@ const NewUserBadge = () => (
         elevation={3}
     >
         <Text
-            size="2xs"
+            fontSize={8}
             color="white"
             fontFamily="$Inter_600SemiBold"
             textTransform="uppercase"
@@ -212,8 +212,8 @@ const RatingPrice = ({ price }: { price: string }) => (
         bg="#00A8FF"
         borderRadius="$lg"
         py={8}
-        px="$1"
-        mt="$2"
+        px="$2"
+        mt="$1"
         mb={7}
         w="$full"
     >
@@ -292,15 +292,15 @@ export const ExploreCard = ({
     };
 
     return (
-        <Pressable w="48.5%" mb="$3" style={style} {...rest}>
+        <Pressable w="48.5%" mb="$2" style={style} {...rest}>
             <Card
                 variant="ghost"
-                p="$2"
+                p="$1"
                 bgColor="#FFF"
                 borderColor="$gray200"
                 borderWidth={1}
                 rounded="$xl"
-                elevation={4}
+                elevation={3}
                 overflow="hidden"
                 position="relative"
             >

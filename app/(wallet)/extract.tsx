@@ -271,18 +271,18 @@ export default function ExtractsPay() {
                         style={styles.filterChip}
                     >
                         <HStack alignItems="center" gap="$2">
-                            <Calendar size={16} color={Colors.gray800} />
+                            <Calendar size={14} color={Colors.gray500} />
                             <Text
-                                size="sm"
+                                fontSize="$xs"
                                 fontFamily="$Inter_400Regular"
-                                color="$gray700"
+                                color="$gray600"
                             >
                                 Período
                             </Text>
                             <Feather
                                 name="chevron-down"
-                                size={16}
-                                color={Colors.gray700}
+                                size={14}
+                                color={Colors.gray500}
                             />
                         </HStack>
                     </TouchableOpacity>
@@ -294,13 +294,13 @@ export default function ExtractsPay() {
                         >
                             <HStack alignItems="center" gap="$2">
                                 <Text
-                                    size="sm"
+                                    fontSize="$xs"
                                     fontFamily="$Inter_500Medium"
                                     color="#00A8FF"
                                 >
                                     {`Últimos ${selectedPeriod} dias`}
                                 </Text>
-                                <Feather name="x" size={16} color="#00A8FF" />
+                                <Feather name="x" size={14} color="#00A8FF" />
                             </HStack>
                         </TouchableOpacity>
                     )}
@@ -530,9 +530,9 @@ const styles = StyleSheet.create({
     // Estilos para os chips de filtro
     filterChip: {
         borderRadius: 20,
-        borderColor: Colors.gray300,
-        borderWidth: 1,
-        backgroundColor: "#fff",
+        borderColor: Colors.gray200,
+        borderWidth: 0.5,
+        backgroundColor: Colors.gray100,
         paddingHorizontal: 12,
         paddingVertical: 6,
         alignItems: "center",
@@ -540,8 +540,8 @@ const styles = StyleSheet.create({
     },
 
     activeFilterChip: {
-        borderColor: "#00A8FF",
         backgroundColor: "#00A8FF10",
+        borderColor: Colors.primaryDefault,
     },
 
     // Estilos para opções de período
