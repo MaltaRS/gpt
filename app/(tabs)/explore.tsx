@@ -213,9 +213,10 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="flex-end" gap="$2" >
                     <HStack alignItems="flex-end" gap="6"  >
-                        <Box mb={-2}>
-                           {typeof iconLogo === "string" ? <Text>{iconLogo}</Text> : iconLogo}
-                        </Box> {typeof logo === "string" ? <Text>{logo}</Text> : logo}
+                       
+                         <View marginBottom={-1}>{typeof iconLogo === "string" ? <Text>{iconLogo}</Text> : iconLogo}
+                         </View>
+                         {typeof logo === "string" ? <Text>{logo}</Text> : logo}
 
                     </HStack>
                     
@@ -472,7 +473,7 @@ const ExploreScreen = () => {
                                     <Text
                                         fontFamily="$Inter_700Bold"
                                         fontSize="$lg"
-                                        color="$gray800"
+                                        color="$gray700"
                                         lineHeight={18}
                                         letterSpacing={0.2}
                                     >
@@ -529,8 +530,8 @@ const ExploreScreen = () => {
                                         pt="$1"
                                         fontFamily="$Inter_700Bold"
                                         fontSize="$lg"
-                                        color="$gray800"
-                                        lineHeight={28}
+                                        color="$gray700"
+                                        lineHeight={18}
                                         letterSpacing={0.2}
                                     >
                                         {t("Mais pesquisadoss")}
@@ -539,7 +540,7 @@ const ExploreScreen = () => {
                                         horizontal
                                         showsHorizontalScrollIndicator={false}
                                     >
-                                        <HStack gap="$4">
+                                        <HStack gap="$2">
                                             {Array.from(
                                                 { length: 3 },
                                                 (_, i) => (
@@ -561,8 +562,8 @@ const ExploreScreen = () => {
                             <Text
                                 fontFamily="$Inter_700Bold"
                                 fontSize="$lg"
-                                color="$gray800"
-                                lineHeight={20}
+                                color="$gray700"
+                                lineHeight={18}
                                 letterSpacing={0.2}
                             >
                                 {t("Mais pesquisados")}
@@ -573,7 +574,7 @@ const ExploreScreen = () => {
                                 showsHorizontalScrollIndicator={false}
                                 contentContainerStyle={{ paddingRight: 16}}
                             >
-                                <HStack gap="$4">
+                                <HStack gap="$3">
                                     {isLoadingPopularUsers
                                         ? Array.from({ length: 6 }, (_, i) => (
                                               <ExploreCardSkeleton
@@ -615,11 +616,11 @@ const ExploreScreen = () => {
                                 </HStack>
                             </ScrollView>
 
-                            <Text mt="-$2"
+                            <Text 
                                 fontFamily="$Inter_700Bold"
                                 fontSize="$lg"
-                                color="$gray800"
-                                lineHeight={20}
+                                color="$gray700"
+                                lineHeight={18}
                                 letterSpacing={0.2}
                             >
                                 {t("Mais rápidos")}
@@ -630,7 +631,7 @@ const ExploreScreen = () => {
                                 showsHorizontalScrollIndicator={false}
                                 contentContainerStyle={{ paddingRight: 16, marginBottom: 24 }}
                             >
-                                <HStack gap="$4">
+                                <HStack gap="$3">
                                     {isLoadingPopularUsers
                                         ? Array.from({ length: 6 }, (_, i) => (
                                               <ExploreCardSkeleton

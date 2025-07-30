@@ -251,9 +251,9 @@ export const SavedCardListItem = ({
                             <VStack gap={2} flex={1}>
                                 <HStack alignItems="center">
                                     <Text
-                                        size="md"
+                                        size="sm"
                                         fontFamily="$Inter_600SemiBold"
-                                        color="$gray700"
+                                        color="$gray800"
                                         lineHeight="$sm"
                                     >
                                         {name}
@@ -269,10 +269,10 @@ export const SavedCardListItem = ({
                                 </HStack>
 
                                 <Text
-                                    fontSize={13}
+                                    fontSize="$xs"
                                     flexWrap="wrap"
                                     color="$gray500"
-                                    lineHeight="$xs"
+                                    lineHeight={14}
                                     fontFamily="$Inter_400Regular"
                                 >
                                     {tags && tags.length > 0

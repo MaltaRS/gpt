@@ -73,7 +73,7 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
 
             <VStack gap="$4">
                 {groupedUsers.map((pair, index) => (
-                    <HStack key={index} gap="$2">
+                    <HStack key={index} gap="$4">
                         {pair.map((user, userIndex) => {
                             if (!user) {
                                 return (
@@ -98,7 +98,7 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
                                     createdAt={user.createdAt}
                                     onLike={onLike}
                                     onPress={() => onPress(user.uuid)}
-                                    cardWidth={CARD_WIDTH}
+                                    style={{ width: CARD_WIDTH }}
                                     onlineUsers={onlineUsers}
                                 />
                             );

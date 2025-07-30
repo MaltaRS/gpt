@@ -174,7 +174,7 @@ const RatingLikeButton = ({
         rounded="$full"
         p="$1.5"
         bgColor="$gray50"
-        elevation={2}
+        elevation={1}
     >
         <Heart
             size={15}
@@ -292,15 +292,15 @@ export const ExploreCard = ({
     };
 
     return (
-        <Pressable w="48.5%" mb="$2" style={style} {...rest}>
+        <Pressable mb="2" ml="2" style={style} {...rest}>
             <Card
                 variant="ghost"
                 p="$1"
                 bgColor="#FFF"
-                borderColor="$gray200"
-                borderWidth={1}
+                borderColor="$gray100"
+                borderWidth={0.5}
                 rounded="$xl"
-                elevation={3}
+                elevation={2}
                 overflow="hidden"
                 position="relative"
             >
@@ -340,7 +340,7 @@ export const ExploreCard = ({
 
                         <Text
                             size="xs"
-                            color="$gray600"
+                            color="$gray500"
                             textAlign="center"
                             numberOfLines={1}
                         >
