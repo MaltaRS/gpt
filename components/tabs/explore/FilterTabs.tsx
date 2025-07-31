@@ -14,14 +14,6 @@ import { X, ChevronDown, SlidersHorizontal } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { useQuery } from "@tanstack/react-query";
-import FrancaLogo from "@/assets/icons/franca.svg";
-import BrasilLogo from "@/assets/icons/brasil.svg";
-import MexicoLogo from "@/assets/icons/mexico.svg";
-import ItaliaLogo from "@/assets/icons/italia.svg";
-import EuaLogo from "@/assets/icons/eua.svg";
-import PortugalLogo from "@/assets/icons/portugal.svg";
-import SpanhaLogo from "@/assets/icons/spanha.svg";
-
 import {
     fetchCategories,
     Category,
@@ -52,14 +44,25 @@ const CountryFlagBall: React.FC<{
     countryCode: string;
     onPress: () => void;
 }> = ({ countryCode, onPress }) => {
-    const countryFlags: { [key: React.ReactNode]: React.ReactNode } = {
-        BR: <BrasilLogo width={28} height={28} />,
-        US: <EuaLogo width={28} height={28} />,
-        FR: <FrancaLogo width={28} height={28} />,
-        ES: <SpanhaLogo width={28} height={28} />,
-        IT: <ItaliaLogo width={28} height={28} />,
-        MX: <MexicoLogo width={28} height={28} />,
-        PT: <PortugalLogo width={28} height={28} />,
+    // Mapeamento de códigos de países para emojis de bandeiras
+    const countryFlags: { [key: string]: string } = {
+        BR: "🇧🇷",
+        US: "🇺🇸",
+        CA: "🇨🇦",
+        MX: "🇲🇽",
+        AR: "🇦🇷",
+        CL: "🇨🇱",
+        CO: "🇨🇴",
+        PE: "🇵🇪",
+        UY: "🇺🇾",
+        PY: "🇵🇾",
+        BO: "🇧🇴",
+        EC: "🇪🇨",
+        VE: "🇻🇪",
+        GY: "🇬🇾",
+        SR: "🇸🇷",
+        GF: "🇬🇫",
+        // Adicione mais países conforme necessário
     };
 
     const flag = countryFlags[countryCode] || "🌍";
@@ -247,6 +250,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                 style={styles.scrollView}
                 contentContainerStyle={styles.scrollContent}
             >
+                {/* Renderizar a bola da bandeira do país separadamente */}
                 <CountryFlagBall
                     countryCode={filters.country}
                     onPress={() => openFilterModal("country")}
@@ -307,101 +311,76 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
             </HStack>
 
             <Modal
-                            visible={modalVisible}
-                            transparent
-                            animationType="slide"
-                            onRequestClose={() => setModalVisible(false)}
-                        >
-                 
-                            <VStack flex={1} backgroundColor="rgba(0, 0, 0, 0.5)" justifyContent="flex-end" >
-                                <VStack 
-                                  backgroundColor="white" 
-                                  paddingTop={20} 
-                                  borderTopLeftRadius={20} 
-                                  borderTopRightRadius={20} 
-                                  maxHeight="70%" 
-                                  >
-                                    <VStack style={styles.modalHeader} 
-                                        flexDirection="row"
-                                        alignItems="center"
-                                        justifyContent="space-between"
-                                        paddingHorizontal={20}
-                                        paddingBottom={20}
-                                        borderBottomWidth={1}
-                                        borderBottomColor="#e0e0e0"
-            
-                                          >
-                                        <Text color="$gray800" size="md" fontFamily="$Inter_600SemiBold" >
-                                            {t("Selecionar")}{" "}
-                                            {t(
-                                                currentFilterType === "country"
-                                                    ? "País"
-                                                    : currentFilterType === "category"
-                                                      ? "Categoria"
-                                                      : currentFilterType === "subcategory"
-                                                        ? "Subcategoria"
-                                                        : currentFilterType === "age"
-                                                          ? "Idade"
-                                                          : "Sexo",
-                                            )}
-                                        </Text>
-                                        <TouchableOpacity
-                                            onPress={() => setModalVisible(false)}
-                                            activeOpacity={0.8}
-                                        >
-                                            <X size={24} color="#333" />
-                                        </TouchableOpacity>
-                                    </VStack>
-                                    {isLoadingCategories &&
-                                    (currentFilterType === "category" ||
-                                        currentFilterType === "subcategory") ? (
-                                        <VStack
-                                            alignItems="center"
-                                            justifyContent="center"
-                                            py="$8"
-                                        >
-                                            <Text color="$gray500">Carregando...</Text>
-                                        </VStack>
-                                    ) : (
-                                        <FlatList
-                                            data={getFilterOptions(currentFilterType)}
-                                            keyExtractor={(item) => item.value}
-                                            renderItem={({ item }) => {
-                                                // Verifica se o filtro atual é de país e se o item tem a propriedade da bandeira
-                                                const isCountryFilter = currentFilterType === "country" && item.flagComponent;
-                                        
-                                                return (
-                                                    <Pressable
-                                                        style={[
-                                                            styles.optionItem,
-                                                            filters[currentFilterType] === item.value && styles.optionItemSelected,
-                                                        ]}
-                                                        onPress={() => selectFilter(item.value)}
-                                                    >
-                                                        {/* Container para alinhar bandeira e texto */}
-                                                        <HStack alignItems="center" gap="$4">
-                                                            {isCountryFilter && (
-                                                                <View style={styles.flagContainer}>
-                                                                    {item.flagComponent}
-                                                                </View>
-                                                            )}
-                                                            <Text
-                                                                style={[
-                                                                    styles.optionText,
-                                                                    filters[currentFilterType] === item.value && styles.optionTextSelected,
-                                                                ]}
-                                                            >
-                                                                {item.label}
-                                                            </Text>
-                                                        </HStack>
-                                                    </Pressable>
-                                                );
-                                            }}
-                                        />
-                                    )}
-                                </VStack>
+                visible={modalVisible}
+                transparent
+                animationType="slide"
+                onRequestClose={() => setModalVisible(false)}
+            >
+                <View style={styles.modalOverlay}>
+                    <View style={styles.modalContent}>
+                        <View style={styles.modalHeader}>
+                            <Text style={styles.modalTitle}>
+                                {t("Selecionar")}{" "}
+                                {t(
+                                    currentFilterType === "country"
+                                        ? "País"
+                                        : currentFilterType === "category"
+                                          ? "Categoria"
+                                          : currentFilterType === "subcategory"
+                                            ? "Subcategoria"
+                                            : currentFilterType === "age"
+                                              ? "Idade"
+                                              : "Sexo",
+                                )}
+                            </Text>
+                            <TouchableOpacity
+                                onPress={() => setModalVisible(false)}
+                                activeOpacity={0.8}
+                            >
+                                <X size={24} color="#333" />
+                            </TouchableOpacity>
+                        </View>
+                        {isLoadingCategories &&
+                        (currentFilterType === "category" ||
+                            currentFilterType === "subcategory") ? (
+                            <VStack
+                                alignItems="center"
+                                justifyContent="center"
+                                py="$8"
+                            >
+                                <Text color="$gray500">Carregando...</Text>
                             </VStack>
-                        </Modal>
+                        ) : (
+                            <FlatList
+                                data={getFilterOptions(currentFilterType)}
+                                keyExtractor={(item) => item.value}
+                                renderItem={({ item }) => (
+                                    <Pressable
+                                        style={[
+                                            styles.optionItem,
+                                            filters[currentFilterType] ===
+                                                item.value &&
+                                                styles.optionItemSelected,
+                                        ]}
+                                        onPress={() => selectFilter(item.value)}
+                                    >
+                                        <Text
+                                            style={[
+                                                styles.optionText,
+                                                filters[currentFilterType] ===
+                                                    item.value &&
+                                                    styles.optionTextSelected,
+                                            ]}
+                                        >
+                                            {item.label}
+                                        </Text>
+                                    </Pressable>
+                                )}
+                            />
+                        )}
+                    </View>
+                </View>
+            </Modal>
         </VStack>
     );
 };

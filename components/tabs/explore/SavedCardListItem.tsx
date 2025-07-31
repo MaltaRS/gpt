@@ -135,20 +135,25 @@ const RatingStars = ({
         return stars;
     };
 
-        return (
-            <HStack alignItems="center" gap="$1">
-                <HStack >{renderStars()}</HStack>
-                <HStack alignItems="center" gap="$1" justifyContent="center">
-                    <Text size="xs" color="$gray700" fontWeight="$bold" lineHeight={14}>
-                        {validRating.toFixed(1)}
-                    </Text>
-                    <Text size="2xs" color="$gray400" lineHeight={14} >
-                        ({reviewCount}{" "}
-                        {reviewCount === 1 ? "avaliação" : "avaliações"})
-                    </Text>
-                </HStack>
+    return (
+        <HStack alignItems="center" gap="$1">
+            <HStack>{renderStars()}</HStack>
+            <HStack alignItems="center" gap="$1" justifyContent="center">
+                <Text
+                    size="xs"
+                    color="$gray700"
+                    fontWeight="$bold"
+                    lineHeight={14}
+                >
+                    {validRating.toFixed(1)}
+                </Text>
+                <Text size="2xs" color="$gray400" lineHeight={14}>
+                    ({reviewCount}{" "}
+                    {reviewCount === 1 ? "avaliação" : "avaliações"})
+                </Text>
             </HStack>
-        );
+        </HStack>
+    );
 };
 
 const RatingLikeButton = ({
@@ -265,7 +270,6 @@ export const SavedCardListItem = ({
                 pr="$0"
                 pl="$0"
                 padding="$2"
-                
             >
                 <HStack gap="$3" alignItems="center" flex={1}>
                     <Avatar
@@ -290,7 +294,6 @@ export const SavedCardListItem = ({
                         borderBottomWidth="$1"
                         borderColor="$gray100"
                         flex={1}
-                      
                     >
                         <HStack
                             alignItems="center"
@@ -314,9 +317,12 @@ export const SavedCardListItem = ({
                                             name="verified"
                                             size={12}
                                             color={Colors.primaryDefault}
-                                            style={{ marginLeft: 4 , marginTop: 2}}
+                                            style={{
+                                                marginLeft: 4,
+                                                marginTop: 2,
+                                            }}
                                         />
-                                    )}    
+                                    )}
                                 </HStack>
 
                                 <Text
@@ -336,7 +342,10 @@ export const SavedCardListItem = ({
                                     reviewCount={ratingCount}
                                 />
                             </VStack>
-                            <RatingLikeButton liked={liked} onPress={handleLike} />
+                            <RatingLikeButton
+                                liked={liked}
+                                onPress={handleLike}
+                            />
 
                             <HStack
                                 alignItems="center"
@@ -349,12 +358,10 @@ export const SavedCardListItem = ({
                                 <RatingPrice price={String(price)} />
                             </HStack>
                         </HStack>
-                    </VStack> 
-            
+                    </VStack>
                 </HStack>
             </HStack>
             {showNewBadge && <NewUserBadge />}
         </Pressable>
     );
 };
-
