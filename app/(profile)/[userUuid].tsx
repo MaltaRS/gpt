@@ -339,6 +339,7 @@ export default function ProfileScreen() {
                                         fontSize={16}
                                         fontFamily="$Inter_600SemiBold"
                                         fontWeight="$medium"
+                                        paddingLeft={10}
                                     >
                                         {t("profile.sendMessage")}
                                     </Text>
@@ -347,6 +348,8 @@ export default function ProfileScreen() {
                                         fontSize={16}
                                         fontFamily="$Inter_600SemiBold"
                                         fontWeight="$medium"
+                                        paddingRight={10}
+
                                     >
                                         {validatedUser.price === null
                                             ? "R$ 100,00"

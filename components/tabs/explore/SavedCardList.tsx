@@ -76,16 +76,8 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
     const { t } = useTranslation();
 
     return (
-        <VStack mt="$4" gap="$4">
-            <Text
-                fontFamily="$Inter_700Bold"
-                fontSize="$lg"
-                color="$gray800"
-                lineHeight={18}
-                letterSpacing={0.2}
-            >
-                {t("Explore Dimber")}
-            </Text>
+        <VStack gap="$4">
+
 
             <VStack gap="$4">
                 {isLoading

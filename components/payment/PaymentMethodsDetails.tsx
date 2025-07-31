@@ -31,7 +31,7 @@ export const PaymentMethodsDetails = ({
                 <Text
                     fontFamily="$heading"
                     color="$black"
-                    size="xl"
+                    size="lg"
                     lineHeight={20}
                 >
                     Forma de pagamento
@@ -41,16 +41,16 @@ export const PaymentMethodsDetails = ({
                 {selectedPaymentMethods.balance && (
                     <HStack justifyContent="space-between">
                         <Text
-                            fontFamily="novaBody"
+                            fontFamily="$Inter_600SemiBold"
                             lineHeight={22}
-                            fontSize={18}
+                            size="lg"
                         >
                             Saldo da carteira
                         </Text>
                         <Text
-                            fontFamily="$jakartHeading"
+                            fontFamily="$Inter_600SemiBold"
                             color="#000"
-                            fontSize={18}
+                            size="lg"
                         >
                             R${" "}
                             {formattedBalance < totalAmount
@@ -65,9 +65,9 @@ export const PaymentMethodsDetails = ({
                             Cartão de crédito
                         </Text>
                         <Text
-                            fontFamily="$jakartHeading"
+                            fontFamily="$Inter_600SemiBold"
                             color="#000"
-                            fontSize={18}
+                            size="lg"
                         >
                             R$ {totalAmount}
                         </Text>

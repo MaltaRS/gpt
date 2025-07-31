@@ -9,30 +9,21 @@ export const ProfileSkeleton = () => {
         <VStack width={360} gap="$4">
             <HStack
                 width="100%"
-                alignItems="flex-start"
-                justifyContent="space-between"
+                alignItems="center"
+                
             >
                 <SkeletonBox width={82} height={82} borderRadius={100} />
-
-                <HStack space="md">
-                    <SkeletonBox width={60} height={60} borderRadius={100} />
-                    <SkeletonBox width={60} height={60} borderRadius={100} />
-                </HStack>
+                <VStack mr="$16" ml="$4" alignItems="center" space="sm">
+                    <SkeletonBox width={120} height={8} borderRadius={4} />
+                    <SkeletonBox width={120} height={8} borderRadius={4} />
+                    <SkeletonBox width={120} height={8} borderRadius={4} />
+                </VStack>
+              
+                    <SkeletonBox width={42} height={42} borderRadius={84} />
+              
             </HStack>
 
-            <VStack gap="$2">
-                <HStack alignItems="center" space="sm">
-                    <SkeletonBox width={200} height={28} borderRadius={4} />
-                </HStack>
 
-                <HStack alignItems="center" space="sm">
-                    <SkeletonBox width={150} height={20} borderRadius={4} />
-                    <SkeletonBox width={4} height={4} borderRadius={100} />
-                    <SkeletonBox width={120} height={20} borderRadius={4} />
-                </HStack>
-
-                <SkeletonBox width={280} height={48} borderRadius={4} />
-            </VStack>
 
             <HStack bg="$gray100" borderRadius="$full" p="$2">
                 <HStack width="100%" justifyContent="space-around">
@@ -43,21 +34,7 @@ export const ProfileSkeleton = () => {
 
             <VStack gap="$4">
                 <SkeletonBox width={120} height={24} borderRadius={4} />
-                <SkeletonBox width={360} height={100} borderRadius={4} />
-
-                <VStack gap="$2">
-                    <SkeletonBox width={150} height={24} borderRadius={4} />
-                    <HStack flexWrap="wrap" gap="$2">
-                        {[1, 2, 3].map((i) => (
-                            <SkeletonBox
-                                key={i}
-                                width={100}
-                                height={32}
-                                borderRadius={100}
-                            />
-                        ))}
-                    </HStack>
-                </VStack>
+                <SkeletonBox width={360} height={100} borderRadius={8} />
 
                 <VStack gap="$2">
                     <SkeletonBox width={150} height={24} borderRadius={4} />
@@ -86,6 +63,7 @@ export const ProfileSkeleton = () => {
                         ))}
                     </HStack>
                 </VStack>
+
             </VStack>
 
             <Box

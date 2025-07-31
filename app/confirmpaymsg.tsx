@@ -55,13 +55,13 @@ const ContainerInfoNameComprovant = (title) => {
                 width: '100%', alignItems: 'center', justifyContent: 'space-between', marginTop: 15
                 }}  
                 >
-                    <Text size="19"  bold >Detalhes do envio</Text>
+                    <Text size="lg"  bold >Detalhes do envio</Text>
                     
                     <AntDesign name="down" size={18} color="black" />
                 </HStack>
                 
                 <VStack space="xs" style={{ marginTop: 30}}  >
-                    <Text size="17" bold >Forma de pagamento</Text>
+                    <Text size="lg" bold >Forma de pagamento</Text>
                 </VStack>
 
                 <HStack style={{width: '100%', alignItems: 'center', justifyContent: 'space-between', marginTop: 6}}  >

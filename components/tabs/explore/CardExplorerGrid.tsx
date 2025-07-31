@@ -60,17 +60,7 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
     );
 
     return (
-        <VStack mt="$4" gap="$4" >
-            <Text
-                fontFamily="$Inter_700Bold"
-                fontSize="$lg"
-                color="$gray800"
-                lineHeight={18}
-                letterSpacing={0.2}
-            >
-                {t("Explore Dimber")}
-            </Text>
-
+        <VStack gap="$4" >
             <VStack gap="$4">
                 {groupedUsers.map((pair, index) => (
                     <HStack key={index} gap="$4">

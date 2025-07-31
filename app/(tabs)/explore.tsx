@@ -12,7 +12,7 @@ import {
     Box,
     Pressable,
 } from "@/gluestackComponents";
-
+import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
 import FilterTabs, { FilterState } from "@/components/tabs/explore/FilterTabs";
 import { CardExplorerGrid } from "@/components/tabs/explore/CardExplorerGrid";
@@ -310,11 +310,11 @@ const ExploreScreen = () => {
 
     const ViewModeSelector = () => {
         return (
-            <HStack
+            <HStack  
                 gap="$2"
                 alignItems="center"
                 justifyContent="flex-end"
-                mt="-$6"
+                mt="-$10"
             >
                 <Pressable
                     onPress={() => setViewMode("grid")}
@@ -398,7 +398,7 @@ const ExploreScreen = () => {
         );
 
         return (
-            <VStack mb="-$1">
+            <VStack >
                 <HStack justifyContent="space-between" mr="$2" ml="$2">
                     <NavTabButton
                         id="Destaques"
@@ -465,7 +465,7 @@ const ExploreScreen = () => {
                     />
                 ) : activeNavTab === "home" ? (
                     <Fragment>
-                        <VStack  mt="$1">
+                        <VStack >
                             {rankingUsers &&
                             rankingUsers?.length !== 0 &&
                             !isLoadingRanking ? (
@@ -525,36 +525,30 @@ const ExploreScreen = () => {
                                     </ScrollView>
                                 </Fragment>
                             ) : isLoadingRanking ? (
-                                <Fragment>
-                                    <Text
-                                        pt="$1"
-                                        fontFamily="$Inter_700Bold"
-                                        fontSize="$lg"
-                                        color="$gray700"
-                                        lineHeight={18}
-                                        letterSpacing={0.2}
-                                    >
-                                        {t("Mais pesquisadoss")}
-                                    </Text>
-                                    <ScrollView 
-                                        horizontal
-                                        showsHorizontalScrollIndicator={false}
-                                    >
-                                        <HStack gap="$2">
-                                            {Array.from(
-                                                { length: 3 },
-                                                (_, i) => (
-                                                    <ExploreCardSkeleton
-                                                        key={i}
-                                                        style={{
-                                                            width: CARD_WIDTH,
-                                                        }}
-                                                    />
-                                                ),
-                                            )}
-                                        </HStack>
-                                    </ScrollView>
-                                </Fragment>
+                            <Fragment>
+                                <Text
+                                    pt="$1"
+                                    fontFamily="$Inter_700Bold"
+                                    fontSize="$lg"
+                                    color="$gray700"
+                                    lineHeight={18}
+                                    letterSpacing={0.2}
+                                >
+                                    {t("Tops da semana")}
+                                </Text>
+                                <ScrollView 
+                                    horizontal
+                                    showsHorizontalScrollIndicator={false}
+                                    style={{ marginTop: 16 }}
+                                >
+                                    <HStack gap="$4">
+                                        {Array.from({ length: 6 }).map((_, i) => (
+                                            <FavoriteCardSkeleton key={i} />
+                                        ))}
+                                    </HStack>
+                                </ScrollView>
+                            </Fragment>
+
                             ) : null}
                         </VStack>
 
@@ -673,14 +667,18 @@ const ExploreScreen = () => {
                         </VStack>
                     </Fragment>
                 ) : activeNavTab === "explore" ? (
-                    <VStack >
+                    <VStack gap="$4">
                         <HStack>
                             <FilterTabs onFiltersChange={handleFiltersChange} />
                         </HStack>
+                             <ViewModeSelector />
+                        
 
-                        <ViewModeSelector />
+                       
 
                         {viewMode === "grid" ? (
+                           
+                            
                             <CardExplorerGrid
                                 users={popularUsers.map((user) => ({
                                     ...user,
@@ -699,6 +697,7 @@ const ExploreScreen = () => {
                                 hasMore={hasMorePopularUsers}
                                 onLoadMore={GetPopularUsers}
                             />
+                          
                         ) : (
                             <SavedCardList
                                 users={popularUsers.map((user) => ({
@@ -853,3 +852,6 @@ const ExploreScreen = () => {
 };
 
 export default ExploreScreen;
+
+
+

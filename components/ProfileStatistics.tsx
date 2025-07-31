@@ -11,6 +11,7 @@ import {
     Eye,
     TrendingUp,
     TrendingDown,
+    Heart,
 } from "lucide-react-native";
 import { Last7Days } from "@/connection/auth/UserConnection";
 import { User } from "@/Context/AuthProvider";
@@ -68,7 +69,7 @@ const MetricCard = ({
                         fontFamily="$Inter_500Medium"
                         color={isPositive ? "#00C853" : "#FF3B30"}
                     >
-                        {change}
+                        {change}%
                     </Text>
                 </HStack>
             </VStack>
@@ -116,7 +117,7 @@ const StatusCard = ({
         <VStack space="sm">
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack alignItems="center" space="xs">
-                    <Star size={14} color={Colors.gray500} />
+                    <Heart size={14} color={Colors.gray500} />
                     <Text
                         fontSize={12}
                         fontFamily="$Inter_400Regular"
@@ -154,7 +155,7 @@ const StatusCard = ({
             </HStack>
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack alignItems="center" space="xs">
-                    <Award size={14} color={Colors.gray500} />
+                    <Star size={14} color={Colors.gray500} />
                     <Text
                         size="xs"
                         fontFamily="$Inter_400Regular"
@@ -192,27 +193,28 @@ export const ProfileStatistics = ({
                         title="Favoritado"
                         number={last7Days?.favorites.toString() ?? "0"}
                         change={last7Days?.favoritesVariation.toString() ?? "0"}
-                        icon={Star}
-                        color="#FFD700"
+                        icon={Heart}
+                        color="#FF3B30"
                         isPositive={true}
                     />
                     <MetricCard
                         title="Nota"
                         number={((last7Days?.rating ?? 0) / 2).toString()}
                         change={last7Days?.ratingVariation.toString() ?? "0"}
-                        icon={Award}
-                        color="#00C853"
+                        icon={Star}
+                        color="#FFD700"
                         isPositive={true}
                     />
                 </HStack>
-
+ 
                 <HStack space="sm" justifyContent="space-between">
                     <MetricCard
                         title="Visualizações"
-                        number={last7Days?.views.toString() ?? "0"}
-                        change={last7Days?.viewsVariation.toString() ?? "0"}
+                        number={Math.round(last7Days?.views ?? 0).toString()}
+
+                        change={(last7Days?.viewsVariation ?? 0).toFixed(0)}
                         icon={Eye}
-                        color="#007AFF"
+                        color="#00C853"
                         isPositive={false}
                     />
                     <MetricCard
@@ -220,7 +222,7 @@ export const ProfileStatistics = ({
                         number={last7Days?.messages.toString() ?? "0"}
                         change={last7Days?.messagesVariation.toString() ?? "0"}
                         icon={MessageCircle}
-                        color="#FF9500"
+                        color="#007AFF"
                         isPositive={true}
                     />
                 </HStack>

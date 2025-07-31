@@ -85,7 +85,7 @@ export const Receipt = ({
                             <Text
                                 fontSize={19}
                                 color="#000"
-                                fontFamily="$heading"
+                                fontFamily="$Inter_600SemiBold"
                                 lineHeight={20}
                                 textAlign="center"
                             >
@@ -109,7 +109,7 @@ export const Receipt = ({
                                     style={{ marginBottom: 6 }}
                                 />
                                 <Text
-                                    fontFamily="$heading"
+                                    fontFamily="$Inter_600SemiBold"
                                     fontSize={28}
                                     color="$gray500"
                                     lineHeight={40}
@@ -120,16 +120,16 @@ export const Receipt = ({
                             </HStack>
                             <VStack pt="$1">
                                 <Text
-                                    size="2xl"
-                                    fontFamily="$heading"
+                                    size="lg"
+                                    fontFamily="$Inter_600SemiBold"
                                     color="$black"
                                 >
                                     Sua mensagem foi enviada para{" "}
                                     {contact?.name}!
                                 </Text>
                                 <Text
-                                    size="md"
-                                    fontFamily="$heading"
+                                    size="sm"
+                                    fontFamily="$Inter_600SemiBold"
                                     color="$gray500"
                                     pt={2}
                                 >
@@ -142,9 +142,9 @@ export const Receipt = ({
                         <Divider mb="$2" bgColor="$gray200" />
                         <VStack gap="$4">
                             <Text
-                                fontFamily="$heading"
+                                fontFamily="$Inter_700Bold"
                                 color="$black"
-                                size="xl"
+                                size="lg"
                                 lineHeight={20}
                             >
                                 Informações do Serviço
@@ -171,6 +171,7 @@ export const Receipt = ({
                                             <Text
                                                 color="$gray700"
                                                 fontSize={18}
+                                                fontFamily="$Inter_600Regular"
                                             >
                                                 R${" "}
                                                 {(
@@ -192,7 +193,7 @@ export const Receipt = ({
                                         Valor total
                                     </Text>
                                     <Text
-                                        fontFamily="$jakartHeading"
+                                        fontFamily="$Inter_600SemiBold"
                                         color="#000"
                                         fontSize={18}
                                     >
@@ -215,7 +216,7 @@ export const Receipt = ({
                             <Divider mb="$2" bgColor="$gray200" />
                             <VStack gap="$2">
                                 <Text
-                                    fontFamily="$heading"
+                                    fontFamily="$Inter_600SemiBold"
                                     color="$black"
                                     size="xl"
                                     lineHeight={20}
@@ -225,7 +226,7 @@ export const Receipt = ({
                                 <Text
                                     color="$gray900"
                                     fontSize={14}
-                                    fontFamily="$novaBody"
+                                    fontFamily="$Inter_400Regular"
                                     lineHeight={20}
                                 >
                                     {transactionId}

@@ -439,7 +439,7 @@ export const Confirmation = ({
                                 <Text
                                     size="lg"
                                     color="#000"
-                                    fontFamily="$heading"
+                                    fontFamily="$Inter_600SemiBold"
                                     lineHeight={20}
                                     textAlign="center"
                                 >
@@ -453,9 +453,8 @@ export const Confirmation = ({
                             <Button mt="$4" onPress={handleProceedToSummary}>
                                 <ButtonText
                                     textAlign="center"
-                                    fontFamily="$heading"
+                                    fontFamily="$Inter_600SemiBold"
                                     size="lg"
-                                    fontWeight="$bold"
                                 >
                                     Continuar
                                 </ButtonText>
@@ -567,7 +566,7 @@ export const Confirmation = ({
                                     <Text
                                         size="lg"
                                         color="#000"
-                                        fontFamily="$heading"
+                                        fontFamily="$Inter_600SemiBold"
                                         lineHeight={20}
                                         textAlign="center"
                                     >
@@ -575,8 +574,8 @@ export const Confirmation = ({
                                     </Text>
                                 </HStack>
                                 <Text
-                                    size="2xl"
-                                    fontFamily="$heading"
+                                    size="xl"
+                                    fontFamily="$Inter_700Bold"
                                     color="$black"
                                     pt="$7"
                                     pb="$9"
@@ -595,9 +594,9 @@ export const Confirmation = ({
                                             style={{ minHeight: 32 }}
                                         >
                                             <Text
-                                                fontFamily="$heading"
+                                                fontFamily="$Inter_600SemiBold"
                                                 color="$black"
-                                                size="xl"
+                                                size="lg"
                                                 lineHeight={20}
                                             >
                                                 Detalhes do envio
@@ -636,13 +635,13 @@ export const Confirmation = ({
                                                         >
                                                             <Text
                                                                 color="$gray700"
-                                                                fontSize={18}
+                                                                size="md"
                                                             >
                                                                 {item.name}
                                                             </Text>
                                                             <Text
                                                                 color="$gray700"
-                                                                fontSize={18}
+                                                                size="sm"
                                                             >
                                                                 R${" "}
                                                                 {(
@@ -668,14 +667,15 @@ export const Confirmation = ({
                                             >
                                                 <Text
                                                     color="$gray700"
-                                                    fontSize={18}
+                                                    size="md"
+                                                    fontFamily="$Inter_600SemiBold"
                                                 >
                                                     Valor total
                                                 </Text>
                                                 <Text
-                                                    fontFamily="$jakartHeading"
+                                                   fontFamily="$Inter_600SemiBold"
                                                     color="#000"
-                                                    fontSize={18}
+                                                    size="md"
                                                 >
                                                     R$ {totalAmount}
                                                 </Text>
@@ -743,7 +743,7 @@ export const Confirmation = ({
                                     ) : (
                                         <ButtonText
                                             textAlign="center"
-                                            fontFamily="$heading"
+                                            fontFamily="$Inter_600SemiBold"
                                             size={pixData ? "2xl" : "lg"}
                                             fontWeight="$bold"
                                             mb={pixData ? 4 : 0}
