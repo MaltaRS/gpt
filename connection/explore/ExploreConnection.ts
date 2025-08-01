@@ -95,11 +95,22 @@ export const GetRankingTop10 = async (): Promise<RankingUser[]> => {
 
 export const GetMostPopular = async ({
     pageParam,
+    filters,
 }: {
     pageParam?: number;
+    filters?: {
+        country?: string;
+        category?: string;
+        subcategory?: string;
+        age?: string;
+        gender?: string;
+    };
 }): Promise<PopularUsersResponse> => {
     const { data } = await api.get<PopularUsersResponse>("/user/popular", {
-        params: { offset: pageParam },
+        params: { 
+            offset: pageParam,
+            ...filters,
+        },
     });
 
     return data;

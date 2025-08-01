@@ -16,7 +16,14 @@ import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import TitleInfo from "@/components/utils/TitleInfo";
 import { useLanguage } from "@/hooks/useLanguage";
-
+import FrancaLogo from "@/assets/icons/franca.svg";
+import BrasilLogo from "@/assets/icons/brasil.svg";
+import MexicoLogo from "@/assets/icons/mexico.svg";
+import ItaliaLogo from "@/assets/icons/italia.svg";
+import EuaLogo from "@/assets/icons/eua.svg";
+import PortugalLogo from "@/assets/icons/portugal.svg";
+import SpanhaLogo from "@/assets/icons/spanha.svg"; WorldLogo
+import WorldLogo from "@/assets/icons/world.svg";
 interface ConfigItemProps {
   title: string;
   icon?: any;
@@ -41,13 +48,14 @@ const LanguageItem = ({
   isDisabled?: boolean;
 }) => {
   const getFlagEmoji = (languageCode: string) => {
-    const flags: Record<string,string> = {
-      ptBR: "🇧🇷",
-      ptPT: "🇵🇹",
-      en:   "🇺🇸",
-      es:   "🇪🇸",
-      it:   "🇮🇹",
-      fr:   "🇫🇷",
+    const flags: Record<string,React.ReactNode > = {
+      ptBR: <BrasilLogo width={20} height={20} />,
+      ptPT: <PortugalLogo width={20} height={20} />,              
+      en:   <EuaLogo width={20} height={20} />,
+      es:   <SpanhaLogo width={20} height={20} />,
+      it:   <ItaliaLogo width={20} height={20} />,
+      fr:   <FrancaLogo width={20} height={20} />,
+
     };
     return flags[languageCode] || "🌐";
   };
@@ -94,7 +102,7 @@ const ConfigItem = ({
       <HStack alignItems="center" space="md">
         {Icon && (
           <Box style={styles.iconContainer}>
-            <Icon size={18} color={color} />
+            <WorldLogo width={20} height={20} />
           </Box>
         )}
         <Text

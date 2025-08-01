@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+    <!-- Fundo azul do globo -->
+    <circle cx="16" cy="16" r="16" fill="#2491c7"/>
+    <!-- Continentes verdes (simplificados) -->
+    <path d="M7 13 Q8 11 12 10 Q16 8 20 10 Q25 12 21 16 Q18 20 13 19 Q9 18 7 13Z" fill="#75c17d"/>
+    <path d="M22 22 Q24 19 27 19 Q27 23 25 25 Q23 25 22 22Z" fill="#75c17d"/>
+    <!-- Meridianos e linhas de latitude -->
+    <ellipse cx="16" cy="16" rx="13" ry="16" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.4"/>
+    <ellipse cx="16" cy="16" rx="16" ry="13" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.35"/>
+    <!-- Linha do equador -->
+    <ellipse cx="16" cy="16" rx="13" ry="3" fill="none" stroke="#fff" stroke-width="0.7" opacity="0.3"/>
+    <!-- Eixo vertical -->
+    <line x1="16" y1="3" x2="16" y2="29" stroke="#fff" stroke-width="0.7" opacity="0.3"/>
+    <!-- Sombra de borda suave -->
+    <circle cx="16" cy="16" r="15.5" fill="none" stroke="#000" opacity="0.07"/>
+</svg>

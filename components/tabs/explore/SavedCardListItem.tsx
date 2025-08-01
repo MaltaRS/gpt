@@ -24,11 +24,10 @@ export type SavedCardListItemProps = {
     price: number;
     averageRating: number;
     ratingCount: number;
-    onPress: () => void;
     isChecked?: boolean;
     createdAt?: string;
     style?: ViewStyle;
-    [key: string]: any; // permite props extras
+    [key: string]: any;
 };
 
 const RatingCardAvatar = ({
@@ -133,7 +132,7 @@ const RatingStars = ({
 
     return (
         <HStack alignItems="center" gap="$1">
-            <HStack space="2xs">{renderStars()}</HStack>
+            <HStack >{renderStars()}</HStack>
             <HStack alignItems="center" gap="$1">
                 <Text size="xs" color="$gray700" fontWeight="$bold">
                     {validRating.toFixed(1)}
@@ -216,6 +215,7 @@ export const SavedCardListItem = ({
                 alignItems="center"
                 pr="$0"
                 pl="$0"
+                padding="$2"
             >
                 <HStack gap="$3" alignItems="center" flex={1}>
                     <Avatar

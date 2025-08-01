@@ -292,7 +292,7 @@ export const ExploreCard = ({
     };
 
     return (
-        <Pressable mb="2" ml="2" style={style} {...rest}>
+        <Pressable mb={2} ml={2} style={style} {...rest}>
             <Card
                 variant="ghost"
                 p="$1"

@@ -1,6 +1,7 @@
 import React from "react";
 import { useWindowDimensions } from "react-native";
-import { HStack, VStack, Text, Pressable } from "@/gluestackComponents";
+
+import { VStack, FlatList, Box, Spinner } from "@/gluestackComponents";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
 import { useTranslation } from "react-i18next";
@@ -29,14 +30,6 @@ interface CardExplorerGridProps {
     onLoadMore: () => void;
 }
 
-function groupInPairs<T>(arr: T[], size: number): T[][] {
-    const result = [];
-    for (let i = 0; i < arr.length; i += size) {
-        result.push(arr.slice(i, i + size));
-    }
-    return result;
-}
-
 export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
     users,
     isLoading,
@@ -53,49 +46,70 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
     const NUM_CARDS = 2;
     const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
 
-    const NUM_ROWS = 2;
-    const groupedUsers = groupInPairs(
-        isLoading ? Array(6).fill(null) : users,
-        NUM_ROWS,
-    );
+    const data = isLoading ? Array.from({ length: 6 }) : users;
 
     return (
-        <VStack gap="$4" >
-            <VStack gap="$4">
-                {groupedUsers.map((pair, index) => (
-                    <HStack key={index} gap="$4">
-                        {pair.map((user, userIndex) => {
-                            if (!user) {
-                                return (
-                                    <ExploreCardSkeleton
-                                        key={userIndex}
-                                        style={{ width: CARD_WIDTH }}
-                                    />
-                                );
-                            }
-                            return (
-                                <ExploreCard
-                                    key={userIndex}
-                                    id={user.id}
-                                    icon={user.icon || ""}
-                                    name={user.name}
-                                    isChecked={user.isChecked}
-                                    tags={user.tags || []}
-                                    price={user.price}
-                                    liked={user.isFavorited}
-                                    averageRating={user.averageRating}
-                                    ratingCount={user.ratingCount}
-                                    createdAt={user.createdAt}
-                                    onLike={onLike}
-                                    onPress={() => onPress(user.uuid)}
+        <VStack gap="$4">
+            <FlatList
+                data={data}
+                showsVerticalScrollIndicator={false}
+                numColumns={2}
+                columnWrapperStyle={{ gap: 16, marginBottom: 16 }}
+                refreshing={isLoading && users.length > 0}
+                onEndReached={onLoadMore}
+                onEndReachedThreshold={0.5}
+                ListFooterComponent={() =>
+                    hasMore && isLoading ? (
+                        <Box
+                            height={16}
+                            alignItems="center"
+                            justifyContent="center"
+                        >
+                            <Spinner />
+                        </Box>
+                    ) : null
+                }
+                renderItem={({ item: user, index }) => {
+                    if (isLoading || !user) {
+                        return (
+                            <Box key={index} style={{ width: CARD_WIDTH }}>
+                                <ExploreCardSkeleton
                                     style={{ width: CARD_WIDTH }}
-                                    onlineUsers={onlineUsers}
                                 />
-                            );
-                        })}
-                    </HStack>
-                ))}
-            </VStack>
+                            </Box>
+                        );
+                    }
+
+                    const userData = user as User;
+                    return (
+                        <Box key={index} style={{ width: CARD_WIDTH }}>
+                            <ExploreCard
+                                id={userData.id}
+                                icon={userData.icon || ""}
+                                name={userData.name}
+                                isChecked={userData.isChecked}
+                                tags={userData.tags || []}
+                                price={userData.price.toString()}
+                                liked={userData.isFavorited}
+                                averageRating={
+                                    (userData.averageRating ?? 0) / 2
+                                }
+                                ratingCount={userData.ratingCount}
+                                createdAt={userData.createdAt}
+                                onLike={async (
+                                    id: string,
+                                    newLikedState: boolean,
+                                ) => {
+                                    onLike(id);
+                                }}
+                                onPress={() => onPress(userData.uuid)}
+                                style={{ width: CARD_WIDTH }}
+                                onlineUsers={onlineUsers}
+                            />
+                        </Box>
+                    );
+                }}
+            />
         </VStack>
     );
 };

@@ -15,6 +15,7 @@ import {
     ScrollView,
     ButtonText,
     Pressable,
+    Box
 } from "@/gluestackComponents";
 
 import HeaderContainer from "@/components/HeaderContainer";
@@ -24,11 +25,32 @@ import { Button } from "@/components/ui/Button";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
+import {
+  QrCodeSvg,
+  plainRenderer,
+} from 'react-native-qr-svg';
+import { 
+    Share2, 
+    Copy, 
+    Gift, 
+    QrCode, 
+    Users, 
+    Sparkles,
+    Heart,
+    Star
+} from "lucide-react-native";
+
+
+
+
+
 // @ts-ignore
 import iconQRCode from "@/assets/images/iconqrcode.png";
 
 // @ts-ignore
 import iconGift from "@/assets/images/icongift.png";
+import { Colors } from "@/constants/Colors";
+
 
 import {
     GenerateInvitation,
@@ -148,23 +170,49 @@ export default function SharedDimberScreen() {
 
     return (
         <BaseContainer>
-            <VStack flex={1} style={styles.container}>
-                <HeaderContainer title="Convidar Amigos" />
-                <ScrollView
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={styles.scrollContent}
-                >
-                    <VStack style={styles.mainContent}>
-                        <VStack style={styles.heroSection}>
-                            <Image source={iconGift} style={styles.heroImage} />
-                            <Heading style={styles.heroTitle}>
-                                Compartilhe o Dimber e ganhe benefícios!
-                            </Heading>
-                            <Text style={styles.heroSubtitle}>
-                                Convide seus amigos e aproveite vantagens
-                                exclusivas em nossa plataforma
-                            </Text>
-                        </VStack>
+            <VStack flex={1} >
+                <HeaderContainer title="Convidar Personalidades" />
+                    <VStack px="$4" py="$16" space="xl" width="100%">
+                       
+                           {/* Hero Section */}
+                            <VStack alignItems="center" space="lg">
+                                {/* Ícone Principal com Background Gradient */}
+                                <Box
+                                    bg="$blue50"
+                                    borderRadius="$full"
+                                    p="$6"
+                                    position="relative"
+                                >
+                                    <Gift size={48} color="#00A8FF" />
+                                    {/* Sparkle decorativo */}
+                                    <Box position="absolute" top="$1" right="$1">
+                                        <Sparkles size={16} color="#F59E0B" />
+                                    </Box>
+                                </Box>
+    
+                                {/* Título Principal */}
+                                <VStack alignItems="center" space="sm" maxWidth="$80" >
+                                    <Heading 
+                                        fontSize="$2xl" 
+                                        fontWeight="$Inter_700Bold"
+                                        color="$gray900"
+                                        textAlign="center"
+                                        lineHeight="$2xl"
+                                    >
+                                        Compartilhe o Dimber com seus amigos
+                                    </Heading>
+                                    <Text 
+                                        fontSize="$md" 
+                                        color="$gray600"
+                                        textAlign="center"
+                                        lineHeight="$sm"
+                                        fontFamily="$Inter_400Regular"
+                                    >
+                                        Convide personalidades e aproveite as vantagens exclusivas em nossas plataforma.
+                                    </Text>
+                                </VStack>
+                            </VStack>
+                            
 
                         <VStack style={styles.codeSection}>
                             {!referralCode ? (
@@ -184,7 +232,7 @@ export default function SharedDimberScreen() {
                                             color="#FFF"
                                             style={{ marginRight: 8 }}
                                         />
-                                        <ButtonText>
+                                        <ButtonText fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_400Regular" >
                                             Gerar Meu Código
                                         </ButtonText>
                                     </Button>
@@ -203,8 +251,8 @@ export default function SharedDimberScreen() {
                                                 size={16}
                                                 color="#00A8FF"
                                             />
-                                            <Text style={styles.codeHeaderText}>
-                                                Seu código exclusivo
+                                            <Text fontSize="$sm" color="$gray600" fontFamily="$Inter_400Regular" textAlign="center" lineHeight="$lg" >
+                                                Código único para cada indicação.
                                             </Text>
                                         </HStack>
 
@@ -226,7 +274,6 @@ export default function SharedDimberScreen() {
 
                                         <HStack style={styles.actionButtons}>
                                             <Button
-                                                size="md"
                                                 variant="outline"
                                                 onPress={handleGenerateCode}
                                                 disabled={cooldown > 0}
@@ -236,10 +283,10 @@ export default function SharedDimberScreen() {
                                                         styles.disabledButton,
                                                 ]}
                                             >
-                                                <ButtonText>
+                                                <ButtonText fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_500Medium" >
                                                     {cooldown > 0
                                                         ? `Aguarde ${cooldown}s para gerar um novo código`
-                                                        : "Gerar Novo Código"}
+                                                        : "Gerar novo código"}
                                                 </ButtonText>
                                             </Button>
                                         </HStack>
@@ -255,45 +302,17 @@ export default function SharedDimberScreen() {
                                     { opacity: fadeAnim },
                                 ]}
                             >
-                                <VStack style={styles.qrContainer}>
-                                    <HStack style={styles.qrHeader}>
-                                        <FontAwesome5
-                                            name="qrcode"
-                                            size={18}
-                                            color="#00A8FF"
-                                        />
-                                        <Text style={styles.qrHeaderText}>
-                                            Compartilhe com QR Code
-                                        </Text>
-                                    </HStack>
-
-                                    <Image
-                                        source={iconQRCode}
-                                        style={styles.qrImage}
-                                    />
-
-                                    <Button
-                                        size="md"
-                                        variant="outline"
-                                        onPress={handleShareCode}
-                                        style={styles.qrShareButton}
-                                    >
-                                        <MaterialIcons
-                                            name="file-download"
-                                            size={18}
-                                            color="#00A8FF"
-                                            style={{ marginRight: 5 }}
-                                        />
-                                        <Text style={styles.qrShareText}>
-                                            Compartilhar QR Code
-                                        </Text>
-                                    </Button>
-                                </VStack>
+                               
                             </Animated.View>
                         )}
 
-                        <VStack style={styles.footer}>
-                            <Text style={styles.footerText}>
+                    </VStack>
+
+                    
+                        <VStack 
+                         alignItems="center" justifyContent="center"
+                         position="absolute" bottom={0}left={0} right={0} backgroundColor="$white" p="$3" pb="$6" >
+                            <Text fontSize="$sm" color="$gray500" marginBottom={4} textAlign="center" fontFamily="$Inter_500Medium">
                                 Ficou com alguma dúvida?
                             </Text>
                             <Pressable
@@ -312,8 +331,6 @@ export default function SharedDimberScreen() {
                                 />
                             </Pressable>
                         </VStack>
-                    </VStack>
-                </ScrollView>
             </VStack>
         </BaseContainer>
     );
@@ -365,11 +382,8 @@ const styles = StyleSheet.create({
         borderRadius: 16,
         padding: 24,
         alignItems: "center",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 15,
-        elevation: 4,
+        borderColor: Colors.gray500 ,
+        borderWidth: 0.2,
     },
     generateText: {
         fontSize: 16,
@@ -395,7 +409,8 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.06,
         shadowRadius: 15,
-        elevation: 4,
+        borderColor: Colors.gray500 ,
+        borderWidth: 0.2,
     },
     codeHeader: {
         flexDirection: "row",
@@ -435,7 +450,6 @@ const styles = StyleSheet.create({
     actionButtons: {
         flexDirection: "row",
         justifyContent: "space-between",
-        gap: 12,
     },
     shareButton: {
         flex: 1,
@@ -446,13 +460,13 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     newCodeButton: {
-        flex: 1,
+        width: '100%',
         borderColor: "#00A8FF",
-        borderRadius: 12,
+        borderRadius: 9,
     },
     disabledButton: {
-        borderColor: "#CBD5E1",
-        backgroundColor: "#F1F5F9",
+        width: '100%',
+        backgroundColor: "#00A8FF",
     },
     qrSection: {
         marginVertical: 5,
@@ -462,11 +476,6 @@ const styles = StyleSheet.create({
         borderRadius: 16,
         padding: 24,
         alignItems: "center",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.06,
-        shadowRadius: 15,
-        elevation: 4,
     },
     qrHeader: {
         flexDirection: "row",

@@ -1,22 +1,14 @@
 import React from "react";
-import { Pressable as RNPressable } from "react-native";
-import {
-    HStack,
-    VStack,
-    Text,
-    Pressable,
-    Box,
-    Image,
-} from "@/gluestackComponents";
-import { useTranslation } from "react-i18next";
-import { Heart, Star } from "lucide-react-native";
-import { SavedCardListItem, SavedCardListItemProps } from "./SavedCardListItem";
+import { HStack, VStack, Box, FlatList, Spinner } from "@/gluestackComponents";
 
+import { SavedCardListItem, SavedCardListItemProps } from "./SavedCardListItem";
 
 interface SavedCardListProps {
     users: SavedCardListItemProps[];
     isLoading: boolean;
     HandleUserSelect: (user: SavedCardListItemProps) => void;
+    hasMore?: boolean;
+    onLoadMore?: () => void;
 }
 
 const SavedCardListItemSkeleton: React.FC = () => {
@@ -72,38 +64,51 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
     users,
     isLoading,
     HandleUserSelect,
+    hasMore = false,
+    onLoadMore,
 }) => {
-    const { t } = useTranslation();
+    const data = isLoading ? Array.from({ length: 6 }) : users;
 
     return (
         <VStack gap="$4">
+            <FlatList
+                data={data}
+                showsVerticalScrollIndicator={false}
+                refreshing={isLoading && users.length > 0}
+                onEndReached={onLoadMore}
+                onEndReachedThreshold={0.5}
+                ListFooterComponent={() =>
+                    hasMore && isLoading ? (
+                        <Box
+                            height={16}
+                            alignItems="center"
+                            justifyContent="center"
+                        >
+                            <Spinner />
+                        </Box>
+                    ) : null
+                }
+                renderItem={({ item: user, index }) => {
+                    if (isLoading || !user) {
+                        return <SavedCardListItemSkeleton key={index} />;
+                    }
 
-
-            <VStack gap="$4">
-                {isLoading
-                    ? // Skeleton loading
-                      Array.from({ length: 6 }, (_, index) => (
-                          <SavedCardListItemSkeleton key={index} />
-                      ))
-                    : // Lista de usuários
-                      users.map((user) => (
-                          <SavedCardListItem
-                              id={String(user.id)}
-                              name={user.name}
-                              icon={user.icon ?? ""}
-                              tags={user.tags ?? []}
-                              ratingCount={user.ratingCount ?? 0}
-                              price={Number(user.price ?? 6000)}
-                              averageRating={(user.averageRating ?? 0) / 2}
-                              // isFavorited={user.isFavorited ?? false} // Removido, pois não existe no componente original
-                              // showFavorite={false} // Removido, pois não existe no componente original
-                              onPress={() => HandleUserSelect(user)}
-                              key={user.id}
-                          />
-                      ))}
-            </VStack>
+                    const userData = user as SavedCardListItemProps;
+                    return (
+                        <SavedCardListItem
+                            id={String(userData.id)}
+                            name={userData.name}
+                            icon={userData.icon ?? ""}
+                            tags={userData.tags ?? []}
+                            ratingCount={userData.ratingCount ?? 0}
+                            price={Number(userData.price ?? 6000)}
+                            averageRating={(userData.averageRating ?? 0) / 2}
+                            onPress={() => HandleUserSelect(userData)}
+                            key={userData.id}
+                        />
+                    );
+                }}
+            />
         </VStack>
     );
 };
-
-

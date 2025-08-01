@@ -262,7 +262,7 @@ const ConfigScreen = () => {
                                         icon={HandCoins}
                                         onPress={() =>
                                             router.push(
-                                                "/(config)/(app)/invitefriends",
+                                                "/(config)/(app)/invitepersonalities",
                                             )
                                         }
                                     />

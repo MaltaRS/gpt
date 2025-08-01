@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+    <g>
+        <!-- Círculo verde de fundo -->
+        <circle cx="16" cy="16" r="16" fill="#459a45"/>
+        <!-- Sombra arredondada -->
+        <circle cx="16" cy="16" r="15" fill="#000" opacity="0.05"/>
+        <!-- Losango amarelo -->
+        <polygon points="16,6 28,16 16,26 4,16" fill="#fedf00"/>
+        <!-- Círculo azul -->
+        <circle cx="16" cy="16" r="5" fill="#0a2172"/>
+        <!-- Faixa branca -->
+        <path d="M14,14.5c-.997,0-1.958,.149-2.873,.409-.078,.35-.126,.71-.127,1.083,.944-.315,1.951-.493,2.999-.493,2.524,0,4.816,.996,6.519,2.608,.152-.326,.276-.666,.356-1.026-1.844-1.604-4.245-2.583-6.875-2.583Z" fill="#fff"/>
+    </g>
+</svg>

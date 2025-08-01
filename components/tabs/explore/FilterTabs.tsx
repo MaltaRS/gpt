@@ -13,12 +13,26 @@ import {
 import { X, ChevronDown, SlidersHorizontal } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
+import { useQuery } from "@tanstack/react-query";
+import FrancaLogo from "@/assets/icons/franca.svg";
+import BrasilLogo from "@/assets/icons/brasil.svg";
+import MexicoLogo from "@/assets/icons/mexico.svg";
+import ItaliaLogo from "@/assets/icons/italia.svg";
+import EuaLogo from "@/assets/icons/eua.svg";
+import PortugalLogo from "@/assets/icons/portugal.svg";
+import SpanhaLogo from "@/assets/icons/spanha.svg";
+
+import {
+    fetchCategories,
+    Category,
+    Subcategory,
+} from "@/connection/category/CategoryConnection";
 import {
     countries,
-    categories,
-    subcategories,
     ages,
     genders,
+    categories,
+    subcategories,
 } from "@/components/tabs/explore/simulatedData";
 
 export interface FilterState {
@@ -34,32 +48,21 @@ interface FilterTabsProps {
 }
 
 // Componente para exibir a bandeira do país como uma bola
-const CountryFlagBall: React.FC<{ countryCode: string; onPress: () => void }> = ({ 
-    countryCode, 
-    onPress 
-}) => {
-    // Mapeamento de códigos de países para emojis de bandeiras
-    const countryFlags: { [key: string]: string } = {
-        'BR': '🇧🇷',
-        'US': '🇺🇸',
-        'CA': '🇨🇦',
-        'MX': '🇲🇽',
-        'AR': '🇦🇷',
-        'CL': '🇨🇱',
-        'CO': '🇨🇴',
-        'PE': '🇵🇪',
-        'UY': '🇺🇾',
-        'PY': '🇵🇾',
-        'BO': '🇧🇴',
-        'EC': '🇪🇨',
-        'VE': '🇻🇪',
-        'GY': '🇬🇾',
-        'SR': '🇸🇷',
-        'GF': '🇬🇫',
-        // Adicione mais países conforme necessário
+const CountryFlagBall: React.FC<{
+    countryCode: string;
+    onPress: () => void;
+}> = ({ countryCode, onPress }) => {
+    const countryFlags: { [key: React.ReactNode]: React.ReactNode } = {
+        BR: <BrasilLogo width={28} height={28} />,
+        US: <EuaLogo width={28} height={28} />,
+        FR: <FrancaLogo width={28} height={28} />,
+        ES: <SpanhaLogo width={28} height={28} />,
+        IT: <ItaliaLogo width={28} height={28} />,
+        MX: <MexicoLogo width={28} height={28} />,
+        PT: <PortugalLogo width={28} height={28} />,
     };
 
-    const flag = countryFlags[countryCode] || '🌍';
+    const flag = countryFlags[countryCode] || "🌍";
 
     return (
         <TouchableOpacity
@@ -84,19 +87,24 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
     const [modalVisible, setModalVisible] = useState(false);
     const [currentFilterType, setCurrentFilterType] =
         useState<keyof FilterState>("country");
-    const [activeFiltersCount, setActiveFiltersCount] = useState(0); // País não conta mais
+    const [activeFiltersCount, setActiveFiltersCount] = useState(0);
+
+    const { data: categoriesData, isLoading: isLoadingCategories } = useQuery({
+        queryKey: ["categories"],
+        queryFn: fetchCategories,
+    });
 
     useEffect(() => {
         // Excluir o país da contagem de filtros ativos
-        const count = Object.entries(filters)
-            .filter(([key, value]) => key !== "country" && value !== "")
-            .length;
+        const count = Object.entries(filters).filter(
+            ([key, value]) => key !== "country" && value !== "",
+        ).length;
         setActiveFiltersCount(count);
         onFiltersChange(filters, count);
-    }, [filters, onFiltersChange]);
+    }, [filters]);
 
     const clearFilters = () => {
-        setFilters(prev => ({
+        setFilters((prev) => ({
             ...prev,
             category: "",
             subcategory: "",
@@ -108,18 +116,24 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
     const getFilterLabel = (type: keyof FilterState, value: string) => {
         switch (type) {
             case "country":
-                return countries.find(c => c.value === value)?.label || "";
+                return countries.find((c) => c.value === value)?.label || "";
             case "category":
-                return categories.find(c => c.value === value)?.label || "";
-            case "subcategory":
                 return (
-                    subcategories[filters.category]?.find(s => s.value === value)
-                        ?.label || ""
+                    categoriesData?.find((c) => c.name === value)?.name || ""
+                );
+            case "subcategory":
+                const selectedCategory = categoriesData?.find(
+                    (c) => c.name === filters.category,
+                );
+                return (
+                    selectedCategory?.subcategories.find(
+                        (s) => s.name === value,
+                    )?.name || ""
                 );
             case "age":
-                return ages.find(a => a.value === value)?.label || "";
+                return ages.find((a) => a.value === value)?.label || "";
             case "gender":
-                return genders.find(g => g.value === value)?.label || "";
+                return genders.find((g) => g.value === value)?.label || "";
             default:
                 return "";
         }
@@ -130,9 +144,22 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
             case "country":
                 return countries;
             case "category":
-                return categories;
+                return (
+                    categoriesData?.map((cat) => ({
+                        label: cat.name,
+                        value: cat.name,
+                    })) || []
+                );
             case "subcategory":
-                return subcategories[filters.category] || [];
+                const selectedCategory = categoriesData?.find(
+                    (c) => c.name === filters.category,
+                );
+                return (
+                    selectedCategory?.subcategories.map((sub) => ({
+                        label: sub.name,
+                        value: sub.name,
+                    })) || []
+                );
             case "age":
                 return ages;
             case "gender":
@@ -148,7 +175,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
     };
 
     const selectFilter = (value: string) => {
-        setFilters(prev => {
+        setFilters((prev) => {
             const updated = { ...prev, [currentFilterType]: value };
             if (currentFilterType === "category") {
                 updated.subcategory = "";
@@ -161,10 +188,10 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
     // Atenção ao uso correto de stopPropagation com Pressable!
     const removeFilter = (
         type: keyof FilterState,
-        e?: GestureResponderEvent
+        e?: GestureResponderEvent,
     ) => {
         e?.stopPropagation?.();
-        setFilters(prev => {
+        setFilters((prev) => {
             const updated = { ...prev, [type]: "" };
             if (type === "category") {
                 updated.subcategory = "";
@@ -173,10 +200,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
         });
     };
 
-    const renderFilterTab = (
-        type: keyof FilterState,
-        placeholder: string
-    ) => {
+    const renderFilterTab = (type: keyof FilterState, placeholder: string) => {
         const value = filters[type];
         const label = value ? getFilterLabel(type, value) : placeholder;
         const hasValue = value !== "";
@@ -202,7 +226,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                     {hasValue ? (
                         <Pressable
                             style={styles.removeButton}
-                            onPress={e => removeFilter(type, e)}
+                            onPress={(e) => removeFilter(type, e)}
                             hitSlop={10}
                         >
                             <X size={14} color={Colors.primaryDefault} />
@@ -223,15 +247,16 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                 style={styles.scrollView}
                 contentContainerStyle={styles.scrollContent}
             >
-                {/* Renderizar a bola da bandeira do país separadamente */}
-                <CountryFlagBall 
+                <CountryFlagBall
                     countryCode={filters.country}
                     onPress={() => openFilterModal("country")}
                 />
-                
+
                 {/* Renderizar os outros filtros normalmente */}
-                {renderFilterTab("category", t("Categoria"))}
-                {filters.category &&
+                {!isLoadingCategories &&
+                    renderFilterTab("category", t("Categoria"))}
+                {!isLoadingCategories &&
+                    filters.category &&
                     renderFilterTab("subcategory", t("Subcategoria"))}
                 {renderFilterTab("age", t("Idade"))}
                 {renderFilterTab("gender", t("Sexo"))}
@@ -282,63 +307,101 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
             </HStack>
 
             <Modal
-                visible={modalVisible}
-                transparent
-                animationType="slide"
-                onRequestClose={() => setModalVisible(false)}
-            >
-                <View style={styles.modalOverlay}>
-                    <View style={styles.modalContent}>
-                        <View style={styles.modalHeader}>
-                            <Text style={styles.modalTitle}>
-                                {t("Selecionar")}{" "}
-                                {t(
-                                    currentFilterType === "country"
-                                        ? "País"
-                                        : currentFilterType === "category"
-                                        ? "Categoria"
-                                        : currentFilterType === "subcategory"
-                                        ? "Subcategoria"
-                                        : currentFilterType === "age"
-                                        ? "Idade"
-                                        : "Sexo"
-                                )}
-                            </Text>
-                            <TouchableOpacity
-                                onPress={() => setModalVisible(false)}
-                                activeOpacity={0.8}
-                            >
-                                <X size={24} color="#333" />
-                            </TouchableOpacity>
-                        </View>
-                        <FlatList
-                            data={getFilterOptions(currentFilterType)}
-                            keyExtractor={item => item.value}
-                            renderItem={({ item }) => (
-                                <Pressable
-                                    style={[
-                                        styles.optionItem,
-                                        filters[currentFilterType] === item.value &&
-                                            styles.optionItemSelected,
-                                    ]}
-                                    onPress={() => selectFilter(item.value)}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.optionText,
-                                            filters[currentFilterType] ===
-                                                item.value &&
-                                                styles.optionTextSelected,
-                                        ]}
-                                    >
-                                        {item.label}
-                                    </Text>
-                                </Pressable>
-                            )}
-                        />
-                    </View>
-                </View>
-            </Modal>
+                            visible={modalVisible}
+                            transparent
+                            animationType="slide"
+                            onRequestClose={() => setModalVisible(false)}
+                        >
+                 
+                            <VStack flex={1} backgroundColor="rgba(0, 0, 0, 0.5)" justifyContent="flex-end" >
+                                <VStack 
+                                  backgroundColor="white" 
+                                  paddingTop={20} 
+                                  borderTopLeftRadius={20} 
+                                  borderTopRightRadius={20} 
+                                  maxHeight="70%" 
+                                  >
+                                    <VStack style={styles.modalHeader} 
+                                        flexDirection="row"
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                        paddingHorizontal={20}
+                                        paddingBottom={20}
+                                        borderBottomWidth={1}
+                                        borderBottomColor="#e0e0e0"
+            
+                                          >
+                                        <Text color="$gray800" size="md" fontFamily="$Inter_600SemiBold" >
+                                            {t("Selecionar")}{" "}
+                                            {t(
+                                                currentFilterType === "country"
+                                                    ? "País"
+                                                    : currentFilterType === "category"
+                                                      ? "Categoria"
+                                                      : currentFilterType === "subcategory"
+                                                        ? "Subcategoria"
+                                                        : currentFilterType === "age"
+                                                          ? "Idade"
+                                                          : "Sexo",
+                                            )}
+                                        </Text>
+                                        <TouchableOpacity
+                                            onPress={() => setModalVisible(false)}
+                                            activeOpacity={0.8}
+                                        >
+                                            <X size={24} color="#333" />
+                                        </TouchableOpacity>
+                                    </VStack>
+                                    {isLoadingCategories &&
+                                    (currentFilterType === "category" ||
+                                        currentFilterType === "subcategory") ? (
+                                        <VStack
+                                            alignItems="center"
+                                            justifyContent="center"
+                                            py="$8"
+                                        >
+                                            <Text color="$gray500">Carregando...</Text>
+                                        </VStack>
+                                    ) : (
+                                        <FlatList
+                                            data={getFilterOptions(currentFilterType)}
+                                            keyExtractor={(item) => item.value}
+                                            renderItem={({ item }) => {
+                                                // Verifica se o filtro atual é de país e se o item tem a propriedade da bandeira
+                                                const isCountryFilter = currentFilterType === "country" && item.flagComponent;
+                                        
+                                                return (
+                                                    <Pressable
+                                                        style={[
+                                                            styles.optionItem,
+                                                            filters[currentFilterType] === item.value && styles.optionItemSelected,
+                                                        ]}
+                                                        onPress={() => selectFilter(item.value)}
+                                                    >
+                                                        {/* Container para alinhar bandeira e texto */}
+                                                        <HStack alignItems="center" gap="$4">
+                                                            {isCountryFilter && (
+                                                                <View style={styles.flagContainer}>
+                                                                    {item.flagComponent}
+                                                                </View>
+                                                            )}
+                                                            <Text
+                                                                style={[
+                                                                    styles.optionText,
+                                                                    filters[currentFilterType] === item.value && styles.optionTextSelected,
+                                                                ]}
+                                                            >
+                                                                {item.label}
+                                                            </Text>
+                                                        </HStack>
+                                                    </Pressable>
+                                                );
+                                            }}
+                                        />
+                                    )}
+                                </VStack>
+                            </VStack>
+                        </Modal>
         </VStack>
     );
 };
@@ -379,7 +442,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         paddingHorizontal: 12,
         paddingVertical: 6,
-        marginRight: 12,
+        marginRight: 8,
         borderWidth: 0.5,
         borderColor: Colors.gray200,
     },
@@ -392,7 +455,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     filterTabText: {
-        marginRight: 6,
+        marginRight: 4,
     },
     filterTabTextActive: {
         color: Colors.primaryDefault,
@@ -407,15 +470,14 @@ const styles = StyleSheet.create({
     },
     // Novos estilos para a bola da bandeira
     countryFlagBall: {
-        width: 30,
-        height: 30,
-        borderRadius: 20,
+        width: 28,
+        height: 28,
+        borderRadius: 15,
         backgroundColor: Colors.gray50,
-        borderWidth: 1,
         borderColor: Colors.gray200,
         alignItems: "center",
         justifyContent: "center",
-        marginRight: 12,
+        marginRight: 10,
         shadowColor: "#f5f5f5",
         shadowOffset: {
             width: 0,
@@ -423,7 +485,7 @@ const styles = StyleSheet.create({
         },
         shadowOpacity: 0.1,
         shadowRadius: 3,
-        elevation: 1,
+        elevation: 3,
     },
     flagEmoji: {
         fontSize: 15,
@@ -474,4 +536,3 @@ const styles = StyleSheet.create({
 });
 
 export default FilterTabs;
-
