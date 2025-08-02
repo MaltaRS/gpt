@@ -19,7 +19,7 @@ import {
     Pressable,
 } from "@/gluestackComponents";
 import { Search, X, ChevronDown, ChevronUp } from "lucide-react-native";
-
+import BrasilLogo from "@/assets/icons/brasil.svg";
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import {

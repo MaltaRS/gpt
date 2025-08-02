@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, Fragment } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import TitleInfo from "@/components/utils/TitleInfo";
+import { Colors } from "@/constants/Colors";
+
 import {
   VStack,
   HStack,
@@ -17,6 +20,7 @@ import { SkeletonBox } from "@/components/utils/SkeletonBox";
 import { Button } from "@/components/ui/Button";
 import { useSettings } from "@/hooks/SettingsHook";
 import { toast } from "burnt";
+import { Notice } from "@/components/utils/Notice";
 
 export default function ConfigDefinedValueMsgScreen() {
   const router = useRouter();
@@ -91,15 +95,23 @@ export default function ConfigDefinedValueMsgScreen() {
             </Text>
             <SkeletonBox width="100%" height={48} borderRadius="$lg" mt="$2" />
           </GlueBox>
-          <Divider bg="#F0F0F0" h={1} />
         </Fragment>
       ))}
     </VStack>
   );
 
+
+    const ContainerDinamic = () => (
+    <VStack py={6} h={58} mt={10} borderWidth={1} borderColor="#999"borderRadius={10} justifyContent="center" paddingLeft={8} >
+        <Text fontSize="$lg" >*Dinâmico</Text>
+    </VStack>
+  );
+
+   
+
   return (
     <BaseContainer>
-      <VStack flex={1}>
+      <VStack flex={1} gap="$4">
         <HeaderContainer title="Definir Valores" />
 
         <ScrollView
@@ -110,33 +122,22 @@ export default function ConfigDefinedValueMsgScreen() {
             <LoadingSkeleton />
           ) : (
             <>  
-              <GlueBox px="$1" py="$2">
-                <Text fontSize={17} color="$gray800">
+            
+            <VStack px="$1" gap="$4" mt="$2" >
+              <GlueBox>
+                <Text fontSize="$sm" color="$gray800" fontFamily="$Inter_400Regular">
                   Defina o valor que você deseja cobrar por cada interação.
                 </Text>
               </GlueBox>
 
-              <Divider bg="#F0F0F0" h={1} />
-
-              <GlueBox px="$1" py="$2">
-                <Text fontSize={16} fontWeight="$bold">
-                  Base de preço
-                </Text>
-                <PriceInput
-                  value={values.basePrice}
-                  onChangeText={(v) =>
-                    setValues((prev) => ({ ...prev, basePrice: v }))
-                  }
-                  placeholder="R$ 100,00"
-                />
+              <GlueBox>
+                <TitleInfo title="Base de preço " />
+                <ContainerDinamic />
               </GlueBox>
-              <Divider bg="#F0F0F0" h={1} />
-
-              <GlueBox px="$1" py="$2">
-                <Text fontSize={16} fontWeight="$bold">
-                  Anexo
-                </Text>
+              
+              <GlueBox >
                 <PercentageSelect
+                  title="Anexo"
                   description="Porcentagem extra a ser cobrada por anexo"
                   placeholder="10%"
                   value={values.attachmentPercentage}
@@ -145,13 +146,10 @@ export default function ConfigDefinedValueMsgScreen() {
                   }
                 />
               </GlueBox>
-              <Divider bg="#F0F0F0" h={1} />
 
-              <GlueBox px="$1" py="$2">
-                <Text fontSize={16} fontWeight="$bold">
-                  Vídeo
-                </Text>
+              <GlueBox >
                 <PercentageSelect
+                  title="Video"
                   description="Porcentagem extra a ser cobrada por vídeo"
                   placeholder="10%"
                   value={values.videoPercentage}
@@ -160,13 +158,10 @@ export default function ConfigDefinedValueMsgScreen() {
                   }
                 />
               </GlueBox>
-              <Divider bg="#F0F0F0" h={1} />
-
-              <GlueBox px="$1" py="$2">
-                <Text fontSize={16} fontWeight="$bold">
-                  Imagem
-                </Text>
+              
+              <GlueBox>
                 <PercentageSelect
+                  title="Imagem" 
                   description="Porcentagem extra a ser cobrada por imagem"
                   placeholder="10%"
                   value={values.imagePercentage}
@@ -175,13 +170,35 @@ export default function ConfigDefinedValueMsgScreen() {
                   }
                 />
               </GlueBox>
+
+            <Notice
+                  title="Preço Dinâmico!"
+                  description="O preço será gerado dinâmicamente de acordo com oferta, demanda com base nas leituras e recebimentos de mensagem"
+                  iconName="alert-circle"
+                  iconColor={Colors.blue500}
+                  borderLeftColor={Colors.blue400}
+                  backgroundColor={Colors.blue50}
+              />
+              </VStack>
             </>
           )}
         </ScrollView>
 
+
+        
+
+
+
         <GlueBox px="$1" pb="$4">
           <Button onPress={handleSave}>
-            <ButtonText textAlign="center">Salvar</ButtonText>
+            <ButtonText    
+              textAlign="center"
+              fontFamily="$Inter_600SemiBold"
+              size="lg"
+              lineHeight={24}
+              letterSpacing={0.2} >
+                Salvar
+            </ButtonText>
           </Button>
         </GlueBox>
       </VStack>

@@ -12,6 +12,7 @@ import {
     Box as GlueBox,
     Divider,
 } from "@/gluestackComponents";
+
 import { useRouter } from "expo-router";
 import {
     ChevronRight,
@@ -56,7 +57,7 @@ const ConfigScreen = () => {
         onPress,
     }: {
         title: string;
-        icon: React.ElementType;
+        icon: React.ReactNode ;
         color?: string;
         onPress: () => void;
     }) => (
@@ -222,9 +223,9 @@ const ConfigScreen = () => {
                                 />
                             </VStack>
                         </GlueBox>
-
+                        
                         <Divider />
-
+                        
                         <GlueBox px="$1" py="$2">
                             <HStack alignItems="center">
                                 <TitleInfo title={t("config.sections.app")} />
@@ -315,3 +316,4 @@ const styles = StyleSheet.create({
 });
 
 export default ConfigScreen;
+
