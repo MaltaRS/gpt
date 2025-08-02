@@ -22,7 +22,7 @@ export const EmptyTransactions = ({
             alignItems="center"
             justifyContent="center"
             flex={1}
-            mt="$8"
+            mt="$48"
             gap="$4"
         >
             <Box
@@ -33,7 +33,7 @@ export const EmptyTransactions = ({
                 alignItems="center"
                 justifyContent="center"
             >
-                <Feather name="inbox" size={28} color={Colors.gray500} />
+                <Feather name="inbox" size={28} color={Colors.gray900} />
             </Box>
             <VStack alignItems="center" gap="$2">
                 <Text

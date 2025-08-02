@@ -1,11 +1,12 @@
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { createButton } from "@gluestack-ui/button";
 import { AsForwarder, styled } from "@gluestack-style/react";
+import { Colors } from "@/constants/Colors";
+
 const StyledRoot = styled(
   Pressable,
   {
     borderRadius: "$sm",
-    backgroundColor: "$primary500",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -24,7 +25,7 @@ const StyledRoot = styled(
     variants: {
       action: {
         primary: {
-          bg: "$primary500",
+          bg: "$primaryDefault",
           borderColor: "$primary300",
           ":hover": {
             bg: "$primary600",
@@ -346,7 +347,7 @@ const StyledRoot = styled(
           },
           _text: {
             props: {
-              size: "xl",
+              size: "md",
             },
           },
         },
@@ -646,11 +647,10 @@ const StyledText = styled(
   Text,
   {
     color: "$text700",
-    flex: 1,
     fontWeight: "$normal",
-    fontFamily: "$body",
+    fontFamily: "$Inter_600SemiBold",
     fontStyle: "normal",
-    letterSpacing: "$2xl",
+    textAlign: "center",
     variants: {
       isTruncated: {
         true: {

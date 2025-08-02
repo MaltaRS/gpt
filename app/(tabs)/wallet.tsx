@@ -218,13 +218,13 @@ export default function HistoricBalanceScreen() {
                 width={62}
                 height={62}
                 elevation={1}
-                backgroundColor={Colors.gray50}
+                backgroundColor={Colors.primaryDefault}
                 alignItems="center"
                 justifyContent="center"
                 borderRadius={31}
               >
-                <Feather name="dollar-sign" size={17} color={Colors.gray700} />
-                <Text fontSize={11} mt={3} color="$gray500" fontFamily="$Inter_400Regular">Sacar</Text>
+                <Feather name="dollar-sign" size={17} color={Colors.white} />
+                <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_400Regular">Sacar</Text>
               </VStack>
             </Pressable>
             {/* Botão CARTÕES */}
@@ -233,13 +233,13 @@ export default function HistoricBalanceScreen() {
                 width={62}
                 height={62}
                 elevation={1}
-                backgroundColor={Colors.gray50}
+                backgroundColor={Colors.primaryDefault}
                 alignItems="center"
                 justifyContent="center"
                 borderRadius={31}
               >
-                <Feather name="credit-card" size={17} color={Colors.gray700} />
-                <Text fontSize={11} mt={3} color="$gray500" fontFamily="$Inter_400Regular">Cartões</Text>
+                <Feather name="credit-card" size={17} color={Colors.white} />
+                <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_400Regular">Cartões</Text>
               </VStack>
             </Pressable>
             {/* Botão DOAR */}
@@ -247,14 +247,14 @@ export default function HistoricBalanceScreen() {
               <VStack
                 width={62}
                 height={62}
-                backgroundColor={Colors.gray50}
+                backgroundColor={Colors.primaryDefault}
                 elevation={1}
                 alignItems="center"
                 justifyContent="center"
                 borderRadius={31}
               >
-                <Feather name="heart" size={17} color={Colors.gray700} />
-                <Text fontSize={11} mt={3} color="$gray500" fontFamily="$Inter_400Regular">Doar</Text>
+                <Feather name="heart" size={17} color={Colors.white} />
+                <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_400Regular">Doar</Text>
               </VStack>
             </Pressable>
           </HStack>
@@ -403,7 +403,7 @@ export default function HistoricBalanceScreen() {
         </HStack>
       </VStack>
 
-      <VStack>
+      <VStack >
         <HStack w="$full" alignItems="center" justifyContent="space-between" marginTop={30}>
           <Text size={16} marginBottom={8} fontFamily="$Inter_600SemiBold" color="#374151">
             Últimas Transações - {getCategoryTitle(activeTab)}
@@ -429,7 +429,7 @@ export default function HistoricBalanceScreen() {
             ))}
           </VStack>
         ) : filteredTransactions.length === 0 ? (
-          <EmptyTransactions
+          <EmptyTransactions 
             showClearFilters={!!(searchQuery || selectedPeriod)}
             onClearFilters={() => {
               setSearchQuery("");

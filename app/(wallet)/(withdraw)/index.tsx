@@ -221,9 +221,9 @@ const WithdrawScreen = () => {
         <BaseContainer>
             <VStack gap="$4">
                 <HeaderContainer title="Saque" />
-                <Animated.View style={[styles.header, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-                    <View style={styles.balanceCard}>
-                        <Text style={styles.balanceLabel}>Saldo Disponível</Text>
+                <VStack borderWidth={0.5} bg="$white" borderColor="$gray200" elevation={2} borderRadius={20}>             
+                    <VStack alignItems="center" padding="$2">
+                        <Text fontFamily="$Inter_Inter_400Regular" fontSize="$sm"color="$gray500" >Saldo Disponível</Text>
                         <Text
                             style={styles.balanceAmount}
                             fontSize="$md"  >
@@ -236,11 +236,11 @@ const WithdrawScreen = () => {
                                         pathname: "/(wallet)/historicbalance",
                                     })
                                 }
-                                style={styles.balanceAction}><Icon name="eye" size={16} color={Colors.gray500} /><Text style={styles.balanceActionText}>Ver detalhes do saldo</Text></TouchableOpacity>
+                                style={styles.balanceAction}></TouchableOpacity>
                             <TouchableOpacity style={styles.balanceAction}><Icon name="refresh" size={16} color={Colors.gray500} /><Text style={styles.balanceActionText}>Atualizar</Text></TouchableOpacity>
                         </View>
-                    </View>
-                </Animated.View>
+                    </VStack>
+                </VStack>
                 <Animated.View style={[{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
                     <Text mb="-$2" fontFamily="$Inter_500Medium" fontSize="$sm" color="$gray800">
                     Valor do Saque

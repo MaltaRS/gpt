@@ -139,21 +139,17 @@ export const BlockUser = ({
 
                     <VStack p="$4">
                         <Text
-                            size="2xl"
-                            fontWeight="bold"
-                            color="$black"
-                            fontFamily="$heading"
-                            lineHeight={30}
+                          fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray700"
                             mb="$2"
                         >
                             {isBlocked
                                 ? `Deseja desbloquear ${blockedName}?`
                                 : `Deseja bloquear ${blockedName}?`}
                         </Text>
-                        <Text fontSize={14} color="$gray600" mb="$4">
+                        <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
                             {isBlocked
-                                ? "Este usuário poderá entrar em contato novamente."
-                                : "Este usuário não poderá mais enviar mensagens para você."}
+                                ? "Você e este usuário podem voltar a trocar mensagens."
+                                : "Você e este usuário não poderão mais se comunicar por mensagens."}
                         </Text>
                         <VStack mt="$5">
                             <Button
@@ -171,10 +167,6 @@ export const BlockUser = ({
                                     </ButtonIcon>
                                 ) : (
                                     <ButtonText
-                                        textAlign="center"
-                                        fontFamily="$heading"
-                                        size="lg"
-                                        fontWeight="$bold"
                                     >
                                         {isBlocked ? "Desbloquear" : "Bloquear"}
                                     </ButtonText>
@@ -192,10 +184,10 @@ export const BlockUser = ({
                                 }}
                             >
                                 <Text
-                                    color="$black"
+                                    color="$gray700"
                                     textAlign="center"
-                                    fontFamily="$heading"
-                                    fontSize={17}
+                                    fontFamily="$Inter_600SemiBold"
+                                    fontSize="$md"
                                 >
                                     Cancelar
                                 </Text>

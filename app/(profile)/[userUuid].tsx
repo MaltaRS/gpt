@@ -1,9 +1,6 @@
 import { Fragment, useState } from "react";
-
 import { Alert, StyleSheet } from "react-native";
-
 import { useLocalSearchParams, useRouter } from "expo-router";
-
 import { useTranslation } from "react-i18next";
 
 import {
@@ -18,6 +15,7 @@ import {
 
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
 import { BlockUser } from "@/components/tabs/conversations/BlockUser";
+import { ReportUser } from "@/components/tabs/conversations/ReportUser";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { ProfileAbout } from "@/components/profile/ProfileAbout";
 import { ProfileStatistics } from "@/components/ProfileStatistics";
@@ -29,21 +27,16 @@ import { GoBack } from "@/components/utils/GoBack";
 
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
-
 import { useBlockUser } from "@/hooks/BlockUser";
-
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-
 import {
     GetUserProfile,
     getUserStatistics,
     isUserBlocked,
     Last7Days,
 } from "@/connection/auth/UserConnection";
-
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
-
 import { toast } from "burnt";
 
 type ExtendedUser = User & {
@@ -60,41 +53,38 @@ type SearchParams = {
 
 export default function ProfileScreen() {
     const { t } = useTranslation();
-
     const router = useRouter();
     const queryClient = useQueryClient();
-
     const { userUuid, search } = useLocalSearchParams<SearchParams>();
-
     const { user } = useAuth();
     const { block, unblock } = useBlockUser();
     const { socket } = useSocket();
 
+    // ---- STATES ----
     const [creatingConversation, setCreatingConversation] = useState(false);
     const [showBlockModal, setShowBlockModal] = useState(false);
+    const [showReportModal, setShowReportModal] = useState(false);
     const [activeTab, setActiveTab] = useState("tab1");
 
-    let shouldGetUserData = false;
-    if (userUuid && user?.uuid !== userUuid) shouldGetUserData = true;
-
+    // ---- FETCHED DATA ----
+    const shouldGetUserData = userUuid && user?.uuid !== userUuid;
     const { data: userData, isLoading } = useQuery({
         queryKey: ["user", userUuid],
         queryFn: () => GetUserProfile(userUuid, search ?? undefined),
-        enabled: shouldGetUserData,
+        enabled: !!shouldGetUserData,
     });
-
     const { data: isBlocked } = useQuery({
         queryKey: ["isBlocked", userUuid],
         queryFn: () => isUserBlocked(userUuid),
-        enabled: shouldGetUserData,
+        enabled: !!shouldGetUserData,
     });
-
     const { data: statistics } = useQuery({
         queryKey: ["statistics"],
         queryFn: () => getUserStatistics(),
         enabled: !shouldGetUserData,
     });
 
+    // ---- USER OBJECT ----
     const validatedUser: ExtendedUser = shouldGetUserData
         ? ({
               ...userData?.user,
@@ -110,36 +100,8 @@ export default function ProfileScreen() {
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
 
-    const Header = () => (
-        <Box bg="$white" style={styles.header}>
-            <HStack alignItems="center" justifyContent="space-between">
-                <GoBack onPress={() => router.back()} />
-                <Text
-                    flex={1}
-                    textAlign="center"
-                    fontSize={16}
-                    fontFamily="$Inter_500Medium"
-                    color="$gray800"
-                >
-                    {t("profile.title")}
-                </Text>
-
-                {validatedUser.id && shouldGetUserData ? (
-                    <ProfileMenu
-                        userId={validatedUser.id.toString()}
-                        isBlocked={validatedUser.isBlocked}
-                        onBlock={() => setShowBlockModal(true)}
-                        onPayments={handleCreateConversation}
-                        onReport={() => {}}
-                    />
-                ) : (
-                    <Box style={styles.placeholder} />
-                )}
-            </HStack>
-        </Box>
-    );
-
-    const handleCreateConversation = () => {
+    // ---- HANDLERS ----
+    function handleCreateConversation() {
         if (!socket || !validatedUser || creatingConversation) return;
         setCreatingConversation(true);
         socket.emit(
@@ -147,28 +109,21 @@ export default function ProfileScreen() {
             { participantId: validatedUser.id },
             (response: any) => {
                 if (response.error) {
-                    Alert.alert(
-                        t("error.title"),
-                        t("error.createConversation"),
-                    );
+                    Alert.alert(t("error.title"), t("error.createConversation"));
                 } else {
-                    queryClient.invalidateQueries({
-                        queryKey: ["conversations"],
-                    });
+                    queryClient.invalidateQueries({ queryKey: ["conversations"] });
                     router.replace(`/(conversations)/${response.id}`);
                 }
+                setCreatingConversation(false);
             },
         );
-    };
+    }
 
-    const handleBlock = () => {
+    function handleBlock() {
         if (!validatedUser.id) return;
         const id = validatedUser.id.toString();
         const onSuccess = () => {
-            queryClient.setQueryData(
-                ["isBlocked", userUuid],
-                !validatedUser.isBlocked,
-            );
+            queryClient.setQueryData(["isBlocked", userUuid], !validatedUser.isBlocked);
             setShowBlockModal(false);
             toast({
                 title: validatedUser.isBlocked
@@ -177,22 +132,61 @@ export default function ProfileScreen() {
                 haptic: "success",
             });
         };
-        // eslint-disable-next-line no-unused-expressions
         validatedUser.isBlocked
             ? unblock.mutate(id, { onSuccess })
             : block.mutate(id, { onSuccess });
-    };
+    }
 
+    function handleReport(reason: string, description: string) {
+        if (!validatedUser.id) return;
+        // Simulação de envio (substitua pelo POST real no backend)
+        setTimeout(() => {
+            toast({
+                title: t("report.success", "Denúncia enviada com sucesso!"),
+                haptic: "success",
+            });
+            setShowReportModal(false);
+        }, 1000);
+    }
+
+    // ---- HEADER ----
+    function Header() {
+        return (
+            <Box bg="$white" style={styles.header}>
+                <HStack alignItems="center" justifyContent="space-between">
+                    <GoBack onPress={() => router.back()} />
+                    <Text
+                        flex={1}
+                        textAlign="center"
+                        fontSize={16}
+                        fontFamily="$Inter_500Medium"
+                        color="$gray800"
+                    >
+                        {t("profile.title")}
+                    </Text>
+                    {validatedUser.id && shouldGetUserData ? (
+                        <ProfileMenu
+                            userId={validatedUser.id.toString()}
+                            isBlocked={validatedUser.isBlocked}
+                            onBlock={() => setShowBlockModal(true)}
+                            onPayments={handleCreateConversation}
+                            onReport={() => setShowReportModal(true)}
+                        />
+                    ) : (
+                        <Box style={styles.placeholder} />
+                    )}
+                </HStack>
+            </Box>
+        );
+    }
+
+    // ---- RENDER ----
     if (shouldGetUserData && userData == null && !isLoading) {
         return (
             <BaseContainer>
                 <Header />
                 <VStack flex={1} alignItems="center" justifyContent="center">
-                    <Text
-                        fontSize="$lg"
-                        fontWeight="$medium"
-                        textAlign="center"
-                    >
+                    <Text fontSize="$lg" fontWeight="$medium" textAlign="center">
                         {t("profile.notFound")}
                     </Text>
                 </VStack>
@@ -254,9 +248,8 @@ export default function ProfileScreen() {
                             isBlocked={validatedUser.isBlocked}
                             onBlock={() => setShowBlockModal(true)}
                             onPayments={() => {}}
-                            onReport={() => {}}
+                            onReport={() => setShowReportModal(true)}
                         />
-
                         <HStack bg="$gray100" borderRadius="$full">
                             <HStack
                                 bg="$gray100"
@@ -299,7 +292,6 @@ export default function ProfileScreen() {
                         )}
                     </VStack>
                 </ScrollView>
-
                 {shouldGetUserData && (
                     <Box
                         position="absolute"
@@ -319,17 +311,10 @@ export default function ProfileScreen() {
                             flexDirection="row"
                             alignItems="center"
                             p="$3"
-                            justifyContent={
-                                creatingConversation
-                                    ? "center"
-                                    : "space-between"
-                            }
+                            justifyContent={creatingConversation ? "center" : "space-between"}
                         >
                             {creatingConversation ? (
-                                <VStack
-                                    alignItems="center"
-                                    justifyContent="center"
-                                >
+                                <VStack alignItems="center" justifyContent="center">
                                     <Spinner size="small" color="$white" />
                                 </VStack>
                             ) : (
@@ -349,13 +334,10 @@ export default function ProfileScreen() {
                                         fontFamily="$Inter_600SemiBold"
                                         fontWeight="$medium"
                                         paddingRight={10}
-
                                     >
                                         {validatedUser.price === null
                                             ? "R$ 100,00"
-                                            : formatCentsToMoney(
-                                                  validatedUser.price,
-                                              )}
+                                            : formatCentsToMoney(validatedUser.price)}
                                     </Text>
                                 </Fragment>
                             )}
@@ -363,17 +345,25 @@ export default function ProfileScreen() {
                     </Box>
                 )}
             </VStack>
-
             {validatedUser.id && (
-                <BlockUser
-                    blockedId={validatedUser.id.toString()}
-                    blockedName={validatedUser.name}
-                    onClose={() => setShowBlockModal(false)}
-                    onBlock={handleBlock}
-                    isBlocked={validatedUser.isBlocked}
-                    showTrigger={false}
-                    isOpen={showBlockModal}
-                />
+                <Fragment>
+                    <BlockUser
+                        blockedId={validatedUser.id.toString()}
+                        blockedName={validatedUser.name}
+                        onClose={() => setShowBlockModal(false)}
+                        onBlock={handleBlock}
+                        isBlocked={validatedUser.isBlocked}
+                        showTrigger={false}
+                        isOpen={showBlockModal}
+                    />
+                    <ReportUser
+                        reportedId={validatedUser.id.toString()}
+                        reportedName={validatedUser.name}
+                        isOpen={showReportModal}
+                        onClose={() => setShowReportModal(false)}
+                        onReport={handleReport}
+                    />
+                </Fragment>
             )}
         </BaseContainer>
     );
