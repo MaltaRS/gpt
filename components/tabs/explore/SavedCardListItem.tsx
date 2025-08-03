@@ -1,6 +1,9 @@
-import type { ViewStyle } from "react-native";
-
+import { useState } from "react";
+import { ViewStyle } from "react-native";
+import { Heart } from "lucide-react-native";
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
+import { useQueryClient } from "@tanstack/react-query";
+import { Colors } from "@/constants/Colors";
 
 import {
     HStack,
@@ -26,6 +29,8 @@ export type SavedCardListItemProps = {
     ratingCount: number;
     isChecked?: boolean;
     createdAt?: string;
+    liked: boolean;
+    onLike: (id: string, newLikedState: boolean) => Promise<void>;
     style?: ViewStyle;
     [key: string]: any;
 };
@@ -130,36 +135,60 @@ const RatingStars = ({
         return stars;
     };
 
-    return (
-        <HStack alignItems="center" gap="$1">
-            <HStack >{renderStars()}</HStack>
+        return (
             <HStack alignItems="center" gap="$1">
-                <Text size="xs" color="$gray700" fontWeight="$bold">
-                    {validRating.toFixed(1)}
-                </Text>
-                <Text size="xs" color="$gray500">
-                    ({reviewCount}{" "}
-                    {reviewCount === 1 ? "avaliação" : "avaliações"})
-                </Text>
+                <HStack >{renderStars()}</HStack>
+                <HStack alignItems="center" gap="$1" justifyContent="center">
+                    <Text size="xs" color="$gray700" fontWeight="$bold" lineHeight={14}>
+                        {validRating.toFixed(1)}
+                    </Text>
+                    <Text size="2xs" color="$gray400" lineHeight={14} >
+                        ({reviewCount}{" "}
+                        {reviewCount === 1 ? "avaliação" : "avaliações"})
+                    </Text>
+                </HStack>
             </HStack>
-        </HStack>
-    );
+        );
 };
+
+const RatingLikeButton = ({
+    liked,
+    onPress,
+}: {
+    liked: boolean;
+    onPress: () => void;
+}) => (
+    <Pressable
+        onPress={onPress}
+        zIndex={10}
+        rounded="$full"
+        p="$1.5"
+        bgColor="$gray50"
+        mr="$2"
+        elevation={0}
+    >
+        <Heart
+            size={15}
+            color={liked ? "#ea5f82" : "#D1D5DB"}
+            fill={liked ? "#ea5f82" : "none"}
+        />
+    </Pressable>
+);
 
 const NewUserBadge = () => (
     <Box
         position="absolute"
-        top={-2}
-        left={-2}
+        top={4}
+        left={-0}
         zIndex={15}
         bg="#FF6B35"
         borderRadius="$full"
-        px="$2"
+        px="$1.5"
         py="$1"
-        elevation={3}
+        elevation={2}
     >
         <Text
-            size="2xs"
+            fontSize={5}
             color="white"
             fontFamily="$Inter_600SemiBold"
             textTransform="uppercase"
@@ -203,9 +232,29 @@ export const SavedCardListItem = ({
     createdAt,
     onPress,
     style,
+    liked: initialLiked,
+    onLike,
     ...rest
 }: SavedCardListItemProps) => {
+    const queryClient = useQueryClient();
+    const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
+
+    const handleLike = async () => {
+        const previousLiked = liked;
+        setLiked(!previousLiked);
+
+        queryClient.invalidateQueries({
+            queryKey: ["favoritesUsers"],
+        });
+
+        try {
+            await onLike(id, !previousLiked);
+        } catch (error) {
+            console.error("Failed to update like status:", error);
+            setLiked(previousLiked);
+        }
+    };
 
     return (
         <Pressable {...rest} onPress={onPress} style={style}>
@@ -216,6 +265,7 @@ export const SavedCardListItem = ({
                 pr="$0"
                 pl="$0"
                 padding="$2"
+                
             >
                 <HStack gap="$3" alignItems="center" flex={1}>
                     <Avatar
@@ -240,6 +290,7 @@ export const SavedCardListItem = ({
                         borderBottomWidth="$1"
                         borderColor="$gray100"
                         flex={1}
+                      
                     >
                         <HStack
                             alignItems="center"
@@ -261,11 +312,11 @@ export const SavedCardListItem = ({
                                     {isChecked && (
                                         <MaterialIcons
                                             name="verified"
-                                            size={22}
-                                            color="#00A8FF"
-                                            style={{ marginLeft: 6 }}
+                                            size={12}
+                                            color={Colors.primaryDefault}
+                                            style={{ marginLeft: 4 , marginTop: 2}}
                                         />
-                                    )}
+                                    )}    
                                 </HStack>
 
                                 <Text
@@ -285,6 +336,7 @@ export const SavedCardListItem = ({
                                     reviewCount={ratingCount}
                                 />
                             </VStack>
+                            <RatingLikeButton liked={liked} onPress={handleLike} />
 
                             <HStack
                                 alignItems="center"
@@ -297,10 +349,12 @@ export const SavedCardListItem = ({
                                 <RatingPrice price={String(price)} />
                             </HStack>
                         </HStack>
-                    </VStack>
+                    </VStack> 
+            
                 </HStack>
             </HStack>
             {showNewBadge && <NewUserBadge />}
         </Pressable>
     );
 };
+

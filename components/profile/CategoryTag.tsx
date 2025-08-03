@@ -17,8 +17,8 @@ export const CategoryTag: React.FC<CategoryTagProps> = ({ name }) => {
                     borderColor="$gray300"
                 >
                     <Text
-                        color="$gray600"
-                        fontSize="$sm"
+                        color="$gray500"
+                        fontSize="$xs"
                         textAlign="center"
                     >
                         {name}

@@ -1,4 +1,9 @@
 import type { ViewStyle } from "react-native";
+import { Colors } from "@/constants/Colors";
+import { useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Heart } from "lucide-react-native";
+
 
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 
@@ -27,6 +32,8 @@ export type SavedSearchCardProps = {
     onPress: () => void;
     isChecked?: boolean;
     createdAt?: string;
+    liked: boolean;
+    onLike: (id: string, newLikedState: boolean) => Promise<void>;
     style?: ViewStyle;
     [key: string]: any; // permite props extras
 };
@@ -119,48 +126,71 @@ const RatingStars = ({
         typeof rating === "number" && !isNaN(rating) ? rating : 0;
 
     const renderStars = () => {
-        const stars = [] as React.ReactNode[];
-        for (let i = 0; i < 5; i++) {
-            const starValue = i + 1;
-            const filled = validRating >= starValue;
-            const half = !filled && validRating >= i + 0.5;
-            stars.push(
-                <StarIcon key={i} filled={filled} half={half} size={12} />,
-            );
-        }
-        return stars;
-    };
-
-    return (
-        <HStack alignItems="center" gap="$1">
-            <HStack space="xs">{renderStars()}</HStack>
+            const stars = [] as React.ReactNode[];
+            for (let i = 0; i < 5; i++) {
+                const starValue = i + 1;
+                const filled = validRating >= starValue;
+                const half = !filled && validRating >= i + 0.5;
+                stars.push(
+                    <StarIcon key={i} filled={filled} half={half} size={10} />,
+                );
+            }
+            return stars;
+        };
+    
+        return (
             <HStack alignItems="center" gap="$1">
-                <Text size="xs" color="$gray700" fontWeight="$bold">
-                    {validRating.toFixed(1)}
-                </Text>
-                <Text size="xs" color="$gray500">
-                    ({reviewCount}{" "}
-                    {reviewCount === 1 ? "avaliação" : "avaliações"})
-                </Text>
+                <HStack >{renderStars()}</HStack>
+                <HStack alignItems="center" gap="$1" justifyContent="center">
+                    <Text size="xs" color="$gray700" fontWeight="$bold" lineHeight={14}>
+                        {validRating.toFixed(1)}
+                    </Text>
+                    <Text size="2xs" color="$gray400" lineHeight={14} >
+                        ({reviewCount}{" "}
+                        {reviewCount === 1 ? "avaliação" : "avaliações"})
+                    </Text>
+                </HStack>
             </HStack>
-        </HStack>
-    );
-};
+        );
+    };
+const RatingLikeButton = ({
+    liked,
+    onPress,
+}: {
+    liked: boolean;
+    onPress: () => void;
+}) => (
+    <Pressable
+        onPress={onPress}
+        zIndex={10}
+        rounded="$full"
+        p="$1.5"
+        bgColor="$gray50"
+        mr="$2"
+        elevation={0}
+    >
+        <Heart
+            size={15}
+            color={liked ? "#ea5f82" : "#D1D5DB"}
+            fill={liked ? "#ea5f82" : "none"}
+        />
+    </Pressable>
+);
 
 const NewUserBadge = () => (
     <Box
         position="absolute"
-        top={-2}
-        left={-2}
+        top={4}
+        left={-0}
         zIndex={15}
         bg="#FF6B35"
         borderRadius="$full"
-        px="$2"
+        px="$1.5"
         py="$1"
-        elevation={3}
+        elevation={2}
     >
         <Text
-            size="2xs"
+            fontSize={5}
             color="white"
             fontFamily="$Inter_600SemiBold"
             textTransform="uppercase"
@@ -203,104 +233,130 @@ export const SavedSearchCard = ({
     ratingCount,
     createdAt,
     onPress,
+    liked: initialLiked,
+    onLike,
     style,
     ...rest
 }: SavedSearchCardProps) => {
+    const queryClient = useQueryClient();
+    const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
+    
+    const handleLike = async () => {
+        const previousLiked = liked;
+        setLiked(!previousLiked);
+
+        queryClient.invalidateQueries({
+            queryKey: ["favoritesUsers"],
+        });
+
+        try {
+            await onLike(id, !previousLiked);
+        } catch (error) {
+            console.error("Failed to update like status:", error);
+            setLiked(previousLiked);
+        }
+    };
 
     return (
         <Pressable {...rest} onPress={onPress} style={style}>
-            <HStack
-                gap="$2"
-                justifyContent="center"
-                alignItems="center"
-                pr="$0"
-                pl="$0"
-            >
-                <HStack gap="$3" alignItems="center" flex={1}>
-                    <Avatar
-                        width={64}
-                        height={64}
-                        rounded="$full"
-                        bgColor="$gray200"
-                    >
-                        <AvatarFallbackText fontSize={24}>
-                            {name}
-                        </AvatarFallbackText>
-                        {icon && (
-                            <AvatarImage
-                                source={{ uri: icon }}
-                                alt={`Foto de perfil de ${name}`}
-                            />
-                        )}
-                    </Avatar>
-
-                    <VStack
-                        justifyContent="space-between"
-                        borderBottomWidth="$1"
-                        borderColor="$gray100"
-                        flex={1}
-                    >
+                    <Pressable {...rest} onPress={onPress} style={style}>
                         <HStack
-                            alignItems="center"
-                            justifyContent="space-between"
-                            mb="$2"
                             gap="$2"
-                            flex={1}
+                            justifyContent="center"
+                            alignItems="center"
+                            pr="$0"
+                            pl="$0"
+                            padding="$2"
+                            
                         >
-                            <VStack gap={2} flex={1}>
-                                <HStack alignItems="center">
-                                    <Text
-                                        size="md"
-                                        fontFamily="$Inter_600SemiBold"
-                                        color="$gray700"
-                                        lineHeight="$sm"
-                                    >
+                            <HStack gap="$3" alignItems="center" flex={1}>
+                                <Avatar
+                                    width={64}
+                                    height={64}
+                                    rounded="$full"
+                                    bgColor="$gray200"
+                                >
+                                    <AvatarFallbackText fontSize={24}>
                                         {name}
-                                    </Text>
-                                    {isChecked && (
-                                        <MaterialIcons
-                                            name="verified"
-                                            size={22}
-                                            color="#00A8FF"
-                                            style={{ marginLeft: 6 }}
+                                    </AvatarFallbackText>
+                                    {icon && (
+                                        <AvatarImage
+                                            source={{ uri: icon }}
+                                            alt={`Foto de perfil de ${name}`}
                                         />
                                     )}
-                                </HStack>
-
-                                <Text
-                                    fontSize={13}
-                                    flexWrap="wrap"
-                                    color="$gray500"
-                                    lineHeight="$xs"
-                                    fontFamily="$Inter_400Regular"
+                                </Avatar>
+            
+                                <VStack
+                                    justifyContent="space-between"
+                                    borderBottomWidth="$1"
+                                    borderColor="$gray100"
+                                    flex={1}
+                                  
                                 >
-                                    {tags && tags.length > 0
-                                        ? tags.slice(0, 2).join(", ")
-                                        : "Nenhuma categoria"}
-                                </Text>
-
-                                <RatingStars
-                                    rating={averageRating}
-                                    reviewCount={ratingCount}
-                                />
-                            </VStack>
-
-                            <HStack
-                                alignItems="center"
-                                justifyContent="center"
-                                width={72}
-                                height={32}
-                                bg="#00a8ff"
-                                borderRadius={7}
-                            >
-                                <RatingPrice price={String(price)} />
+                                    <HStack
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                        mb="$2"
+                                        gap="$2"
+                                        flex={1}
+                                    >
+                                        <VStack gap={2} flex={1}>
+                                            <HStack alignItems="center">
+                                                <Text
+                                                    size="sm"
+                                                    fontFamily="$Inter_600SemiBold"
+                                                    color="$gray800"
+                                                    lineHeight="$sm"
+                                                >
+                                                    {name}
+                                                </Text>
+                                                {isChecked && (
+                                                    <MaterialIcons
+                                                        name="verified"
+                                                        size={12}
+                                                        color={Colors.primaryDefault}
+                                                        style={{ marginLeft: 4 , marginTop: 2 }}
+                                                    />
+                                                )}
+                                            </HStack>
+            
+                                            <Text
+                                                fontSize="$xs"
+                                                flexWrap="wrap"
+                                                color="$gray500"
+                                                lineHeight={14}
+                                                fontFamily="$Inter_400Regular"
+                                            >
+                                                {tags && tags.length > 0
+                                                    ? tags.slice(0, 2).join(", ")
+                                                    : "Nenhuma categoria"}
+                                            </Text>
+            
+                                            <RatingStars
+                                                rating={averageRating}
+                                                reviewCount={ratingCount}
+                                            />
+                                        </VStack>
+                                        <RatingLikeButton liked={liked} onPress={handleLike} />
+                                        <HStack
+                                            alignItems="center"
+                                            justifyContent="center"
+                                            width={72}
+                                            height={32}
+                                            bg="#00a8ff"
+                                            borderRadius={7}
+                                        >
+                                            <RatingPrice price={String(price)} />
+                                        </HStack>
+                                    </HStack>
+                                </VStack> 
+                        
                             </HStack>
                         </HStack>
-                    </VStack>
-                </HStack>
-            </HStack>
-            {showNewBadge && <NewUserBadge />}
+                        {showNewBadge && <NewUserBadge />}
+                    </Pressable>
         </Pressable>
     );
 };

@@ -26,9 +26,9 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
             <Text
                 textAlign="center"
                 size="md"
-                fontFamily="$Inter_600SemiBold"
+                fontFamily={isActive ? "Inter_600SemiBold" : "Inter_500Medium"}
                 lineHeight="$lg"
-                color={isActive ? Colors.primaryDefault : Colors.gray500}
+                color={isActive ? Colors.primaryDefault : Colors.gray400}
             >
                 {title}
             </Text>

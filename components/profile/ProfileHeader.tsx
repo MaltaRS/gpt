@@ -82,8 +82,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                             </Text>
                             <MaterialIcons
                                 name="verified"
-                                size={18}
-                                color="#00B3FF" // mesmo tom do botão "enviar mensagem"
+                                size={14}
+                                color={Colors.primaryDefault}// mesmo tom do botão "enviar mensagem"
                             />
                         </HStack>
 

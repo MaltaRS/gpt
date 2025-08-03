@@ -10,11 +10,11 @@ const StyledText = styled(
 
         fontWeight: "$normal",
 
-        fontFamily: "$body",
+        fontFamily: "$Inter_400Regular",
 
         fontStyle: "normal",
 
-        letterSpacing: "$md",
+        letterSpacing: "$sm",
 
         variants: {
             isTruncated: {

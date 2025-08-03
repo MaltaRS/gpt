@@ -281,7 +281,7 @@ export const SearchInput = ({
                                             emails, nomes completos ou apelidos.
                                         </Text>
                                     ) : (
-                                        <VStack gap="$4">
+                                        <VStack>
                                             {recentSearchs.map(
                                                 (recentSearch, index) => (
                                                     <SavedSearchCard
@@ -329,12 +329,13 @@ export const SearchInput = ({
                                 ) : searchResults.length === 0 ? (
                                     <Text
                                         textAlign="center"
-                                        color="#000"
-                                        mt="$3"
+                                        fontSize="$sm"
+                                        color="$gray500"
+                                        mt="$2"
                                         px="$4"
                                     >
                                         Nenhum resultado encontrado, tente
-                                        buscar por palavras-chave
+                                        buscar por outra palavras-chave.
                                     </Text>
                                 ) : (
                                     <VStack w="$full" gap="$3">

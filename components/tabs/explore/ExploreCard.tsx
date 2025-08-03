@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Colors } from "@/constants/Colors";
 
 import { ViewStyle } from "react-native";
 
@@ -174,7 +175,7 @@ const RatingLikeButton = ({
         rounded="$full"
         p="$1.5"
         bgColor="$gray50"
-        elevation={1}
+        elevation={0}
     >
         <Heart
             size={15}
@@ -297,10 +298,10 @@ export const ExploreCard = ({
                 variant="ghost"
                 p="$1"
                 bgColor="#FFF"
-                borderColor="$gray100"
-                borderWidth={1}
+                borderColor="$gray200"
+                borderWidth={0.8}
                 rounded="$xl"
-                elevation={2}
+                elevation={0}
                 overflow="hidden"
                 position="relative"
             >
@@ -332,8 +333,9 @@ export const ExploreCard = ({
                             {isChecked && (
                                 <MaterialIcons
                                     name="verified"
-                                    size={16}
-                                    color="#00A8FF"
+                                    size={12}
+                                    color={Colors.primaryDefault}
+                                    style={{ marginTop: 2}}
                                 />
                             )}
                         </HStack>
