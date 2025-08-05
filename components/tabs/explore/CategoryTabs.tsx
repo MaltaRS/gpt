@@ -42,9 +42,16 @@ export const CategoryTabs = ({
                                             : "#00A8FF25"
                                         : "$gray100"
                                 }
-                                rounded="$full"
-                                px="$5"
-                                py="$2"
+                            px="$4"
+                            py="$2"
+                            rounded="$full"
+                            alignItems="center"
+                            justifyContent="center"
+                            shadowColor="#000"
+                            shadowOffset={{ width: 0, height: 1 }}
+                            shadowOpacity={0.05}
+                            shadowRadius={1.5}
+                    
                                 onPress={() =>
                                     onSelectCategory(category.filterName)
                                 }
@@ -55,9 +62,10 @@ export const CategoryTabs = ({
                                             ? type === "darkBlue"
                                                 ? "$white"
                                                 : "$primaryDefault"
-                                            : "$gray400"
+                                            : "$gray500"
                                     }
-                                    size="sm"
+                                     size="xs"
+                                    fontWeight="$medium"
                                     fontFamily="$Inter_500Medium"
                                 >
                                     {category.name}

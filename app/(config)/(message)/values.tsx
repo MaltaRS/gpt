@@ -101,8 +101,8 @@ export default function ConfigDefinedValueMsgScreen() {
   );
 
 
-    const ContainerDinamic = () => (
-    <VStack py={6} h={58} mt={10} borderWidth={1} borderColor="#999"borderRadius={10} justifyContent="center" paddingLeft={8} >
+  const ContainerDinamic = () => (
+    <VStack style={styles.containerDinamic}>
         <Text fontSize="$lg" >*Dinâmico</Text>
     </VStack>
   );
@@ -209,5 +209,15 @@ export default function ConfigDefinedValueMsgScreen() {
 const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 36,
+  },
+  containerDinamic: {
+    paddingVertical: 6,
+    height: 58,
+    marginTop: 10,
+    borderWidth: 1,
+    borderColor: "#999",
+    borderRadius: 10,
+    justifyContent: "center",
+    paddingLeft: 8,
   },
 });

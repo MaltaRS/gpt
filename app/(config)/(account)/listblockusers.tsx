@@ -61,7 +61,7 @@ const ListBlockUsersScreen = () => {
             });
             refetch();
         } catch (error) {
-            console.error("Erro ao desbloquear usuário:", error);
+            console.error("Erro ao desbloquear usuÃ¡rio:", error);
             toast({
                 title: t("blocked.errorTitle"),
                 message: t("blocked.errorMessage"),
@@ -109,18 +109,24 @@ const ListBlockUsersScreen = () => {
                 <HeaderContainer title={t("blocked.title")} />
 
                 <VStack mt="$2" gap="$4" flex={1}>
-                    <Input variant="rounded" size="xl" borderWidth={0}>
-                        <InputSlot bgColor="$gray100" pl="$5" pt="$1">
-                            <InputIcon>
-                                <Search size={20} color={Colors.gray500} />
-                            </InputIcon>
-                        </InputSlot>
+                   <Input
+                    w="100%"
+                    variant="rounded"
+                    bgColor="$gray100"
+                    size="md"
+                    borderWidth={0}
+                    alignItems="center"
+                >
+                    <InputSlot pl="$5" alignItems="center" >
+                        <InputIcon>
+                            <Search size={18} color={Colors.gray400} />
+                        </InputIcon>
+                    </InputSlot>
                         <InputField
                             pl="$3"
                             bgColor="$gray100"
-                            placeholder={t("blocked.searchPlaceholder")}
-                            placeholderTextColor="$gray400"
-                            fontFamily="Inter_500Medim"
+                            placeholder="Buscar por bloqueados"
+                            placeholderTextColor={Colors.gray400}
                             size="md"
                             onChangeText={setSearchTerm}
                             value={searchTerm}

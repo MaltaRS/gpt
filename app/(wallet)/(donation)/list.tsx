@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { TouchableOpacity } from "react-native";
+import { Colors } from "@/constants/Colors";
 
 import { useRouter } from "expo-router";
-
 import { useQuery } from "@tanstack/react-query";
 
 import {
@@ -269,24 +269,24 @@ export default function ListInstitution() {
 
             <VStack gap="$4" width="100%" pt="$6" flex={1}>
                 <Input
-                    w="$full"
+                    w="100%"
                     variant="rounded"
                     bgColor="$gray100"
-                    size="xl"
+                    size="md"
                     borderWidth={0}
                     alignItems="center"
                 >
-                    <InputSlot bgColor="$gray100" pl="$5" pt="$1">
-                        <InputIcon>
-                            <Search size={20} color="#6B7280" />
-                        </InputIcon>
-                    </InputSlot>
+                    <InputSlot pl="$5" alignItems="center" >
+                            <InputIcon>
+                                <Search size={18} color={Colors.gray400} />
+                            </InputIcon>
+                        </InputSlot>
                     <InputField
                         pl="$3"
                         bgColor="$gray100"
                         placeholder="Pesquisar"
-                        placeholderTextColor="#6B7280"
-                        size="lg"
+                        placeholderTextColor={Colors.gray400}
+                        size="md"
                         value={search}
                         onChangeText={setSearch}
                     />

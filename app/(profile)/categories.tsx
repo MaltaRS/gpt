@@ -153,15 +153,21 @@ export default function CategoryScreen() {
     const CategoryTabs = () => (
         <HStack flexWrap="wrap" gap="$2" mb="$2">
             <Pressable
+                px="$4"
+                py="$2"
+                rounded="$full"
+                alignItems="center"
+                justifyContent="center"
+                shadowColor="#000"
+                shadowOffset={{ width: 0, height: 1 }}
+                shadowOpacity={0.05}
+                shadowRadius={1.5}
                 key="Todos"
                 onPress={() => setCategory("Todos")}
                 bg={category === "Todos" ? "#00A8FF25" : "$gray100"}
-                px="$3"
-                py="$2"
-                borderRadius="$full"
             >
                 <Text
-                    size="sm"
+                    size="xs"
                     fontFamily="$Inter_400Regular"
                     color={
                         category === "Todos" ? "$primaryDefault" : "$gray800"
@@ -180,7 +186,7 @@ export default function CategoryScreen() {
                     borderRadius="$full"
                 >
                     <Text
-                        size="sm"
+                        size="xs"
                         fontFamily="$Inter_400Regular"
                         color={
                             category === cat.name
@@ -293,26 +299,27 @@ export default function CategoryScreen() {
             <HeaderContainer title="Categorias e Subcategorias" />
             <VStack flex={1} gap="$2" pt="$6">
                 <Input
-                    w="$full"
+                    w="100%"
                     variant="rounded"
                     bgColor="$gray100"
-                    size="xl"
+                    size="md"
                     borderWidth={0}
                     alignItems="center"
                 >
-                    <InputSlot pl="$5" pt="$1">
+                    <InputSlot bgColor="$gray100" pl="$5">
                         <InputIcon>
-                            <Search size={20} color={Colors.gray800} />
+                            <Search size={18} color={Colors.gray400} />
                         </InputIcon>
                     </InputSlot>
                     <InputField
-                        pl="$3"
-                        bgColor="$gray100"
-                        placeholder="Pesquisar subcategoria..."
-                        placeholderTextColor="$gray500"
-                        size="lg"
-                        value={search}
-                        onChangeText={setSearch}
+                      pl="$3"
+                      bgColor="$gray100"
+                      placeholder="Pesquisar"
+                      fontFamily="$Inter_400Regular"
+                      placeholderTextColor={Colors.gray400}
+                      size="md"
+                      value={search}
+                      onChangeText={setSearch}
                     />
                     {search.trim() !== "" && (
                         <InputSlot
@@ -367,6 +374,7 @@ export default function CategoryScreen() {
                                         <Text
                                             size="sm"
                                             fontWeight="$Inter_500Medium"
+                                            
                                         >
                                             {index + 1} -{" "}
                                             {getDisplayName(
