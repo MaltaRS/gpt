@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24">
+    <!-- Círculo -->
+    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+
+    <!-- Linha vertical da seta -->
+    <path d="M12 8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+
+    <!-- Ponta da seta -->
+    <path d="M8.5 13.5L12 17l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

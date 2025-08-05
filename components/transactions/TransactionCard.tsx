@@ -74,49 +74,49 @@ export const TransactionCard = ({
 
     return (
         <TouchableOpacity onPress={handlePress}>
-            <VStack gap="$4" mr="$1">
-                <HStack
-                    mt="$4"
+            <HStack gap="$4"  px="$1" alignItems="center" justifyContent="space-between" >
+                <Box
+                    width={36}
+                    height={36}
+                    borderRadius={18}
                     alignItems="center"
-                    width="100%"
+                    justifyContent="center"
+                    backgroundColor={category.backgroundColor}
+                    style={{
+                        shadowColor: category.backgroundColor,
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.3,
+                        shadowRadius: 3,
+                        elevation: 0,
+                    }}
+                >
+                    {category.icon}
+                </Box>
+                <HStack borderBottomWidth={1} borderColor="$gray200" py="$4"
+                    alignItems="center"
+                    width="87%"
                     justifyContent="space-between"
                 >
                     <HStack justifyContent="space-between" alignItems="center">
-                        <Box
-                            width={36}
-                            height={36}
-                            borderRadius={18}
-                            alignItems="center"
-                            justifyContent="center"
-                            backgroundColor={category.backgroundColor}
-                            style={{
-                                shadowColor: category.backgroundColor,
-                                shadowOffset: { width: 0, height: 2 },
-                                shadowOpacity: 0.3,
-                                shadowRadius: 3,
-                                elevation: 3,
-                            }}
-                        >
-                            {category.icon}
-                        </Box>
 
-                        <VStack px="$3">
+
+                        <VStack >
                             <HStack alignItems="center" space="xs">
                                 <Text
                                     maxWidth={maxDescriptionWidth}
-                                    size="md"
+                                    size="sm"
                                     lineHeight="$xs"
                                     fontFamily="$Inter_500Medium"
-                                    color="$gray700"
+                                    color="$gray900"
                                 >
-                                    {getTransactionTitle()}
+                                  {getTransactionTitle()}
                                 </Text>
                             </HStack>
 
                             <Text
                                 maxWidth={maxDescriptionWidth}
-                                size="sm"
-                                color="$gray600"
+                                fontSize="$xs"
+                                color="$gray500"
                                 lineHeight="$xs"
                                 fontFamily="$Inter_400Regular"
                             >
@@ -129,14 +129,14 @@ export const TransactionCard = ({
                         <Text
                             fontFamily="$Inter_500Medium"
                             size="sm"
-                            color={isNegative ? "$red900" : "$gray800"}
+                            color={isNegative ? "$red600" : "$gray900"}
                         >
                             {isNegative
                                 ? `- ${formattedAmount}`
                                 : `+ ${formattedAmount}`}
                         </Text>
                         <Text
-                            size="xs"
+                            size="2xs"
                             color="$gray500"
                             fontFamily="$Inter_400Regular"
                         >
@@ -147,7 +147,7 @@ export const TransactionCard = ({
                     </VStack>
                 </HStack>
                 <Divider />
-            </VStack>
+            </HStack>
         </TouchableOpacity>
     );
 };

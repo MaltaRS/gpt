@@ -215,11 +215,11 @@
                          </Text>
                      )}
                  </HStack>
-                 <HStack gap="$4">
+                 <HStack gap="$4" alignItems="center">
                      <Pressable onPress={onPressSearch}>
                          <Search size={24} color={isSearchIconActive ? "#00A8FF" : "black"} />
                      </Pressable>
-                     <Pressable onPress={onPressNotifications} pr={6}>
+                     <Pressable onPress={onPressNotifications} >
                          <Box position="relative">
                              <Bell size={24} color="black" />
                              {notificationsCount > 0 && (
@@ -916,7 +916,7 @@
                                      numColumns={2}
                                      columnWrapperStyle={{
                                          gap: 16,
-                                         marginBottom: 16, 
+                                         marginBottom: 14, 
                                      }}
                                      ListEmptyComponent={!isLoadingRecentUsers && recentUsers.length === 0 ? <EmptyListComponent
                                                                                                                message="Nenhum usuário encontrado com esse filtro"
@@ -1017,7 +1017,7 @@
                                      }
                                      showsVerticalScrollIndicator={false}
                                      numColumns={2}
-                                     columnWrapperStyle={{ gap: 16, marginBottom: 16 }}
+                                     columnWrapperStyle={{ gap: 16, marginBottom: 14 }}
                                      ListEmptyComponent={!isLoadingFavorites && favoriteUsers.length === 0 ? <EmptyListComponent
                                                                                                                message="Nenhum usuário encontrado com esse filtro"
                                                                                                                onPress={() => { /* lógica para buscar novamente ou abrir filtros */ }}

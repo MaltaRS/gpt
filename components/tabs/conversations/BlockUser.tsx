@@ -132,14 +132,14 @@ export const BlockUser = ({
                 }}
             >
                 <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$gray200">
+                <ActionsheetContent bgColor="#fff">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">
                         <Text
-                          fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray700"
+                          fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800"
                             mb="$2"
                         >
                             {isBlocked

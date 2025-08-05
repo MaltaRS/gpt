@@ -5,8 +5,8 @@ import { Colors } from "@/constants/Colors";
 
 const StyledRoot = styled(
   Pressable,
-  {
-    borderRadius: "$sm",
+  { 
+    borderRadius: "$full",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -32,8 +32,8 @@ const StyledRoot = styled(
             borderColor: "$primary400",
           },
           ":active": {
-            bg: "$primary700",
-            borderColor: "$primary700",
+            bg: "$primary200",
+            borderColor: "$primary200",
           },
           _text: {
             color: "$primary600",

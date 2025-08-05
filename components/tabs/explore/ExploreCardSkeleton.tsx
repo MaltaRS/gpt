@@ -14,7 +14,7 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
                 borderColor="$gray100"
                 borderWidth={0.5}
                 rounded="$2xl"
-                elevation={2}
+                elevation={0}
                 overflow="hidden"
                 position="relative"
             >

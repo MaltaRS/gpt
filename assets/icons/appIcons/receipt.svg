@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24">
+    <!-- Gráfico circular -->
+    <path
+        d="M4.966 12.001c0-1.384.41-2.737 1.179-3.889.769-1.151 1.862-2.048 3.141-2.578 1.279-.53 2.687-.669 4.045-.399 1.358.27 2.605.937 3.584 1.916s1.646 2.226 1.916 3.584c.27 1.358.131 2.766-.399 4.045-.53 1.279-1.427 2.372-2.578 3.141-1.151.769-2.504 1.18-3.889 1.18"
+        stroke="currentColor"
+        stroke-width="1.5"
+    />
+
+    <!-- Seta para baixo no canto inferior esquerdo -->
+    <path
+        d="M7.5 15v5M7.5 20l-2.143-2.143M7.5 20l2.143-2.143"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+
+    <!-- Parte funcional -->
+    <path
+        d="M13.541 9.332h-1.161M10.433 14.666h1.948M12.381 9.332h-1.161c-1.582.001-1.655 2.626-.054 2.625h2.121c1.543.042 1.543 2.709 0 2.709h-.906M12.381 9.332V7.999M12.381 14.666v1.333"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+    />
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24">
+<!-- Gráfico circular -->
+<path
+    d="M4.966 12.001c0-1.384.41-2.737 1.179-3.889.769-1.151 1.862-2.048 3.141-2.578 1.279-.53 2.687-.669 4.045-.399 1.358.27 2.605.937 3.584 1.916s1.646 2.226 1.916 3.584c.27 1.358.131 2.766-.399 4.045-.53 1.279-1.427 2.372-2.578 3.141-1.151.769-2.504 1.18-3.889 1.18"
+    stroke="currentColor"
+    stroke-width="1.5"
+/>
+
+<!-- Seta para baixo no canto inferior esquerdo -->
+<path
+    d="M7.5 15v5M7.5 20l-2.143-2.143M7.5 20l2.143-2.143"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+/>
+
+<!-- Parte funcional -->
+<path
+    d="M13.541 9.332h-1.161M10.433 14.666h1.948M12.381 9.332h-1.161c-1.582.001-1.655 2.626-.054 2.625h2.121c1.543.042 1.543 2.709 0 2.709h-.906M12.381 9.332V7.999M12.381 14.666v1.333"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-linecap="round"
+/>
+</svg>

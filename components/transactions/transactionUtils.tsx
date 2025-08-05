@@ -7,6 +7,15 @@ import { SimpleLineIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import { Transaction } from "./TransactionCard";
 
+import Payment from "@/assets/icons/appIcons/payment.svg";
+import Receipt from "@/assets/icons/appIcons/receipt.svg"; 
+import All from "@/assets/icons/appIcons/all.svg"; 
+import Refund from "@/assets/icons/appIcons/refund.svg";
+import Withdrawal from "@/assets/icons/appIcons/withdrwal.svg";
+import Mediation from "@/assets/icons/appIcons/mediation.svg";
+
+
+
 export interface TransactionCategory {
     icon: React.ReactNode;
     backgroundColor: string;
@@ -19,41 +28,25 @@ export const getTransactionCategory = (
     const categories = {
         payment: {
             icon: (
-                <Ionicons
-                    name="chatbubble-ellipses"
-                    size={18}
-                    color="#FFFFFF"
-                />
+               <Payment width={23} height={23} color="#fff" />
             ),
-            backgroundColor: Colors.primaryDefault,
+            backgroundColor: '#f3f3f3',
         },
         refund: {
             icon: (
-                <MaterialIcons
-                    name="assignment-return"
-                    size={18}
-                    color="#FFFFFF"
-                />
+                <Receipt width={23} height={23} />
             ),
             backgroundColor: "#FA8C16",
         },
         chat: {
             icon: (
-                <MaterialCommunityIcons
-                    name="bank-transfer-out"
-                    size={18}
-                    color="#FFFFFF"
-                />
+             <All width={23} height={23} color="#fff" />
             ),
             backgroundColor: "#13C2C2",
         },
         receipt: {
             icon: (
-                <MaterialCommunityIcons
-                    name="bank-transfer-in"
-                    size={18}
-                    color="#FFFFFF"
-                />
+             <Mediation width={23} height={23} color="#fff" />
             ),
             backgroundColor: "#52C41A",
         },

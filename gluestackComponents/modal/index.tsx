@@ -187,7 +187,7 @@ const StyledFooter = styled(
   {
     p: "$4",
     flexDirection: "row",
-    justifyContent: "flex-end",
+    justifyContent: "center",
     alignItems: "center",
     flexWrap: "wrap",
   },
@@ -196,8 +196,8 @@ const StyledFooter = styled(
 const StyledHeader = styled(
   View,
   {
-    px: "$4",
-    paddingTop: "$4",
+    px: "$0",
+    paddingTop: "$0",
     paddingBottom: "$2",
     justifyContent: "space-between",
     alignItems: "center",

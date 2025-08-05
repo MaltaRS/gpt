@@ -40,26 +40,47 @@ export const ReportUser = ({
 }: ReportUserProps) => {
     const { t } = useTranslation();
     const [step, setStep] = useState<1 | 2 | 3>(1);
-    const [selectedReason, setSelectedReason] = useState<{ key: string, label: string } | null>(null);
+    const [selectedReason, setSelectedReason] = useState<{ key: string, label: string, description: string } | null>(null);
     const [description, setDescription] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const reportOptions = [
-        { key: "abuse", label: t("report.reasons.abuse", "Abuso ou assédio") },
-        { key: "fraud", label: t("report.reasons.fraud", "Fraude ou golpe") },
-        { key: "spam", label: t("report.reasons.spam", "Spam ou publicidade") },
-        { key: "inappropriate_content", label: t("report.reasons.inappropriateContent", "Conteúdo impróprio") },
-        { key: "other", label: t("report.reasons.other", "Outro motivo") },
+        { 
+            key: "abuse", 
+            label: t("report.reasons.abuse", "Abuso ou assédio"),
+            description: t("report.reasons.abuseDesc", "Comportamento ofensivo ou intimidação")
+        },
+        { 
+            key: "fraud", 
+            label: t("report.reasons.fraud", "Fraude ou golpe"),
+            description: t("report.reasons.fraudDesc", "Tentativa de enganar ou aplicar golpes")
+        },
+        { 
+            key: "spam", 
+            label: t("report.reasons.spam", "Spam ou publicidade"),
+            description: t("report.reasons.spamDesc", "Mensagens indesejadas ou propaganda")
+        },
+        { 
+            key: "inappropriate_content", 
+            label: t("report.reasons.inappropriateContent", "Conteúdo impróprio"),
+            description: t("report.reasons.inappropriateContentDesc", "Conteúdo ofensivo ou inadequado")
+        },
+        { 
+            key: "other", 
+            label: t("report.reasons.other", "Outro motivo"),
+            description: t("report.reasons.otherDesc", "Outros problemas não listados acima")
+        },
     ];
 
     const handleClose = () => {
         onClose();
+        // Resetar estado após animação de fechamento
         setTimeout(() => {
             setStep(1);
             setSelectedReason(null);
             setDescription("");
             setIsSubmitting(false);
-        }, 200);
+        }, 300);
     };
 
     const handleSelectReason = (reason: typeof reportOptions[0]) => {
@@ -67,14 +88,49 @@ export const ReportUser = ({
         setStep(2);
     };
 
-    const handleSubmitReport = () => {
+    const handleSubmitReport = async () => {
         if (!selectedReason || description.trim().length === 0) return;
+        
         setIsSubmitting(true);
-        setTimeout(() => {
-            setIsSubmitting(false);
+        
+        try {
+            // Simular delay de envio mais realista
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Chamar função de callback com os dados
             onReport(selectedReason.key, description.trim());
+            
+            // Ir para tela de sucesso
             setStep(3);
-        }, 900);
+        } catch (error) {
+            console.error('Erro ao enviar denúncia:', error);
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    // Função para voltar do step 2 para step 1
+    const handleGoBack = () => {
+        setStep(1);
+        setSelectedReason(null);
+        setDescription("");
+    };
+
+    const getIconForReason = (key: string) => {
+        switch (key) {
+            case "abuse":
+                return "alert";
+            case "fraud":
+                return "shield-x";
+            case "spam":
+                return "mail";
+            case "inappropriate_content":
+                return "eye-closed";
+            case "other":
+                return "report";
+            default:
+                return "alert";
+        }
     };
 
     return (
@@ -87,7 +143,7 @@ export const ReportUser = ({
                 px={0}
                 pt={0}
                 style={{
-                    minHeight: 330,
+                    minHeight: step === 3 ? 400 : 380, // Altura dinâmica
                     borderTopWidth: 0,
                     shadowColor: "#000",
                     shadowOpacity: 0.03,
@@ -100,33 +156,53 @@ export const ReportUser = ({
 
                 {/* Header com título e botão X */}
                 <HStack w="100%" justifyContent="space-between" alignItems="center" px={12} mt="$1">
-                    <Box w={36} /> 
+                    {/* Botão de voltar no step 2 */}
+                    {step === 2 ? (
+                        <Pressable
+                            onPress={handleGoBack}
+                            hitSlop={12}
+                            py={0}
+                            px={0}
+                            borderRadius={99}
+                            overflow="hidden"
+                            bg="$gray100"
+                            alignItems="center"
+                            justifyContent="center"
+                            w={36}
+                            h={36}
+                        >
+                            <Octicons name="arrow-left" size={20} color="#222" />
+                        </Pressable>
+                    ) : (
+                        <Box w={36} />
+                    )}
+                    
                     <Text fontSize="$md" fontFamily="$Inter_600SemiBold" color="$gray800" textAlign="center" flex={1}>
                         {step === 1
                             ? t("report.title", "Denunciar")
                             : step === 2
                                 ? t("report.details", "Detalhes da denúncia")
-                                : ""}
+                                : t("report.success", "Denúncia enviada")}
                     </Text>
+                    
                     {step === 3 ? (
-                        <Box w={42} />
+                        <Box w={36} />
                     ) : (
-            <Pressable
-                onPress={handleClose}
-                hitSlop={12}
-                py={0}
-                px={0}
-                borderRadius={99}
-                overflow="hidden"
-                bg="$gray100"
-                alignItems="center"
-                justifyContent="center"
-                w={36}
-                h={36}
-            >
-                <Octicons name="x" size={22} color="#222" />
-            </Pressable>
-
+                        <Pressable
+                            onPress={handleClose}
+                            hitSlop={12}
+                            py={0}
+                            px={0}
+                            borderRadius={99}
+                            overflow="hidden"
+                            bg="$gray100"
+                            alignItems="center"
+                            justifyContent="center"
+                            w={36}
+                            h={36}
+                        >
+                            <Octicons name="x" size={22} color="#222" />
+                        </Pressable>
                     )}
                 </HStack>
 
@@ -134,7 +210,7 @@ export const ReportUser = ({
                 {step === 1 && (
                     <VStack w="100%" px={0}>
                         <VStack gap="$4" px="$4" pt="$2" pb="$2">
-                            <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray700">
+                            <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800">
                                 {t("report.reasonTitle", `Por que você está denunciando ${reportedName}?`)}
                             </Text>
                             <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
@@ -157,11 +233,35 @@ export const ReportUser = ({
                                     borderRadius={0}
                                     flexDirection="row"
                                     justifyContent="space-between"
-                                    activeOpacity={0.65}
+                                    // Melhor feedback visual
+                                    style={({ pressed }) => ({
+                                        backgroundColor: pressed ? '#F8F9FA' : '#FFF',
+                                    })}
                                 >
-                                    <Text fontSize="$md" color="$gray700" fontFamily="Inter_400Regular">
-                                        {option.label}
-                                    </Text>
+                                    <HStack alignItems="center" flex={1} gap="$3">
+                                        <Box
+                                            bg="$red50"
+                                            borderRadius={20}
+                                            alignItems="center"
+                                            justifyContent="center"
+                                            w={40}
+                                            h={40}
+                                        >
+                                            <Octicons 
+                                                name={getIconForReason(option.key) as any} 
+                                                size={20} 
+                                                color="#DC2626" 
+                                            />
+                                        </Box>
+                                        <VStack flex={1}>
+                                            <Text fontSize="$md" color="$gray700" fontFamily="Inter_500Medium">
+                                                {option.label}
+                                            </Text>
+                                            <Text fontSize="$xs" color="$gray500" fontFamily="Inter_400Regular" mt="$1">
+                                                {option.description}
+                                            </Text>
+                                        </VStack>
+                                    </HStack>
                                     <Octicons name="chevron-right" size={20} color={Colors.gray500} />
                                 </Pressable>
                                 {i !== reportOptions.length - 1 && (
@@ -175,19 +275,42 @@ export const ReportUser = ({
                 {/* ETAPA 2: Detalhes */}
                 {step === 2 && selectedReason && (
                     <VStack w="100%" px={18} pt={3} gap="$4">
-                        <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold" mb={1} mt={1}>
-                           Motivo: {selectedReason.label}
-                        </Text>
+                        <HStack alignItems="center" gap="$3" mb={2} mt={16}>
+                            <Box
+                                bg="$red50"
+                                borderRadius={20}
+                                alignItems="center"
+                                justifyContent="center"
+                                w={40}
+                                h={40}
+                            >
+                                <Octicons 
+                                    name={getIconForReason(selectedReason.key) as any} 
+                                    size={20} 
+                                    color="#DC2626" 
+                                />
+                            </Box>
+                            <VStack flex={1}>
+                                <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
+                                    {selectedReason.label}
+                                </Text>
+                                <Text fontSize="$sm" color="$gray500" fontFamily="Inter_400Regular">
+                                    {selectedReason.description}
+                                </Text>
+                            </VStack>
+                        </HStack>
+                        
                         <Text fontSize={14} color="$gray600" mb={3}>
                             {t(
                                 "report.description",
                                 "Por favor, descreva o ocorrido. Assim podemos analisar melhor a denúncia."
                             )}
                         </Text>
+                        
                         <Textarea
                             size="md"
                             w="100%"
-                            minH={80}
+                            minH={100}
                             bg="$gray100"
                             borderRadius={10}
                             borderWidth={0}
@@ -198,17 +321,24 @@ export const ReportUser = ({
                             <TextareaInput
                                 value={description}
                                 onChangeText={setDescription}
-                                placeholder={t("report.placeholder", "Digite aqui...")}
+                                placeholder={t("report.placeholder", "Descreva o que aconteceu, quando ocorreu, contexto...")}
                                 role="textbox"
                                 style={{
                                     color: "#222",
                                     fontSize: 16,
                                     backgroundColor: "transparent",
                                 }}
-                                maxLength={250}
+                                maxLength={400}
                                 autoFocus
+                                multiline
                             />
                         </Textarea>
+                        
+                        {/* Contador de caracteres */}
+                        <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
+                            {description.length}/400
+                        </Text>
+                        
                         <Button
                             mt={1}
                             py={3}
@@ -237,7 +367,7 @@ export const ReportUser = ({
 
                 {/* ETAPA 3: Tela de agradecimento */}
                 {step === 3 && (
-                    <VStack w="100%" h={240} alignItems="center" justifyContent="center" px={6} py={8} gap="$4">
+                    <VStack w="100%" h={280} alignItems="center" justifyContent="center" px={6} py={8} gap="$4">
                         <Box
                             bg="#00a8ff25"
                             borderRadius={40}
@@ -252,10 +382,10 @@ export const ReportUser = ({
                         <Text fontSize={19} fontWeight="bold" color="#222" mb={1} textAlign="center">
                             {t("report.thanksTitle", "Obrigado pela denúncia!")}
                         </Text>
-                        <Text fontSize="$sm" color="$gray600" mb={3} textAlign="center">
+                        <Text fontSize="$sm" color="$gray600" mb={3} textAlign="center" lineHeight={20}>
                             {t("report.thanksMessage",
-                                "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas necessárias. Se precisar de mais suporte, fale conosco.")
-                            }
+                                "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas necessárias. Se precisar de mais suporte, fale conosco."
+                            )}
                         </Text>
                         <Button
                             mt={1}
@@ -278,3 +408,4 @@ export const ReportUser = ({
         </Actionsheet>
     );
 };
+

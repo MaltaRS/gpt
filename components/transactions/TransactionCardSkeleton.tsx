@@ -1,44 +1,48 @@
 import React from "react";
 import { View } from "react-native";
-import { HStack, VStack, Divider } from "@/gluestackComponents";
+import { HStack, VStack, Divider, Box } from "@/gluestackComponents";
 import { SkeletonBox } from "@/components/utils/SkeletonBox";
 
 export const TransactionCardSkeleton = () => {
     return (
         <View>
             <HStack
-                style={{
-                    alignItems: "center",
-                    width: "100%",
-                    justifyContent: "space-between",
-                    marginTop: 20,
-                }}
-                className="bg-white mr-4"
+                gap="$4"
+                px="$1"
+                alignItems="center"
+                justifyContent="space-between"
+                style={{ width: "100%", marginTop: 10 }}
+                className="bg-white"
             >
-                <HStack
+                <Box
+                    width={36}
+                    height={36}
+                    borderRadius={18}
+                    alignItems="center"
+                    justifyContent="center"
                     style={{
-                        alignItems: "center",
-                        justifyContent: "space-between",
+                        backgroundColor: "#E4EAF1", // cor de fundo tipo placeholder
                     }}
                 >
-                    <SkeletonBox
-                        width={36}
-                        height={36}
-                        style={{ marginRight: 2, borderRadius: 18 }}
-                    />
-                    <VStack style={{ marginLeft: 12 }} gap="$2">
-                        <SkeletonBox width={120} height={20} />
-                        <SkeletonBox
-                            width={150}
-                            height={16}
-                            style={{ marginTop: 4 }}
-                        />
+                    <SkeletonBox width={22} height={22} borderRadius={11} />
+                </Box>
+                <HStack
+                    borderBottomWidth={1}
+                    borderColor="#E4EAF1"
+                    py="$4"
+                    alignItems="center"
+                    width="87%"
+                    justifyContent="space-between"
+                >
+                    <VStack>
+                        <SkeletonBox width={120} height={16} style={{ marginBottom: 8, borderRadius: 5 }} />
+                        <SkeletonBox width={90} height={12} borderRadius={4} />
+                    </VStack>
+                    <VStack alignItems="flex-end">
+                        <SkeletonBox width={60} height={16} borderRadius={4} style={{ marginBottom: 7 }} />
+                        <SkeletonBox width={40} height={10} borderRadius={4} />
                     </VStack>
                 </HStack>
-                <VStack alignItems="flex-end" gap="$1">
-                    <SkeletonBox width={80} height={20} />
-                    <SkeletonBox width={60} height={16} />
-                </VStack>
             </HStack>
             <Divider />
         </View>
