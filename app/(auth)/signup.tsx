@@ -129,7 +129,8 @@ const createUserFormSchema = z
         faceValidation: z.boolean().optional(),
         document: z
             .string({ required_error: "O CPF é obrigatório." })
-            .refine((cpf) => validateDocument(cpf), "CPF inválido"),
+            .refine((cpf) => validateDocument(cpf), "CPF inválido")
+            .optional(),
         inviteCode: z.string().optional(),
         inviterId: z.number().optional(),
         categories: z
