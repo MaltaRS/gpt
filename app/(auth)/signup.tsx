@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
+import { Alert } from "react-native";
+
 import { useRouter } from "expo-router";
 
 import {
@@ -10,55 +12,46 @@ import {
     Spinner,
     Text,
     VStack,
+    Pressable,
 } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
-
-import { BackLeft } from "@/components/utils/BackArrow";
-
-import { Button } from "@/components/ui/Button";
-
-import { Terms } from "@/components/Terms";
+import { useMutation } from "@tanstack/react-query";
 
 import { FormProvider, useForm } from "react-hook-form";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import {
-    StepAccountType,
-    StepBio,
-    StepEmail,
-    StepEmailCode,
-    StepName,
-    StepPassword,
-    StepUsername,
-    StepFaceValidation,
-    StepCountry,
-    StepBirthAndGender,
-    StepBasicFlowComplete,
-} from "@/components/signup/Steps";
-
-import { Alert, Pressable } from "react-native";
-
 import { z } from "zod";
 
 import { useAuth } from "@/Context/AuthProvider";
-
-import { useMutation } from "@tanstack/react-query";
+import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 
 import { CreatePendingUser } from "@/connection/auth/PendingUserConnection";
 
 import { toast } from "burnt";
 
+import { StepBasicFlowComplete } from "@/components/signup/steps/BasicComplete";
+import { StepFaceValidation } from "@/components/signup/steps/FaceValidation";
+import { StepBirthAndGender } from "@/components/signup/steps/BirthDate";
+import { StepAccountType } from "@/components/signup/steps/AccountType";
+import { StepCategories } from "@/components/signup/steps/Categories";
+import { StepEmailCode } from "@/components/signup/steps/EmailCode";
+import { StepInterests } from "@/components/signup/steps/Instests";
+import { StepPassword } from "@/components/signup/steps/Password";
+import { StepUsername } from "@/components/signup/steps/Username";
+import { StepCountry } from "@/components/signup/steps/Country";
+import { StepEmail } from "@/components/signup/steps/Email";
+import { StepName } from "@/components/signup/steps/Name";
+import { StepDocument } from "@/components/signup/steps/Document";
+import { StepInvite } from "@/components/signup/steps/Invite";
+
+import { BaseContainer } from "@/components/BaseContainer";
+import { BackLeft } from "@/components/utils/BackArrow";
+import { Button } from "@/components/ui/Button";
+import { Terms } from "@/components/Terms";
+
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
-
-import { uploadImageToFirebase } from "@/utils/firebaseFunctions";
-
-import api from "@/utils/api";
-
-import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
-
 import { useExpoPushToken } from "@/utils/expoNotification";
+import { validateDocument } from "@/utils/documentValidation";
+import api from "@/utils/api";
 
 const createUserFormSchema = z
     .object({
@@ -76,6 +69,8 @@ const createUserFormSchema = z
             .refine((name) => name.trim().includes(" "), {
                 message: "É obrigatório incluir pelo menos o nome e sobrenome.",
             }),
+        nickname: z.string().optional(),
+        useNickname: z.boolean().optional(),
         country: z.string({ required_error: "O país é obrigatório." }),
         birthDate: z
             .string({ required_error: "A data de nascimento é obrigatória." })
@@ -93,6 +88,22 @@ const createUserFormSchema = z
                 },
                 {
                     message: "Você deve ter pelo menos 16 anos.",
+                },
+            )
+            .refine(
+                (date) => {
+                    const birthDate = new Date(
+                        date.split("/").reverse().join("-"),
+                    );
+
+                    const today = new Date();
+
+                    const age = today.getFullYear() - birthDate.getFullYear();
+
+                    return age <= 102;
+                },
+                {
+                    message: "Você deve ter menos de 102 anos.",
                 },
             ),
         gender: z.enum(
@@ -115,9 +126,20 @@ const createUserFormSchema = z
             })
             .optional(),
         type: z.enum(["REGULAR", "PROFESSIONAL"]).default("REGULAR"),
-        bio: z.string().optional(),
-        icon: z.string().optional(),
         faceValidation: z.boolean().optional(),
+        document: z
+            .string({ required_error: "O CPF é obrigatório." })
+            .refine((cpf) => validateDocument(cpf), "CPF inválido"),
+        inviteCode: z.string().optional(),
+        inviterId: z.number().optional(),
+        categories: z
+            .array(z.number())
+            .min(1, "Selecione pelo menos uma categoria.")
+            .optional(),
+        interests: z
+            .array(z.string())
+            .min(3, "Selecione pelo menos 3 interesses.")
+            .optional(),
     })
     .refine(
         (data) => {
@@ -140,11 +162,16 @@ const createUserFormSchema = z
             birthDate: data.birthDate,
             gender: data.gender,
             pronouns: data.pronouns,
+            nickname: data.nickname?.trim(),
             username: data.username?.trim().toLowerCase(),
             type: data.type,
-            bio: data.bio?.trim() ?? "",
-            icon: data.icon,
             faceValidation: data.faceValidation ?? false,
+            useNickname: data.useNickname ?? false,
+            document: data.document,
+            inviteCode: data.inviteCode,
+            inviterId: data.inviterId,
+            categories: data.categories,
+            interests: data.interests,
         };
     });
 
@@ -160,20 +187,28 @@ type CreateUserApiData = {
     birthDate: string;
     gender: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | "NON_BINARY";
     pronouns?: "HE" | "SHE";
+    nickname?: string;
     username?: string;
     type: "REGULAR" | "PROFESSIONAL";
-    bio?: string;
-    icon?: string;
     expoPushToken?: string;
     faceValidation?: boolean;
+    document?: string;
+    inviteCode?: string;
+    inviterId?: number;
+    categories?: number[];
+    interests?: string[];
 };
 
 export type Step = {
     component: JSX.Element;
-
     active: boolean;
-
-    fields: (keyof CreateUserForm | "faceValidation")[];
+    fields: (
+        | keyof CreateUserForm
+        | "faceValidation"
+        | "document"
+        | "inviteCode"
+        | "inviterId"
+    )[];
 };
 
 const SignUp = () => {
@@ -206,17 +241,13 @@ const SignUp = () => {
 
     const formProps = useForm<CreateUserForm>({
         resolver: zodResolver(createUserFormSchema),
-
         shouldUnregister: false,
-
         reValidateMode: "onBlur",
-
         defaultValues: {
             email: verifiedEmail ?? "",
-
             type: "REGULAR",
-
             country: "BR",
+            useNickname: false,
         },
     });
 
@@ -225,8 +256,6 @@ const SignUp = () => {
     const [isGlobalLoading, setIsGlobalLoading] = useState(false);
 
     const [globalError, setGlobalError] = useState(false);
-
-    const [previewImage, setPreviewImage] = useState("");
 
     const { signIn, isEnrollmentRequired } = useAuth();
 
@@ -321,10 +350,8 @@ const SignUp = () => {
         setSteps({
             steps: steps.steps.map((step, index) => ({
                 ...step,
-
                 active: index === activeStep,
             })),
-
             activeStep,
         });
     }, [
@@ -341,16 +368,6 @@ const SignUp = () => {
         setIsGlobalLoading(true);
 
         try {
-            let imageUrl = data.icon;
-
-            if (data.icon) {
-                imageUrl = await uploadImageToFirebase({
-                    uri: data.icon,
-
-                    storage_path: "profile_images/",
-                });
-            }
-
             const userDataToSend: CreateUserApiData = {
                 email: data.email,
                 name: data.name,
@@ -360,17 +377,20 @@ const SignUp = () => {
                 gender: data.gender,
                 pronouns: data.pronouns,
                 type: data.type || "REGULAR",
-                bio: data.bio,
-                icon: imageUrl,
+                nickname: data.useNickname ? data.nickname : undefined,
                 ...(data.username && { username: data.username }),
                 ...(expoPushToken && { expoPushToken }),
+                ...(data.document && { document: data.document }),
+                ...(data.inviteCode && { inviteCode: data.inviteCode }),
+                ...(data.inviterId && { inviterId: data.inviterId }),
+                ...(data.categories && { categories: data.categories }),
+                ...(data.interests && { interests: data.interests }),
             };
 
             const { data: userData } = await api.post("/user", userDataToSend);
 
             await signIn({
                 email: userData.email,
-
                 password: data.password,
             });
 
@@ -400,10 +420,8 @@ const SignUp = () => {
             }
         } catch (error: any) {
             console.error(error.request?._response);
-
             Alert.alert(
                 "Erro",
-
                 `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
@@ -423,7 +441,6 @@ const SignUp = () => {
         } catch (error: any) {
             Alert.alert(
                 "Erro",
-
                 `Ocorreu um erro após validação facial. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
@@ -468,7 +485,7 @@ const SignUp = () => {
             {
                 component: <StepName />,
                 active: false,
-                fields: ["name"],
+                fields: ["name", "nickname"],
             },
             {
                 component: <StepCountry />,
@@ -490,11 +507,41 @@ const SignUp = () => {
         [HandleChangeStep, setRevalidateEmail],
     );
 
-    const getAdvancedFlowSteps = useCallback(
+    const handleAccountTypeSelection = useCallback(
+        (accountType: "REGULAR" | "PROFESSIONAL") => {
+            const basicStepsLength = getBasicFlowSteps().length;
+            let advancedSteps: Step[];
+
+            if (accountType === "PROFESSIONAL") {
+                advancedSteps = getProfessionalAdvancedFlowSteps();
+            } else {
+                advancedSteps = getRegularAdvancedFlowSteps();
+            }
+
+            const stepsWithoutLast = advancedSteps
+                .slice(0, basicStepsLength - 1)
+                .concat(advancedSteps.slice(basicStepsLength));
+
+            setSteps({
+                steps: stepsWithoutLast.map((step, index) => ({
+                    ...step,
+                    active: index === basicStepsLength - 1,
+                })),
+                activeStep: basicStepsLength - 1,
+            });
+        },
+        [getBasicFlowSteps],
+    );
+
+    const getRegularAdvancedFlowSteps = useCallback(
         (): Step[] => [
             ...getBasicFlowSteps(),
             {
-                component: <StepAccountType />,
+                component: (
+                    <StepAccountType
+                        onAccountTypeSelect={handleAccountTypeSelection}
+                    />
+                ),
                 active: false,
                 fields: ["type"],
             },
@@ -509,14 +556,65 @@ const SignUp = () => {
                 fields: ["username"],
             },
             {
+                component: <StepCategories />,
+                active: false,
+                fields: ["categories"],
+            },
+            {
+                component: <StepInterests />,
+                active: false,
+                fields: ["interests"],
+            },
+        ],
+        [
+            getBasicFlowSteps,
+            setIsGlobalLoading,
+            setGlobalError,
+            handleAccountTypeSelection,
+        ],
+    );
+
+    const getProfessionalAdvancedFlowSteps = useCallback(
+        (): Step[] => [
+            ...getBasicFlowSteps(),
+            {
                 component: (
-                    <StepBio
-                        setPreviewImage={setPreviewImage}
-                        previewImage={previewImage}
+                    <StepAccountType
+                        onAccountTypeSelect={handleAccountTypeSelection}
                     />
                 ),
                 active: false,
-                fields: ["bio", "icon"],
+                fields: ["type"],
+            },
+            {
+                component: (
+                    <StepUsername
+                        setGlobalLoading={setIsGlobalLoading}
+                        setGlobalError={setGlobalError}
+                    />
+                ),
+                active: false,
+                fields: ["username"],
+            },
+            {
+                component: <StepCategories />,
+                active: false,
+                fields: ["categories"],
+            },
+            {
+                component: <StepInterests />,
+                active: false,
+                fields: ["interests"],
+            },
+            {
+                component: <StepDocument />,
+                active: false,
+                fields: ["document"],
+            },
+            {
+                component: <StepInvite />,
+                active: false,
+                fields: ["inviteCode", "inviterId"],
             },
             {
                 component: (
@@ -530,15 +628,28 @@ const SignUp = () => {
                 fields: ["faceValidation"],
             },
         ],
-
-        [getBasicFlowSteps, handleFaceValidationSuccess, previewImage],
+        [
+            getBasicFlowSteps,
+            handleFaceValidationSuccess,
+            setIsGlobalLoading,
+            setGlobalError,
+            handleAccountTypeSelection,
+        ],
     );
 
     const switchToAdvancedFlow = () => {
         setIsBasicFlow(false);
 
-        const advancedSteps = getAdvancedFlowSteps();
+        const accountType = getValues("type");
         const basicStepsLength = getBasicFlowSteps().length;
+
+        let advancedSteps: Step[];
+
+        if (accountType === "PROFESSIONAL") {
+            advancedSteps = getProfessionalAdvancedFlowSteps();
+        } else {
+            advancedSteps = getRegularAdvancedFlowSteps();
+        }
 
         const stepsWithoutLast = advancedSteps
             .slice(0, basicStepsLength - 1)
@@ -617,7 +728,7 @@ const SignUp = () => {
 
             setIsBasicFlow(false);
 
-            const advancedSteps = getAdvancedFlowSteps();
+            const advancedSteps = getProfessionalAdvancedFlowSteps();
 
             const faceStep = advancedSteps.findIndex((step) =>
                 step.fields.includes("faceValidation"),
@@ -650,28 +761,33 @@ const SignUp = () => {
                     !steps.steps[steps.activeStep].fields.includes(
                         "faceValidation",
                     ) ? (
-                        <BackLeft
-                            step={steps.activeStep}
-                            setSteps={setSteps}
-                            email={verifiedEmail}
-                        />
-                    ) : (
-                        <VStack></VStack>
-                    )}
-
-                    <HStack gap="$1">
-                        {steps.steps.map((step, index) => (
-                            <Box
-                                key={index}
-                                bgColor={
-                                    step.active ? "$primaryDefault" : "$gray300"
-                                }
-                                w={step.active ? "$3" : "$2"}
-                                h="$2"
-                                borderRadius={step.active ? "$lg" : "$full"}
+                        <>
+                            <BackLeft
+                                step={steps.activeStep}
+                                setSteps={setSteps}
+                                email={verifiedEmail}
                             />
-                        ))}
-                    </HStack>
+                            <HStack gap="$1">
+                                {steps.steps.map((step, index) => (
+                                    <Box
+                                        key={index}
+                                        bgColor={
+                                            step.active
+                                                ? "$primaryDefault"
+                                                : "$gray300"
+                                        }
+                                        w={step.active ? "$3" : "$2"}
+                                        h="$2"
+                                        borderRadius={
+                                            step.active ? "$lg" : "$full"
+                                        }
+                                    />
+                                ))}
+                            </HStack>
+                        </>
+                    ) : (
+                        <></>
+                    )}
                 </HStack>
 
                 <VStack gap="$4" flex={1}>
@@ -692,31 +808,69 @@ const SignUp = () => {
                 </VStack>
             </VStack>
 
-            <VStack
-                gap={
-                    steps.activeStep === 1 ||
-                    steps.activeStep === steps.steps.length - 1
-                        ? "$5"
-                        : "$3"
-                }
-            >
+            <VStack gap="$3">
                 {steps.activeStep === 0 && <Terms />}
-                {((isBasicFlow &&
+
+                {/* Basic Flow Complete */}
+                {isBasicFlow &&
                     steps.steps.length > 0 &&
-                    steps.activeStep === getBasicFlowSteps().length - 1) ||
-                    (steps.steps.length > 0 &&
-                        steps.steps[steps.activeStep] &&
-                        steps.steps[steps.activeStep].fields.includes(
-                            "bio",
-                        ))) && (
-                    <VStack gap="$3" mt="$8">
-                        {isBasicFlow &&
-                        steps.steps.length > 0 &&
-                        steps.activeStep === getBasicFlowSteps().length - 1 ? (
-                            <>
+                    steps.activeStep === getBasicFlowSteps().length - 1 && (
+                        <VStack gap="$3" mt="$1">
+                            <Button
+                                onPress={switchToAdvancedFlow}
+                                isDisabled={isGlobalLoading || globalError}
+                                mb="$2"
+                            >
+                                {isGlobalLoading && (
+                                    <ButtonIcon>
+                                        <Spinner />
+                                    </ButtonIcon>
+                                )}
+
+                                {!isGlobalLoading && (
+                                    <ButtonText textAlign="center" size="md">
+                                        Continuar
+                                    </ButtonText>
+                                )}
+                            </Button>
+
+                            <Pressable onPress={handleBasicFlowComplete}>
+                                <Text
+                                    textAlign="center"
+                                    color="$primaryDefault"
+                                    size="md"
+                                    textDecorationLine="underline"
+                                >
+                                    Não, obrigado! Vou deixar para depois.
+                                </Text>
+                            </Pressable>
+                        </VStack>
+                    )}
+
+                {/* Advanced Flow Finalizar Button */}
+                {!isBasicFlow &&
+                    steps.steps.length > 0 &&
+                    steps.steps[steps.activeStep] &&
+                    (() => {
+                        const isProfessionalFlow =
+                            getValues("type") === "PROFESSIONAL";
+                        const isLastStep =
+                            steps.activeStep === steps.steps.length - 1;
+                        const isPenultimateStep =
+                            steps.activeStep === steps.steps.length - 2;
+
+                        // For professional flow: show Finalizar on penultimate step
+                        // For regular flow: show Finalizar on last step
+                        const shouldShowFinalizar = isProfessionalFlow
+                            ? isPenultimateStep
+                            : isLastStep;
+
+                        return shouldShowFinalizar ? (
+                            <VStack gap="$3" mt="$1">
                                 <Button
-                                    onPress={switchToAdvancedFlow}
+                                    onPress={handleSubmit(OnSubmit)}
                                     isDisabled={isGlobalLoading || globalError}
+                                    mb="$0"
                                 >
                                     {isGlobalLoading && (
                                         <ButtonIcon>
@@ -729,58 +883,48 @@ const SignUp = () => {
                                             textAlign="center"
                                             size="md"
                                         >
-                                            CONTINUAR
+                                            Finalizar
                                         </ButtonText>
                                     )}
                                 </Button>
+                            </VStack>
+                        ) : null;
+                    })()}
 
-                                <Pressable onPress={handleBasicFlowComplete}>
-                                    <Text
-                                        textAlign="center"
-                                        color="$primaryDefault"
-                                        size="md"
-                                        textDecorationLine="underline"
-                                    >
-                                        Não, obrigado! Vou deixar para depois.
-                                    </Text>
-                                </Pressable>
-                            </>
-                        ) : (
-                            <Button
-                                onPress={handleSubmit(OnSubmit)}
-                                isDisabled={isGlobalLoading || globalError}
-                            >
-                                {isGlobalLoading && (
-                                    <ButtonIcon>
-                                        <Spinner />
-                                    </ButtonIcon>
-                                )}
-
-                                {!isGlobalLoading && (
-                                    <ButtonText textAlign="center" size="md">
-                                        FINALIZAR
-                                    </ButtonText>
-                                )}
-                            </Button>
-                        )}
-                    </VStack>
-                )}
-
+                {/* Continuar Button */}
                 {steps.steps.length > 0 &&
                     steps.steps[steps.activeStep] &&
                     steps.steps[steps.activeStep].fields.length > 0 &&
                     !steps.steps[steps.activeStep].fields.includes(
                         "faceValidation",
                     ) &&
-                    !steps.steps[steps.activeStep].fields.includes("bio") &&
-                    !(
-                        isBasicFlow &&
-                        steps.activeStep === getBasicFlowSteps().length - 1
-                    ) && (
+                    (() => {
+                        const isProfessionalFlow =
+                            getValues("type") === "PROFESSIONAL";
+                        const isLastStep =
+                            steps.activeStep === steps.steps.length - 1;
+                        const isPenultimateStep =
+                            steps.activeStep === steps.steps.length - 2;
+
+                        // For professional flow: show Continuar on all steps except penultimate and last
+                        // For regular flow: show Continuar on all steps except last
+                        const shouldShowContinuar = isProfessionalFlow
+                            ? !isPenultimateStep && !isLastStep
+                            : !isLastStep;
+
+                        return (
+                            shouldShowContinuar &&
+                            !(
+                                isBasicFlow &&
+                                steps.activeStep ===
+                                    getBasicFlowSteps().length - 1
+                            )
+                        );
+                    })() && (
                         <Button
-                            mt="$6"
                             onPress={HandleChangeStep}
                             isDisabled={isGlobalLoading || globalError}
+                            mb="$0"
                         >
                             {isGlobalLoading && (
                                 <ButtonIcon>
@@ -790,7 +934,7 @@ const SignUp = () => {
 
                             {!isGlobalLoading && (
                                 <ButtonText textAlign="center" size="md">
-                                    CONTINUAR
+                                    Continuar
                                 </ButtonText>
                             )}
                         </Button>

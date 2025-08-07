@@ -5,7 +5,7 @@ import { Bell, Search } from "lucide-react-native";
 type MainTitleProps = {
     title?: string;
     onPressNotifications: () => void;
-    onPressSearch: () => void;
+    onPressSearch?: () => void;
     notificationsCount: number;
     hide?: boolean;
     logo?: React.ReactNode;
@@ -39,29 +39,29 @@ export const MainTitle = ({
                         <Search size={24} color="$gray800" />
                     </Pressable>
                     <Pressable onPress={onPressNotifications} pr={6}>
-                    <Box position="relative">
-                        <Bell size={24} color="$gray800" />
-                        {notificationsCount > 0 && (
-                            <Box
-                                position="absolute"
-                                top={-6}
-                                right={-6}
-                                backgroundColor="$primaryDefault"
-                                borderRadius={9999}
-                                h={18}
-                                w={18}
-                                justifyContent="center"
-                                alignItems="center"
-                                zIndex={999}
-                            >
-                                <Text
-                                    color="white"
-                                    fontSize={10}
-                                    fontWeight="$bold"
+                        <Box position="relative">
+                            <Bell size={24} color="$gray800" />
+                            {notificationsCount > 0 && (
+                                <Box
+                                    position="absolute"
+                                    top={-6}
+                                    right={-6}
+                                    backgroundColor="$primaryDefault"
+                                    borderRadius={9999}
+                                    h={18}
+                                    w={18}
+                                    justifyContent="center"
+                                    alignItems="center"
+                                    zIndex={999}
                                 >
-                                    {notificationsCount > 9
-                                        ? "9+"
-                                        : notificationsCount}
+                                    <Text
+                                        color="white"
+                                        fontSize={10}
+                                        fontWeight="$bold"
+                                    >
+                                        {notificationsCount > 9
+                                            ? "9+"
+                                            : notificationsCount}
                                     </Text>
                                 </Box>
                             )}
@@ -72,4 +72,3 @@ export const MainTitle = ({
         </HStack>
     );
 };
-

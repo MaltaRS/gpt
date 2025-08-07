@@ -172,7 +172,6 @@ const RootLayout = () => {
                 <Stack.Screen name="(profile)/categories" />
                 <Stack.Screen name="(profile)/interests" />
                 <Stack.Screen name="(profile)/editprofile" />
-                <Stack.Screen name="(profile)/myprofile" />
                 <Stack.Screen name="(profile)/social" />
             </Stack>
         </GluestackUIProvider>

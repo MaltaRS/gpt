@@ -55,7 +55,7 @@ export const FaceTecFlow = ({
     const [isProcessing, setIsProcessing] = useState(false);
 
     useEffect(() => {
-        if (!isInitialized || faceTecError) {
+        if ((!isInitialized || faceTecError) && !faceTecLoading) {
             onError?.(faceTecError || "Falha ao inicializar o FaceTec SDK.");
         }
     }, [isInitialized, faceTecError, onError]);
@@ -87,6 +87,8 @@ export const FaceTecFlow = ({
                     status: "error",
                     message: errorMessage,
                 });
+
+                console.log("errorMessage", errorMessage);
                 onError?.(errorMessage);
 
                 Alert.alert(

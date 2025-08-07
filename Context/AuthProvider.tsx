@@ -17,6 +17,8 @@ import {
     signInApi,
 } from "@/connection/auth/UserConnection";
 
+import { useBioReminder } from "@/hooks/useBioReminder";
+
 export type User = {
     id: string;
     uuid: string;
@@ -58,6 +60,14 @@ type AuthContextData = {
     isEnrollmentRequired: boolean;
     signIn: (data: SignInData) => Promise<User | null>;
     signOut: () => Promise<void>;
+    bioReminder: {
+        showBioReminder: boolean;
+        reminderCount: number;
+        isDisabled: boolean;
+        handleReminderClose: () => void;
+        handleReminderComplete: () => void;
+        handleReminderDisable: () => void;
+    };
 };
 
 const AuthContext = createContext<AuthContextData>({} as AuthContextData);
@@ -104,6 +114,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         retry: false,
     });
 
+    const bioReminder = useBioReminder(user?.bio);
+
     useEffect(() => {
         const handleForceLogout = () => {
             if (!isSigningOut) {
@@ -141,6 +153,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             const { user, session } = userData;
 
             if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.hasEnrollment === false
+            ) {
+                setIsEnrollmentRequired(true);
+                return null;
+            }
+
+            if (
                 session.isFacialVerificationNeeded &&
                 !session.isFacialVerificationCompleted
             ) {
@@ -148,13 +169,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 return null;
             }
 
-            // Apenas retornamos o usuário, sem interagir com o socket
             return user;
         },
         onSuccess: async (user: User | null) => {
             if (user) {
                 queryClient.setQueryData(["authenticatedUser"], user);
-                // Emitimos o evento SÓ QUANDO o usuário é validado com sucesso
                 authEventEmitter.emit("authenticated");
             }
             queryClient.invalidateQueries({
@@ -181,10 +200,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             }
         },
         onSettled: async () => {
-            // Emitimos o evento de desautenticação antes de limpar
             authEventEmitter.emit("unauthenticated");
-            setIsFacialVerificationRequired(false); // Reseta o estado
-            setIsEnrollmentRequired(false); // Reseta o estado
+            setIsFacialVerificationRequired(false);
+            setIsEnrollmentRequired(false);
 
             SecureStoreEncrypted.deleteItem("accessToken");
             SecureStoreEncrypted.deleteItem("refreshToken");
@@ -195,8 +213,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             queryClient.clear();
             removeAuthorizationHeader();
 
-            // @ts-expect-error
-            router.replace("(auth)/");
+            router.replace("/(auth)/index");
         },
     });
 
@@ -224,6 +241,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 isEnrollmentRequired,
                 signIn,
                 signOut,
+                bioReminder,
             }}
         >
             {children}

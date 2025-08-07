@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import TitleInfo from "@/components/utils/TitleInfo";
-import { Notice  } from "@/components/utils/Notice";
+import { Notice } from "@/components/utils/Notice";
 
 import { useStripe, CardField } from "@stripe/stripe-react-native";
 import {
@@ -13,22 +13,23 @@ import {
     ButtonText,
     ScrollView,
     VStack,
-    HStack,
-    style,
 } from "@/gluestackComponents";
+
 import MaskInput from "react-native-mask-input";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BaseContainer } from "@/components/BaseContainer";
 import HeaderContainer from "@/components/HeaderContainer";
 import { Button } from "@/components/ui/Button";
-import { Ionicons } from "@expo/vector-icons";
+
 import { z } from "zod";
+
 import {
     validateDocument,
     getDocumentMask,
     getDocumentPlaceholder,
 } from "@/utils/documentValidation";
+
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { savePaymentMethod } from "@/connection/wallet/WalletConnection";
 import { toast } from "burnt";
@@ -82,7 +83,7 @@ export default function NewCard() {
     const documentMask = useMemo(() => getDocumentMask(document), [document]);
     const documentPlaceholder = useMemo(
         () => getDocumentPlaceholder(document),
-        [document]
+        [document],
     );
 
     const onSubmit = async (data: NewCardData) => {
@@ -128,9 +129,9 @@ export default function NewCard() {
     return (
         <BaseContainer gap="$4">
             <HeaderContainer title="Cartões" />
-            <VStack space="xs"  mt="$2">
+            <VStack space="xs" mt="$2">
                 <TitleInfo title="Adicionar novo cartão" />
-                    
+
                 <Text
                     fontFamily="$Inter_400Regular"
                     fontSize="$sm"
@@ -207,7 +208,9 @@ export default function NewCard() {
                             mb="$4"
                             size="md"
                             borderWidth={1}
-                            borderColor={errors.document ? "$red400" : "$gray300"}
+                            borderColor={
+                                errors.document ? "$red400" : "$gray300"
+                            }
                             borderRadius="$lg"
                             height={56}
                             marginTop={8}
@@ -225,7 +228,9 @@ export default function NewCard() {
                                     fontFamily: "Inter_400Regular",
                                     flex: 1,
                                     paddingHorizontal: 16,
-                                    color: errors.document ? "#ef4444" : "#111827",
+                                    color: errors.document
+                                        ? "#ef4444"
+                                        : "#111827",
                                     height: "100%",
                                 }}
                             />
@@ -242,7 +247,9 @@ export default function NewCard() {
                             mb="$4"
                             size="md"
                             borderWidth={1}
-                            borderColor={errors.nickname ? "$red400" : "$gray300"}
+                            borderColor={
+                                errors.nickname ? "$red400" : "$gray300"
+                            }
                             borderRadius="$lg"
                             height={56}
                             marginTop={8}
@@ -262,25 +269,33 @@ export default function NewCard() {
                         </Input>
                     )}
                 />
-                 <Notice 
-                   title="Seus dados estão seguros"
-                   description="Utilizamos criptografia de ponta para proteger suas informações financeiras"
-                   iconName="shield-checkmark"
-                   iconColor={Colors.blue500}
-                   borderLeftColor={Colors.blue400}
-                   backgroundColor={Colors.blue50}
-                   
-                 />
+                <Notice
+                    title="Seus dados estão seguros"
+                    description="Utilizamos criptografia de ponta para proteger suas informações financeiras"
+                    iconName="shield-checkmark"
+                    iconColor={Colors.blue500}
+                    borderLeftColor={Colors.blue400}
+                    backgroundColor={Colors.blue50}
+                />
             </ScrollView>
 
             {!isKeyboardVisible && (
-                <Box mb="$3" alignItems="center" justifyContent="flex-end" flex={1}>
+                <Box
+                    mb="$3"
+                    alignItems="center"
+                    justifyContent="flex-end"
+                    flex={1}
+                >
                     <Button
                         onPress={handleSubmit(onSubmit)}
                         mb="$4"
                         disabled={isPending || isProcessing}
                     >
-                        <ButtonText textAlign="center" fontFamily="$heading" size="xl">
+                        <ButtonText
+                            textAlign="center"
+                            fontFamily="$heading"
+                            size="xl"
+                        >
                             {isPending || isProcessing
                                 ? "Processando..."
                                 : "Continuar"}

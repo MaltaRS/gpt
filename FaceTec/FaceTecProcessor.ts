@@ -69,7 +69,7 @@ class FaceTecProcessor {
             if (this.onComplete) {
                 this.onComplete({
                     success: false,
-                    error: "User cancelled or timed out",
+                    error: "Usuário cancelou ou o tempo expirou",
                 });
             }
             return;

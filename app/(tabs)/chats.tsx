@@ -133,7 +133,7 @@ const ChatsScreen = () => {
         <BaseContainer gap="$2">
             <MainTitle
                 title="Conversas"
-                onPress={() => router.push("/notifications")}
+                onPressNotifications={() => router.push("/notifications")}
                 notificationsCount={notificationsCount}
             />
             <Input
@@ -144,7 +144,7 @@ const ChatsScreen = () => {
                 size="md"
                 borderWidth={0}
             >
-                <InputSlot bgColor="$gray100" pl="$5" >
+                <InputSlot bgColor="$gray100" pl="$5">
                     <InputIcon>
                         <Search size={18} color={Colors.gray400} />
                     </InputIcon>

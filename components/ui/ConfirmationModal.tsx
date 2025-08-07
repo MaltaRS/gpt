@@ -19,12 +19,14 @@ import { X } from "lucide-react-native";
 
 import { Colors } from "@/constants/Colors";
 
-
 type ConfirmationModalProps = {
     isOpen: boolean;
-    onClose: () => void;
     onConfirm: () => void;
+    onClose: () => void;
     title: string;
+    showCloseButton?: boolean;
+    confirmText?: string;
+    cancelText?: string;
     message: string;
     invert?: boolean;
 };
@@ -33,9 +35,12 @@ export const ConfirmationModal = ({
     isOpen,
     onClose,
     onConfirm,
+    confirmText = "Sim",
+    cancelText = "Cancelar",
     title,
     message,
     invert,
+    showCloseButton = true,
 }: ConfirmationModalProps) => {
     return (
         <AlertDialog isOpen={isOpen} onClose={onClose}>
@@ -55,7 +60,11 @@ export const ConfirmationModal = ({
                         justifyContent="space-between"
                         width="100%"
                     >
-                        <Text fontSize="$lg" fontFamily="$Inter_600SemiBold" color="$gray800">
+                        <Text
+                            fontSize="$lg"
+                            fontFamily="$Inter_600SemiBold"
+                            color="$gray800"
+                        >
                             {title}
                         </Text>
                         <AlertDialogCloseButton
@@ -73,7 +82,6 @@ export const ConfirmationModal = ({
                         color="$gray800"
                         fontFamily="$Inter_400Regular"
                         lineHeight="$sm"
-                        
                     >
                         {message}
                     </Text>
@@ -82,23 +90,25 @@ export const ConfirmationModal = ({
                     <ButtonGroup gap="$4" width="100%">
                         {!invert ? (
                             <Fragment>
-                                <Button
-                                    flex={1}
-                                    action="negative"
-                                    rounded="$full"
-                                    onPress={onClose}
-                                    bg="$gray100"
-                                    $pressed={{ bg: "$gray200" }}
-                                >
-                                    <ButtonText
-                                        textAlign="center"
-                                        color="$gray600"
-                                        fontFamily="$Inter_600SemiBold"
-                                        letterSpacing={0.2}
+                                {showCloseButton && (
+                                    <Button
+                                        flex={1}
+                                        action="negative"
+                                        rounded="$full"
+                                        onPress={onClose}
+                                        bg="$gray100"
+                                        $pressed={{ bg: "$gray200" }}
                                     >
-                                        Cancelar
-                                    </ButtonText>
-                                </Button>
+                                        <ButtonText
+                                            textAlign="center"
+                                            color="$gray600"
+                                            fontFamily="$Inter_600SemiBold"
+                                            letterSpacing={0.2}
+                                        >
+                                            {cancelText}
+                                        </ButtonText>
+                                    </Button>
+                                )}
                                 <Button
                                     flex={1}
                                     bg="$primaryDefault"
@@ -114,7 +124,7 @@ export const ConfirmationModal = ({
                                         fontFamily="$Inter_600SemiBold"
                                         letterSpacing={0.2}
                                     >
-                                        Sim
+                                        {confirmText}
                                     </ButtonText>
                                 </Button>
                             </Fragment>
@@ -135,26 +145,28 @@ export const ConfirmationModal = ({
                                         fontFamily="$Inter_600SemiBold"
                                         letterSpacing={0.2}
                                     >
-                                        Sim
+                                        {confirmText}
                                     </ButtonText>
                                 </Button>
-                                <Button
-                                    flex={1}
-                                    action="negative"
-                                    rounded="$full"
-                                    onPress={onClose}
-                                    bg="$gray100"
-                                    $pressed={{ bg: "$gray200" }}
-                                >
-                                    <ButtonText
-                                        textAlign="center"
-                                        color="$gray600"
-                                        fontFamily="$Inter_600SemiBold"
-                                        letterSpacing={0.2}
+                                {showCloseButton && (
+                                    <Button
+                                        flex={1}
+                                        action="negative"
+                                        rounded="$full"
+                                        onPress={onClose}
+                                        bg="$gray100"
+                                        $pressed={{ bg: "$gray200" }}
                                     >
-                                        Cancelar
-                                    </ButtonText>
-                                </Button>
+                                        <ButtonText
+                                            textAlign="center"
+                                            color="$gray600"
+                                            fontFamily="$Inter_600SemiBold"
+                                            letterSpacing={0.2}
+                                        >
+                                            {cancelText}
+                                        </ButtonText>
+                                    </Button>
+                                )}
                             </Fragment>
                         )}
                     </ButtonGroup>

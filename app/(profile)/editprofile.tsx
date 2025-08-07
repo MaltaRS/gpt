@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { ActivityIndicator, Alert, StyleSheet } from "react-native";
+import { ActivityIndicator, Alert } from "react-native";
 
 import { useRouter } from "expo-router";
 
@@ -39,6 +39,7 @@ import { Input } from "@/components/ui/Input";
 import { useAuth } from "@/Context/AuthProvider";
 
 import { uploadImageToFirebase } from "@/utils/firebaseFunctions";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 
 import * as ImagePicker from "expo-image-picker";
 
@@ -165,7 +166,14 @@ const EditProfileScreen = () => {
     const { mutate: updateUserProfile, isPending: isUpdatingProfile } =
         useMutation({
             mutationFn: updateProfile,
-            onSuccess: () => {
+            onSuccess: (data) => {
+                const bio = watch("bio");
+
+                if (bio && bio.trim() !== "") {
+                    SecureStoreUnencrypted.setNumber("bio_reminder_count", 0);
+                    SecureStoreUnencrypted.deleteItem("bio_reminder_disabled");
+                }
+
                 Alert.alert("Sucesso", "Perfil atualizado com sucesso!");
                 queryClient.invalidateQueries({
                     queryKey: ["authenticatedUser"],
@@ -621,19 +629,5 @@ const EditProfileScreen = () => {
         </BaseContainer>
     );
 };
-
-const styles = StyleSheet.create({
-    configItem: {
-        paddingVertical: 12,
-    },
-    iconContainer: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#F5F5F4",
-    },
-});
 
 export default EditProfileScreen;

@@ -2,7 +2,7 @@ import { useRef, useState, Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { Colors } from "@/constants/Colors";
- 
+
 import {
     ScrollView,
     TouchableOpacity,
@@ -68,7 +68,7 @@ const TermsScreen = () => {
 
     return (
         <BaseContainer>
-           <HeaderContainer title={t("Termos de Serviço do Dimber")} />
+            <HeaderContainer title={t("Termos de Serviço do Dimber")} />
 
             <ScrollView
                 ref={scrollViewRef}
@@ -77,7 +77,13 @@ const TermsScreen = () => {
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
             >
-                <Text size="md" fontFamily="Inter_700Bold" mb="$1" px="$1" mt="$6">
+                <Text
+                    size="md"
+                    fontFamily="Inter_700Bold"
+                    mb="$1"
+                    px="$1"
+                    mt="$6"
+                >
                     {t("Índice")}
                 </Text>
                 {loading ? (
@@ -113,7 +119,12 @@ const TermsScreen = () => {
                                 mb="$2"
                                 px="$1"
                             >
-                                <Text size="sm" fontFamily="Inter_700Bold" color="$gray800" mb="$3">
+                                <Text
+                                    size="sm"
+                                    fontFamily="Inter_700Bold"
+                                    color="$gray800"
+                                    mb="$3"
+                                >
                                     {section.title}
                                 </Text>
                                 {section.contents

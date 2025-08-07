@@ -23,6 +23,7 @@ import { FavoriteCard } from "@/components/tabs/explore/FavoriteCard";
 import { SearchInput } from "@/components/tabs/explore/SearchInput";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
 import { BaseContainer } from "@/components/BaseContainer";
+import { BioReminderModal } from "@/components/ui/BioReminderModal";
 
 import { useNotifications } from "@/hooks/NotificationHook";
 
@@ -52,6 +53,8 @@ import { handleFavorite } from "@/utils/favorites";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 import { SavedCardListItemProps } from "@/components/tabs/explore/SavedCardListItem";
+
+import { useAuth } from "@/Context/AuthProvider";
 
 type ViewMode = "grid" | "list";
 
@@ -83,6 +86,7 @@ const ExploreScreen = () => {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const { bioReminder } = useAuth();
     const [activeNavTab, setActiveNavTab] = useState("home");
 
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -156,7 +160,7 @@ const ExploreScreen = () => {
     const { data: rankingUsers, isLoading: isLoadingRanking } = useQuery({
         queryKey: ["rankingTop10"],
         queryFn: GetRankingTop10,
-        refetchInterval: 15 * 60 * 1000, // 15 minutes in milliseconds
+        refetchInterval: 15 * 60 * 1000,
     });
 
     const [isSearching, setIsSearching] = useState(false);
@@ -1044,6 +1048,17 @@ const ExploreScreen = () => {
             />
             <NavigationTabs />
             {renderContent()}
+
+            <BioReminderModal
+                isVisible={bioReminder.showBioReminder}
+                onClose={bioReminder.handleReminderClose}
+                onComplete={() => {
+                    bioReminder.handleReminderComplete();
+                    router.push("/(profile)/editprofile");
+                }}
+                onDisable={bioReminder.handleReminderDisable}
+                reminderCount={bioReminder.reminderCount}
+            />
         </BaseContainer>
     );
 };

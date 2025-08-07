@@ -3,7 +3,7 @@ import { MMKV } from "react-native-mmkv";
 export class SecureStoreEncrypted {
     private static storage = new MMKV({
         id: "secure_encrypted_storage",
-        encryptionKey: process.env.SECURE_STORAGE_KEY || "",
+        encryptionKey: process.env.SECURE_STORAGE_KEY || "secure_storage_key",
     });
 
     static saveItem(key: string, value: string): void {
@@ -73,6 +73,29 @@ export class SecureStoreUnencrypted {
         } catch (error) {
             console.error(
                 `Erro ao deletar ${key} do MMKV (não criptografado):`,
+                error,
+            );
+        }
+    }
+
+    static getNumber(key: string): number {
+        try {
+            return this.storage.getNumber(key) || 0;
+        } catch (error) {
+            console.error(
+                `Erro ao obter número ${key} do MMKV (não criptografado):`,
+                error,
+            );
+            return 0;
+        }
+    }
+
+    static setNumber(key: string, value: number): void {
+        try {
+            this.storage.set(key, value);
+        } catch (error) {
+            console.error(
+                `Erro ao salvar número ${key} no MMKV (não criptografado):`,
                 error,
             );
         }

@@ -1,6 +1,6 @@
-import { Alert } from "react-native";
-
 import { useEffect } from "react";
+
+import { Alert } from "react-native";
 
 import { useFormContext } from "react-hook-form";
 
@@ -26,6 +26,7 @@ export const StepFaceValidation = ({
 
     const handleError = (error: string) => {
         setGlobalError(true);
+
         Alert.alert(
             "Erro na Validação",
             "Não foi possível completar a validação facial. Tente novamente.",
