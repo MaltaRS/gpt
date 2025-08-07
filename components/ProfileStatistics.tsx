@@ -240,4 +240,3 @@ export const ProfileStatistics = ({
     );
 };
 
-// StyleSheet and styles object removed. All styles are now gluestack props.

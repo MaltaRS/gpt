@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" fill="none">
+    <!-- Telhado do banco (triângulo) -->
+    <path d="M2 6L8 2L14 6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Linha do telhado -->
+    <line x1="2" y1="6" x2="14" y2="6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    <!-- Colunas -->
+    <line x1="4" y1="6" x2="4" y2="12" stroke="currentColor" stroke-width="1"/>
+    <line x1="6" y1="6" x2="6" y2="12" stroke="currentColor" stroke-width="1"/>
+    <line x1="8" y1="6" x2="8" y2="12" stroke="currentColor" stroke-width="1"/>
+    <line x1="10" y1="6" x2="10" y2="12" stroke="currentColor" stroke-width="1"/>
+    <line x1="12" y1="6" x2="12" y2="12" stroke="currentColor" stroke-width="1"/>
+    <!-- Base -->
+    <rect x="3" y="12" width="10" height="1" stroke="currentColor" stroke-width="1" fill="none"/>
+</svg>

@@ -8,6 +8,9 @@ import All from "@/assets/icons/appIcons/all.svg";
 import Refund from "@/assets/icons/appIcons/refund.svg";
 import Withdrawal from "@/assets/icons/appIcons/withdrawal.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
+import { AlertMessage } from "@/components/utils/AlertMessage"; 
+import Ionicons from '@expo/vector-icons/Ionicons';
+
 import {
     Text,
     VStack,
@@ -158,7 +161,7 @@ export default function ExtractsPay() {
             >
                 <HStack justifyContent="space-between" alignItems="center" position="relative" ml="-18">
                     <TabButton
-                        title="Todos"
+                        title="Geral"
                         icon={
                             <All
                                 size={20}
@@ -174,7 +177,7 @@ export default function ExtractsPay() {
                         tabKey="all"
                     />
                     <TabButton
-                        title="Recebimentos"
+                        title="Recebidas"
                         icon={
                             <Receipt
                                 size={22}
@@ -190,7 +193,7 @@ export default function ExtractsPay() {
                         tabKey="receipt"
                     />
                     <TabButton
-                        title="Pagamentos"
+                        title="Enviadas"
                         icon={
                             <Payment
                                 size={22}
@@ -205,6 +208,27 @@ export default function ExtractsPay() {
                         onPress={handleTabPress}
                         tabKey="payments"
                     />
+
+
+                    <TabButton
+                        title="Cancelado"
+                        icon={
+                            <Refund
+                                size={20}
+                                color={
+                                    activeTab === "refunds"
+                                        ? "#00A8FF"
+                                        : Colors.gray500
+                                }
+                            />
+                        }
+                        isActive={activeTab === "refunds"}
+                        onPress={handleTabPress}
+                        tabKey="refunds"
+                    />
+
+
+
                     <TabButton
                         title="Saques"
                         icon={
@@ -222,7 +246,7 @@ export default function ExtractsPay() {
                         tabKey="withdraw"
                     />
                     <TabButton
-                        title="Estornos"
+                        title="Cancelado"
                         icon={
                             <Refund
                                 size={20}
@@ -522,7 +546,8 @@ export default function ExtractsPay() {
                         ))}
                     </VStack>
                 ) : filteredTransactions.length === 0 ? (
-                    <EmptyTransactions
+                    <AlertMessage
+                         icon={ <Ionicons name="alert-circle-outline" size={34} color={Colors.gray400} /> }
                         showClearFilters={!!(searchQuery || selectedPeriod)}
                         onClearFilters={() => {
                             setSearchQuery("");

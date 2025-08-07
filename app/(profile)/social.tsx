@@ -149,7 +149,7 @@ const SocialScreen = () => {
                     }}
                 />
 
-                <Text fontSize={18} color="$gray900" mt="$5" mb="$8">
+                <Text fontSize="$sm" color="$gray900" mt="$6" mb="$4">
                     Conecte suas redes sociais para aumentar sua visibilidade e
                     facilitar o acesso ao seu conteúdo.
                 </Text>
@@ -166,18 +166,18 @@ const SocialScreen = () => {
                             return (
                                 <Box key={social.name}>
                                     <Text
-                                        fontSize={18}
+                                        fontSize="$md"
                                         color="$gray900"
                                         mb="$2"
-                                        fontWeight="$medium"
+                                        fontFamily="$Inter_500Medium"
                                     >
                                         {social.name}
                                     </Text>
                                     <Input
                                         size="xl"
-                                        borderWidth={1}
+                                        borderWidth={0.7}
                                         height="$12"
-                                        borderColor="$gray400"
+                                        borderColor="$gray300"
                                         borderRadius="$lg"
                                     >
                                         <InputSlot
@@ -194,7 +194,8 @@ const SocialScreen = () => {
                                         </InputSlot>
                                         <InputField
                                             pl="$3"
-                                            fontSize={17}
+                                            fontFamily="$Inter_300Light"
+                                            fontSize="$md"
                                             placeholder={
                                                 getBaseUrl(social.name) +
                                                 "seu-perfil"

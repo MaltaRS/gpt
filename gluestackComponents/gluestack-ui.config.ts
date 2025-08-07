@@ -385,9 +385,9 @@ export const gluestackUIConfig = createConfig({
             white: "#FFFFFF",
             black: "#000000",
 
-            primaryLight: "#89C4FF",
+            primaryLight: "#00a8ff25",
             primaryDefault: "#00A8FF",
-            primaryDark: "#004C97",
+            primaryDark: "#0077b6",
             chatBackground: "#DDF4FE",
             secondaryLight: "#EEF2FF",
             secondaryDefault: "#0A0D77",

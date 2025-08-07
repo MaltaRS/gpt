@@ -2,6 +2,9 @@ import { Fragment, useState } from "react";
 import { Alert, StyleSheet } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { Colors } from "@/constants/Colors";
+
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import {
     Text,
@@ -25,6 +28,9 @@ import { BaseContainer } from "@/components/BaseContainer";
 import { TabButton } from "@/components/utils/TabButton";
 import { GoBack } from "@/components/utils/GoBack";
 
+import { AlertMessage } from "@/components/utils/AlertMessage"; 
+
+
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
 import { useBlockUser } from "@/hooks/BlockUser";
@@ -38,6 +44,8 @@ import {
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
 import { toast } from "burnt";
+
+
 
 type ExtendedUser = User & {
     isFavorited?: boolean;
@@ -285,10 +293,25 @@ export default function ProfileScreen() {
                                 <SocialLinks links={validatedUser.links} />
                             </Fragment>
                         ) : (
-                            <ProfileStatistics
-                                last7Days={validatedUser.last7Days}
-                                user={validatedUser}
+                            // Condicional para mostrar : Estatisticas se for Conta Profissional, e Mensagem se for Conta Comum
+                            <VStack
+                             minHeight={410} 
+                             width="100%"
+                             justifyContent="center"
+                             alignItems="center"
+                            >
+                                
+                            <AlertMessage 
+                                icon={ <Ionicons name="alert-circle-outline" size={34} color={Colors.gray400} /> }
+                                title="Você não possui Conta Profissional"
+                                description="Conclua seu cadastro completo para obter acesso às suas estatísticas"
                             />
+                             <Pressable onPress={() => router.push("/(config)/(account)/accountType")} >
+                               <Text color="#00A8FF" fontSize={14}>Mudar para Conta Profissional</Text>
+                             </Pressable>
+                    
+                            </VStack>
+
                         )}
                     </VStack>
                 </ScrollView>

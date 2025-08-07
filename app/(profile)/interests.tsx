@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert } from "react-native";
+import { Alert, ActivityIndicator } from "react-native";
 import { useRouter } from "expo-router";
 
 import {
@@ -9,6 +9,7 @@ import {
     Pressable,
     HStack,
     Box,
+    ButtonText,
 } from "@/gluestackComponents";
 
 import { useAuth } from "@/Context/AuthProvider";
@@ -17,10 +18,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { updateProfile } from "@/connection/auth/UserConnection";
 import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/HeaderContainer";
+import { Button } from "@/components/ui/Button";
 
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
-import { HeaderEdit } from "@/components/HeaderEdit";
 
 const interests = [
     "Finanças e Economia",
@@ -33,7 +35,6 @@ const interests = [
     "Advocacia",
     "Religião",
     "Entretenimento",
-    "Arte e cultura",
 ];
 
 const InterestsScreen = () => {
@@ -66,10 +67,6 @@ const InterestsScreen = () => {
         },
     });
 
-    const handleBack = () => {
-        router.back();
-    };
-
     const handleSave = () => {
         if (selectedInterests.length < 3) {
             Alert.alert(t("interests.errorTitle"), t("interests.errorMessage"));
@@ -90,70 +87,122 @@ const InterestsScreen = () => {
 
     return (
         <BaseContainer>
-            <VStack flex={1}>
-                <HeaderEdit
-                    isLoading={isPending}
-                    title="Editar Perfil"
-                    backButton={{ onPress: handleBack }}
-                    saveButton={{
-                        text: "Salvar",
-                        onPress: handleSave,
-                    }}
-                />
-
-                <Text size="sm" color="$gray600" mt="$5" mb="$8">
+            {/* Header igual ao CategoriesScreen */}
+            <HeaderContainer title="Editar Perfil" />
+            
+            <VStack flex={1} gap="$2" pt="$6">
+                {/* Instrução */}
+                <Text 
+                    size="sm" 
+                    color="$gray600" 
+                    mb="$4"
+                    textAlign="center"
+                    fontFamily="Inter_300Light"
+                    lineHeight="$lg"
+                >
                     {t("interests.instruction")}
                 </Text>
 
+                {/* Lista de interesses em formato vertical minimalista */}
                 <ScrollView
                     showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ paddingBottom: 20 }}
+                    contentContainerStyle={{ paddingBottom: 120 }}
+                    flex={1}
                 >
-                    <HStack
-                        flexWrap="wrap"
-                        gap="$3"
-                        justifyContent="space-between"
-                    >
-                        {interests.map((interest) => (
+                    <VStack space="$0">
+                        {interests.map((interest, index) => (
                             <Pressable
                                 key={interest}
                                 onPress={() => toggleInterest(interest)}
-                                width="48%"
-                                height="$24"
+                                py="$4"
+                                borderBottomWidth={index === interests.length - 1 ? 0 : 1}
+                                borderBottomColor="$gray100"
+                                $hover={{
+                                    bg: "$gray50"
+                                }}
                             >
-                                <Box
-                                    flex={1}
-                                    py="$3"
-                                    px="$3"
-                                    borderWidth={1}
-                                    borderColor={
-                                        selectedInterests.includes(interest)
-                                            ? "$primaryDefault"
-                                            : "$gray300"
-                                    }
-                                    borderRadius="$xl"
-                                    justifyContent="flex-end"
+                                <HStack 
+                                    justifyContent="space-between" 
+                                    alignItems="center"
                                 >
-                                    <Text
+                                    <Text 
                                         size="md"
-                                        fontFamily="Inter_400Regular"
-                                        color={
-                                            selectedInterests.includes(interest)
-                                                ? "$primaryDefault"
-                                                : "$gray800"
-                                        }
-                                        textAlign="left"
+                                        fontFamily={selectedInterests.includes(interest) ? "Inter_400Regular" : "Inter_300Light"}
+                                        color={selectedInterests.includes(interest) ? "$gray900" : "$gray800"}
+                                        letterSpacing="$xs"
                                     >
                                         {interest}
                                     </Text>
-                                </Box>
+                                    
+                                    {/* Indicador circular igual ao CategoriesScreen */}
+                                    <Box
+                                        width="$5"
+                                        height="$5"
+                                        borderRadius="$full"
+                                        borderWidth={2}
+                                        borderColor={
+                                            selectedInterests.includes(interest)
+                                                ? "$primaryDefault"
+                                                : "$gray300"
+                                        }
+                                        bg={
+                                            selectedInterests.includes(interest)
+                                                ? "$primaryDefault"
+                                                : "transparent"
+                                        }
+                                        alignItems="center"
+                                        justifyContent="center"
+                                    >
+                                        {selectedInterests.includes(interest) && (
+                                            <Text color="white" size="xs">✓</Text>
+                                        )}
+                                    </Box>
+                                </HStack>
                             </Pressable>
                         ))}
-                    </HStack>
+                    </VStack>
                 </ScrollView>
+
+                {/* Seção de interesses selecionados (similar ao CategoriesScreen) */}
+                {selectedInterests.length > 0 && (
+                    <VStack
+                        bg="$gray100"
+                        p="$4"
+                        borderRadius="$lg"
+                        mt="$2"
+                        mb="$2"
+                    >
+                        <Text size="sm" fontFamily="Inter_600SemiBold" mb="$2">
+                            Interesses selecionados ({selectedInterests.length})
+                        </Text>
+                        
+                    </VStack>
+                )}
+
+                {/* Botão de salvar igual ao CategoriesScreen */}
+                <Button
+                    size="xl"
+                    mt="$2"
+                    mb="$2"
+                    variant="solid"
+                    action="primary"
+                    onPress={handleSave}
+                >
+                    {isPending ? (
+                        <ActivityIndicator size="small" color="#fff" />
+                    ) : (
+                        <ButtonText
+                            size="lg"
+                            fontFamily="Inter_600SemiBold"
+                        >
+                            Salvar
+                        </ButtonText>
+                    )}
+                </Button>
             </VStack>
         </BaseContainer>
     );
 };
 
 export default InterestsScreen;
+

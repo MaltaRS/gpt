@@ -8,11 +8,16 @@ import { Colors } from "@/constants/Colors";
 import { Transaction } from "./TransactionCard";
 
 import Payment from "@/assets/icons/appIcons/payment.svg";
+import Positive from "@/assets/icons/appIcons/positive.svg";
+import Negative from "@/assets/icons/appIcons/negative.svg";
+
 import Receipt from "@/assets/icons/appIcons/receipt.svg"; 
 import All from "@/assets/icons/appIcons/all.svg"; 
 import Refund from "@/assets/icons/appIcons/refund.svg";
 import Withdrawal from "@/assets/icons/appIcons/withdrwal.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
+import Message from "@/assets/icons/appIcons/message.svg";
+
 
 
 
@@ -26,30 +31,33 @@ export const getTransactionCategory = (
     transaction: Transaction,
 ): TransactionCategory => {
     const categories = {
+        // Transações neutras/informativas (cinza claro)
         payment: {
             icon: (
-               <Payment width={23} height={23} color="#fff" />
+               <Negative width={24} height={24} color={Colors.gray600} />
             ),
-            backgroundColor: '#f3f3f3',
-        },
-        refund: {
-            icon: (
-                <Receipt width={23} height={23} />
-            ),
-            backgroundColor: "#FA8C16",
+            backgroundColor: '#F3F4F6',
         },
         chat: {
             icon: (
-             <All width={23} height={23} color="#fff" />
+             <Positive width={24} height={24} color={Colors.gray600}  />
             ),
-            backgroundColor: "#13C2C2",
+            backgroundColor: "#F3F4F6",
         },
+
+        // Transações positivas/entrada (verde)
         receipt: {
             icon: (
-             <Mediation width={23} height={23} color="#fff" />
+             <Positive width={24} height={24} color={Colors.gray500} />
             ),
-            backgroundColor: "#52C41A",
+            backgroundColor: "$gray100",
         },
+        income: {
+            icon: <Negative width={24} height={24} color={Colors.gray500} />,
+            backgroundColor: "$gray100",
+        },
+
+        // Transações negativas/saída (vermelho)
         withdrawal: {
             icon: (
                 <FontAwesome5
@@ -58,19 +66,25 @@ export const getTransactionCategory = (
                     color="#FFFFFF"
                 />
             ),
-            backgroundColor: "#F5222D",
+            backgroundColor: "#EF4444",
         },
         expense: {
             icon: (
                 <SimpleLineIcons name="arrow-down" size={18} color="#FFFFFF" />
             ),
-            backgroundColor: "#722ED1",
+            backgroundColor: "#EF4444",
         },
-        income: {
-            icon: <SimpleLineIcons name="arrow-up" size={18} color="#FFFFFF" />,
-            backgroundColor: "#52C41A",
+
+        // Transações de reembolso/devolução (laranja)
+        refund: {
+            icon: (
+                <Receipt width={28} height={28} color="#FFFFFF" />
+            ),
+            backgroundColor: "#F59E0B",
         },
     };
+
+
 
     if (transaction.type === "PAYMENT") {
         return categories.payment;

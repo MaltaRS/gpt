@@ -210,7 +210,7 @@ const NewUserBadge = () => (
 
 const RatingPrice = ({ price }: { price: string }) => (
     <Box
-        bg="#00A8FF"
+        bg="#00a8ff"
         borderRadius="$lg"
         py={8}
         px="$2"

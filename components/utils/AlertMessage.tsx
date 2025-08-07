@@ -1,0 +1,88 @@
+import React from "react";
+import { TouchableOpacity } from "react-native";
+import { Text, VStack, Box } from "@/gluestackComponents";
+import { Feather } from "@expo/vector-icons";
+import { Colors } from "@/constants/Colors";
+
+
+interface AlertMessageProps {
+  title?: string;
+  description?: string;
+  showClearFilters?: boolean;
+  onClearFilters?: () => void;
+  icon?: React.ReactNode; // 👈 Novo prop para ícone customizado
+}
+
+export const AlertMessage = ({
+  title = "Nenhuma transação encontrada",
+  description = "Não encontramos transações com os filtros selecionados",
+  showClearFilters = false,
+  onClearFilters,
+  icon,
+}: AlertMensageProps) => {
+  return (
+    <VStack
+      alignItems="center"
+      justifyContent="center"
+      flex={1}
+      mt="$0"
+      gap="$4"
+    >
+      <Box
+        width={56}
+        height={56}
+        borderRadius={40}
+        backgroundColor="$gray100"
+        alignItems="center"
+        justifyContent="center"
+      >
+        {icon ?? <Feather name="inbox" size={28} color={Colors.gray400} />}
+      </Box>
+
+      <VStack alignItems="center" gap="$2">
+        <Text
+          size="md"
+          fontFamily="$Inter_600SemiBold"
+          textAlign="center"
+          color="$gray400"
+        >
+          {title}
+        </Text>
+
+        {description && (
+          <Text
+            size="sm"
+            textAlign="center"
+            color="$gray400"
+            maxWidth={250}
+            fontFamily="$Inter_400Regular"
+          >
+            {description}
+          </Text>
+        )}
+      </VStack>
+
+      {showClearFilters && onClearFilters && (
+        <TouchableOpacity
+          onPress={onClearFilters}
+          style={{
+            paddingVertical: 4,
+            paddingHorizontal: 12,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: Colors.primaryDefault,
+            marginTop: 16,
+          }}
+        >
+          <Text
+            color="$primaryDefault"
+            fontFamily="$Inter_500Medium"
+            size="sm"
+          >
+            Limpar filtros
+          </Text>
+        </TouchableOpacity>
+      )}
+    </VStack>
+  );
+};

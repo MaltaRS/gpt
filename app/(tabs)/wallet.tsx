@@ -32,11 +32,15 @@ import { formatCurrency } from "@/utils/formatters";
 
 import Available from "@/assets/icons/appIcons/available.svg"; 
 import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
-import PaymentIcon from "@/assets/icons/appIcons/payment.svg"; 
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
 import Held from "@/assets/icons/appIcons/held.svg"; 
 import Processing from "@/assets/icons/appIcons/processing.svg";
-import DonationIcon from "@/assets/icons/appIcons/donation.svg"; 
+
+import Withdraw from "@/assets/icons/appIcons/withdraw.svg"; 
+import Card from "@/assets/icons/appIcons/card.svg"; 
+import Donation from "@/assets/icons/appIcons/donation.svg"; 
+
+
 
 
 const MainTitle = React.memo(({
@@ -115,47 +119,145 @@ const SaldoContainer = React.memo(({
   onDonate
 }: any) => {
   return (
-    <VStack w="$full" alignItems="center">
-      <HStack gap="$4" width="$full" alignItems="center" justifyContent="space-between">
-        <VStack paddingVertical="$2" borderRadius={16} w="$33%">
-          <Text size="xs" lineHeight={20} fontFamily="$Inter_500Medium" color="$gray600">
-            Saldo total
-          </Text>
-          <Text size="xl" lineHeight={24} fontFamily="$Inter_600SemiBold" color="$gray800">
-            {isBalanceVisible ? formattedTotalBalance : "****"}
-          </Text>
-          <Divider marginTop={4} marginBottom={6} />
-          <HStack gap="$1" alignItems="center">
-            <Text style={[styles.balanceAmount, styles.categoryBalance]} lineHeight={14} color="$primaryDefault">
-              {isBalanceVisible ? formattedCategoryBalance : "****"}
-            </Text>
-            <Text size="2xs" lineHeight={12} color="$gray500" fontFamily="$Inter_500Medium">
-              {categoryTitle}
-            </Text>
+    <VStack w="$full" alignItems="center" >
+          <HStack 
+            width="$full"
+            alignItems="flex-start"
+            justifyContent="space-between"
+            gap="$4"
+          >
+            {/* Bloco de Saldo */}
+            <VStack
+              paddingVertical="$2"
+              borderRadius={16}
+              w="37%"
+              minWidth={120}
+              alignItems="flex-start"
+              bg="$white"
+              mr="$2"
+            >
+              <Text
+                size="xs"
+                lineHeight={20}
+                fontFamily="$Inter_500Medium"
+                color="$gray500"
+              >
+                Saldo total
+              </Text>
+              <Text
+                size="xl"
+                lineHeight={24}
+                fontFamily="$Inter_600SemiBold"
+                color="$gray800"
+              >
+                {isBalanceVisible ? formattedTotalBalance : "****"}
+              </Text>
+              <Divider marginTop={4} marginBottom={6} />
+              <HStack gap="$1" alignItems="center">
+                <Text
+                  style={[styles.balanceAmount, styles.categoryBalance]}
+                  lineHeight={14}
+                  color="$primaryDefault"
+                >
+                  {isBalanceVisible ? formattedCategoryBalance : "****"}
+                </Text>
+                <Text
+                  size="xs"
+                  lineHeight={13}
+                  color="$gray500"
+                  fontFamily="$Inter_300Light"
+                >
+                  {categoryTitle}
+                </Text>
+              </HStack>
+            </VStack>
+    
+            {/* Botões de ação COM ICONES SVG */}
+            <HStack flex={1} justifyContent="flex-end" gap="$6"  mt="$3">
+              <TouchableOpacity
+                onPress={onWithdraw}
+                style={styles.tabButton}
+                activeOpacity={0.7}
+              >
+                <VStack alignItems="center" gap="$1">
+                  <Box
+                    width={44}
+                    height={44}
+                    borderRadius={22}
+                    alignItems="center"
+                    justifyContent="center"
+                    backgroundColor="$gray100"
+                  >
+                     <Withdraw width={26} height={26} color={Colors.gray500} />
+                  </Box>
+                  <Text
+                    mt={1}
+                    fontSize={11}
+                    fontFamily="$Inter_300Light"
+                    color="$gray500"
+                  >
+                    Sacar
+                  </Text>
+                </VStack>
+              </TouchableOpacity>
+    
+              <TouchableOpacity
+                onPress={onCards}
+                style={styles.tabButton}
+                activeOpacity={0.7}
+              >
+                <VStack alignItems="center" gap="$1">
+                  <Box
+                    width={44}
+                    height={44}
+                    borderRadius={22}
+                    alignItems="center"
+                    justifyContent="center"
+                    backgroundColor="$gray100"
+                  >
+                    <Card width={20} height={20} color={Colors.gray500} />
+                  </Box>
+                  <Text
+                    mt={1}
+                    fontSize={11}
+                    fontFamily="$Inter_300Light"
+                    color="$gray500"
+                  >
+                    Cartões
+                  </Text>
+                </VStack>
+              </TouchableOpacity>
+    
+              <TouchableOpacity
+                onPress={onDonate}
+                style={styles.tabButton}
+                activeOpacity={0.7}
+              >
+                <VStack alignItems="center" gap="$1">
+                  <Box
+                    width={44}
+                    height={44}
+                    borderRadius={22}
+                    alignItems="center"
+                    justifyContent="center"
+                    backgroundColor="$gray100"
+                  >
+                    <Donation width={20} height={20} color={Colors.gray500} />
+                  </Box>
+                  <Text
+                    mt={1}
+                    fontSize={11}
+                    fontFamily="$Inter_300Light"
+                    color="$gray500"
+                  >
+                    Doar
+                  </Text>
+                </VStack>
+              </TouchableOpacity>
+            </HStack>
           </HStack>
         </VStack>
-        <HStack justifyContent="space-between" gap="$4">
-          <Pressable onPress={onWithdraw}>
-            <VStack width={62} height={62} backgroundColor={Colors.primaryDefault} alignItems="center" justifyContent="center" borderRadius={31}>
-              <Feather name="arrow-down" size={17} color={Colors.white} />
-              <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_500Medium">Sacar</Text>
-            </VStack>
-          </Pressable>
-          <Pressable onPress={onCards}>
-            <VStack width={62} height={62} backgroundColor={Colors.primaryDefault} alignItems="center" justifyContent="center" borderRadius={31}>
-              <Feather name="credit-card" size={17} color={Colors.white} />
-              <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_500Medium">Cartões</Text>
-            </VStack>
-          </Pressable>
-          <Pressable onPress={onDonate}>
-            <VStack width={62} height={62} backgroundColor={Colors.primaryDefault} alignItems="center" justifyContent="center" borderRadius={31}>
-              <Feather name="heart" size={17} color={Colors.white} />
-              <Text fontSize={11} mt={3} color="$white" fontFamily="$Inter_500Medium">Doar</Text>
-            </VStack>
-          </Pressable>
-        </HStack>
-      </HStack>
-    </VStack>
+
   );
 });
 
@@ -185,7 +287,7 @@ const TabButton = React.memo(({ title, icon, isActive, onPress, tabKey }: {
         </Box>
         <Text
           fontSize={11}
-          fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"}
+          fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_300Light"}
           color={isActive ? "$primaryDefault" : "$gray500"}
         >
           {title}
