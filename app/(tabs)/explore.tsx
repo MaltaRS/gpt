@@ -44,6 +44,7 @@ import {
     GetMostPopular,
     GetRankingTop10,
     GetRecentUsers,
+    GetTrendingUsers,
 } from "@/connection/explore/ExploreConnection";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
@@ -124,6 +125,17 @@ const ExploreScreen = () => {
     });
 
     const {
+        data: trendingData,
+        fetchNextPage: fetchNextTrendingPage,
+        isLoading: isLoadingTrendingUsers,
+    } = useInfiniteQuery({
+        queryKey: ["trendingUsers"],
+        queryFn: ({ pageParam }) => GetTrendingUsers({ pageParam }),
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => lastPage.nextPage,
+    });
+
+    const {
         data: favoriteData,
         fetchNextPage: fetchNextFavoritePage,
         isLoading: isLoadingFavorites,
@@ -140,6 +152,10 @@ const ExploreScreen = () => {
 
     const recentUsers = recentData?.pages
         ? recentData.pages.flatMap((page) => page.recentUsers || [])
+        : [];
+
+    const trendingUsers = trendingData?.pages
+        ? trendingData.pages.flatMap((page) => page.trendingUsers || [])
         : [];
 
     const favoriteUsers = favoriteData?.pages
@@ -261,6 +277,9 @@ const ExploreScreen = () => {
     const hasMoreRecentUsers =
         recentData?.pages[recentData.pages.length - 1]?.nextPage !== null;
 
+    const hasMoreTrendingUsers =
+        trendingData?.pages[trendingData.pages.length - 1]?.nextPage !== null;
+
     const hasMoreFavoriteUsers =
         favoriteData?.pages[favoriteData.pages.length - 1]?.nextPage !== null;
 
@@ -274,6 +293,12 @@ const ExploreScreen = () => {
         if (!hasMoreRecentUsers) return;
 
         fetchNextRecentPage();
+    };
+
+    const GetMoreTrendingUsers = async () => {
+        if (!hasMoreTrendingUsers) return;
+
+        fetchNextTrendingPage();
     };
 
     const GetMoreFavoriteUsers = async () => {
@@ -510,6 +535,7 @@ const ExploreScreen = () => {
                                     setIsSearchIconActive(false);
                                     setActiveNavTab("home");
                                 }}
+                                onLike={HandleLike}
                             />
                         ) : activeNavTab === "home" ? (
                             <Fragment>
@@ -720,11 +746,15 @@ const ExploreScreen = () => {
                                                                 popularUser.createdAt
                                                             }
                                                             onLike={HandleLike}
-                                                            onPress={() =>
+                                                            onPress={() => {
+                                                                console.log(
+                                                                    "popularUser",
+                                                                    popularUser,
+                                                                );
                                                                 router.push(
                                                                     `/(profile)/${popularUser.uuid}`,
-                                                                )
-                                                            }
+                                                                );
+                                                            }}
                                                             style={{
                                                                 width: CARD_WIDTH,
                                                             }}
@@ -742,16 +772,16 @@ const ExploreScreen = () => {
                                         lineHeight={18}
                                         letterSpacing={0.2}
                                     >
-                                        {t("Mais rápidos")}
+                                        {t("Em Alta")}
                                     </Text>
 
                                     <FlatList
-                                        key={"fastestUsers"}
+                                        key={"trendingUsers"}
                                         data={
-                                            isLoadingPopularUsers &&
-                                            popularUsers.length === 0
+                                            isLoadingTrendingUsers &&
+                                            trendingUsers.length === 0
                                                 ? Array.from({ length: 6 })
-                                                : popularUsers
+                                                : trendingUsers
                                         }
                                         horizontal
                                         showsHorizontalScrollIndicator={false}
@@ -760,8 +790,8 @@ const ExploreScreen = () => {
                                             marginBottom: 24,
                                         }}
                                         ListEmptyComponent={
-                                            !isLoadingPopularUsers &&
-                                            popularUsers.length === 0 ? (
+                                            !isLoadingTrendingUsers &&
+                                            trendingUsers.length === 0 ? (
                                                 <EmptyListComponent
                                                     message="Nenhum usuário encontrado com esse filtro"
                                                     onPress={() => {
@@ -771,26 +801,23 @@ const ExploreScreen = () => {
                                             ) : null
                                         }
                                         refreshing={
-                                            isLoadingPopularUsers &&
-                                            popularUsers.length > 0
+                                            isLoadingTrendingUsers &&
+                                            trendingUsers.length > 0
                                         }
                                         onRefresh={() => {
                                             queryClient.invalidateQueries({
-                                                queryKey: [
-                                                    "popularUsers",
-                                                    currentFilters,
-                                                ],
+                                                queryKey: ["trendingUsers"],
                                             });
                                         }}
-                                        onEndReached={GetMorePopularUsers}
+                                        onEndReached={GetMoreTrendingUsers}
                                         onEndReachedThreshold={0.5}
                                         renderItem={({ item: user, index }) => {
                                             const popularUser =
                                                 user as PopularUser;
                                             return (
                                                 <Box mr="$3" key={index}>
-                                                    {isLoadingPopularUsers &&
-                                                    popularUsers.length ===
+                                                    {isLoadingTrendingUsers &&
+                                                    trendingUsers.length ===
                                                         0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{

@@ -67,6 +67,12 @@ export interface RecentUsersResponse {
     nextPage: number | null;
 }
 
+export interface TrendingUsersResponse {
+    trendingUsers: ExploreUser[];
+    total: number;
+    nextPage: number | null;
+}
+
 export interface FavoriteUsersResponse {
     favoriteUsers: FavoriteUser[];
     total: number;
@@ -107,7 +113,7 @@ export const GetMostPopular = async ({
     };
 }): Promise<PopularUsersResponse> => {
     const { data } = await api.get<PopularUsersResponse>("/user/popular", {
-        params: { 
+        params: {
             offset: pageParam,
             ...filters,
         },
@@ -132,4 +138,15 @@ export const SearchUsers = async (query: string) => {
     if (!query || query.trim() === "") return [];
     const response = await api.get(`/user/search/${query}`);
     return response.data;
+};
+
+export const GetTrendingUsers = async ({
+    pageParam,
+}: {
+    pageParam?: number;
+}): Promise<TrendingUsersResponse> => {
+    const { data } = await api.get<TrendingUsersResponse>("/user/trending", {
+        params: { offset: pageParam },
+    });
+    return data;
 };

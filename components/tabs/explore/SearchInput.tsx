@@ -9,7 +9,6 @@ import {
     InputField,
     InputIcon,
     InputSlot,
-    Pressable,
     ScrollView,
     Spinner,
     Text,
@@ -17,7 +16,7 @@ import {
 } from "@/gluestackComponents";
 
 import { useSocket } from "@/Context/SocketProvider";
-import { ArrowLeft, Search, SlidersHorizontal, X } from "lucide-react-native";
+import { Search, SlidersHorizontal, X } from "lucide-react-native";
 
 import { SavedSearchCard } from "../search/savedCard";
 import { Filter } from "./Filter";
@@ -41,6 +40,7 @@ type SearchInputProps = {
     hasFilters: boolean;
     onFocus: () => void;
     onCancel: () => void;
+    onLike: (id: string, newLikedState: boolean) => void;
 };
 
 export const SearchInput = ({
@@ -48,11 +48,12 @@ export const SearchInput = ({
     hasFilters,
     onFocus,
     onCancel,
+    onLike,
 }: SearchInputProps) => {
     const router = useRouter();
     const isKeyboardVisible = useKeyboardVisibility();
     const { socket } = useSocket();
-    
+
     const [value, setValue] = useState("");
     const [debouncedValue, setDebouncedValue] = useState("");
 
@@ -134,7 +135,6 @@ export const SearchInput = ({
 
     return (
         <VStack gap="$2" zIndex={9999} mt="$2">
-
             <ConfirmationModal
                 isOpen={showConfirmation}
                 onClose={() => setShowConfirmation(false)}
@@ -146,7 +146,6 @@ export const SearchInput = ({
                 message="Você realmente deseja limpar o histórico de buscas?"
             />
             <HStack gap="$2" alignItems="center" bg="#fff">
- 
                 <Input
                     w={isSearching ? "100%" : "$full"}
                     variant="rounded"
@@ -157,9 +156,9 @@ export const SearchInput = ({
                     ref={inputRef as any}
                     zIndex={9999}
                 >
-                    <InputSlot bgColor="$gray100" pl="$5" pt="0">
+                    <InputSlot bgColor="$gray100" pl="$5" pt="$0">
                         <InputIcon>
-                            <Search size={18} color={Colors.gray400}/>
+                            <Search size={18} color={Colors.gray400} />
                         </InputIcon>
                     </InputSlot>
                     <InputField
@@ -315,6 +314,19 @@ export const SearchInput = ({
                                                             false
                                                         }
                                                         showFavorite={false}
+                                                        liked={
+                                                            recentSearch.isFavorited ??
+                                                            false
+                                                        }
+                                                        onLike={async (
+                                                            id,
+                                                            newLikedState,
+                                                        ) => {
+                                                            onLike(
+                                                                id,
+                                                                newLikedState,
+                                                            );
+                                                        }}
                                                         onPress={() =>
                                                             HandleUserSelect(
                                                                 recentSearch,
@@ -371,6 +383,19 @@ export const SearchInput = ({
                                                     }
                                                     index={index}
                                                     showFavorite={true}
+                                                    liked={
+                                                        searchResult.isFavorited ??
+                                                        false
+                                                    }
+                                                    onLike={async (
+                                                        id,
+                                                        newLikedState,
+                                                    ) => {
+                                                        onLike(
+                                                            id,
+                                                            newLikedState,
+                                                        );
+                                                    }}
                                                     onPress={() =>
                                                         HandleUserSelect(
                                                             searchResult,
