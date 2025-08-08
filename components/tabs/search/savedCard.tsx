@@ -2,6 +2,7 @@ import type { ViewStyle } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { Heart } from "lucide-react-native";
 
 
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
