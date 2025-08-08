@@ -1,5 +1,5 @@
 import { Fragment, useState, useCallback } from "react";
-
+import { AlertCircle } from "lucide-react-native";
 import { Keyboard, useWindowDimensions } from "react-native";
 
 import { useRouter } from "expo-router";
@@ -12,6 +12,7 @@ import {
     Box,
     View,
     Pressable,
+    Icon,
 } from "@/gluestackComponents";
 
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
@@ -23,7 +24,6 @@ import { FavoriteCard } from "@/components/tabs/explore/FavoriteCard";
 import { SearchInput } from "@/components/tabs/explore/SearchInput";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
 import { BaseContainer } from "@/components/BaseContainer";
-import { BioReminderModal } from "@/components/ui/BioReminderModal";
 
 import { useNotifications } from "@/hooks/NotificationHook";
 
@@ -53,8 +53,6 @@ import { handleFavorite } from "@/utils/favorites";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 import { SavedCardListItemProps } from "@/components/tabs/explore/SavedCardListItem";
-
-import { useAuth } from "@/Context/AuthProvider";
 
 type ViewMode = "grid" | "list";
 
@@ -86,7 +84,6 @@ const ExploreScreen = () => {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
-    const { bioReminder } = useAuth();
     const [activeNavTab, setActiveNavTab] = useState("home");
 
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -160,10 +157,11 @@ const ExploreScreen = () => {
     const { data: rankingUsers, isLoading: isLoadingRanking } = useQuery({
         queryKey: ["rankingTop10"],
         queryFn: GetRankingTop10,
-        refetchInterval: 15 * 60 * 1000,
+        refetchInterval: 15 * 60 * 1000, // 15 minutes in milliseconds
     });
 
     const [isSearching, setIsSearching] = useState(false);
+    const [isSearchIconActive, setIsSearchIconActive] = useState(false);
     const [likedIds, setLikedIds] = useState<string[]>([]);
 
     type MainTitleProps = {
@@ -174,6 +172,7 @@ const ExploreScreen = () => {
         hide?: boolean;
         logo?: React.ReactNode;
         iconLogo?: React.ReactNode;
+        isSearchIconActive?: boolean;
     };
 
     const MainTitle = ({
@@ -184,6 +183,7 @@ const ExploreScreen = () => {
         onPressSearch,
         notificationsCount,
         hide,
+        isSearchIconActive,
     }: MainTitleProps) => {
         return (
             <HStack
@@ -214,11 +214,14 @@ const ExploreScreen = () => {
                         </Text>
                     )}
                 </HStack>
-                <HStack gap="$4">
+                <HStack gap="$4" alignItems="center">
                     <Pressable onPress={onPressSearch}>
-                        <Search size={24} color="black" />
+                        <Search
+                            size={24}
+                            color={isSearchIconActive ? "#00A8FF" : "black"}
+                        />
                     </Pressable>
-                    <Pressable onPress={onPressNotifications} pr={6}>
+                    <Pressable onPress={onPressNotifications}>
                         <Box position="relative">
                             <Bell size={24} color="black" />
                             {notificationsCount > 0 && (
@@ -279,16 +282,14 @@ const ExploreScreen = () => {
         fetchNextFavoritePage();
     };
 
-    const HandleLike = async (id: string) => {
+    const HandleLike = async (id: string, newLikedState: boolean) => {
         if (likedIds.includes(id)) {
             return;
         }
 
         setLikedIds((prev) => [...prev, id]);
 
-        // Usar o newLikedState passado como parâmetro em vez de calcular
-        // ou manter a lógica original se necessário
-        const isFavorited = !newLikedState; // Inverter porque newLikedState representa o novo estado desejado
+        const isFavorited = !newLikedState;
 
         await handleFavorite({
             id,
@@ -373,13 +374,13 @@ const ExploreScreen = () => {
                 }}
             >
                 <Text
-                    fontSize="$md"
+                    fontSize={isActive ? "$md" : "$sm"}
                     lineHeight={16}
                     letterSpacing={-0.2}
                     fontFamily={
-                        isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"
+                        isActive ? "$Inter_600SemiBold" : "$Inter_500Medium"
                     }
-                    color={isActive ? "#00A8FF" : "$gray500"}
+                    color={isActive ? "#00A8FF" : "$gray400"}
                 >
                     {label}
                 </Text>
@@ -408,6 +409,7 @@ const ExploreScreen = () => {
                         onPress={() => {
                             setActiveNavTab("home");
                             setIsSearching(false);
+                            setIsSearchIconActive(false);
                         }}
                     />
                     <NavTabButton
@@ -417,6 +419,7 @@ const ExploreScreen = () => {
                         onPress={() => {
                             setActiveNavTab("explore");
                             setIsSearching(false);
+                            setIsSearchIconActive(false);
                         }}
                     />
                     <NavTabButton
@@ -426,6 +429,7 @@ const ExploreScreen = () => {
                         onPress={() => {
                             setActiveNavTab("news");
                             setIsSearching(false);
+                            setIsSearchIconActive(false);
                         }}
                     />
                     <NavTabButton
@@ -435,12 +439,57 @@ const ExploreScreen = () => {
                         onPress={() => {
                             setActiveNavTab("favorites");
                             setIsSearching(false);
+                            setIsSearchIconActive(false);
                         }}
                     />
                 </HStack>
             </VStack>
         );
     };
+
+    type EmptyListComponentProps = {
+        message?: string;
+        title?: string;
+        suggestion?: string;
+        onPress?: () => void;
+    };
+
+    const EmptyListComponent = ({
+        message = "Nenhum usuário encontrado com esse filtro.",
+        title = "Nada por aqui...",
+        suggestion = "Tente alterar ou limpar seus filtros",
+        onPress,
+    }: EmptyListComponentProps) => (
+        <Box flex={1} justifyContent="center" alignItems="center" py="$16">
+            <VStack space="lg" alignItems="center">
+                <Box
+                    bg="#00a8ff10"
+                    borderRadius="$full"
+                    p="$4"
+                    mb="$2"
+                    alignItems="center"
+                    justifyContent="center"
+                    elevation={2}
+                >
+                    <Icon as={AlertCircle} size="xl" color="#00a8ff50" />
+                </Box>
+                <Text fontSize="$xl" fontWeight="bold" color="$gray500">
+                    {title}
+                </Text>
+                <Text color="$gray500" textAlign="center" px="$4">
+                    {message}
+                </Text>
+                <Text
+                    color="$gray400"
+                    fontSize="$sm"
+                    textAlign="center"
+                    px="$4"
+                >
+                    {suggestion}
+                </Text>
+            </VStack>
+        </Box>
+    );
 
     const renderContent = (): React.ReactElement => {
         return (
@@ -458,6 +507,7 @@ const ExploreScreen = () => {
                                 onCancel={() => {
                                     Keyboard.dismiss();
                                     setIsSearching(false);
+                                    setIsSearchIconActive(false);
                                     setActiveNavTab("home");
                                 }}
                             />
@@ -584,7 +634,8 @@ const ExploreScreen = () => {
                                     <FlatList
                                         key={"mostPopularUsers"}
                                         data={
-                                            isLoadingPopularUsers
+                                            isLoadingPopularUsers &&
+                                            popularUsers.length === 0
                                                 ? Array.from({ length: 6 })
                                                 : popularUsers
                                         }
@@ -593,6 +644,17 @@ const ExploreScreen = () => {
                                         contentContainerStyle={{
                                             paddingRight: 16,
                                         }}
+                                        ListEmptyComponent={
+                                            !isLoadingPopularUsers &&
+                                            popularUsers.length === 0 ? (
+                                                <EmptyListComponent
+                                                    message="Nenhum usuário encontrado com esse filtro"
+                                                    onPress={() => {
+                                                        /* lógica para buscar novamente ou abrir filtros */
+                                                    }}
+                                                />
+                                            ) : null
+                                        }
                                         refreshing={
                                             isLoadingPopularUsers &&
                                             popularUsers.length > 0
@@ -612,7 +674,9 @@ const ExploreScreen = () => {
                                                 user as PopularUser;
                                             return (
                                                 <Box mr="$3" key={index}>
-                                                    {isLoadingPopularUsers ? (
+                                                    {isLoadingPopularUsers &&
+                                                    popularUsers.length ===
+                                                        0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
                                                                 width: CARD_WIDTH,
@@ -684,7 +748,8 @@ const ExploreScreen = () => {
                                     <FlatList
                                         key={"fastestUsers"}
                                         data={
-                                            isLoadingPopularUsers
+                                            isLoadingPopularUsers &&
+                                            popularUsers.length === 0
                                                 ? Array.from({ length: 6 })
                                                 : popularUsers
                                         }
@@ -694,6 +759,17 @@ const ExploreScreen = () => {
                                             paddingRight: 16,
                                             marginBottom: 24,
                                         }}
+                                        ListEmptyComponent={
+                                            !isLoadingPopularUsers &&
+                                            popularUsers.length === 0 ? (
+                                                <EmptyListComponent
+                                                    message="Nenhum usuário encontrado com esse filtro"
+                                                    onPress={() => {
+                                                        /* lógica para buscar novamente ou abrir filtros */
+                                                    }}
+                                                />
+                                            ) : null
+                                        }
                                         refreshing={
                                             isLoadingPopularUsers &&
                                             popularUsers.length > 0
@@ -713,7 +789,9 @@ const ExploreScreen = () => {
                                                 user as PopularUser;
                                             return (
                                                 <Box mr="$3" key={index}>
-                                                    {isLoadingPopularUsers ? (
+                                                    {isLoadingPopularUsers &&
+                                                    popularUsers.length ===
+                                                        0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
                                                                 width: CARD_WIDTH,
@@ -781,8 +859,15 @@ const ExploreScreen = () => {
                                     />
                                 </HStack>
                                 <ViewModeSelector />
-
-                                {viewMode === "grid" ? (
+                                {!isLoadingPopularUsers &&
+                                popularUsers.length === 0 ? (
+                                    <EmptyListComponent
+                                        message="Nenhum usuário encontrado com esse filtro"
+                                        onPress={() => {
+                                            /* lógica para buscar novamente ou abrir filtros */
+                                        }}
+                                    />
+                                ) : viewMode === "grid" ? (
                                     <CardExplorerGrid
                                         users={popularUsers.map((user) => ({
                                             ...user,
@@ -817,6 +902,8 @@ const ExploreScreen = () => {
                                             averageRating:
                                                 (user.averageRating ?? 0) / 2,
                                             ratingCount: user.ratingCount || 0,
+                                            liked: user.isFavorited || false,
+                                            onLike: HandleLike,
                                         }))}
                                         isLoading={isLoadingPopularUsers}
                                         HandleUserSelect={(
@@ -845,7 +932,8 @@ const ExploreScreen = () => {
                                 <FlatList
                                     key={"recentUsers"}
                                     data={
-                                        isLoadingRecentUsers
+                                        isLoadingRecentUsers &&
+                                        recentUsers.length === 0
                                             ? Array.from({ length: 6 })
                                             : recentUsers
                                     }
@@ -853,8 +941,19 @@ const ExploreScreen = () => {
                                     numColumns={2}
                                     columnWrapperStyle={{
                                         gap: 16,
-                                        marginBottom: 12,
+                                        marginBottom: 14,
                                     }}
+                                    ListEmptyComponent={
+                                        !isLoadingRecentUsers &&
+                                        recentUsers.length === 0 ? (
+                                            <EmptyListComponent
+                                                message="Nenhum usuário encontrado com esse filtro"
+                                                onPress={() => {
+                                                    /* lógica para buscar novamente ou abrir filtros */
+                                                }}
+                                            />
+                                        ) : null
+                                    }
                                     refreshing={
                                         isLoadingRecentUsers &&
                                         recentUsers.length > 0
@@ -873,7 +972,8 @@ const ExploreScreen = () => {
                                                 key={index}
                                                 style={{ width: CARD_WIDTH }}
                                             >
-                                                {isLoadingRecentUsers ? (
+                                                {isLoadingRecentUsers &&
+                                                recentUsers.length === 0 ? (
                                                     <ExploreCardSkeleton
                                                         style={{
                                                             width: CARD_WIDTH,
@@ -943,13 +1043,28 @@ const ExploreScreen = () => {
                                 </Text>
                                 <FlatList
                                     data={
-                                        isLoadingFavorites
+                                        isLoadingFavorites &&
+                                        favoriteUsers.length === 0
                                             ? Array.from({ length: 6 })
                                             : favoriteUsers
                                     }
                                     showsVerticalScrollIndicator={false}
                                     numColumns={2}
-                                    columnWrapperStyle={{ gap: 16 }}
+                                    columnWrapperStyle={{
+                                        gap: 16,
+                                        marginBottom: 14,
+                                    }}
+                                    ListEmptyComponent={
+                                        !isLoadingFavorites &&
+                                        favoriteUsers.length === 0 ? (
+                                            <EmptyListComponent
+                                                message="Nenhum usuário encontrado com esse filtro"
+                                                onPress={() => {
+                                                    /* lógica para buscar novamente ou abrir filtros */
+                                                }}
+                                            />
+                                        ) : null
+                                    }
                                     refreshing={
                                         isLoadingFavorites &&
                                         favoriteUsers.length > 0
@@ -968,7 +1083,8 @@ const ExploreScreen = () => {
                                                 key={index}
                                                 style={{ width: CARD_WIDTH }}
                                             >
-                                                {isLoadingFavorites ? (
+                                                {isLoadingFavorites &&
+                                                favoriteUsers.length === 0 ? (
                                                     <ExploreCardSkeleton
                                                         style={{
                                                             width: CARD_WIDTH,
@@ -1039,26 +1155,17 @@ const ExploreScreen = () => {
                 onPressNotifications={() => router.push("/notifications")}
                 onPressSearch={() => {
                     setIsSearching(true);
+                    setIsSearchIconActive(true);
                     setActiveNavTab("search");
                 }}
                 notificationsCount={notificationsCount}
                 hide={isSearching}
                 iconLogo={<IconLogoDimber width={36} height={25} />}
                 logo={<LogoDimber width={117} height={28} />}
+                isSearchIconActive={isSearchIconActive}
             />
             <NavigationTabs />
             {renderContent()}
-
-            <BioReminderModal
-                isVisible={bioReminder.showBioReminder}
-                onClose={bioReminder.handleReminderClose}
-                onComplete={() => {
-                    bioReminder.handleReminderComplete();
-                    router.push("/(profile)/editprofile");
-                }}
-                onDisable={bioReminder.handleReminderDisable}
-                reminderCount={bioReminder.reminderCount}
-            />
         </BaseContainer>
     );
 };

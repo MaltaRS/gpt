@@ -66,6 +66,7 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
     HandleUserSelect,
     hasMore = false,
     onLoadMore,
+    onLike,
 }) => {
     const data = isLoading ? Array.from({ length: 6 }) : users;
 
@@ -105,6 +106,8 @@ export const SavedCardList: React.FC<SavedCardListProps> = ({
                             averageRating={(userData.averageRating ?? 0) / 2}
                             onPress={() => HandleUserSelect(userData)}
                             key={userData.id}
+                            liked={userData.isFavorited ?? false}
+                            onLike={() => {}}
                         />
                     );
                 }}

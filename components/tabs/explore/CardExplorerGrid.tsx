@@ -23,7 +23,7 @@ interface User {
 interface CardExplorerGridProps {
     users: User[];
     isLoading: boolean;
-    onLike: (id: string) => void;
+    onLike: (id: string, newLikedState: boolean) => void;
     onPress: (uuid: string) => void;
     onlineUsers: number[];
     hasMore: boolean;
@@ -100,7 +100,7 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
                                     id: string,
                                     newLikedState: boolean,
                                 ) => {
-                                    onLike(id);
+                                    onLike(id, newLikedState);
                                 }}
                                 onPress={() => onPress(userData.uuid)}
                                 style={{ width: CARD_WIDTH }}
