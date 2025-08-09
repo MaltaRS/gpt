@@ -14,6 +14,7 @@ import {
     Pressable,
     Box,
     Image,
+    AvatarBadge,
 } from "@/gluestackComponents";
 
 import { Heart } from "lucide-react-native";
@@ -21,7 +22,6 @@ import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
-// @ts-ignore
 import DimberLogo2 from "@/assets/icons/icon.png";
 
 import { formatCentsToMoney } from "@/utils/money";
@@ -33,7 +33,9 @@ export type RatingExploreCardProps = {
     name: string;
     tags: string[];
     price: string;
+    verifiedAt?: string | null ;
     isChecked: boolean;
+    isOnline: boolean;
     liked: boolean;
     averageRating?: number;
     ratingCount: number;
@@ -41,15 +43,17 @@ export type RatingExploreCardProps = {
     onLike: (id: string, newLikedState: boolean) => Promise<void>;
     onPress: () => void;
     style?: ViewStyle;
-    [key: string]: any; // permite props extras
+    [key: string]: any; 
 };
 
 const RatingCardAvatar = ({
     name,
     imageLink,
+    isOnline,
 }: {
     name: string;
     imageLink: string;
+    isOnline: boolean;
 }) => (
     <Avatar
         width={96}
@@ -66,8 +70,10 @@ const RatingCardAvatar = ({
             source={imageLink ? { uri: imageLink } : undefined}
             alt={`Foto de perfil de ${name}`}
         />
+        {isOnline && <AvatarBadge bgColor="#339058" />}
     </Avatar>
 );
+
 
 // SVG de estrela igual ao ReviewStars, mas para React Native
 const StarIcon = ({
@@ -188,8 +194,8 @@ const RatingLikeButton = ({
 const NewUserBadge = () => (
     <Box
         position="absolute"
-        top={-2}
-        left={-2}
+        top={2}
+        left={0}
         zIndex={15}
         bg="#FF6B35"
         borderRadius="$full"
@@ -260,21 +266,29 @@ export const ExploreCard = ({
     icon,
     name,
     isChecked,
+    isOnline: boolean,
     tags,
     price,
     liked: initialLiked,
     averageRating,
     ratingCount,
     createdAt,
+    verifiedAt,
     onLike,
     onPress,
     style,
     ...rest
 }: RatingExploreCardProps) => {
     const queryClient = useQueryClient();
-
+ console.log("Valor de verifiedAt para", name, "=>", verifiedAt);
     const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
+
+    // ---- VERIFICAÇÃO (apenas lógica de verificado) ----
+    const isVerified =
+        (typeof verifiedAt === "string" && verifiedAt.trim().length > 0) ||
+        verifiedAt === true;
+    // ----------------------------------------------------
 
     const handleLike = async () => {
         const previousLiked = liked;
@@ -327,7 +341,7 @@ export const ExploreCard = ({
                                     {name}
                                 </Title>
                             </Pressable>
-                            {isChecked && (
+                            {isVerified && (
                                 <MaterialIcons
                                     name="verified"
                                     size={12}

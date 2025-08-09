@@ -39,6 +39,8 @@ import {
     GetUserProfile,
     getUserStatistics,
     isUserBlocked,
+    verifiedAt,
+    createdAt,
     Last7Days,
 } from "@/connection/auth/UserConnection";
 import { formatCentsToMoney } from "@/utils/money";
@@ -50,6 +52,8 @@ import { toast } from "burnt";
 type ExtendedUser = User & {
     isFavorited?: boolean;
     price: number | null;
+    verifiedAt?: string | null;
+    createAt?: string | null;
     isBlocked?: boolean;
     last7Days?: Last7Days;
 };
@@ -99,6 +103,7 @@ export default function ProfileScreen() {
               isFavorited: userData?.isFavorited,
               price: userData?.user?.price || null,
               verifiedAt: userData?.user?.verifiedAt || null,
+              createAt: userData?.user?.createAt || null,
               isBlocked: !!isBlocked,
               last7Days: userData?.last7Days,
           } as ExtendedUser)
@@ -234,6 +239,7 @@ export default function ProfileScreen() {
                             bio={validatedUser.bio}
                             lastAccessAt={validatedUser.lastAccessAt}
                             verifiedAt={validatedUser.verifiedAt}
+                            createAt={validatedUser.createAt}
                             shouldGetUserData={shouldGetUserData}
                             isFavorited={validatedUser.isFavorited}
                             onFavorite={() =>

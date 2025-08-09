@@ -30,6 +30,7 @@ import {
     CircleAlert,
     BadgePercent,
 } from "lucide-react-native";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons"; // <-- ADD: para o selo verificado
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import { useAuth } from "@/Context/AuthProvider";
 import { Colors } from "@/constants/Colors";
@@ -45,6 +46,12 @@ const ConfigScreen = () => {
     const { t } = useTranslation();
     const [modalVisible, setModalVisible] = useState(false);
 
+    // ---- VERIFICAÇÃO: calcula selo a partir do verifiedAt do usuário ----
+    const isVerified =
+        (typeof user?.verifiedAt === "string" && user?.verifiedAt.trim().length > 0) ||
+        user?.verifiedAt === true;
+    // --------------------------------------------------------------------
+
     const handleSignOut = async () => {
         setModalVisible(false);
         await signOut();
@@ -57,7 +64,7 @@ const ConfigScreen = () => {
         onPress,
     }: {
         title: string;
-        icon: React.ReactNode ;
+        icon: React.ReactNode;
         color?: string;
         onPress: () => void;
     }) => (
@@ -65,6 +72,7 @@ const ConfigScreen = () => {
             <HStack alignItems="center" space="md">
                 {Icon && (
                     <GlueBox style={styles.iconContainer}>
+                        {/* @ts-ignore: Icon é passado como componente Lucide */}
                         <Icon size={18} color={color} />
                     </GlueBox>
                 )}
@@ -117,14 +125,25 @@ const ConfigScreen = () => {
                                         />
                                     </Avatar>
                                     <VStack flex={1} gap="$1">
-                                        <Text
-                                            size="md"
-                                            fontFamily="$Inter_600SemiBold"
-                                            color="$gray800"
-                                            lineHeight={20}
-                                        >
-                                            {user?.name}
-                                        </Text>
+                                        {/* Nome + selo de verificado */}
+                                        <HStack alignItems="center" gap="$1">
+                                            <Text
+                                                size="md"
+                                                fontFamily="$Inter_600SemiBold"
+                                                color="$gray800"
+                                                lineHeight={20}
+                                            >
+                                                {user?.name}
+                                            </Text>
+                                            {isVerified && (
+                                                <MaterialIcons
+                                                    name="verified"
+                                                    size={14}
+                                                    color={Colors.primaryDefault}
+                                                />
+                                            )}
+                                        </HStack>
+
                                         <Text
                                             fontSize="$sm"
                                             color="$gray500"
@@ -316,4 +335,3 @@ const styles = StyleSheet.create({
 });
 
 export default ConfigScreen;
-

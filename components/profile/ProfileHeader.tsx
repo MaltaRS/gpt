@@ -9,10 +9,10 @@ import {
     AvatarImage,
     AvatarFallbackText,
     Pressable,
+    Box,
 } from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-
 import { Heart } from "lucide-react-native";
 
 import { formatLastAccess } from "@/utils/dateFormat";
@@ -22,6 +22,7 @@ interface ProfileHeaderProps {
     username: string;
     icon?: string | null;
     bio?: string | null;
+    createdAt?: string | null;
     lastAccessAt?: string | null;
     verifiedAt?: string | null;
     shouldGetUserData?: boolean;
@@ -34,6 +35,17 @@ interface ProfileHeaderProps {
     userId?: string;
 }
 
+/** ---- NEW USER: helper hoisted (function declaration) ---- */
+function isNewUser(createdAt?: string | null): boolean {
+    if (!createdAt) return false;
+    const userCreationDate = new Date(createdAt);
+    const currentDate = new Date();
+    const oneMonthAgo = new Date();
+    oneMonthAgo.setMonth(currentDate.getMonth() - 1);
+    return userCreationDate > oneMonthAgo;
+}
+/** -------------------------------------------------------- */
+
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     name,
     username,
@@ -41,6 +53,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     bio,
     lastAccessAt,
     verifiedAt,
+    createdAt,
     shouldGetUserData = false,
     onFavorite,
     isFavorited,
@@ -51,6 +64,31 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     userId,
 }) => {
     const router = useRouter();
+    const showNewBadge = isNewUser(createdAt || undefined);
+
+
+    const NewUserBadge = () => (
+        <Box
+            position="absolute"
+            top={4}
+            left={-2}
+            zIndex={15}
+            bg="#FF6B35"
+            borderRadius="$full"
+            px="$2"
+            py="$1"
+            elevation={3}
+        >
+            <Text
+                fontSize={8}
+                color="white"
+                fontFamily="$Inter_600SemiBold"
+                textTransform="uppercase"
+            >
+                Novo
+            </Text>
+        </Box>
+    );
 
     return (
         <VStack width="100%" gap="$1">
@@ -60,15 +98,19 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 alignItems="center"
             >
                 <HStack px="$1" flex={1} alignItems="center" gap="$4">
-                    <Avatar width={82} height={82}>
-                        <AvatarFallbackText fontSize="$2xl">
-                            {name}
-                        </AvatarFallbackText>
-                        <AvatarImage
-                            source={{ uri: icon || undefined }}
-                            alt={name}
-                        />
-                    </Avatar>
+                    <Box position="relative" width={82} height={82}>
+                        {showNewBadge && <NewUserBadge />}
+                        <Avatar width={82} height={82}>
+                            <AvatarFallbackText fontSize="$2xl">
+                                {name}
+                            </AvatarFallbackText>
+                            <AvatarImage
+                                source={icon ? { uri: icon } : undefined}
+                                alt={name}
+                            />
+                        </Avatar>
+                    </Box>
+                    {/* ---------------------------------------------------------------- */}
 
                     <VStack>
                         <HStack alignItems="center" gap="$1">
@@ -80,11 +122,13 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                             >
                                 {name}
                             </Text>
-                            <MaterialIcons
-                                name="verified"
-                                size={14}
-                                color={Colors.primaryDefault}// mesmo tom do botão "enviar mensagem"
-                            />
+                            {verifiedAt && (
+                                <MaterialIcons
+                                    name="verified"
+                                    size={14}
+                                    color={Colors.primaryDefault}
+                                />
+                            )}
                         </HStack>
 
                         <Text
@@ -109,7 +153,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     </VStack>
                 </HStack>
 
-                {/* Ações à direita */}
+                {/* Ações à direita (inalterado) */}
                 {!shouldGetUserData ? (
                     <Pressable
                         onPress={() => router.push("/editprofile")}

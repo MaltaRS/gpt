@@ -73,6 +73,7 @@ type PopularUser = {
     icon?: string;
     uuid: string;
     isChecked?: boolean;
+    verifiedAt?: string | null | boolean;
     tags?: string[];
     price?: string;
     isFavorited?: boolean;
@@ -716,11 +717,10 @@ const ExploreScreen = () => {
                                                                 ""
                                                             }
                                                             name={
-                                                                popularUser.name
+                                                                popularUser.name 
                                                             }
-                                                            isChecked={
-                                                                popularUser.isChecked ||
-                                                                false
+                                                            verifiedAt={
+                                                                popularUser.verifiedAt ?? ""
                                                             }
                                                             tags={
                                                                 popularUser.tags ||
@@ -838,6 +838,9 @@ const ExploreScreen = () => {
                                                                 popularUser.isChecked ||
                                                                 false
                                                             }
+                                                            verifiedAt={
+                                                                popularUser.verifiedAt ?? ""
+                                                            }
                                                             tags={
                                                                 popularUser.tags ||
                                                                 []
@@ -904,6 +907,7 @@ const ExploreScreen = () => {
                                             isFavorited:
                                                 user.isFavorited || false,
                                             createdAt: user.createdAt || "",
+                                            verifiedAt: user.verifiedAt ?? "",
                                         }))}
                                         isLoading={isLoadingPopularUsers}
                                         onLike={HandleLike}
@@ -931,6 +935,7 @@ const ExploreScreen = () => {
                                             ratingCount: user.ratingCount || 0,
                                             liked: user.isFavorited || false,
                                             onLike: HandleLike,
+                                            verifiedAt: user.verifiedAt ?? "",
                                         }))}
                                         isLoading={isLoadingPopularUsers}
                                         HandleUserSelect={(
@@ -1017,6 +1022,9 @@ const ExploreScreen = () => {
                                                         isChecked={
                                                             popularUser.isChecked ||
                                                             false
+                                                        }
+                                                        verifiedAt={
+                                                            popularUser.verifiedAt ?? ""
                                                         }
                                                         tags={
                                                             popularUser.tags ||
@@ -1128,6 +1136,9 @@ const ExploreScreen = () => {
                                                         isChecked={
                                                             popularUser.isChecked ||
                                                             false
+                                                        }
+                                                        verifiedAt={
+                                                            popularUser.verifiedAt ?? ""
                                                         }
                                                         tags={
                                                             popularUser.tags ||
