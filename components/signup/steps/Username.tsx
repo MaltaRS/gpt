@@ -13,9 +13,9 @@ import {
     InputIcon,
     Spinner,
     InputField,
-    Heading,
-    Text,
 } from "@/gluestackComponents";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
 
@@ -134,11 +134,11 @@ export const StepUsername = memo(
 
         return (
             <>
-                <Heading size="xl">Escolha um nome de usuário</Heading>
-                <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                <Heading size="2xl">Escolha um nome de usuário</Heading>
+                <Paragraph size="md" mb="$3">
                     Escolha um nome de usuário que será usado para te
                     identificar.
-                </Text>
+                </Paragraph>
                 <Controller
                     control={control}
                     name="username"

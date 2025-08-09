@@ -4,6 +4,7 @@ import { Heart } from "lucide-react-native";
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 import { useQueryClient } from "@tanstack/react-query";
 import { Colors } from "@/constants/Colors";
+import  {Text, Title, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import {
     HStack,
@@ -11,7 +12,6 @@ import {
     AvatarFallbackText,
     AvatarImage,
     VStack,
-    Text,
     Pressable,
     Box,
 } from "@/gluestackComponents";
@@ -304,14 +304,9 @@ export const SavedCardListItem = ({
                         >
                             <VStack gap={2} flex={1}>
                                 <HStack alignItems="center">
-                                    <Text
-                                        size="sm"
-                                        fontFamily="$Inter_600SemiBold"
-                                        color="$gray800"
-                                        lineHeight="$sm"
-                                    >
-                                        {name}
-                                    </Text>
+                                
+                                    <Title>{name}</Title>
+                                    
                                     {isChecked && (
                                         <MaterialIcons
                                             name="verified"
@@ -353,7 +348,7 @@ export const SavedCardListItem = ({
                                 width={72}
                                 height={32}
                                 bg="#00a8ff"
-                                borderRadius={7}
+                                borderRadius="$full"
                             >
                                 <RatingPrice price={String(price)} />
                             </HStack>

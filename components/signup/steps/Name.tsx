@@ -5,12 +5,13 @@ import {
     Input,
     InputField,
     HStack,
-    Text,
-    Heading,
     Pressable,
 } from "@/gluestackComponents";
 
 import Checkbox from "expo-checkbox";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 
 import { useFormContext, Controller } from "react-hook-form";
 
@@ -27,11 +28,11 @@ export const StepName = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Qual o seu nome?</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Qual o seu nome?</Heading>
+            <Paragraph size="md" mb="$3">
                 Ele ficará visível para que outras pessoas possam encontrar
                 você.
-            </Text>
+            </Paragraph>
             <VStack gap="$4">
                 <Controller
                     control={control}
@@ -74,9 +75,9 @@ export const StepName = memo(() => {
                                 color={Colors.primaryDefault}
                             />
                             <Pressable onPress={() => onChange(!value)}>
-                                <Text fontFamily="$novaBody" fontSize="$md">
+                                <Paragraph size="md">
                                     Usar apelido?
-                                </Text>
+                                </Paragraph>
                             </Pressable>
                         </HStack>
                     )}

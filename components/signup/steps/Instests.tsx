@@ -1,11 +1,11 @@
 import { memo, useState, useEffect } from "react";
 
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 import {
     VStack,
     HStack,
-    Heading,
     Box,
-    Text,
     ScrollView,
     Pressable,
 } from "@/gluestackComponents";
@@ -47,13 +47,13 @@ export const StepInterests = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="lg" fontFamily="$Inter_600SemiBold">
+                <Heading size="2xl" fontFamily="$Inter_600SemiBold">
                     Interesses
                 </Heading>
-                <Text size="sm" color="$gray600">
+                <Paragraph size="md" color="$gray600">
                     Selecione pelo menos 3 interesses que melhor representam
                     você
-                </Text>
+                </Paragraph>
             </VStack>
             {errors.interests && (
                 <Text size="sm" color="$red500" fontFamily="$Inter_400Regular">
@@ -92,18 +92,16 @@ export const StepInterests = memo(() => {
                                 borderRadius="$xl"
                                 justifyContent="flex-end"
                             >
-                                <Text
+                                <Paragraph
                                     size="md"
-                                    fontFamily="Inter_400Regular"
                                     color={
                                         selectedInterests.includes(interest)
                                             ? "$primaryDefault"
                                             : "$gray800"
                                     }
-                                    textAlign="left"
                                 >
                                     {interest}
-                                </Text>
+                                </Paragraph>
                             </Box>
                         </Pressable>
                     ))}
@@ -118,9 +116,9 @@ export const StepInterests = memo(() => {
                     borderRadius="$lg"
                     mb="$2"
                 >
-                    <Text size="sm" fontWeight="$Inter_600SemiBold" mb="$2">
+                    <Paragraph size="sm" mb="$2">
                         Interesses selecionados ({selectedInterests.length}):
-                    </Text>
+                    </Paragraph>
                     <VStack space="sm">
                         {selectedInterests.map((interest, index) => (
                             <HStack
@@ -128,19 +126,20 @@ export const StepInterests = memo(() => {
                                 justifyContent="space-between"
                                 alignItems="center"
                             >
-                                <Text size="sm" fontWeight="$Inter_500Medium">
+                                <Paragraph size="sm" >
                                     {index + 1} - {interest}
-                                </Text>
+                                </Paragraph>
                                 <Pressable
                                     onPress={() => toggleInterest(interest)}
                                 >
-                                    <Text
+                                    <Paragraph
                                         size="sm"
                                         color="$primaryDefault"
-                                        fontFamily="$Inter_400regular"
+      fontFamily="$Inter_400Regular"
+
                                     >
                                         Remover
-                                    </Text>
+                                    </Paragraph>
                                 </Pressable>
                             </HStack>
                         ))}

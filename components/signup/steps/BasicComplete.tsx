@@ -1,6 +1,9 @@
 import { memo } from "react";
 
-import { VStack, Heading, Text, Box } from "@/gluestackComponents";
+import { VStack, Box } from "@/gluestackComponents";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 
@@ -11,20 +14,20 @@ export const StepBasicFlowComplete = memo(() => {
                 <Box>
                     <LogoDimber height={40} width={160} />
                 </Box>
-                <Heading size="2xl" textAlign="center" color="$black">
+                <Heading size="3xl" textAlign="center" color="$black">
                     Tudo pronto!
                 </Heading>
 
                 <VStack gap="$3" alignItems="center">
                     <Text textAlign="center" size="md" lineHeight="$md">
                         Você completou seu{" "}
-                        <Text fontWeight="$bold" color="$textDark900">
+                        <Paragraph fontWeight="$bold" color="$textDark900">
                             cadastro básico
-                        </Text>{" "}
+                        </Paragraph>{" "}
                         com sucesso e está pronto(a) para usar o{" "}
-                        <Text color="$primaryDefault" fontWeight="$bold">
+                        <Paragraph color="$primaryDefault" fontWeight="$bold">
                             Dimber
-                        </Text>
+                        </Paragraph>
                         .
                     </Text>
 
@@ -36,7 +39,7 @@ export const StepBasicFlowComplete = memo(() => {
                         ?
                     </Text>
 
-                    <Text
+                    <Paragraph
                         textAlign="center"
                         color="$textDark600"
                         size="sm"
@@ -44,7 +47,7 @@ export const StepBasicFlowComplete = memo(() => {
                     >
                         Cadastros completos facilitam na hora de se conectar.
                         Ideal na hora de receber e enviar mensagens.
-                    </Text>
+                    </Paragraph>
                 </VStack>
             </VStack>
         </VStack>

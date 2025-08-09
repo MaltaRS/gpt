@@ -6,9 +6,10 @@ import {
     InputField,
     InputSlot,
     InputIcon,
-    Text,
-    Heading,
+
 } from "@/gluestackComponents";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { EyeOff, Eye } from "lucide-react-native";
 
@@ -28,11 +29,11 @@ export const StepPassword = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Crie uma senha</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Crie uma senha</Heading>
+            <Paragraph size="md" mb="$3">
                 Escolha uma senha forte com pelo menos 6 caracteres, incluindo
                 números e letras.
-            </Text>
+            </Paragraph>
             <VStack gap="$4">
                 <Controller
                     control={control}

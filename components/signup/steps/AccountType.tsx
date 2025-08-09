@@ -3,11 +3,12 @@ import { memo } from "react";
 import {
     VStack,
     Divider,
-    Text,
-    Heading,
     ScrollView,
     Pressable,
 } from "@/gluestackComponents";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 
 import { useFormContext, Controller } from "react-hook-form";
 
@@ -24,10 +25,10 @@ export const StepAccountType = memo(
 
         return (
             <VStack space="lg">
-                <Heading size="xl">Qual tipo de conta deseja?</Heading>
-                <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                <Heading size="2xl">Qual tipo de conta deseja?</Heading>
+                <Paragraph size="md" mb="$3">
                     Escolha o tipo de conta que deseja usar para se comunicar.
-                </Text>
+                </Paragraph>
                 <ScrollView
                     contentContainerStyle={{
                         marginTop: 12,

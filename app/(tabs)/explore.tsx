@@ -772,7 +772,7 @@ const ExploreScreen = () => {
                                         lineHeight={18}
                                         letterSpacing={0.2}
                                     >
-                                        {t("Em Alta")}
+                                        {t("Em alta no Dimber")}
                                     </Text>
 
                                     <FlatList

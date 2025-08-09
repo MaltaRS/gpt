@@ -351,7 +351,7 @@ export const SavedSearchCard = ({
                                     width={72}
                                     height={32}
                                     bg="#00a8ff"
-                                    borderRadius={7}
+                                    borderRadius="$full"
                                 >
                                     <RatingPrice price={String(price)} />
                                 </HStack>

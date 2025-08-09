@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Colors } from "@/constants/Colors";
+import  {Text, Title, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { ViewStyle } from "react-native";
 
@@ -9,7 +10,6 @@ import {
     AvatarImage,
     Card,
     HStack,
-    Text,
     VStack,
     Pressable,
     Box,
@@ -211,7 +211,7 @@ const NewUserBadge = () => (
 const RatingPrice = ({ price }: { price: string }) => (
     <Box
         bg="#00a8ff"
-        borderRadius="$lg"
+        borderRadius="$full"
         py={8}
         px="$2"
         mt="$1"
@@ -320,15 +320,12 @@ export const ExploreCard = ({
                             gap="$1"
                         >
                             <Pressable onPress={onPress}>
-                                <Text
-                                    size="sm"
-                                    fontFamily="$Inter_600SemiBold"
-                                    color="$gray900"
+                                <Title
                                     numberOfLines={1}
                                     maxWidth={250}
                                 >
                                     {name}
-                                </Text>
+                                </Title>
                             </Pressable>
                             {isChecked && (
                                 <MaterialIcons

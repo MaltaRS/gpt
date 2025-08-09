@@ -1,5 +1,8 @@
 import { memo, useState, useEffect } from "react";
 
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 import {
     fetchCategories,
     SubcategoryMetadata,
@@ -18,8 +21,6 @@ import {
     AlertDialogBackdrop,
     AlertDialogContent,
     ButtonText,
-    Text,
-    Heading,
     Box,
     Pressable,
     ScrollView,
@@ -143,7 +144,7 @@ export const StepCategories = memo(() => {
                     py="$2"
                     borderRadius="$full"
                 >
-                    <Text
+                    <Caption
                         size="sm"
                         fontFamily="$Inter_400Regular"
                         color={
@@ -153,7 +154,7 @@ export const StepCategories = memo(() => {
                         }
                     >
                         {cat.name}
-                    </Text>
+                    </Caption>
                 </Pressable>
             ))}
         </HStack>
@@ -198,9 +199,8 @@ export const StepCategories = memo(() => {
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Text
+                                        <Paragraph
                                             size="md"
-                                            fontFamily="$Inter_400Regular"
                                             color={
                                                 disabled
                                                     ? "$gray500"
@@ -211,7 +211,7 @@ export const StepCategories = memo(() => {
                                                 sub.name,
                                                 sub.metadata,
                                             )}
-                                        </Text>
+                                        </Paragraph>
                                         <Box
                                             width="$5"
                                             height="$5"
@@ -250,13 +250,13 @@ export const StepCategories = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="lg" fontFamily="$Inter_600SemiBold">
+                <Heading size="2xl" fontFamily="$Inter_600SemiBold">
                     Categorias e Subcategorias
                 </Heading>
-                <Text size="sm" color="$gray600">
+                <Paragraph size="md" >
                     Selecione pelo menos uma subcategoria que melhor represente
                     você
-                </Text>
+                </Paragraph>
             </VStack>
             {errors.categories && (
                 <Text size="sm" color="$red500" fontFamily="$Inter_400Regular">
@@ -353,10 +353,10 @@ export const StepCategories = memo(() => {
 
             {selectedSubcategories.length > 0 && (
                 <VStack bg="$gray100" p="$4" borderRadius="$lg" mt="$2" mb="$2">
-                    <Text size="sm" fontWeight="$Inter_600SemiBold" mb="$2">
+                    <Paragraph size="sm" mb="$2">
                         Subcategorias selecionadas (
                         {selectedSubcategories.length}/{MAX_SUBCATEGORIES}):
-                    </Text>
+                    </Paragraph>
                     <VStack space="sm">
                         {selectedSubcategories.map((sub, index) => {
                             const originalSub = getFilteredSubcategories().find(
@@ -368,16 +368,15 @@ export const StepCategories = memo(() => {
                                     justifyContent="space-between"
                                     alignItems="center"
                                 >
-                                    <Text
+                                    <Paragraph
                                         size="sm"
-                                        fontWeight="$Inter_500Medium"
                                     >
                                         {index + 1} -{" "}
                                         {getDisplayName(
                                             sub.name,
                                             originalSub?.metadata,
                                         )}
-                                    </Text>
+                                    </Paragraph>
                                     <Pressable
                                         onPress={() =>
                                             handleToggleSubcategory(

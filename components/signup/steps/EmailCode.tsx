@@ -6,7 +6,6 @@ import React, {
     useEffect,
 } from "react";
 
-import { Heading, Text } from "@/gluestackComponents";
 
 import { useMutation } from "@tanstack/react-query";
 
@@ -17,6 +16,9 @@ import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 import { useFormContext } from "react-hook-form";
 
 import OTPCodeInput from "@/components/signup/OtpCodeInput";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+
 
 export const StepEmailCode = memo(
     ({
@@ -92,11 +94,11 @@ export const StepEmailCode = memo(
 
         return (
             <>
-                <Heading size="xl">Confirme sua conta</Heading>
-                <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                <Heading size="2xl">Confirme sua conta</Heading>
+                <Paragraph size="md" mb="$3">
                     Enviamos um código de 6 digitos para o email{" "}
                     {watch("email")}. Verifique sua caixa de entrada.
-                </Text>
+                </Paragraph>
                 <OTPCodeInput
                     code={code}
                     setCode={handleChangeCode}

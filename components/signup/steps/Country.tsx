@@ -3,14 +3,14 @@ import { memo } from "react";
 import {
     VStack,
     HStack,
-    Text,
-    Heading,
     Box,
     ScrollView,
     Pressable,
 } from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 export const StepCountry = memo(() => {
     const {
@@ -31,11 +31,11 @@ export const StepCountry = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Qual é o seu país de residência?</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Qual é o seu país de residência?</Heading>
+            <Paragraph size="md" mb="$3">
                 Selecione o país onde você mora, ele é essencial para facilitar
                 pagamentos, recebimentos e verificação do seu cadastro.
-            </Text>
+            </Paragraph>
             <ScrollView showsVerticalScrollIndicator={false}>
                 <Controller
                     control={control}

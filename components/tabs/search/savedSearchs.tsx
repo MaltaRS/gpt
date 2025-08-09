@@ -125,7 +125,7 @@ export const SavedSearchCard = ({
                                                       tag +
                                                       (index === 1 ? "" : ", "),
                                               )
-                                        : "Nenhuma categoria"}
+                                        : "Nenhuma "}
                                 </Text>
                             </VStack>
                             <HStack bg="#00a8ff">

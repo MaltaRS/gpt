@@ -10,6 +10,7 @@ import {
 import { useFormContext, Controller } from "react-hook-form";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import {
     Input,
@@ -17,8 +18,6 @@ import {
     InputSlot,
     InputIcon,
     Spinner,
-    Text,
-    Heading,
 } from "@/gluestackComponents";
 
 import api from "@/utils/api";
@@ -97,11 +96,11 @@ export const StepEmail = memo(
 
         return (
             <>
-                <Heading size="xl">Qual o seu email?</Heading>
-                <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                <Heading size="2xl">Qual o seu email?</Heading>
+                <Paragraph>
                     Insira seu email para contato. Ninguém terá acesso a essa
                     informação.
-                </Text>
+                </Paragraph>
                 <Controller
                     control={control}
                     name="email"
@@ -145,7 +144,7 @@ export const StepEmail = memo(
                 />
                 {errors.email?.message &&
                     typeof errors.email.message === "string" && (
-                        <Text color="$negative" fontSize="$md" mt="-$2">
+                        <Text color="$negative" fontSize="$md" mt="-$2" >
                             {errors.email.message}
                         </Text>
                     )}

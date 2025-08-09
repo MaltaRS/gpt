@@ -4,8 +4,6 @@ import { Platform } from "react-native";
 
 import {
     VStack,
-    Heading,
-    Text,
     ScrollView,
     Pressable,
 } from "@/gluestackComponents";
@@ -15,6 +13,8 @@ import { MaskedInput } from "@/components/ui/MaskedInput";
 import { CalendarIcon } from "lucide-react-native";
 
 import { useFormContext, Controller } from "react-hook-form";
+
+import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -77,10 +77,10 @@ export const StepBirthAndGender = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Informações pessoais</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Informações pessoais</Heading>
+            <Paragraph size="md" mb="$3">
                 Precisamos de algumas informações para completar seu perfil.
-            </Text>
+            </Paragraph>
 
             <ScrollView
                 showsVerticalScrollIndicator={false}
@@ -88,7 +88,7 @@ export const StepBirthAndGender = memo(() => {
             >
                 <VStack gap="$4">
                     <VStack gap="$2">
-                        <Text fontWeight="$bold">Data de nascimento</Text>
+                        <Heading size="md">Data de nascimento</Heading>
                         <Controller
                             control={control}
                             name="birthDate"
@@ -148,7 +148,7 @@ export const StepBirthAndGender = memo(() => {
                     </VStack>
 
                     <VStack gap="$2">
-                        <Text fontWeight="$bold">Sexo</Text>
+                        <Heading size="md">Sexo</Heading>
                         <Controller
                             control={control}
                             name="gender"
@@ -176,7 +176,7 @@ export const StepBirthAndGender = memo(() => {
                                                         : option.color
                                                 }
                                             >
-                                                <Text
+                                                <Paragraph
                                                     color={
                                                         value === option.value
                                                             ? "$white"
@@ -185,7 +185,7 @@ export const StepBirthAndGender = memo(() => {
                                                     textAlign="center"
                                                 >
                                                     {option.label}
-                                                </Text>
+                                                </Paragraph>
                                             </VStack>
                                         </Pressable>
                                     ))}
@@ -202,9 +202,9 @@ export const StepBirthAndGender = memo(() => {
 
                     {selectedGender === "NON_BINARY" && (
                         <VStack gap="$2">
-                            <Text fontWeight="$bold">
+                            <Heading size="md" fontWeight="$bold">
                                 Como gostaria de ser tratado(a)?
-                            </Text>
+                            </Heading>
                             <Controller
                                 control={control}
                                 name="pronouns"
