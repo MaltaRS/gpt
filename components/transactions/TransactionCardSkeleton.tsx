@@ -1,7 +1,7 @@
 import React from "react";
 import { View } from "react-native";
 import { HStack, VStack, Divider, Box } from "@/gluestackComponents";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export const TransactionCardSkeleton = () => {
     return (

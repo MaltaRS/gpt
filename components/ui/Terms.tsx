@@ -9,7 +9,7 @@ export const Terms = () => {
             <ExternalLink href="https://www.google.com">
                 Termos de Uso
             </ExternalLink>{" "}
-            e{" "}
+            {" "}
             <ExternalLink href="https://www.google.com">
                 Política de Privacidade
             </ExternalLink>

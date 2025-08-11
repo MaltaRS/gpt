@@ -11,9 +11,9 @@ import {
 
 import { useQuery } from "@tanstack/react-query";
 
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Card } from "@/components/wallet/Card";
 
 export default function MyCartsScreen() {

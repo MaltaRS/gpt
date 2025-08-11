@@ -34,7 +34,7 @@ import { useFormContext } from "react-hook-form";
 
 import { Colors } from "@/constants/Colors";
 
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 import { Button } from "@/components/ui/Button";
 
 import { applyGenderSuffix } from "@/utils/genderUtils";

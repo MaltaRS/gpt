@@ -43,10 +43,10 @@ import { StepName } from "@/components/signup/steps/Name";
 import { StepDocument } from "@/components/signup/steps/Document";
 import { StepInvite } from "@/components/signup/steps/Invite";
 
-import { BaseContainer } from "@/components/BaseContainer";
-import { BackLeft } from "@/components/utils/BackArrow";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { BackLeft } from "@/components/ui/BackArrow";
 import { Button } from "@/components/ui/Button";
-import { Terms } from "@/components/Terms";
+import { Terms } from "@/components/ui/Terms";
 
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 import { useExpoPushToken } from "@/utils/expoNotification";

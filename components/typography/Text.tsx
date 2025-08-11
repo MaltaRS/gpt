@@ -1,102 +1,94 @@
-import { Text as RNText } from "react-native";
-import { styled } from "@gluestack-style/react";
 
-const StyledText = styled(
-  RNText,
-  {
-    color: "$text700",
-    fontWeight: "$normal",
-    fontFamily: "$Inter_400Regular",
-    fontStyle: "normal",
-    letterSpacing: "$sm",
+import React from "react";
+import { Text as GText } from "@/gluestackComponents";
 
-    variants: {
-      isTruncated: {
-        true: {
-          props: {
-            // @ts-ignore
-            numberOfLines: 1,
-            ellipsizeMode: "tail",
-          },
-        },
-      },
+// Tamanhos canônicos
+export type TSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
-      bold: {
-        true: {
-          fontWeight: "$bold",
-        },
-      },
+const sizeMap: Record<TSize, TSize> = {
+  "2xs": "2xs",
+  xs: "xs",
+  sm: "sm",
+  md: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+  "3xl": "3xl",
+};
 
-      underline: {
-        true: {
-          textDecorationLine: "underline",
-        },
-      },
+const lineHeightMap: Record<TSize, TSize> = {
+  "2xs": "2xs",
+  xs: "xs",
+  sm: "sm",
+  md: "md",
+  lg: "lg",
+  xl: "xl",
+  "2xl": "2xl",
+  "3xl": "3xl",
+};
 
-      strikeThrough: {
-        true: {
-          textDecorationLine: "line-through",
-        },
-      },
+// Perfis semânticos (ajudam a escolher defaults)
+export type TRole = "heading" | "body" | "label" | "caption" | "button";
 
-      italic: {
-        true: {
-          fontStyle: "italic",
-        },
-      },
+// Pesos simbólicos
+export type TWeight = "regular" | "medium" | "semibold" | "bold";
 
-      highlight: {
-        true: {
-          bg: "$yellow500",
-        },
-      },
+const fontByWeight: Record<TWeight, string> = {
+  regular: "$Inter_400Regular",
+  medium: "$Inter_500Medium",
+  semibold: "$Inter_600SemiBold",
+  bold: "$Inter_700Bold",
+};
 
-      size: {
-        "2xs": { fontSize: "$2xs" },
-        xs: { fontSize: "$xs" },
-        sm: { fontSize: "$sm" },
-        md: { fontSize: "$md" },
-        lg: { fontSize: "$lg" },
-        xl: { fontSize: "$xl" },
-        "2xl": { fontSize: "$2xl" },
-        "3xl": { fontSize: "$3xl" },
-        "4xl": { fontSize: "$4xl" },
-        "5xl": { fontSize: "$5xl" },
-        "6xl": { fontSize: "$6xl" },
-      },
+// Cores padrão por role (ajuste conforme tokens existentes)
+const defaultColorByRole: Partial<Record<TRole, string>> = {
+  heading: "$gray900",
+  body: "$gray800",
+  label: "$gray800",
+  caption: "$gray500",
+  button: "$gray900",
+};
 
-      sub: {
-        true: {
-          fontSize: "$xs",
-        },
-      },
+export interface BaseTextProps
+  extends Omit<React.ComponentProps<typeof GText>, "size" | "lineHeight" | "bold" | "fontFamily"> {
+  size?: TSize;
+  lineHeight?: TSize;
+  weight?: TWeight;
+  bold?: boolean; // atalho para weight bold
+  role?: TRole;
+  color?: string; // prefere tokens (ex.: $gray900)
+}
 
-      // ➕ Novo: Alinhamento de texto
-      textAlign: {
-        left: { textAlign: "left" },
-        center: { textAlign: "center" },
-        right: { textAlign: "right" },
-        justify: { textAlign: "justify" },
-      },
+export const Text: React.FC<BaseTextProps> = ({
+  size = "md",
+  lineHeight,
+  weight = "regular",
+  bold,
+  role = "body",
+  color,
+  children,
+  className,
+  ...rest
+}) => {
+  // bold tem precedência sobre weight
+  const resolvedWeight: TWeight = bold ? "bold" : weight;
+  const fontFamily = fontByWeight[resolvedWeight];
+  const finalSize = sizeMap[size];
+  const finalLineHeight = lineHeight ? lineHeightMap[lineHeight] : lineHeightMap[finalSize];
+  const finalColor = color || defaultColorByRole[role] || "$gray900";
 
-      // ➕ Novo: Altura da linha
-      lineHeight: {
-        sm: { lineHeight: "$sm" },
-        md: { lineHeight: "$md" },
-        lg: { lineHeight: "$lg" },
-        xl: { lineHeight: "$xl" },
-        "2xl": { lineHeight: "$2xl" },
-        "3xl": { lineHeight: "$3xl" },
-        "4xl": { lineHeight: "$4xl" },
-      },
-    },
+  return (
+    <GText
+      fontSize={`$${finalSize}`}
+      lineHeight={`$${finalLineHeight}`}
+      fontFamily={fontFamily}
+      color={finalColor}
+      className={className}
+      {...rest}
+    >
+      {children}
+    </GText>
+  );
+};
 
-    defaultProps: {
-      size: "md",
-      textAlign: "left",
-    },
-  },
-  {},
-);
-
-export const Text = StyledText;
+export default Text;

@@ -15,12 +15,12 @@ import {
 } from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { AccountTypeCard } from "@/components/config/AccountTypeCard";
 
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import UserProfessional from "@/assets/icons/appIcons/userProfessional.svg";
 import Globe from "@/assets/icons/appIcons/globe.svg";

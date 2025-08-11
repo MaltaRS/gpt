@@ -1,7 +1,7 @@
 import { ButtonText, Text, VStack, Spinner } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 
 import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";

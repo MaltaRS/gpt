@@ -2,11 +2,11 @@ import { useEffect } from "react";
 
 import { VStack, Box, ScrollView, Spinner } from "@/gluestackComponents";
 
-import HeaderContainer from "../components/HeaderContainer";
+import HeaderContainer from "../components/ui/HeaderContainer";
 import { useNotifications } from "@/hooks/NotificationHook";
 
 import { NotificationCard } from "@/components/notifications/NotificationCard";
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 const ChatsScreen = () => {
     const { paginatedNotifications, isLoadingNotifications, markAsRead } =

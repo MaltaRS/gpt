@@ -1,8 +1,8 @@
 import { TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { Text, HStack, VStack, Box, Divider } from "@/gluestackComponents";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Colors } from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -52,7 +52,7 @@ const BalanceCard = ({
               size="lg"
               fontFamily="$Inter_700Bold"
               color="$gray800"
-              lineHeight="$xl"
+              lineHeight="xl"
             >
               {amount}
             </Text>

@@ -12,9 +12,9 @@ import {
 } from "@/gluestackComponents";
 import { Check, Globe } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
-import TitleInfo from "@/components/utils/TitleInfo";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import TitleInfo from "@/components/ui/TitleInfo";
 import { useLanguage } from "@/hooks/useLanguage";
 import FrancaLogo from "@/assets/icons/franca.svg";
 import BrasilLogo from "@/assets/icons/brasil.svg";

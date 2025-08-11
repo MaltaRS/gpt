@@ -22,9 +22,9 @@ import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import DimberLogo from "@/assets/icons/dimberLogo.svg";
 import GoogleLogo from "@/assets/icons/google.svg";
 
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Button } from "@/components/ui/Button";
-import { Terms } from "@/components/Terms";
+import { Terms } from "@/components/ui/Terms";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 

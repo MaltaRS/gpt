@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Pressable } from "react-native";
-import { VStack, Text, Box, HStack, Divider } from "@/gluestackComponents";
+import { VStack, Box, HStack, Divider } from "@/gluestackComponents";
 import { CategoryTag } from "./CategoryTag";
-import TitleInfo from "../utils/TitleInfo";
+import TitleInfo from "../ui/TitleInfo";
+import  {Text, Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 interface ProfileAboutProps {
   content: string | null | undefined;
@@ -31,14 +32,12 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
     <VStack gap="$4">
       <TitleInfo title="Sobre mim" />
 
-      <Text
+      <Paragraph
         size="sm"
-        color="$gray600"
-        fontFamily="$Inter_400Regular"
         textAlign="justify"
       >
         {isExpanded ? displayContent : truncatedText}
-      </Text>
+      </Paragraph>
 
       <VStack >
         {shouldShowMore && (

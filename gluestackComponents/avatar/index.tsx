@@ -9,7 +9,7 @@ const StyledRoot = styled(
         justifyContent: "center",
         alignItems: "center",
         position: "relative",
-        bg: "$gray100",
+        bg: "$gray200",
         variants: {
             size: {
                 xs: {

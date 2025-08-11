@@ -10,8 +10,8 @@ import { useRouter } from "expo-router";
 import { ChevronRight, FileText, Shield } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { ConfigItem } from "@/components/tabs/config/ConfigItem";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 const About = () => {
   const router = useRouter();

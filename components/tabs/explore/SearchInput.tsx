@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Colors } from "@/constants/Colors";
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import { useRouter } from "expo-router";
 import {

@@ -15,8 +15,8 @@ import { Text, Box } from "@/gluestackComponents";
 
 import { useTranslation } from "react-i18next";
 
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { GetAllFaqSections } from "@/connection/faq/FaqConnection";
 import { PolicySkeleton } from "@/components/skeletons/PolicySkeleton";
@@ -103,7 +103,6 @@ const TermsScreen = () => {
                                         size="sm"
                                         fontFamily="Inter_400Regular"
                                         color="#0097E6"
-                                        lineHeight="$sm"
                                     >
                                         {section.title}
                                     </Text>
@@ -139,7 +138,6 @@ const TermsScreen = () => {
                                             <Text
                                                 size="sm"
                                                 fontFamily="Inter_400Regular"
-                                                lineHeight="$xl"
                                                 mr="$2"
                                                 color="$gray700"
                                             >
@@ -149,7 +147,6 @@ const TermsScreen = () => {
                                                 flex={1}
                                                 size="sm"
                                                 fontFamily="Inter_400Regular"
-                                                lineHeight="$sm"
                                                 color="$gray700"
                                             >
                                                 {paragraph}

@@ -16,9 +16,9 @@ import {
     AvatarFallbackText,
 } from "@/gluestackComponents";
 
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unblockUser } from "@/connection/auth/UserConnection";

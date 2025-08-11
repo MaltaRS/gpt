@@ -11,14 +11,14 @@ import {
     View,
 } from "@/gluestackComponents";
 import { Linking, Alert } from "react-native";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Button } from "@/components/ui/Button";
-import { TabButton } from "@/components/utils/TabButton";
+import { TabButton } from "@/components/ui/TabButton";
 import { ProfileHeader } from "@/components/tabs/donation/ProfileDonation";
 
 import { useRouter, useLocalSearchParams } from "expo-router";
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import { useQuery } from "@tanstack/react-query";
 import {

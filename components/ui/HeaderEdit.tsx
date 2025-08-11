@@ -1,5 +1,5 @@
 import { Box, HStack, Text, Pressable, Spinner } from "@/gluestackComponents";
-import { GoBack } from "./utils/GoBack";
+import { GoBack } from "./GoBack";
 
 export const HeaderEdit = ({
     isLoading,

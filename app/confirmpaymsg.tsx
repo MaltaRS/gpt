@@ -9,7 +9,7 @@ import {
     Box,
  } from "@/gluestackComponents";
 
- import  ButtonPadrao  from "@/components/ButtonPadrao";
+ import  ButtonPadrao  from "@/components/ui/ButtonPadrao";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
 
@@ -177,7 +177,6 @@ const ContainerQrQcodeInput = (title) => {
 
         
         
-       
 
      
       <StatusBar style="auto" />

@@ -44,9 +44,9 @@ import { DeleteConversation } from "@/components/tabs/conversations/DeleteConver
 import { ClearConversation } from "@/components/tabs/conversations/ClearConversation";
 import { Category, CategoryTabs } from "@/components/tabs/explore/CategoryTabs";
 import { BlockUser } from "@/components/tabs/conversations/BlockUser";
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { ChatCard } from "@/components/chats/ChatCard";
-import { MainTitle } from "@/components/MainTitle";
+import { MainTitle } from "@/components/ui/MainTitle";
 import { ChatCardSkeleton } from "@/components/chats/ChatCardSkeleton";
 
 import { useAuth } from "@/Context/AuthProvider";

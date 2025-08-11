@@ -20,7 +20,7 @@ import { ResizeMode, Video } from "expo-av";
 
 import { SelectedFile } from "./attachmentsMenu";
 
-import { GoBack } from "../utils/GoBack";
+import { GoBack } from "../ui/GoBack";
 
 import { FileText } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";

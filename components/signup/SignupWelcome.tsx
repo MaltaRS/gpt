@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
 
 import SignupSvg from "@/assets/icons/signup.svg";
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 interface SignupWelcomeProps {
     onFinish: () => void;

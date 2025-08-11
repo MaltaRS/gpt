@@ -2,7 +2,7 @@ import React from "react";
 
 import { HStack, VStack, Pressable } from "@/gluestackComponents";
 
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export const ChatCardSkeleton = () => {
     return (

@@ -44,7 +44,7 @@ import { getPaymentMethods } from "@/connection/wallet/WalletConnection";
 
 import { useBalance } from "@/providers/BalanceProvider";
 
-import { GoBack } from "../utils/GoBack";
+import { GoBack } from "../ui/GoBack";
 
 import { PaymentSheetComponent } from ".";
 import { Receipt } from "./Receipt";

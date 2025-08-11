@@ -12,8 +12,8 @@ import {
     VStack,
 } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
-import { BackLeft } from "@/components/utils/BackArrow";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { BackLeft } from "@/components/ui/BackArrow";
 import { Button } from "@/components/ui/Button";
 
 import { FormProvider, useForm } from "react-hook-form";

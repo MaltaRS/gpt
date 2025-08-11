@@ -2,7 +2,7 @@ import { Linking } from "react-native";
 
 import { VStack, HStack, Text, Pressable, Box } from "@/gluestackComponents";
 
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import Linkedin from "@/assets/icons/socialIcons/linkedin.svg";
 import Instagram from "@/assets/icons/socialIcons/instagram.svg";

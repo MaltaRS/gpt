@@ -6,10 +6,11 @@ import {
     AvatarFallbackText,
     AvatarImage,
     VStack,
-    Text,
     Divider,
     Pressable,
 } from "@/gluestackComponents";
+
+import { Text, Title, Caption, Heading, Label, Paragraph } from "@/components/typography";
 
 import { MaterialIcons } from "@expo/vector-icons";
 import { handleFavorite } from "@/utils/favorites";
@@ -92,51 +93,25 @@ export const SavedSearchCard = ({
                         >
                             <VStack gap={2} flex={1}>
                                 <HStack>
-                                    <Text
-                                        size="md"
-                                        fontFamily="$Inter_600SemiBold"
-                                        color="$gray700"
-                                        lineHeight="$sm"
-                                    >
-                                        {sanitizedName}
-                                    </Text>
+                                    <Title>{sanitizedName}</Title>
                                     {verifiedAt && (
                                         <MaterialIcons
                                             name="verified"
-                                            size={22}
+                                            size={12}
                                             color="#00A8FF"
                                             style={{ marginLeft: 6 }}
                                         />
                                     )}
                                 </HStack>
 
-                                <Text
-                                    fontSize={13}
-                                    flexWrap="wrap"
-                                    color="$gray500"
-                                    lineHeight="$xs"
-                                    fontFamily="$Inter_400Regular"
-                                >
+                                <Caption flexWrap="wrap">
                                     {tags && tags.length > 0
-                                        ? tags
-                                              .filter((_, i) => i <= 1)
-                                              .map(
-                                                  (tag, index) =>
-                                                      tag +
-                                                      (index === 1 ? "" : ", "),
-                                              )
-                                        : "Nenhuma "}
-                                </Text>
+                                        ? tags.slice(0, 2).join(", ")
+                                        : "Nenhumas"}
+                                </Caption>
                             </VStack>
                             <HStack bg="#00a8ff">
-                                <Text
-                                    size="md"
-                                    fontFamily="$Inter_600SemiBold"
-                                    color="$gray800"
-                                    lineHeight="$sm"
-                                >
-                                    {sanitizedName}
-                                </Text>
+                                <Title>{sanitizedName}</Title>
                             </HStack>
                         </HStack>
                         <Divider />

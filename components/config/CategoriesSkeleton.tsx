@@ -1,6 +1,6 @@
 import { VStack, HStack, Box, Pressable } from "@/gluestackComponents";
 
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export default function CategoriesSkeleton() {
     return (

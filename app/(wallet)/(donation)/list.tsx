@@ -19,8 +19,8 @@ import {
     Box,
 } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { CategoryTabs } from "@/components/tabs/explore/CategoryTabs";
 
 import { Search, X } from "lucide-react-native";

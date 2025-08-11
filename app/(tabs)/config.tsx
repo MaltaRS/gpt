@@ -7,11 +7,12 @@ import {
     AvatarImage,
     HStack,
     VStack,
-    Text,
     Pressable,
     Box as GlueBox,
     Divider,
 } from "@/gluestackComponents";
+
+import  {Text, Caption, Heading, Label, ProfileName, Paragraph  } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 import {
@@ -35,9 +36,9 @@ import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import { useAuth } from "@/Context/AuthProvider";
 import { Colors } from "@/constants/Colors";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
-import TitleInfo from "@/components/utils/TitleInfo";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 const ConfigScreen = () => {
     const router = useRouter();
@@ -72,7 +73,6 @@ const ConfigScreen = () => {
             <HStack alignItems="center" space="md">
                 {Icon && (
                     <GlueBox style={styles.iconContainer}>
-                        {/* @ts-ignore: Icon é passado como componente Lucide */}
                         <Icon size={18} color={color} />
                     </GlueBox>
                 )}
@@ -127,14 +127,7 @@ const ConfigScreen = () => {
                                     <VStack flex={1} gap="$1">
                                         {/* Nome + selo de verificado */}
                                         <HStack alignItems="center" gap="$1">
-                                            <Text
-                                                size="md"
-                                                fontFamily="$Inter_600SemiBold"
-                                                color="$gray800"
-                                                lineHeight={20}
-                                            >
-                                                {user?.name}
-                                            </Text>
+                                            <ProfileName size="md" >{user?.name}</ProfileName>
                                             {isVerified && (
                                                 <MaterialIcons
                                                     name="verified"
@@ -145,10 +138,9 @@ const ConfigScreen = () => {
                                         </HStack>
 
                                         <Text
-                                            fontSize="$sm"
+                                            fontSize="$xs"
                                             color="$gray500"
                                             fontFamily="$Inter_400Regular"
-                                            lineHeight={18}
                                         >
                                             {t("config.viewProfile")}
                                         </Text>

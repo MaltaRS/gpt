@@ -14,9 +14,9 @@ import {
     Text,
 } from "@/gluestackComponents";
 
-import { BaseContainer } from "../../components/BaseContainer";
+import { BaseContainer } from "../../components/ui/BaseContainer";
 
-import { GoBack } from "../../components/utils/GoBack";
+import { GoBack } from "../../components/ui/GoBack";
 
 import { Controller, useForm } from "react-hook-form";
 

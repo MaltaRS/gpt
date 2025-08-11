@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import TitleInfo from "@/components/utils/TitleInfo";
-import { Notice } from "@/components/utils/Notice";
+import TitleInfo from "@/components/ui/TitleInfo";
+import { Notice } from "@/components/ui/Notice";
 
 import { useStripe, CardField } from "@stripe/stripe-react-native";
 import {
@@ -18,8 +18,8 @@ import {
 import MaskInput from "react-native-mask-input";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 
 import { z } from "zod";

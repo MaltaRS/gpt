@@ -18,8 +18,8 @@ import {
     Box
 } from "@/gluestackComponents";
 
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Button } from "@/components/ui/Button";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
@@ -172,10 +172,10 @@ export default function SharedDimberScreen() {
         <BaseContainer>
             <VStack flex={1} >
                 <HeaderContainer title="Convidar Personalidades" />
-                    <VStack px="$4" py="$16" space="xl" width="100%">
+                    <VStack px="$4" py="$16" gap="$6" width="100%">
                        
                            {/* Hero Section */}
-                            <VStack alignItems="center" space="lg">
+                            <VStack alignItems="center" gap="$6">
                                 {/* Ícone Principal com Background Gradient */}
                                 <Box
                                     bg="$blue50"
@@ -191,13 +191,12 @@ export default function SharedDimberScreen() {
                                 </Box>
     
                                 {/* Título Principal */}
-                                <VStack alignItems="center" space="sm" maxWidth="$80" >
+                                <VStack alignItems="center"  gap="$2" maxWidth="$80" >
                                     <Heading 
                                         fontSize="$2xl" 
                                         fontWeight="$Inter_700Bold"
                                         color="$gray900"
                                         textAlign="center"
-                                        lineHeight="$2xl"
                                     >
                                         Compartilhe o Dimber com seus amigos
                                     </Heading>
@@ -205,7 +204,6 @@ export default function SharedDimberScreen() {
                                         fontSize="$md" 
                                         color="$gray600"
                                         textAlign="center"
-                                        lineHeight="$sm"
                                         fontFamily="$Inter_400Regular"
                                     >
                                         Convide personalidades e aproveite as vantagens exclusivas em nossas plataforma.

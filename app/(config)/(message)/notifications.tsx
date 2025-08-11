@@ -9,11 +9,11 @@ import {
   Box,
   Divider,
 } from "@/gluestackComponents";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useSettings } from "@/hooks/SettingsHook";
-import TitleInfo from "@/components/utils/TitleInfo";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import TitleInfo from "@/components/ui/TitleInfo";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import {
   Bell,
   MessageCircle,

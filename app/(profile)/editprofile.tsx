@@ -3,11 +3,11 @@ import { useState } from "react";
 import { ActivityIndicator, Alert } from "react-native";
 
 import { useRouter } from "expo-router";
+import  {Text, Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { Pencil, Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 
 import {
-    Text,
     VStack,
     Avatar,
     AvatarImage,
@@ -32,8 +32,8 @@ import { z } from "zod";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { ProfilePhotoSheet } from "@/components/ui/ProfilePhotoSheet";
 import { ConfigItem } from "@/components/tabs/config/ConfigItem";
-import { BaseContainer } from "@/components/BaseContainer";
-import TitleInfo from "@/components/utils/TitleInfo";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import TitleInfo from "@/components/ui/TitleInfo";
 import { Input } from "@/components/ui/Input";
 
 import { useAuth } from "@/Context/AuthProvider";
@@ -96,7 +96,6 @@ const EditProfileHeader = ({
                 fontFamily="$Inter_500Medium"
                 size="md"
                 color="$gray800"
-                lineHeight={24}
             >
                 Editar perfil
             </Text>

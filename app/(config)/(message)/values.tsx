@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, Fragment } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 import { Colors } from "@/constants/Colors";
 
 import {
@@ -12,15 +12,15 @@ import {
   Divider,
   ButtonText,
 } from "@/gluestackComponents";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { PriceInput } from "@/components/tabs/config/PriceInput";
 import { PercentageSelect } from "@/components/tabs/config/PercentageSelect";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { Button } from "@/components/ui/Button";
 import { useSettings } from "@/hooks/SettingsHook";
 import { toast } from "burnt";
-import { Notice } from "@/components/utils/Notice";
+import { Notice } from "@/components/ui/Notice";
 
 export default function ConfigDefinedValueMsgScreen() {
   const router = useRouter();

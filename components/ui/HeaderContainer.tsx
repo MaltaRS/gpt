@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 
 import { Box as GlueBox, HStack, Text, Pressable } from "@/gluestackComponents";
 
-import { GoBack } from "@/components/utils/GoBack";
+import { GoBack } from "./GoBack";
 
 type HeaderContainerProps = {
     title: string;

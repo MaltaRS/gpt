@@ -17,8 +17,8 @@ import {
     InputSlot,
 } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -34,7 +34,7 @@ import Youtube from "@/assets/icons/socialIcons/youtube.svg";
 import Tiktok from "@/assets/icons/socialIcons/tiktok.svg";
 
 import { toast } from "burnt";
-import { HeaderEdit } from "@/components/HeaderEdit";
+import { HeaderEdit } from "@/components/ui/HeaderEdit";
 
 type SocialIcon = {
     name: string;

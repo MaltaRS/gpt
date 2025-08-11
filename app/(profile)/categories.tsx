@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 import { ActivityIndicator } from "react-native";
 
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import { Colors } from "@/constants/Colors";
 
@@ -39,8 +39,8 @@ import {
 } from "@/connection/category/CategoryConnection";
 
 import CategoriesSkeleton from "@/components/config/CategoriesSkeleton";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Button } from "@/components/ui/Button";
 
 import { toast } from "burnt";

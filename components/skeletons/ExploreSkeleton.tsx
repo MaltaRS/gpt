@@ -1,6 +1,6 @@
 import { VStack, HStack, ScrollView, Box } from "@/gluestackComponents";
 
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";

@@ -12,7 +12,7 @@ import {
     Alert,
     Dimensions,
 } from "react-native";
-import { Notice } from "@/components/utils/Notice";
+import { Notice } from "@/components/ui/Notice";
 
 import {
     HStack,
@@ -22,8 +22,8 @@ import {
     Box
 } from "@/gluestackComponents";
 
-import TitleInfo from "@/components/utils/TitleInfo";
-import { BaseContainer } from "@/components/BaseContainer";
+import TitleInfo from "@/components/ui/TitleInfo";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Colors } from "@/constants/Colors";
 import { useRouter } from "expo-router";
 
@@ -31,7 +31,7 @@ import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 
 import { Button } from "@/components/ui/Button";
-import HeaderContainer from "@/components/HeaderContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 

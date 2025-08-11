@@ -21,7 +21,7 @@ import { CheckCircle2 } from "lucide-react-native";
 import Mastercard from "@/assets/icons/cardBrands/mastercard.svg";
 import Visa from "@/assets/icons/cardBrands/visa.svg";
 
-import { SkeletonBox } from "../utils/SkeletonBox";
+import { SkeletonBox } from "../ui/SkeletonBox";
 
 import { Colors } from "@/constants/Colors";
 

@@ -37,10 +37,10 @@ import { AttachmentsMenu } from "@/components/chats/attachmentsMenu";
 import { SendMessageForm } from "@/components/chats/SendMessageForm";
 import { Message } from "@/components/tabs/conversations/Message";
 import { Confirmation } from "@/components/payment/Confirmation";
-import { BaseContainer } from "@/components/BaseContainer";
-import { BackLeft } from "@/components/utils/BackArrow";
-import { ReviewStars } from "@/components/ReviewStars";
-import { GoBack } from "@/components/utils/GoBack";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { BackLeft } from "@/components/ui/BackArrow";
+import { ReviewStars } from "@/components/ui/ReviewStars";
+import { GoBack } from "@/components/ui/GoBack";
 
 import { formatCentsToMoney } from "@/utils/money";
 import { toast } from "burnt";

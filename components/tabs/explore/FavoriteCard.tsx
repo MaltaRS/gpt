@@ -33,7 +33,7 @@ export const FavoriteCard = ({
                         source={icon ? { uri: icon } : undefined}
                         alt="Foto de perfil"
                     />
-                    {isOnline && <AvatarBadge bgColor="#339058" />}
+                    {isOnline && <AvatarBadge bgColor="#339058"  right={-1} />}
                 </Avatar>
 
                 {positionRank !== undefined && (

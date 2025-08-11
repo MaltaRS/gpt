@@ -13,8 +13,8 @@ import {
     Badge,
     Center,
 } from "@/gluestackComponents";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Button } from "@/components/ui/Button";
 import { useTranslation } from "react-i18next";
 
@@ -62,10 +62,10 @@ export default function SharedDimberScreen() {
         <BaseContainer>
             <VStack flex={1} >
                 <HeaderContainer title={t("invite.header")} />
-                    <VStack px="$4" py="$16" space="xl" width="100%" >
+                    <VStack px="$4" py="$16" gap="$6" width="100%" >
                         
                         {/* Hero Section */}
-                        <VStack alignItems="center" space="lg">
+                        <VStack alignItems="center" gap="$6">
                             {/* Ícone Principal com Background Gradient */}
                             <Box
                                 bg="$blue50"
@@ -81,12 +81,11 @@ export default function SharedDimberScreen() {
                             </Box>
 
                             {/* Título Principal */}
-                            <VStack alignItems="center" space="sm" maxWidth="$80">
+                            <VStack alignItems="center" gap="$2" maxWidth="$80">
                                 <Text 
                                     fontSize="$2xl" 
                                     color="$gray900"
                                     textAlign="center"
-                                    lineHeight="$2xl"
                                     fontFamily="$Inter_700Bold"
 
                                 >
@@ -96,7 +95,6 @@ export default function SharedDimberScreen() {
                                     fontSize="$md" 
                                     color="$gray600"
                                     textAlign="center"
-                                    lineHeight="$md"
                                     fontFamily="$Inter_400Regular"
 
                                 >
@@ -108,7 +106,7 @@ export default function SharedDimberScreen() {
                         {/* Card do QR Code */}
                         <Box
                             bg="$white"
-                            borderRadius="$2xl"
+                            borderRadius="2xl"
                             p="$6"
                    
                             borderWidth={1}

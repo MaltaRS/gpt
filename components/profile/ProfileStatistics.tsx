@@ -2,7 +2,7 @@ import { Text, VStack, HStack, Box as GlueBox } from "@/gluestackComponents";
 
 import { Colors } from "@/constants/Colors";
 
-import TitleInfo from "@/components/utils/TitleInfo";
+import TitleInfo from "@/components/ui/TitleInfo";
 
 import {
     Star,

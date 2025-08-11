@@ -2,7 +2,7 @@ import React from "react";
 import { ViewStyle } from "react-native";
 
 import { VStack, HStack, Card, Pressable } from "@/gluestackComponents";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
     return (

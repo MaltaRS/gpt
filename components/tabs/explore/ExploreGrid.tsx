@@ -12,6 +12,7 @@ interface User {
   icon?: string;
   name: string;
   isChecked: boolean;
+  verifiedAt?: string | null;
   tags?: string[];
   price: number;
   isFavorited: boolean;
@@ -21,7 +22,7 @@ interface User {
   verifiedAt?: string | null;
 }
 
-interface CardExplorerGridProps {
+interface ExploreGridProps {
   users: User[];
   isLoading: boolean;
   onLike: (id: string, newLikedState: boolean) => void;
@@ -31,7 +32,7 @@ interface CardExplorerGridProps {
   onLoadMore: () => void;
 }
 
-export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
+export const ExploreGrid: React.FC<ExploreGridProps> = ({
   users,
   isLoading,
   onLike,
@@ -43,14 +44,14 @@ export const CardExplorerGrid: React.FC<CardExplorerGridProps> = ({
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
-  const CARD_GAP = 16;
+  const CARD_GAP = 10;
   const NUM_CARDS = 2;
   const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
 
   const data = isLoading ? Array.from({ length: 6 }) : users;
 
   return (
-    <VStack gap="$4">
+    <VStack gap="$4" mr="$1">
       <FlatList
         data={data}
         showsVerticalScrollIndicator={false}

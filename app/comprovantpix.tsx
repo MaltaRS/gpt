@@ -3,11 +3,11 @@ import { View } from "react-native";
 
 import { Text, VStack, HStack, Image, Heading } from "@/gluestackComponents";
 
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
-import ButtonPadrao from "@/components/ButtonPadrao";
+import ButtonPadrao from "@/components/ui/ButtonPadrao";
 
-import Row from "../components/Row";
+import Row from "../components/ui/Row";
 
 export default function ComprovantPixScreen() {
     const ItemTitleInfoContainer = (title: { name: string }) => {

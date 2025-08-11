@@ -1,6 +1,7 @@
 import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Keyboard, useWindowDimensions } from "react-native";
+import { Colors } from "@/constants/Colors";
 
 import { useRouter } from "expo-router";
 
@@ -18,12 +19,14 @@ import {
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
 import FilterTabs, { FilterState } from "@/components/tabs/explore/FilterTabs";
-import { CardExplorerGrid } from "@/components/tabs/explore/CardExplorerGrid";
-import { SavedCardList } from "@/components/tabs/explore/SavedCardList";
+import { ExploreGrid } from "@/components/tabs/explore/ExploreGrid";
+import { ExploreList } from "@/components/tabs/explore/ExploreList";
 import { FavoriteCard } from "@/components/tabs/explore/FavoriteCard";
 import { SearchInput } from "@/components/tabs/explore/SearchInput";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
-import { BaseContainer } from "@/components/BaseContainer";
+import { ExploreCardList } from "@/components/tabs/explore/ExploreCardList";
+
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { useNotifications } from "@/hooks/NotificationHook";
 
@@ -333,7 +336,7 @@ const ExploreScreen = () => {
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
 
     const { width } = useWindowDimensions();
-    const CARD_GAP = 16;
+    const CARD_GAP = 10;
     const NUM_CARDS = 2;
     const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
 
@@ -489,15 +492,15 @@ const ExploreScreen = () => {
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
             <VStack space="lg" alignItems="center">
                 <Box
-                    bg="#00a8ff10"
+                    bg="$gray100"
                     borderRadius="$full"
                     p="$4"
                     mb="$2"
                     alignItems="center"
                     justifyContent="center"
-                    elevation={2}
+                    elevation={0}
                 >
-                    <Icon as={AlertCircle} size="xl" color="#00a8ff50" />
+                    <Icon as={AlertCircle} size="xl" color={Colors.gray400} />
                 </Box>
                 <Text fontSize="$xl" fontWeight="bold" color="$gray500">
                     {title}
@@ -898,7 +901,7 @@ const ExploreScreen = () => {
                                         }}
                                     />
                                 ) : viewMode === "grid" ? (
-                                    <CardExplorerGrid
+                                    <ExploreGrid
                                         users={popularUsers.map((user) => ({
                                             ...user,
                                             id: user.id.toString(),
@@ -919,7 +922,7 @@ const ExploreScreen = () => {
                                         onLoadMore={GetMorePopularUsers}
                                     />
                                 ) : (
-                                    <SavedCardList
+                                    <ExploreList
                                         users={popularUsers.map((user) => ({
                                             ...user,
                                             id: user.id.toString(),

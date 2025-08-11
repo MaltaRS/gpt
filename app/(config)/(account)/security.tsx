@@ -9,11 +9,11 @@ import {
 } from "@/gluestackComponents";
 import { useRouter } from "expo-router";
 import { ChevronRight, Lock, KeyRound } from "lucide-react-native";
-import HeaderContainer from "@/components/HeaderContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Colors } from "@/constants/Colors";
 import { ConfigItem } from "@/components/tabs/config/ConfigItem";
-import { BaseContainer } from "@/components/BaseContainer";
-import { GoBack } from "@/components/utils/GoBack";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { GoBack } from "@/components/ui/GoBack";
 
 const ConfigSecurity = () => {
   const router = useRouter();

@@ -6,7 +6,7 @@ import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 
 import { useTranslation } from "react-i18next";
 
-import { Button } from "./ui/Button";
+import { Button } from "./Button";
 
 import { Box, ButtonText, Text, VStack } from "@/gluestackComponents";
 

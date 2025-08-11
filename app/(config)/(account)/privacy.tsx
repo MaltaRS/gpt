@@ -19,15 +19,15 @@ import {
   Plane,
   UserX,
 } from "lucide-react-native";
-import HeaderContainer from "@/components/HeaderContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 
 import { useSocket } from "@/Context/SocketProvider";
 import { useSettings } from "@/hooks/SettingsHook";
 import { Colors } from "@/constants/Colors";
 
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
-import { BaseContainer } from "@/components/BaseContainer";
-import { GoBack } from "@/components/utils/GoBack";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { GoBack } from "@/components/ui/GoBack";
 
 interface SectionTitleProps {
   title: string;

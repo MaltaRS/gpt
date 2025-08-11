@@ -4,10 +4,10 @@ import { HStack, VStack } from "@/gluestackComponents";
 
 import { useSettings } from "@/hooks/SettingsHook";
 import { ConfigCardSwitch } from "@/components/tabs/config/configCardSwitch";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
-import { SkeletonBox } from "@/components/utils/SkeletonBox";
-import TitleContainer from "@/components/TitleContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
+import TitleContainer from "@/components/ui/TitleContainer";
 import { useTranslation } from "react-i18next";
 
 const Permissions = () => {
@@ -65,7 +65,7 @@ const Permissions = () => {
         <VStack gap="$6">
             <VStack gap="$2">
                 <SkeletonBox width={220} height={28} />
-                <VStack bgColor="$white" pl="$4" borderRadius="$xl" elevation={2}>
+                <VStack bgColor="$white" pl="$4" borderRadius="xl" elevation={2}>
                     <HStack py="$4" pr="$4" alignItems="center" justifyContent="space-between">
                         <SkeletonBox width={160} height={24} />
                         <SkeletonBox width={40} height={24} borderRadius="$full" />

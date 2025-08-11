@@ -17,8 +17,8 @@ import { useAuth } from "@/Context/AuthProvider";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { updateProfile } from "@/connection/auth/UserConnection";
-import { BaseContainer } from "@/components/BaseContainer";
-import HeaderContainer from "@/components/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 
 import { toast } from "burnt";

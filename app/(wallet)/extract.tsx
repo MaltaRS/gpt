@@ -8,7 +8,7 @@ import All from "@/assets/icons/appIcons/all.svg";
 import Refund from "@/assets/icons/appIcons/refund.svg";
 import Withdrawal from "@/assets/icons/appIcons/withdrawal.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
-import { AlertMessage } from "@/components/utils/AlertMessage"; 
+import { AlertMessage } from "@/components/ui/AlertMessage"; 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import {
@@ -37,8 +37,8 @@ import {
     TransactionCardSkeleton,
     EmptyTransactions,
 } from "@/components/transactions";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import DateTimePicker from "@react-native-community/datetimepicker";
 
 export default function ExtractsPay() {

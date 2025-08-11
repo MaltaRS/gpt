@@ -12,8 +12,8 @@ import {
 import { useRouter } from "expo-router";
 import { ChevronRight, Download, Archive, Trash2 } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
-import HeaderContainer from "@/components/HeaderContainer";
-import { BaseContainer } from "@/components/BaseContainer";
+import HeaderContainer from "@/components/ui/HeaderContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 interface ConfigItemProps {
   title: string;

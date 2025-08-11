@@ -6,7 +6,7 @@ import { useAuth } from "@/Context/AuthProvider";
 import { completeFacialVerification } from "@/connection/auth/UserConnection";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
 import { Button } from "@/components/ui/Button";
 

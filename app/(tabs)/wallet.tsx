@@ -26,7 +26,7 @@ import {
   TransactionCardSkeleton,
   EmptyTransactions,
 } from "@/components/transactions";
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 

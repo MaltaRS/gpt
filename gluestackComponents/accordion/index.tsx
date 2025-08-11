@@ -1,6 +1,8 @@
 import { createAccordion } from "@gluestack-ui/accordion";
 import { AsForwarder, styled } from "@gluestack-style/react";
-import { View, Pressable, Text, Platform } from "react-native";
+import { View, Pressable, Platform } from "react-native";
+import  {Text, Caption, Heading, Label, Paragraph, Title  } from "@/components/typography";
+
 import { H3 } from "@expo/html-elements";
 const StyleRoot = styled(
   View,
@@ -19,10 +21,12 @@ const StyleRoot = styled(
       size: {
         sm: {
           _titleText: {
-            fontSize: "$sm",
-            fontFamily: "$body",
-            fontWeight: "$bold",
+            fontSize: "$xl",
+            fontFamily: "$Inter_600SemiBold",
+            fontWeight: "",
             lineHeight: "$sm",
+            color: "$gray300",
+
           },
           _contentText: {
             fontSize: "$sm",
@@ -34,15 +38,17 @@ const StyleRoot = styled(
         md: {
           _titleText: {
             fontSize: "$md",
-            fontFamily: "$body",
-            fontWeight: "$bold",
+            fontFamily: "$Inter_500Medium",
+            fontWeight: "",
             lineHeight: "$md",
+            color: "$gray900"
           },
           _contentText: {
-            fontSize: "$md",
-            fontFamily: "$body",
+            fontSize: "$sm",
+            fontFamily: "$Inter400Regular",
             fontWeight: "$normal",
-            lineHeight: "$md",
+            lineHeight: "$sm",
+            color: "$gray700"
           },
         },
         lg: {
@@ -119,8 +125,8 @@ const StyledTrigger = styled(
   Pressable,
   {
     width: "$full",
-    py: "$5",
-    px: "$5",
+    py: "$4",
+    px: "$1",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -327,8 +333,8 @@ const StyledIcon = styled(
   },
 );
 const StyledContent = styled(View, {
-  px: "$5",
-  mt: "$2",
+  px: "$1",
+  mt: "$0",
   pb: "$5",
 });
 export const Accordion = createAccordion({

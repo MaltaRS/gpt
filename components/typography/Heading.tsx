@@ -1,48 +1,37 @@
+
 import React from "react";
-import { Text } from "./Text";
+import { Text, type BaseTextProps } from "./Text";
 
-type Size = "sm" | "md" | "lg" | "xl" | "2xl"| "3xl";
+export type HeadingLevel = 1 | 2 | 3;
 
-const sizeMap: Record<Size, NonNullable<React.ComponentProps<typeof Text>["size"]>> = {
-  sm: "sm",   // menor
-  md: "md",
-  lg: "lg",
-  xl: "xl",
-  "2xl": "2xl",
-  "3xl": "3xl",// maior// maior
-};
-
-const lineHeightMap: Record<Size, NonNullable<React.ComponentProps<typeof Text>["lineHeight"]>> = {
-  sm: "sm",   // menor
-  md: "md",
-  lg: "lg",
-  xl: "xl", 
-  "2xl": "2xl",
-  "3xl": "3xl",// maior// maior
-};
-
-interface HeadingProps
-  extends Omit<React.ComponentProps<typeof Text>, "size" | "lineHeight" | "bold"> {
-  size?: Size;
-  bold?: boolean;
+export interface HeadingProps extends Omit<BaseTextProps, "size" | "role"> {
+  level?: HeadingLevel; // 1: H1, 2: H2, 3: H3
+  display?: boolean;     // opcional para telas hero
 }
 
 export const Heading: React.FC<HeadingProps> = ({
+  level = 2,
+  display,
   children,
-  size = "sm",
-  bold = true,
-  ...props
+  ...rest
 }) => {
+  let size: BaseTextProps["size"] = "xl";
+  let weight: BaseTextProps["weight"] = "bold";
+
+  if (display) {
+    size = "3xl";
+    weight = "bold";
+  } else {
+    if (level === 1) size = "2xl";
+    if (level === 2) size = "xl";
+    if (level === 3) size = "lg";
+  }
+
   return (
-    <Text
-      size={sizeMap[size]}
-      lineHeight={lineHeightMap[size]}
-      fontFamily="$Inter_400Regular"
-      bold={bold}
-      color="$gray900"
-      {...props}
-    >
+    <Text role="heading" size={size} weight={weight} {...rest}>
       {children}
     </Text>
   );
 };
+
+export default Heading;

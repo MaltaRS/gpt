@@ -18,13 +18,13 @@ import {
 import { Download, Shield, Info, MessageCircle } from "lucide-react-native";
 
 import { PaymentMethodsDetails } from "@/components/payment/PaymentMethodsDetails";
-import { BaseContainer } from "@/components/BaseContainer";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
-import { GoBack } from "@/components/utils/GoBack";
-import TitleInfo from "@/components/utils/TitleInfo";
-import { Notice } from "@/components/utils/Notice";
-import Row from "@/components/Row";
+import { GoBack } from "@/components/ui/GoBack";
+import TitleInfo from "@/components/ui/TitleInfo";
+import { Notice } from "@/components/ui/Notice";
+import Row from "@/components/ui/Row";
 
 import { findTransactionById } from "@/connection/transactions/TransactionConnection";
 import { getPaymentMethods } from "@/connection/wallet/WalletConnection";

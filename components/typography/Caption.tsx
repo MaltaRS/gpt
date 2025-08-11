@@ -1,26 +1,15 @@
+
 import React from "react";
-import { Text } from "./Text";
+import { Text, type BaseTextProps } from "./Text";
 
-interface CaptionProps extends React.ComponentProps<typeof Text> {
-  uppercase?: boolean;
-}
+export interface CaptionProps extends Omit<BaseTextProps, "role"> {}
 
-export const Caption: React.FC<CaptionProps> = ({
-  uppercase = false,
-  children,
-  size = "xs",
-  lineHeight = "sm",
-  ...props
-}) => {
+export const Caption: React.FC<CaptionProps> = ({ children, ...rest }) => {
   return (
-    <Text
-      size={size}
-      lineHeight={lineHeight}
-      {...(uppercase ? { textTransform: "uppercase" as any, letterSpacing: "$sm" as any } : {})}
-      color="$text500"
-      {...props}
-    >
+    <Text role="caption" size="xs" weight="semibold" {...rest}>
       {children}
     </Text>
   );
 };
+
+export default Caption;

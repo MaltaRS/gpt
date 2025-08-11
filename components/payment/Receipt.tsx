@@ -27,7 +27,7 @@ import { PaymentMethods } from "./PaymentMethodSelection";
 import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 
 import { formatSuccessDate } from "@/utils/dateFormat";
-import { GoBack } from "../utils/GoBack";
+import { GoBack } from "../ui/GoBack";
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
 
 type ReceiptProps = {

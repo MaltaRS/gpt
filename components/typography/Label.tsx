@@ -1,31 +1,16 @@
 import React from "react";
-import { Text } from "./Text";
+import { Text, type BaseTextProps } from "./Text";
 
-interface LabelProps extends React.ComponentProps<typeof Text> {
-  required?: boolean;
+export interface LabelProps extends Omit<BaseTextProps, "role"> {
   uppercase?: boolean;
 }
 
-export const Label: React.FC<LabelProps> = ({
-  required = false,
-  uppercase = true,
-  children,
-  size = "sm",
-  lineHeight = "md",
-  bold = false,
-  ...props
-}) => {
+export const Label: React.FC<LabelProps> = ({ uppercase, children, ...rest }) => {
   return (
-    <Text
-      size={size}
-      lineHeight={lineHeight}
-      bold={bold}
-      color="$text600"
-      {...(uppercase ? { textTransform: "uppercase" as any, letterSpacing: "$sm" as any } : {})}
-      {...props}
-    >
-      {children}
-      {required ? " *" : null}
+    <Text role="label" size="sm" weight="semibold" {...rest}>
+      {uppercase ? String(children).toUpperCase() : children}
     </Text>
   );
 };
+
+export default Label;
