@@ -24,7 +24,6 @@ import { ExploreList } from "@/components/tabs/explore/ExploreList";
 import { FavoriteCard } from "@/components/tabs/explore/FavoriteCard";
 import { SearchInput } from "@/components/tabs/explore/SearchInput";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
-import { ExploreCardList } from "@/components/tabs/explore/ExploreCardList";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
@@ -56,7 +55,6 @@ import { handleFavorite } from "@/utils/favorites";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
-import { SavedCardListItemProps } from "@/components/tabs/explore/SavedCardListItem";
 
 type ViewMode = "grid" | "list";
 
@@ -76,7 +74,7 @@ type PopularUser = {
     icon?: string;
     uuid: string;
     isChecked?: boolean;
-    verifiedAt?: string | null | boolean;
+    verifiedAt?: string | null;
     tags?: string[];
     price?: string;
     isFavorited?: boolean;
@@ -702,6 +700,14 @@ const ExploreScreen = () => {
                                         renderItem={({ item: user, index }) => {
                                             const popularUser =
                                                 user as PopularUser;
+
+                                            const isOnline =
+                                                onlineUsers.includes(
+                                                    Number(
+                                                        popularUser?.id ?? 0,
+                                                    ),
+                                                );
+
                                             return (
                                                 <Box mr="$3" key={index}>
                                                     {isLoadingPopularUsers &&
@@ -720,10 +726,11 @@ const ExploreScreen = () => {
                                                                 ""
                                                             }
                                                             name={
-                                                                popularUser.name 
+                                                                popularUser.name
                                                             }
+                                                            isOnline={isOnline}
                                                             verifiedAt={
-                                                                popularUser.verifiedAt ?? ""
+                                                                popularUser.verifiedAt
                                                             }
                                                             tags={
                                                                 popularUser.tags ||
@@ -817,6 +824,14 @@ const ExploreScreen = () => {
                                         renderItem={({ item: user, index }) => {
                                             const popularUser =
                                                 user as PopularUser;
+
+                                            const isOnline =
+                                                onlineUsers.includes(
+                                                    Number(
+                                                        popularUser?.id ?? 0,
+                                                    ),
+                                                );
+
                                             return (
                                                 <Box mr="$3" key={index}>
                                                     {isLoadingTrendingUsers &&
@@ -837,12 +852,9 @@ const ExploreScreen = () => {
                                                             name={
                                                                 popularUser.name
                                                             }
-                                                            isChecked={
-                                                                popularUser.isChecked ||
-                                                                false
-                                                            }
+                                                            isOnline={isOnline}
                                                             verifiedAt={
-                                                                popularUser.verifiedAt ?? ""
+                                                                popularUser.verifiedAt
                                                             }
                                                             tags={
                                                                 popularUser.tags ||
@@ -910,7 +922,7 @@ const ExploreScreen = () => {
                                             isFavorited:
                                                 user.isFavorited || false,
                                             createdAt: user.createdAt || "",
-                                            verifiedAt: user.verifiedAt ?? "",
+                                            verifiedAt: user.verifiedAt ?? null,
                                         }))}
                                         isLoading={isLoadingPopularUsers}
                                         onLike={HandleLike}
@@ -926,7 +938,6 @@ const ExploreScreen = () => {
                                         users={popularUsers.map((user) => ({
                                             ...user,
                                             id: user.id.toString(),
-                                            isChecked: user.isChecked || false,
                                             price: Number(user.price) || 0,
                                             isFavorited:
                                                 user.isFavorited || false,
@@ -938,12 +949,10 @@ const ExploreScreen = () => {
                                             ratingCount: user.ratingCount || 0,
                                             liked: user.isFavorited || false,
                                             onLike: HandleLike,
-                                            verifiedAt: user.verifiedAt ?? "",
+                                            verifiedAt: user.verifiedAt ?? null,
                                         }))}
                                         isLoading={isLoadingPopularUsers}
-                                        HandleUserSelect={(
-                                            user: SavedCardListItemProps,
-                                        ) =>
+                                        HandleUserSelect={(user: any) =>
                                             router.push(
                                                 `/(profile)/${user.uuid}`,
                                             )
@@ -1027,7 +1036,7 @@ const ExploreScreen = () => {
                                                             false
                                                         }
                                                         verifiedAt={
-                                                            popularUser.verifiedAt ?? ""
+                                                            popularUser.verifiedAt
                                                         }
                                                         tags={
                                                             popularUser.tags ||
@@ -1141,7 +1150,7 @@ const ExploreScreen = () => {
                                                             false
                                                         }
                                                         verifiedAt={
-                                                            popularUser.verifiedAt ?? ""
+                                                            popularUser.verifiedAt
                                                         }
                                                         tags={
                                                             popularUser.tags ||
