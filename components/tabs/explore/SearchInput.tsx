@@ -385,6 +385,10 @@ export const SearchInput = ({
                                                         searchResult.createdAt ??
                                                         ""
                                                     }
+                                                    isChecked={
+                                                        searchResult.verifiedAt !==
+                                                        null
+                                                    }
                                                     index={index}
                                                     showFavorite={true}
                                                     liked={
