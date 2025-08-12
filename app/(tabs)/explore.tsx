@@ -1123,6 +1123,11 @@ const ExploreScreen = () => {
                                     onEndReachedThreshold={0.5}
                                     renderItem={({ item: user, index }) => {
                                         const popularUser = user as PopularUser;
+
+                                        const isOnline = onlineUsers.includes(
+                                            Number(popularUser?.id ?? 0),
+                                        );
+
                                         return (
                                             <Box
                                                 key={index}
@@ -1162,6 +1167,7 @@ const ExploreScreen = () => {
                                                             popularUser.isFavorited ||
                                                             false
                                                         }
+                                                        isOnline={isOnline}
                                                         averageRating={
                                                             (popularUser.averageRating ??
                                                                 0) / 2
