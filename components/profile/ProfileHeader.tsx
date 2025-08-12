@@ -14,12 +14,7 @@ import {
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Heart } from "lucide-react-native";
-import {
-    Caption,
-    Paragraph,
-    ProfileName,
-    Tag,
-} from "@/components/typography";
+import { Caption, Paragraph, ProfileName, Tag } from "@/components/typography";
 
 import { formatLastAccess } from "@/utils/dateFormat";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
@@ -116,9 +111,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 source={icon ? { uri: icon } : undefined}
                                 alt={name}
                             />
-                            {isOnline ? (
-                                <AvatarBadge  mr={-4}/>
-                            ) : null}
+                            {isOnline ? <AvatarBadge mr={-4} /> : null}
                         </Avatar>
                     </Box>
 

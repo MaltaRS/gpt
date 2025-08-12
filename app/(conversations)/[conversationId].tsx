@@ -210,7 +210,7 @@ const ChatsScreen = () => {
     const isOnline = onlineUsers.includes(Number(contact?.id));
 
     return (
-        <BaseContainer px="$0" pt={27}>
+        <BaseContainer px="$0">
             {isCreator && !isReviewed && isFinished ? (
                 <VStack flex={1} justifyContent="center" alignItems="center">
                     <Box position="absolute" top="$5" left="$4" zIndex={1000}>
