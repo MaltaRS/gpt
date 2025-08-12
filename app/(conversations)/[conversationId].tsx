@@ -43,7 +43,12 @@ import { ReviewStars } from "@/components/ui/ReviewStars";
 import { GoBack } from "@/components/ui/GoBack";
 
 import { formatCentsToMoney } from "@/utils/money";
+
 import { toast } from "burnt";
+
+import { MaterialIcons } from "@expo/vector-icons";
+
+import { Colors } from "@/constants/Colors";
 
 export type PaymentItems = {
     name: string;
@@ -313,6 +318,16 @@ const ChatsScreen = () => {
                                                     contact.price ?? 6000,
                                                 )}
                                             </Text>
+                                            {contact.verifiedAt !== null && (
+                                                <MaterialIcons
+                                                    name="verified"
+                                                    size={12}
+                                                    color={
+                                                        Colors.primaryDefault
+                                                    }
+                                                    style={{ marginTop: 2 }}
+                                                />
+                                            )}
                                         </VStack>
                                     </Fragment>
                                 )
