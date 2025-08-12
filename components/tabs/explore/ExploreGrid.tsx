@@ -4,14 +4,13 @@ import { useWindowDimensions } from "react-native";
 import { VStack, FlatList, Box, Spinner } from "@/gluestackComponents";
 import { ExploreCard } from "@/components/tabs/explore/ExploreCard";
 import { ExploreCardSkeleton } from "@/components/tabs/explore/ExploreCardSkeleton";
-import { useTranslation } from "react-i18next";
+import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
 interface User {
     id: string;
     uuid: string;
     icon?: string;
     name: string;
-    isChecked: boolean;
     verifiedAt?: string | null;
     tags?: string[];
     price: number;
@@ -26,7 +25,6 @@ interface ExploreGridProps {
     isLoading: boolean;
     onLike: (id: string, newLikedState: boolean) => void;
     onPress: (uuid: string) => void;
-    onlineUsers: number[];
     hasMore: boolean;
     onLoadMore: () => void;
 }
@@ -36,11 +34,10 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
     isLoading,
     onLike,
     onPress,
-    onlineUsers,
     hasMore,
     onLoadMore,
 }) => {
-    const { t } = useTranslation();
+    const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const { width } = useWindowDimensions();
 
     const CARD_GAP = 10;
@@ -82,6 +79,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                     }
 
                     const userData = user as User;
+
                     const isOnline = onlineUsers.includes(Number(userData.id));
 
                     return (
@@ -90,7 +88,6 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                                 id={userData.id}
                                 icon={userData.icon || ""}
                                 name={userData.name}
-                                isChecked={userData.isChecked}
                                 isOnline={isOnline}
                                 tags={userData.tags || []}
                                 price={userData.price.toString()}
@@ -100,7 +97,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                                 }
                                 ratingCount={userData.ratingCount}
                                 createdAt={userData.createdAt}
-                                verifiedAt={userData.verifiedAt ?? ""}
+                                verifiedAt={userData.verifiedAt ?? null}
                                 onLike={async (
                                     id: string,
                                     newLikedState: boolean,

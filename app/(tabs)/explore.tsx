@@ -917,7 +917,6 @@ const ExploreScreen = () => {
                                         users={popularUsers.map((user) => ({
                                             ...user,
                                             id: user.id.toString(),
-                                            isChecked: user.isChecked || false,
                                             price: Number(user.price) || 0,
                                             isFavorited:
                                                 user.isFavorited || false,
@@ -929,7 +928,6 @@ const ExploreScreen = () => {
                                         onPress={(uuid: string) =>
                                             router.push(`/(profile)/${uuid}`)
                                         }
-                                        onlineUsers={onlineUsers}
                                         hasMore={hasMorePopularUsers}
                                         onLoadMore={GetMorePopularUsers}
                                     />
