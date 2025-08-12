@@ -1,6 +1,9 @@
 import { useState, useCallback } from "react";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+
+import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
+
 import {
   VStack,
   HStack,
@@ -105,14 +108,12 @@ const ConfigItem = ({
             <WorldLogo width={20} height={20} />
           </Box>
         )}
-        <Text
-          size="md"
+        <Paragraph
           color={color}
-          fontFamily="$Inter_400Regular"
           flex={1}
         >
           {title}
-        </Text>
+        </Paragraph>
         {hasSwitch && (
           <Pressable
             onPress={handleSwitchPress}
@@ -197,7 +198,7 @@ export default function IdiomScreen() {
             onToggle={handleToggleSwitch}
           />
           <Divider />
-          <TitleInfo title={t("language.interfaceLanguage")} />
+             <Title> {t("language.interfaceLanguage")}</Title>
           {languages.map((item) => (
             <LanguageItem
               key={item.code}

@@ -1,6 +1,6 @@
 import type { ViewStyle } from "react-native";
 import { Colors } from "@/constants/Colors";
-import { Caption, TagText, ProfileName, Price } from "@/components/typography";
+import { Caption, Tag, ProfileName, Price } from "@/components/typography";
 import RatingStars from "@/components/ui/RatingStars";
 
 import {
@@ -125,8 +125,8 @@ export const SavedSearchCard = ({
                 >
                     <HStack gap="$3" alignItems="center" flex={1}>
                         <Avatar
-                            width={64}
-                            height={64}
+                            width={72}
+                            height={72}
                             rounded="$full"
                             bgColor="$gray200"
                         >
@@ -140,7 +140,7 @@ export const SavedSearchCard = ({
                                 />
                             )}
                             {isOnline ? (
-                                <AvatarBadge bgColor="$positive" />
+                                <AvatarBadge bgColor="$positive" mr={-8} />
                             ) : null}
                         </Avatar>
 
@@ -178,11 +178,11 @@ export const SavedSearchCard = ({
                                         )}
                                     </HStack>
 
-                                    <TagText numberOfLines={1}>
+                                    <Tag numberOfLines={1}>
                                         {tags && tags.length > 0
                                             ? tags.slice(0, 2).join(", ")
                                             : "Nenhuma categoria"}
-                                    </TagText>
+                                    </Tag>
 
                                     <RatingStars
                                         rating={averageRating}

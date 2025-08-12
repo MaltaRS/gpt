@@ -7,7 +7,7 @@ export interface ParagraphProps extends Omit<BaseTextProps, "role"> {
 
 export const Paragraph: React.FC<ParagraphProps> = ({ muted, children, ...rest }) => {
   return (
-    <Text role="body" size="md" weight="regular" color={muted ? "$gray700" : undefined} {...rest}>
+    <Text role="paragraph" size="md" weight="regular" color={muted ? "$gray700" : undefined} {...rest}>
       {children}
     </Text>
   );

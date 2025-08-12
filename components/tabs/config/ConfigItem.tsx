@@ -22,6 +22,7 @@ import {
     CircleAlert,
     BadgePercent,
 } from "lucide-react-native";
+import { Paragraph } from "@/components/typography";
 
 export type Category = {
     iconColor: string;
@@ -147,13 +148,10 @@ export const ConfigItem = ({
                 </Box>
                 <VStack flex={1}>
                     <HStack alignItems="center" space="xs">
-                        <Text
-                            size="md"
-                            fontFamily="$Inter_400Regular"
-                            color="$gray800"
-                        >
-                            {title}
-                        </Text>
+                        <Paragraph
+                           size="md" >
+                           {title}
+                        </Paragraph>
                         {itemStyle?.label && (
                             <Box
                                 px="$1.5"
@@ -161,15 +159,14 @@ export const ConfigItem = ({
                                 borderRadius={4}
                                 backgroundColor={`${itemStyle.iconColor || Colors.gray800}20`} // 20% de opacidade
                             >
-                                <Text
+                                <Paragraph
                                     size="2xs"
                                     color={
                                         itemStyle.iconColor || Colors.gray800
                                     }
-                                    fontFamily="$Inter_500Medium"
                                 >
                                     {itemStyle?.label}
-                                </Text>
+                                </Paragraph>
                             </Box>
                         )}
                     </HStack>

@@ -6,7 +6,7 @@ import { Colors } from "@/constants/Colors";
 import RatingStars from "@/components/ui/RatingStars";
 import {
     Caption,
-    TagText,
+    Tag,
     Label,
     ProfileName,
     Price,
@@ -251,11 +251,11 @@ export const ExploreCardList = ({
                                     )}
                                 </HStack>
 
-                                <TagText numberOfLines={1}>
+                                <Tag numberOfLines={1}>
                                     {tags && tags.length > 0
                                         ? tags.slice(0, 2).join(", ")
                                         : "Nenhuma categoria"}
-                                </TagText>
+                                </Tag>
 
                                 <RatingStars
                                     rating={averageRating}

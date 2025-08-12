@@ -46,7 +46,7 @@ export const ConfigCardSwitch = ({ items }: ConfigCardProps) => {
     };
 
     return (
-        <VStack bgColor="#fff" pl="$4" borderRadius="$xl" elevation={2}>
+        <VStack bgColor="#fff" pl="$4" borderRadius={20} elevation={2}>
             {items.map((item, index) => (
                 <Pressable key={item.title}>
                     <HStack

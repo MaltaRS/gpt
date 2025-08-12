@@ -76,10 +76,10 @@ export const Message = ({ isFirst, message, user, contact }: MessageProps) => {
                     bgColor={isLoggedUser ? "$gray200" : "#DDF4FE"}
                     px="$4"
                     py="$2"
-                    rounded="$xl"
+                    rounded={20}
                     maxWidth="85%"
-                    borderBottomRightRadius={isLoggedUser ? 0 : "$xl"}
-                    borderBottomLeftRadius={isLoggedUser ? "$xl" : 0}
+                    borderBottomRightRadius={isLoggedUser ? 0 : 20}
+                    borderBottomLeftRadius={isLoggedUser ? 20 : 0}
                     position="relative"
                     flexDirection="row"
                 >

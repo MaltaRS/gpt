@@ -3,7 +3,7 @@ import type { ViewStyle } from "react-native";
 import { Heart } from "lucide-react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { Colors } from "@/constants/Colors";
-import { ProfileName, TagText, Caption, Price } from "@/components/typography";
+import { ProfileName, Tag, Caption, Price } from "@/components/typography";
 import RatingStars from "@/components/ui/RatingStars";
 
 import {
@@ -82,7 +82,7 @@ const NewUserBadge = () => (
         left={4}
         zIndex={15}
         bgColor="$orange500"
-        borderRadius="$full"
+        borderRadius={20}
         px="$2"
         py="$1"
         elevation={2}
@@ -139,7 +139,7 @@ const PricePill = ({ price }: { price: number | string }) => (
         py={6}
         px="$1"
         mt="$1"
-        mb={8}
+        mb={4}
         w="$full"
     >
         <HStack
@@ -205,7 +205,7 @@ export const ExploreCard = ({
                 bgColor="$white"
                 borderColor="$gray200"
                 borderWidth={0.8}
-                rounded="$xl"
+                rounded={14}
                 elevation={0}
                 overflow="hidden"
                 position="relative"
@@ -246,7 +246,7 @@ export const ExploreCard = ({
                             )}
                         </HStack>
 
-                        <TagText
+                        <Tag
                             textAlign="center"
                             numberOfLines={1}
                             style={{ maxWidth: 250 }}
@@ -254,7 +254,7 @@ export const ExploreCard = ({
                             {tags && tags.length > 0
                                 ? tags.slice(0, 2).join(", ")
                                 : "Sem categorias"}
-                        </TagText>
+                        </Tag>
 
                         <RatingStars
                             variant="stacked"

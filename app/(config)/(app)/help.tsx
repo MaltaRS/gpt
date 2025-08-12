@@ -231,7 +231,7 @@ export default function HelpScreen() {
                     </AccordionHeader>
 
                     <AccordionContent>
-                      <VStack space="md" mt="$2">
+                      <VStack space="md" >
                         <AccordionContentText >
                           {item.body}
                         </AccordionContentText>

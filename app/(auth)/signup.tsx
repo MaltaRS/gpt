@@ -34,7 +34,7 @@ import { StepBirthAndGender } from "@/components/signup/steps/BirthDate";
 import { StepAccountType } from "@/components/signup/steps/AccountType";
 import { StepCategories } from "@/components/signup/steps/Categories";
 import { StepEmailCode } from "@/components/signup/steps/EmailCode";
-import { StepInterests } from "@/components/signup/steps/Instests";
+import { StepInterests } from "@/components/signup/steps/Interests";
 import { StepPassword } from "@/components/signup/steps/Password";
 import { StepUsername } from "@/components/signup/steps/Username";
 import { StepCountry } from "@/components/signup/steps/Country";

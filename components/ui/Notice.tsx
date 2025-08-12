@@ -1,8 +1,9 @@
 import React from "react";
 import { Box, HStack, VStack, Text } from "@/gluestackComponents";
-import { Ionicons } from "@expo/vector-icons";  
+import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import type { ComponentProps } from "react";
+import { Paragraph } from "../typography";
 
 type NoticeProps = ComponentProps<typeof Box> & {
     title: string;
@@ -17,9 +18,9 @@ export const Notice: React.FC<NoticeProps> = ({
     description,
     Icon = Ionicons,
     iconName,
-    iconColor = Colors.blue600,
-    borderLeftColor = Colors.blue400,
-    backgroundColor = Colors.blue50,
+    iconColor = Colors.orange500,
+    borderLeftColor = Colors.orange500,
+    backgroundColor = Colors.orange100,
 }) => (
     <Box
     {...boxProps}
@@ -33,23 +34,16 @@ export const Notice: React.FC<NoticeProps> = ({
         <HStack alignItems="flex-start" space="sm">
             <Icon name={iconName} size={20} color={iconColor} />
             <VStack flex={1} space="xs">
-                <Text
-                    fontFamily="$Inter_600SemiBold"
-                    fontSize="$sm"
-                    color={iconColor}
-                >
+                <Paragraph size="sm"
+                    color={iconColor}>
                     {title}
-                </Text>
-                <Text
-                    fontFamily="$Inter_400Regular"
-                    fontSize="$xs"
-                    color={iconColor}
-                    lineHeight="$sm"
-                >
+                </Paragraph>
+                <Paragraph 
+                    size="sm"
+                    color={iconColor}  >
                     {description}
-                </Text>
+                </Paragraph>
             </VStack>
         </HStack>
     </Box>
 );
-

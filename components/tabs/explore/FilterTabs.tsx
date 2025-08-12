@@ -10,6 +10,9 @@ import {
     Pressable,
     GestureResponderEvent,
 } from "react-native";
+
+import { Title } from "@/components/typography";
+
 import { X, ChevronDown, SlidersHorizontal } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
@@ -286,15 +289,11 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                         </View>
                     ) : (
                         <View style={styles.headerRight}>
-                            <Text
-                                fontFamily="$Inter_700Bold"
-                                fontSize="$lg"
-                                color="$gray800"
-                                lineHeight={18}
-                                letterSpacing={0.2}
+                            <Title
+
                             >
                                 {t("Explore Dimber")}
-                            </Text>
+                            </Title>
                         </View>
                     )}
                 </View>

@@ -5,9 +5,10 @@ import {
     Divider,
     ScrollView,
     Pressable,
+    Text,
 } from "@/gluestackComponents";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 
 import { useFormContext, Controller } from "react-hook-form";
@@ -52,7 +53,7 @@ export const StepAccountType = memo(
                                                 : "transparent"
                                         }
                                         p="$2"
-                                        borderRadius="$xl"
+                                        borderRadius={20}
                                         gap="$1"
                                     >
                                         <Heading
@@ -105,7 +106,7 @@ export const StepAccountType = memo(
                                                 : "transparent"
                                         }
                                         p="$2"
-                                        borderRadius="$xl"
+                                        borderRadius={20}
                                         gap="$1"
                                     >
                                         <Heading

@@ -1,6 +1,6 @@
 import { memo, useState, useEffect } from "react";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import {
     VStack,
@@ -8,6 +8,7 @@ import {
     Box,
     ScrollView,
     Pressable,
+    Text,
 } from "@/gluestackComponents";
 
 import { useFormContext } from "react-hook-form";
@@ -135,7 +136,7 @@ export const StepInterests = memo(() => {
                                     <Paragraph
                                         size="sm"
                                         color="$primaryDefault"
-      fontFamily="$Inter_400Regular"
+                                        fontFamily="$Inter_400Regular"
 
                                     >
                                         Remover

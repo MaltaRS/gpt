@@ -28,12 +28,14 @@ const lineHeightMap: Record<TSize, TSize> = {
 };
 
 // Perfis semânticos (ajudam a escolher defaults)
-export type TRole = "heading" | "body" | "label" | "caption" | "button";
+export type TRole = "heading" | "body" | "label" | "caption" 
+| "button" | "title" | "paragraph"| "tag"  ;
 
 // Pesos simbólicos
-export type TWeight = "regular" | "medium" | "semibold" | "bold";
+export type TWeight = "regular" | "medium" | "light" |  "semibold" | "bold" ;
 
 const fontByWeight: Record<TWeight, string> = {
+  light: "$Inter_300Light",
   regular: "$Inter_400Regular",
   medium: "$Inter_500Medium",
   semibold: "$Inter_600SemiBold",
@@ -44,9 +46,12 @@ const fontByWeight: Record<TWeight, string> = {
 const defaultColorByRole: Partial<Record<TRole, string>> = {
   heading: "$gray900",
   body: "$gray800",
+  paragraph: "$gray800",
   label: "$gray800",
   caption: "$gray500",
   button: "$gray900",
+  title: "$gray900", 
+  tag: "$gray500", 
 };
 
 export interface BaseTextProps

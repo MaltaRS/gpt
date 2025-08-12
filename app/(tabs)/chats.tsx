@@ -275,7 +275,7 @@ const ChatsScreen = () => {
                         <VStack
                             p="$2"
                             w="$full"
-                            rounded="$xl"
+                            rounded={20}
                             bgColor="$gray50"
                         >
                             <HStack

@@ -440,7 +440,7 @@ export default function CategoryScreen() {
                     <AlertDialogBackdrop />
                     <AlertDialogContent
                         bg="$white"
-                        borderRadius="$xl"
+                        borderRadius={20}
                         maxWidth="90%"
                         width={300}
                     >

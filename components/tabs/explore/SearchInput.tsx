@@ -1,6 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Colors } from "@/constants/Colors";
-import TitleInfo from "@/components/ui/TitleInfo";
+import {
+    Caption,
+    Paragraph,
+    ProfileName,
+    Title,
+} from "@/components/typography";
 
 import { useRouter } from "expo-router";
 import {
@@ -233,12 +238,11 @@ export const SearchInput = ({
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <TitleInfo title="Recentes" />
+                                        <Title>Recentes</Title>
 
                                         <Text
                                             fontSize="$sm"
                                             fontFamily="$Inter_500Medium"
-                                            letterSpacing="$xl"
                                             color="$primaryDefault"
                                             mr="$1"
                                             onPress={() =>
@@ -255,12 +259,11 @@ export const SearchInput = ({
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <TitleInfo title="Resultado da pesquisa" />
+                                        <Title>Resultado da pesquisa</Title>
 
                                         <Text
                                             fontSize="$sm"
                                             fontFamily="$Inter_500Medium"
-                                            letterSpacing="$xl"
                                             color="$primaryDefault"
                                             mr="$1"
                                         ></Text>

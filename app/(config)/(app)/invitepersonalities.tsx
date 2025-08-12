@@ -59,6 +59,7 @@ import {
     IInvitation,
     InviteStats,
 } from "@/connection/invite/InviteConnection";
+import { Paragraph, Title } from "@/components/typography";
 
 export default function SharedDimberScreen() {
     const [referralCode, setReferralCode] = useState("");
@@ -192,22 +193,8 @@ export default function SharedDimberScreen() {
     
                                 {/* Título Principal */}
                                 <VStack alignItems="center"  gap="$2" maxWidth="$80" >
-                                    <Heading 
-                                        fontSize="$2xl" 
-                                        fontWeight="$Inter_700Bold"
-                                        color="$gray900"
-                                        textAlign="center"
-                                    >
-                                        Compartilhe o Dimber com seus amigos
-                                    </Heading>
-                                    <Text 
-                                        fontSize="$md" 
-                                        color="$gray600"
-                                        textAlign="center"
-                                        fontFamily="$Inter_400Regular"
-                                    >
-                                        Convide personalidades e aproveite as vantagens exclusivas em nossas plataforma.
-                                    </Text>
+                                      <Title size="2xl" textAlign="center"> Compartilhe o Dimber com seus amigos</Title>
+                                                        
                                 </VStack>
                             </VStack>
                             
@@ -215,11 +202,13 @@ export default function SharedDimberScreen() {
                         <VStack style={styles.codeSection}>
                             {!referralCode ? (
                                 <VStack style={styles.generateCodeContainer}>
-                                    <Text style={styles.generateText}>
+                                    <Paragraph textAlign="center">
                                         Gere seu código de indicação para
                                         começar a compartilhar
-                                    </Text>
+                                    </Paragraph>
                                     <Button
+                                        borderRadius={300}
+                                        marginTop={10}
                                         size="lg"
                                         onPress={handleGenerateCode}
                                         style={styles.generateButton}
@@ -230,7 +219,8 @@ export default function SharedDimberScreen() {
                                             color="#FFF"
                                             style={{ marginRight: 8 }}
                                         />
-                                        <ButtonText fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_400Regular" >
+                                        <ButtonText 
+                                        fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_400Regular" >
                                             Gerar Meu Código
                                         </ButtonText>
                                     </Button>
@@ -249,9 +239,9 @@ export default function SharedDimberScreen() {
                                                 size={16}
                                                 color="#00A8FF"
                                             />
-                                            <Text fontSize="$sm" color="$gray600" fontFamily="$Inter_400Regular" textAlign="center" lineHeight="$lg" >
+                                            <Paragraph textAlign="center" >
                                                 Código único para cada indicação.
-                                            </Text>
+                                            </Paragraph>
                                         </HStack>
 
                                         <HStack style={styles.codeDisplay}>
@@ -319,9 +309,11 @@ export default function SharedDimberScreen() {
                                 }
                                 style={styles.termsButton}
                             >
-                                <Text style={styles.termsText}>
+                                <Paragraph
+                                color={Colors.primaryDefault}
+                                >
                                     Leia nossos termos e condições
-                                </Text>
+                                </Paragraph>
                                 <MaterialIcons
                                     name="arrow-forward"
                                     size={16}
@@ -378,7 +370,8 @@ const styles = StyleSheet.create({
     generateCodeContainer: {
         backgroundColor: "#FFF",
         borderRadius: 16,
-        padding: 24,
+        padding: 18,
+        paddingVertical: 10,
         alignItems: "center",
         borderColor: Colors.gray500 ,
         borderWidth: 0.2,
@@ -391,7 +384,7 @@ const styles = StyleSheet.create({
     },
     generateButton: {
         backgroundColor: "#00A8FF",
-        borderRadius: 12,
+        borderRadius: 500,
         paddingHorizontal: 24,
         flexDirection: "row",
         alignItems: "center",
@@ -441,7 +434,7 @@ const styles = StyleSheet.create({
     },
     copyButton: {
         backgroundColor: "#00A8FF",
-        borderRadius: 8,
+        borderRadius: 24,
         padding: 10,
         marginRight: 4,
     },
@@ -460,9 +453,10 @@ const styles = StyleSheet.create({
     newCodeButton: {
         width: '100%',
         borderColor: "#00A8FF",
-        borderRadius: 9,
+        borderRadius: 50,
     },
     disabledButton: {
+        borderRadius: 500,
         width: '100%',
         backgroundColor: "#00A8FF",
     },

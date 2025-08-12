@@ -28,6 +28,7 @@ import { Colors } from "@/constants/Colors";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { GoBack } from "@/components/ui/GoBack";
+import { Paragraph } from "@/components/typography";
 
 interface SectionTitleProps {
   title: string;
@@ -117,14 +118,13 @@ const PrivacyScreen = () => {
                 <Icon size={18} color={color} />
               </GlueBox>
             )}
-            <Text
+            <Paragraph
               size="md"
               color={color}
-              fontFamily="$Inter_400Regular"
               flex={1}
             >
               {title}
-            </Text>
+            </Paragraph>
             {hasSwitch ? (
               <Pressable
                 onPress={handleSwitchPress}

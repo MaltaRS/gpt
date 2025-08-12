@@ -456,7 +456,7 @@ export const InternalMessages = ({
                             <VStack
                                 maxWidth="92%"
                                 bgColor="$white"
-                                rounded="$xl"
+                                rounded={20}
                                 py={msg.buttons.length > 0 ? "$2" : "$3"}
                                 px="$4"
                             >

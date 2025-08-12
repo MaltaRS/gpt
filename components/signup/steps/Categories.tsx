@@ -1,7 +1,7 @@
 import { memo, useState, useEffect } from "react";
 
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import {
     fetchCategories,
@@ -24,6 +24,7 @@ import {
     Box,
     Pressable,
     ScrollView,
+    Text, 
 } from "@/gluestackComponents";
 
 import { useQuery } from "@tanstack/react-query";
@@ -408,7 +409,7 @@ export const StepCategories = memo(() => {
                     <AlertDialogBackdrop />
                     <AlertDialogContent
                         bg="$white"
-                        borderRadius="$xl"
+                        borderRadius={20}
                         maxWidth="90%"
                         width={300}
                     >

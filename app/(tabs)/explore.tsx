@@ -2,7 +2,7 @@ import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Keyboard, useWindowDimensions } from "react-native";
 import { Colors } from "@/constants/Colors";
-
+import { Title } from "@/components/typography";
 import { useRouter } from "expo-router";
 
 import {
@@ -357,7 +357,7 @@ const ExploreScreen = () => {
                 >
                     <Grid3X3
                         size={20}
-                        color={viewMode === "grid" ? "white" : "#666"}
+                        color={viewMode === "grid" ? "white" : Colors.gray700 }
                     />
                 </Pressable>
                 <Pressable
@@ -371,7 +371,7 @@ const ExploreScreen = () => {
                 >
                     <List
                         size={20}
-                        color={viewMode === "list" ? "white" : "#666"}
+                        color={viewMode === "list" ? "white" : Colors.gray700 }
                     />
                 </Pressable>
             </HStack>
@@ -401,13 +401,13 @@ const ExploreScreen = () => {
                 }}
             >
                 <Text
-                    fontSize={isActive ? "$md" : "$sm"}
+                    fontSize={isActive ? "$md" : "$md"}
                     lineHeight={16}
                     letterSpacing={-0.2}
                     fontFamily={
                         isActive ? "$Inter_600SemiBold" : "$Inter_500Medium"
                     }
-                    color={isActive ? "#00A8FF" : "$gray400"}
+                    color={isActive ? "#00A8FF" : "$gray500"}
                 >
                     {label}
                 </Text>
@@ -500,7 +500,7 @@ const ExploreScreen = () => {
                 >
                     <Icon as={AlertCircle} size="xl" color={Colors.gray400} />
                 </Box>
-                <Text fontSize="$xl" fontWeight="bold" color="$gray500">
+                <Text size="xl" fontWeight="bold" color="$gray500">
                     {title}
                 </Text>
                 <Text color="$gray500" textAlign="center" px="$4">
@@ -546,15 +546,10 @@ const ExploreScreen = () => {
                                     rankingUsers?.length !== 0 &&
                                     !isLoadingRanking ? (
                                         <Fragment>
-                                            <Text
-                                                fontFamily="$Inter_700Bold"
-                                                fontSize="$lg"
-                                                color="$gray700"
-                                                lineHeight={18}
-                                                letterSpacing={0.2}
+                                            <Title
                                             >
                                                 {t("Tops da semana")}
-                                            </Text>
+                                            </Title>
                                             <FlatList
                                                 key={"rankingUsers"}
                                                 data={rankingUsers || []}
@@ -616,16 +611,11 @@ const ExploreScreen = () => {
                                         </Fragment>
                                     ) : isLoadingRanking ? (
                                         <Fragment>
-                                            <Text
-                                                pt="$1"
-                                                fontFamily="$Inter_700Bold"
-                                                fontSize="$lg"
-                                                color="$gray700"
-                                                lineHeight={18}
-                                                letterSpacing={0.2}
+                                            <Title
+                                            
                                             >
                                                 {t("Tops da semana")}
-                                            </Text>
+                                            </Title>
                                             <FlatList
                                                 data={Array.from({ length: 6 })}
                                                 horizontal
@@ -649,15 +639,11 @@ const ExploreScreen = () => {
                                 </VStack>
 
                                 <VStack gap="$4" mt="$4">
-                                    <Text
-                                        fontFamily="$Inter_700Bold"
-                                        fontSize="$lg"
-                                        color="$gray700"
-                                        lineHeight={18}
-                                        letterSpacing={0.2}
+                                    <Title
+
                                     >
                                         {t("Mais pesquisados")}
-                                    </Text>
+                                    </Title>
 
                                     <FlatList
                                         key={"mostPopularUsers"}
@@ -775,15 +761,11 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                    <Text
-                                        fontFamily="$Inter_700Bold"
-                                        fontSize="$lg"
-                                        color="$gray700"
-                                        lineHeight={18}
-                                        letterSpacing={0.2}
+                                    <Title
+
                                     >
                                         {t("Em alta no Dimber")}
-                                    </Text>
+                                    </Title>
 
                                     <FlatList
                                         key={"trendingUsers"}
@@ -962,15 +944,11 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "news" ? (
                             <VStack gap="$4">
-                                <Text
-                                    fontFamily="$Inter_700Bold"
-                                    fontSize="$lg"
-                                    color="$gray800"
-                                    lineHeight={18}
-                                    letterSpacing={0.2}
+                                <Title
+
                                 >
                                     Novidades do Dimber
-                                </Text>
+                                </Title>
                                 <FlatList
                                     key={"recentUsers"}
                                     data={
@@ -1077,15 +1055,11 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "favorites" ? (
                             <VStack gap="$4">
-                                <Text
-                                    fontFamily="$Inter_700Bold"
-                                    fontSize="$lg"
-                                    color="$gray800"
-                                    lineHeight={18}
-                                    letterSpacing={0.2}
+                                <Title
+
                                 >
                                     Meus favoritos
-                                </Text>
+                                </Title>
                                 <FlatList
                                     data={
                                         isLoadingFavorites &&

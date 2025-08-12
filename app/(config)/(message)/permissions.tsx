@@ -9,6 +9,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import TitleContainer from "@/components/ui/TitleContainer";
 import { useTranslation } from "react-i18next";
+import { Title } from "@/components/typography";
 
 const Permissions = () => {
     const { t } = useTranslation();
@@ -75,7 +76,7 @@ const Permissions = () => {
 
             <VStack gap="$2">
                 <SkeletonBox width={200} height={28} />
-                <VStack bgColor="$white" pl="$4" borderRadius="$xl" elevation={2}>
+                <VStack bgColor="$white" pl="$4" borderRadius={20} elevation={2}>
                     {[1, 2, 3].map((item) => (
                         <HStack
                             key={item}
@@ -102,12 +103,12 @@ const Permissions = () => {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 46 }}
                 >
-                    <VStack p="$1">
+                    <VStack p="$1" gap="$4">
                         {isInitialLoading ? (
                             <LoadingSkeleton />
                         ) : (
                             <Fragment>
-                                <TitleContainer name={t("permissions.responseTitle")} />
+                                 <Title> {t("permissions.responseTitle")}</Title>
                                 <ConfigCardSwitch
                                     items={[
                                         {
@@ -118,8 +119,7 @@ const Permissions = () => {
                                         },
                                     ]}
                                 />
-
-                                <TitleContainer name={t("permissions.attachmentsTitle")} />
+                                 <Title> {t("permissions.attachmentsTitle")}</Title>
                                 <ConfigCardSwitch
                                     items={[
                                         {

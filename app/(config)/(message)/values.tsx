@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import TitleInfo from "@/components/ui/TitleInfo";
 import { Colors } from "@/constants/Colors";
+import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
 
 import {
   VStack,
@@ -103,7 +104,7 @@ export default function ConfigDefinedValueMsgScreen() {
 
   const ContainerDinamic = () => (
     <VStack style={styles.containerDinamic}>
-        <Text fontSize="$lg" >*Dinâmico</Text>
+        <Paragraph size="lg" color="$gray400" >*Dinâmico</Paragraph>
     </VStack>
   );
 
@@ -125,13 +126,13 @@ export default function ConfigDefinedValueMsgScreen() {
             
             <VStack px="$1" gap="$4" mt="$2" >
               <GlueBox>
-                <Text fontSize="$sm" color="$gray800" fontFamily="$Inter_400Regular">
+                <Paragraph>
                   Defina o valor que você deseja cobrar por cada interação.
-                </Text>
+                </Paragraph>
               </GlueBox>
 
               <GlueBox>
-                <TitleInfo title="Base de preço " />
+                <Title>Base de preço</Title>
                 <ContainerDinamic />
               </GlueBox>
               
@@ -175,28 +176,15 @@ export default function ConfigDefinedValueMsgScreen() {
                   title="Preço Dinâmico!"
                   description="O preço será gerado dinâmicamente de acordo com oferta, demanda com base nas leituras e recebimentos de mensagem"
                   iconName="alert-circle"
-                  iconColor={Colors.blue500}
-                  borderLeftColor={Colors.blue400}
-                  backgroundColor={Colors.blue50}
               />
               </VStack>
             </>
           )}
         </ScrollView>
 
-
-        
-
-
-
         <GlueBox px="$1" pb="$4">
           <Button onPress={handleSave}>
-            <ButtonText    
-              textAlign="center"
-              fontFamily="$Inter_600SemiBold"
-              size="lg"
-              lineHeight={24}
-              letterSpacing={0.2} >
+            <ButtonText>
                 Salvar
             </ButtonText>
           </Button>

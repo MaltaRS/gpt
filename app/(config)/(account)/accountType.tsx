@@ -19,6 +19,7 @@ import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { AccountTypeCard } from "@/components/config/AccountTypeCard";
+import { ProfileName, Tag, Caption, Price, Paragraph } from "@/components/typography";
 
 import TitleInfo from "@/components/ui/TitleInfo";
 
@@ -243,14 +244,10 @@ const AccountType = () => {
                     showsVerticalScrollIndicator={false}
                 >
                     <VStack mt="$6">
-                        <Text
-                            size="sm"
-                            fontFamily="$Inter_400Regular"
-                            color="$gray600"
-                        >
+                        <Paragraph>
                             Defina o tipo de conta ideal para a sua experiência
                             no Dimber.
-                        </Text>
+                        </Paragraph>
 
                         {selectedAccountType == null ? (
                             <LoadingSkeleton />

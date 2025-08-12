@@ -55,10 +55,7 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                 mx="$2"
             >
                 <ButtonText
-                    fontWeight="$bold"
-                    textAlign="center"
-                    fontSize="$xl"
-                    color="white"
+
                 >
                     {t("signup.welcome.cta", "Vamos lá!")}
                 </ButtonText>

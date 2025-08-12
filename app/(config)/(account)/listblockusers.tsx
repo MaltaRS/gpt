@@ -79,7 +79,7 @@ const ListBlockUsersScreen = () => {
                 <VStack
                     bgColor="$white"
                     pl="$4"
-                    borderRadius="$xl"
+                    borderRadius={20}
                     elevation={2}
                 >
                     {[1, 2, 3].map((item) => (
@@ -159,7 +159,7 @@ const ListBlockUsersScreen = () => {
                     ) : (
                         <VStack
                             bgColor="$white"
-                            borderRadius="$xl"
+                            borderRadius={20}
                             elevation={2}
                             flex={1}
                         >

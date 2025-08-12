@@ -381,7 +381,7 @@ const EditProfileScreen = () => {
                                             h={55}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius="$xl"
+                                            borderRadius={20}
                                             isInvalid={!!errors.name}
                                             $invalid-borderColor="$negative"
                                         >
@@ -431,7 +431,7 @@ const EditProfileScreen = () => {
                                             h={55}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius="$xl"
+                                            borderRadius={20}
                                             isInvalid={!!errors.username}
                                             $invalid-borderColor="$negative"
                                         >
@@ -496,7 +496,7 @@ const EditProfileScreen = () => {
                                             minHeight={60}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius="$xl"
+                                            borderRadius={20}
                                             isInvalid={!!errors.bio}
                                             style={{ height: "auto" }}
                                         >
@@ -539,7 +539,7 @@ const EditProfileScreen = () => {
                                             minHeight={100}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius="$xl"
+                                            borderRadius={20}
                                             isInvalid={!!errors.about}
                                             style={{ height: "auto" }}
                                         >
@@ -559,7 +559,7 @@ const EditProfileScreen = () => {
                                 />
                             </FormControl>
 
-                            <TitleInfo title="Informações profissionais" />
+                            <Title>Informações profissionais"</Title>
 
                             <ConfigItem
                                 title="Categorias"

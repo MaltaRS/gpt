@@ -207,8 +207,8 @@ export const FaceTecFlow = ({
             </VStack>
 
             <Box
-                borderRadius="$2xl"
-                borderWidth="$2"
+                borderRadius={24}
+                borderWidth={8}
                 borderColor="$gray200"
                 bg="$gray50"
                 p="$6"

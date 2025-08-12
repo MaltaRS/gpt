@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
 import { Colors } from "@/constants/Colors";
+import  {Title, SubTitle, Caption, Heading, Label, Paragraph, ProfileName, Tag  } from "@/components/typography";
 
 import {
   HStack,
@@ -59,41 +60,23 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
           <VStack>
             <HStack alignItems="center" gap="$1">
-              <Text
-                fontFamily="$Inter_600SemiBold"
-                size="md"
-                lineHeight="$sm"
-                color="$gray800"
-              >
-                {name}
-              </Text>
+              <ProfileName>{name}</ProfileName>
               <MaterialIcons
                 name="verified"
-                size={18}
+                size={12}
                 color={Colors.primaryDefault}
               />
             </HStack>
 
             {categories?.length ? (
-              <Text
-                fontFamily="$Inter_500Medium"
-                size="xs"
-                lineHeight="$xs"
-                color="$gray600"
-              >
-                {categories.join(", ")}
-              </Text>
+              <Tag>{categories.join(", ")}</Tag>
             ) : null}
 
             {(city || state) && (
-              <Text
-                fontFamily="$Inter_400Regular"
-                size="xs"
-                color="$gray500"
-              >
+              <Paragraph size="xs" color="$gray500">
                 {city}
                 {state ? ` - ${state}` : ""}
-              </Text>
+              </Paragraph>
             )}
           </VStack>
         </HStack>

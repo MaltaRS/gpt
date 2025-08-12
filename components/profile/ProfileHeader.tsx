@@ -18,7 +18,7 @@ import {
     Caption,
     Paragraph,
     ProfileName,
-    TagText,
+    Tag,
 } from "@/components/typography";
 
 import { formatLastAccess } from "@/utils/dateFormat";
@@ -110,7 +110,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     <Box position="relative" width={82} height={82}>
                         {showNewBadge && <NewUserBadge />}
                         <Avatar width={82} height={82}>
-                            <AvatarFallbackText fontSize="$2xl">
+                            <AvatarFallbackText size="2xl">
                                 {name}
                             </AvatarFallbackText>
                             <AvatarImage
@@ -118,7 +118,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 alt={name}
                             />
                             {isOnline ? (
-                                <AvatarBadge bgColor="$positive" />
+                                <AvatarBadge bgColor="$positive" mr={-4}/>
                             ) : null}
                         </Avatar>
                     </Box>
@@ -135,9 +135,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                             )}
                         </HStack>
 
-                        <TagText size="sm" color="$gray500">
+                        <Tag size="sm" color="$gray500">
                             @{username}
-                        </TagText>
+                        </Tag>
 
                         {lastAccessAt && (
                             <Paragraph size="xs" color="$gray500">

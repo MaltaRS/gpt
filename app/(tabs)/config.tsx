@@ -12,7 +12,7 @@ import {
     Divider,
 } from "@/gluestackComponents";
 
-import  {Text, Caption, Heading, Label, ProfileName, Paragraph  } from "@/components/typography";
+import  {Text, Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 import {
@@ -76,14 +76,10 @@ const ConfigScreen = () => {
                         <Icon size={18} color={color} />
                     </GlueBox>
                 )}
-                <Text
-                    fontSize={16}
-                    color={color}
-                    fontFamily="$Inter_400Regular"
-                    flex={1}
-                >
-                    {title}
-                </Text>
+                <Paragraph 
+                  flex={1} >
+                  {title}
+                </Paragraph>
                 <ChevronRight size={18} color={Colors.gray300} />
             </HStack>
         </Pressable>
@@ -137,13 +133,10 @@ const ConfigScreen = () => {
                                             )}
                                         </HStack>
 
-                                        <Text
-                                            fontSize="$xs"
-                                            color="$gray500"
-                                            fontFamily="$Inter_400Regular"
-                                        >
+                                        <Paragraph
+                                            size="xs" >
                                             {t("config.viewProfile")}
-                                        </Text>
+                                        </Paragraph>
                                     </VStack>
                                     <ChevronRight
                                         size={20}
@@ -154,7 +147,7 @@ const ConfigScreen = () => {
                         </GlueBox>
                         <Divider />
                         <GlueBox px="$1" py="$2">
-                            <TitleInfo title={t("config.sections.messages")} />
+                                <Title>{t("messages", "messages")}</Title>
                             <VStack space="xs" mt="$2">
                                 <ConfigItem
                                     title={t("config.items.notifications")}
@@ -199,9 +192,7 @@ const ConfigScreen = () => {
 
                         <GlueBox px="$1" py="$2">
                             <HStack alignItems="center">
-                                <TitleInfo
-                                    title={t("config.sections.account")}
-                                />
+                                <Title>{t("account", "account")}</Title>
                             </HStack>
 
                             <VStack space="xs" mt="$2">
@@ -239,7 +230,7 @@ const ConfigScreen = () => {
                         
                         <GlueBox px="$1" py="$2">
                             <HStack alignItems="center">
-                                <TitleInfo title={t("config.sections.app")} />
+                                 <Title>{t("app", "app")}</Title>
                             </HStack>
 
                             <VStack space="xs" mt="$2">

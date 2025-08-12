@@ -1,7 +1,7 @@
 import { createAccordion } from "@gluestack-ui/accordion";
 import { AsForwarder, styled } from "@gluestack-style/react";
-import { View, Pressable, Platform } from "react-native";
-import  {Text, Caption, Heading, Label, Paragraph, Title  } from "@/components/typography";
+import { View, Pressable, Text, Platform } from "react-native";
+import { Paragraph, Title } from "@/components/typography";
 
 import { H3 } from "@expo/html-elements";
 const StyleRoot = styled(
@@ -9,24 +9,22 @@ const StyleRoot = styled(
   {
     width: "$full",
     _icon: {
-      color: "$text900",
+      color: "$gray800",
     },
     _titleText: {
-      color: "$text900",
+      color: "$gray900",
     },
     _contentText: {
-      color: "$text700",
+      color: "$gray800",
     },
     variants: {
       size: {
         sm: {
           _titleText: {
-            fontSize: "$xl",
-            fontFamily: "$Inter_600SemiBold",
-            fontWeight: "",
+            fontSize: "$sm",
+            fontFamily: "$body",
+            fontWeight: "$bold",
             lineHeight: "$sm",
-            color: "$gray300",
-
           },
           _contentText: {
             fontSize: "$sm",
@@ -39,16 +37,13 @@ const StyleRoot = styled(
           _titleText: {
             fontSize: "$md",
             fontFamily: "$Inter_500Medium",
-            fontWeight: "",
             lineHeight: "$md",
-            color: "$gray900"
           },
           _contentText: {
-            fontSize: "$sm",
-            fontFamily: "$Inter400Regular",
+            fontSize: "$md",
+            fontFamily: "$Inter_400Regular",
             fontWeight: "$normal",
-            lineHeight: "$sm",
-            color: "$gray700"
+            lineHeight: "$md",
           },
         },
         lg: {
@@ -126,7 +121,7 @@ const StyledTrigger = styled(
   {
     width: "$full",
     py: "$4",
-    px: "$1",
+    px: "$0",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -335,7 +330,7 @@ const StyledIcon = styled(
 const StyledContent = styled(View, {
   px: "$1",
   mt: "$0",
-  pb: "$5",
+  pb: "$4",
 });
 export const Accordion = createAccordion({
   Root: StyleRoot,

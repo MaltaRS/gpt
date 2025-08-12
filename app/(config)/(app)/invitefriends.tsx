@@ -35,6 +35,7 @@ import {
     Heart,
     Star
 } from "lucide-react-native";
+import { Paragraph, Title } from "@/components/typography";
 
 export default function SharedDimberScreen() {
     const { t } = useTranslation();
@@ -82,24 +83,10 @@ export default function SharedDimberScreen() {
 
                             {/* Título Principal */}
                             <VStack alignItems="center" gap="$2" maxWidth="$80">
-                                <Text 
-                                    fontSize="$2xl" 
-                                    color="$gray900"
-                                    textAlign="center"
-                                    fontFamily="$Inter_700Bold"
-
-                                >
-                                    Compartilhe o Dimber com seus amigos
-                                </Text>
-                                <Text 
-                                    fontSize="$md" 
-                                    color="$gray600"
-                                    textAlign="center"
-                                    fontFamily="$Inter_400Regular"
-
-                                >
+                                <Title size="2xl" textAlign="center"> Compartilhe o Dimber com seus amigos</Title>
+                                <Paragraph textAlign="center">
                                     Convide seus amigos para uma nova forma de se comunicar. 
-                                </Text>
+                                </Paragraph>
                             </VStack>
                         </VStack>
 
@@ -142,9 +129,9 @@ export default function SharedDimberScreen() {
                                             px="$3"
                                             py="$1"
                                         >
-                                            <Text fontSize="$xs" color="$white" fontWeight="$semibold">
+                                            <Paragraph size="xs" color="white" >
                                                 Escaneie
-                                            </Text>
+                                            </Paragraph>
                                         </Badge>
                                     </Box>
                                 </Box>

@@ -26,7 +26,7 @@ export const BaseContainer = ({
     return (
         <VStack
             pt={topPadding}
-            px="$3"
+            px={12}
             flex={1}
             bgColor="#fff"
             zIndex={1}

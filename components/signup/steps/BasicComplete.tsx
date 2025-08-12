@@ -1,8 +1,8 @@
 import { memo } from "react";
 
-import { VStack, Box } from "@/gluestackComponents";
+import { Text, VStack, Box } from "@/gluestackComponents";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";

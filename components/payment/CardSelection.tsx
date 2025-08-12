@@ -134,7 +134,7 @@ export const CardSelection = ({
                                                     ? "$primaryDefault"
                                                     : "$gray300"
                                             }
-                                            rounded="$xl"
+                                            rounded={20}
                                             mb="$3"
                                             bgColor="$white"
                                         >

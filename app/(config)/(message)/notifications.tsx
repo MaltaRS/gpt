@@ -14,6 +14,8 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useSettings } from "@/hooks/SettingsHook";
 import TitleInfo from "@/components/ui/TitleInfo";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
+import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
+
 import {
   Bell,
   MessageCircle,
@@ -39,14 +41,12 @@ const ConfigItem = ({
       <Box style={styles.iconContainer}>
         <Icon size={18} color={Colors.gray800}  />
       </Box>
-      <Text
-        size="md"
-        fontFamily="$Inter_400Regular"
-        color="$gray800"
+      <Paragraph 
+
         flex={1}
       >
         {title}
-      </Text>
+      </Paragraph>
       <View
         style={[
           styles.switchContainer,
@@ -74,7 +74,7 @@ const LoadingSkeleton = () => (
     {[0, 1].map((section) => (
       <VStack key={section} gap="$2">
         <SkeletonBox width={200} height={28} />
-        <VStack bgColor="$white" pl="$4" borderRadius="$xl" elevation={2}>
+        <VStack bgColor="$white" pl="$4" borderRadius={20} elevation={2}>
           {[1, 2].map((idx) => (
             <View key={idx}>
               <HStack
@@ -90,7 +90,7 @@ const LoadingSkeleton = () => (
             </View>
           ))}
         </VStack>
-        {section === 0 && <Divider bg="#F0F0F0" h={1} />}
+        {section === 0 && <Divider/>}
       </VStack>
     ))}
   </VStack>
@@ -165,7 +165,7 @@ const ConfigNotifications = () => {
         ) : (
           <>
             <VStack gap="$4" mt="$2">
-              <TitleInfo title={t("notifications.sectionMessages")} />
+              <Title>{t("notifications.sectionMessages")} </Title>
               <ConfigItem
                 title={t("notifications.showNotifications")}
                 Icon={Bell}
@@ -175,7 +175,7 @@ const ConfigNotifications = () => {
                 }
               />
               <Divider/>
-              <TitleInfo title={t("notifications.sectionEmail")} />
+              <Title>{t("notifications.sectionEmail")} </Title>
               <ConfigItem
                 title={t("notifications.solicitation")}
                 Icon={MessageCircle}

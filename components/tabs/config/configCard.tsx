@@ -28,7 +28,7 @@ export const ConfigCard = ({ items }: ConfigCardProps) => {
     const router = useRouter();
 
     return (
-        <VStack bgColor="#fff" pl="$4" borderRadius="$xl" elevation={1}>
+        <VStack bgColor="#fff" pl="$4" borderRadius={20} elevation={1}>
             {items.map(
                 (item) =>
                     (item.show ?? true) && (

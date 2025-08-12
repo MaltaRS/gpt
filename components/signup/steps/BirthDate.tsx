@@ -6,6 +6,7 @@ import {
     VStack,
     ScrollView,
     Pressable,
+    Text,
 } from "@/gluestackComponents";
 
 import { MaskedInput } from "@/components/ui/MaskedInput";
@@ -14,7 +15,7 @@ import { CalendarIcon } from "lucide-react-native";
 
 import { useFormContext, Controller } from "react-hook-form";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -168,7 +169,7 @@ export const StepBirthAndGender = memo(() => {
                                                         : "transparent"
                                                 }
                                                 p="$2"
-                                                borderRadius="$xl"
+                                                borderRadius={20}
                                                 borderWidth={2}
                                                 borderColor={
                                                     value === option.value
@@ -220,7 +221,7 @@ export const StepBirthAndGender = memo(() => {
                                                         : "transparent"
                                                 }
                                                 p="$2"
-                                                borderRadius="$xl"
+                                                borderRadius={20}
                                                 borderWidth={1}
                                                 borderColor={
                                                     value === "HE"
@@ -250,7 +251,7 @@ export const StepBirthAndGender = memo(() => {
                                                         : "transparent"
                                                 }
                                                 p="$2"
-                                                borderRadius="$xl"
+                                                borderRadius={20}
                                                 borderWidth={1}
                                                 borderColor={
                                                     value === "SHE"

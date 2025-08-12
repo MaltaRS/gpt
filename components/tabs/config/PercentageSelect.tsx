@@ -6,8 +6,9 @@ import {
     FlatList,
     Pressable,
 } from "react-native";
-import { Text, Heading, VStack, HStack, Box } from "@/gluestackComponents";
+import { Text, VStack, HStack, Box } from "@/gluestackComponents";
 import AntDesign from "@expo/vector-icons/AntDesign";
+import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
 
 type PercentageSelectProps = {
     title: string;
@@ -35,10 +36,10 @@ export const PercentageSelect = ({
     return (
         <View>
             <VStack mt="$2">
-                <Heading>{title}</Heading>
-                <Text fontSize={15} color="#374151">
+                <Title>{title}</Title>
+                <Paragraph size="sm">
                     {description}
-                </Text>
+                </Paragraph>
             </VStack>
 
             <TouchableOpacity
@@ -57,9 +58,9 @@ export const PercentageSelect = ({
                     paddingHorizontal: 12,
                 }}
             >
-                <Text fontSize={19} color={value ? "#000" : "#999"}>
+                <Paragraph size="lg" color={value ? "$gray800" : "$gray400"}>
                     {value ? `${value}%` : placeholder}
-                </Text>
+                </Paragraph>
                 <AntDesign name="down" size={17} color="black" />
             </TouchableOpacity>
 
