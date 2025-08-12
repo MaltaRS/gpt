@@ -1,4 +1,5 @@
 import { Box, Text } from "@/gluestackComponents";
+import { Caption, ProfileName, Paragraph, Title} from "@/components/typography";
 
 type MessageTextProps = {
     content: string;
@@ -53,7 +54,7 @@ export const MessageText = ({
         <Text
             size={preview ? "sm" : "md"}
             color={preview ? "$gray800" : "$gray900"}
-            fontFamily="$arialBody"
+            fontFamily="$Inter_400Regular"
             numberOfLines={preview ? 1 : 0}
             alignItems="center"
         >
@@ -61,7 +62,7 @@ export const MessageText = ({
                 <Text
                     key={index}
                     size={preview ? "sm" : "md"}
-                    color={preview ? "$gray600" : "$gray900"}
+                    color={preview ? "$gray500" : "$gray900"}
                     style={{
                         fontWeight: part.bold ? "bold" : "normal",
                     }}

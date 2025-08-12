@@ -18,6 +18,7 @@ import {
     Conversation,
     findConversationById,
 } from "@/connection/conversations/ConversationConnection";
+import { Caption, ProfileName, Paragraph, Title} from "@/components/typography";
 
 import { useQueryClient } from "@tanstack/react-query";
 import { formatMessageTime } from "@/utils/dateFormat";
@@ -80,8 +81,8 @@ export const ChatCard = ({
         >
             <HStack gap="$4" alignItems="center">
                 <Avatar
-                    width={56}
-                    height={56}
+                    width={64}
+                    height={64}
                     ml="-$1"
                     bgColor={
                         !false
@@ -104,16 +105,16 @@ export const ChatCard = ({
                         />
                     )}
 
-                    {isOnline && <AvatarBadge bgColor="#339058" />}
+                    {isOnline && <AvatarBadge mr={-8}/>}
                 </Avatar>
                 <VStack flex={1}>
-                    <Text fontFamily="$Inter_500Medium" size="md" color="$gray900">
+                    <ProfileName size="md">
                         {!isProfessional || isCreator
                             ? name
                             : chat.paidPrice > 0
                               ? formatCentsToMoney(chat.paidPrice)
                               : "Não pago"}
-                    </Text>
+                    </ProfileName>
                     <HStack alignItems="center">
                         {newMessages.length > 1 ? (
                             <Fragment>

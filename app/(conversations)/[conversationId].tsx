@@ -2,6 +2,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 import { ScrollView } from "react-native";
 
+import { Caption, ProfileName, Paragraph, Title, Label} from "@/components/typography";
+
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 import {
@@ -210,10 +212,10 @@ const ChatsScreen = () => {
     const isOnline = onlineUsers.includes(Number(contact?.id));
 
     return (
-        <BaseContainer px="$0">
+        <BaseContainer px="$0" pt={36}>
             {isCreator && !isReviewed && isFinished ? (
                 <VStack flex={1} justifyContent="center" alignItems="center">
-                    <Box position="absolute" top="$5" left="$4" zIndex={1000}>
+                    <Box position="absolute" top="$6" left="$4" zIndex={1000}>
                         <BackLeft />
                     </Box>
                     {user && contact && conversationId ? (
@@ -249,7 +251,7 @@ const ChatsScreen = () => {
                         px="$3"
                         py="$2"
                         alignItems="center"
-                        borderColor="$gray300"
+                        borderColor="$gray200"
                         bgColor="$white"
                         borderBottomWidth={1}
                     >
@@ -282,8 +284,8 @@ const ChatsScreen = () => {
                                 contact && (
                                     <Fragment>
                                         <Avatar
-                                            width={44}
-                                            height={44}
+                                            width={52}
+                                            height={52}
                                             rounded="$full"
                                         >
                                             <AvatarFallbackText>
@@ -298,39 +300,36 @@ const ChatsScreen = () => {
                                                 />
                                             )}
                                             {isOnline && (
-                                                <AvatarBadge bgColor="#339058" />
+                                                <AvatarBadge mr={-10}/>
                                             )}
                                         </Avatar>
                                         <VStack gap={2}>
-                                            <HStack alignItems="center" gap={4}>
-                                                <Text
-                                                    size="md"
-                                                    fontFamily="$title"
-                                                    color="$black"
-                                                >
-                                                    {contact.name}
-                                                </Text>
-                                                {contact.verifiedAt !==
-                                                    null && (
-                                                    <MaterialIcons
-                                                        name="verified"
-                                                        size={14}
-                                                        color={
-                                                            Colors.primaryDefault
-                                                        }
-                                                        style={{ marginTop: 2 }}
-                                                    />
-                                                )}
+                                          <HStack alignItems="center" gap="$1">
+                                            <ProfileName size="md"
+
+                                            >
+                                                {contact.name}
+                                            </ProfileName>
+    
+                                               {contact.verifiedAt !== null && (
+                                                   <MaterialIcons
+                                                       name="verified"
+                                                       size={12}
+                                                       color={
+                                                           Colors.primaryDefault
+                                                       }
+                                                       style={{ marginTop: 2 }}
+                                                   />
+                                               )} 
                                             </HStack>
-                                            <Text
-                                                fontSize={15}
-                                                fontFamily="$arialHeading"
-                                                color="$black"
+                                            <Label size="xs" color="$gray600"
+
                                             >
                                                 {formatCentsToMoney(
                                                     contact.price ?? 6000,
                                                 )}
-                                            </Text>
+                                            </Label>
+
                                         </VStack>
                                     </Fragment>
                                 )
