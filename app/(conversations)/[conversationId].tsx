@@ -302,13 +302,26 @@ const ChatsScreen = () => {
                                             )}
                                         </Avatar>
                                         <VStack gap={2}>
-                                            <Text
-                                                size="md"
-                                                fontFamily="$title"
-                                                color="$black"
-                                            >
-                                                {contact.name}
-                                            </Text>
+                                            <HStack alignItems="center" gap={4}>
+                                                <Text
+                                                    size="md"
+                                                    fontFamily="$title"
+                                                    color="$black"
+                                                >
+                                                    {contact.name}
+                                                </Text>
+                                                {contact.verifiedAt !==
+                                                    null && (
+                                                    <MaterialIcons
+                                                        name="verified"
+                                                        size={14}
+                                                        color={
+                                                            Colors.primaryDefault
+                                                        }
+                                                        style={{ marginTop: 2 }}
+                                                    />
+                                                )}
+                                            </HStack>
                                             <Text
                                                 fontSize={15}
                                                 fontFamily="$arialHeading"
@@ -318,16 +331,6 @@ const ChatsScreen = () => {
                                                     contact.price ?? 6000,
                                                 )}
                                             </Text>
-                                            {contact.verifiedAt !== null && (
-                                                <MaterialIcons
-                                                    name="verified"
-                                                    size={12}
-                                                    color={
-                                                        Colors.primaryDefault
-                                                    }
-                                                    style={{ marginTop: 2 }}
-                                                />
-                                            )}
                                         </VStack>
                                     </Fragment>
                                 )

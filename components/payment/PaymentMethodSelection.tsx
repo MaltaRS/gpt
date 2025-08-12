@@ -144,13 +144,19 @@ export const PaymentMethodSelection = ({
                                 <Text fontSize={15} color="#000">
                                     Saldo da carteira
                                 </Text>
-                                <Text fontSize={18} bold color="#000">
+                                <Text
+                                    fontSize={18}
+                                    fontWeight="bold"
+                                    color="#000"
+                                >
                                     R$ {formattedBalance}
                                 </Text>
-                                {isBalanceEnough && (
+                                {isBalanceEnough ? (
                                     <Text fontSize={14} color="$primaryDefault">
                                         Saldo suficiente para pagamento
                                     </Text>
+                                ) : (
+                                    <></>
                                 )}
                             </VStack>
                             <Switch

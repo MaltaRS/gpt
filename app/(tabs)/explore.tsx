@@ -357,7 +357,7 @@ const ExploreScreen = () => {
                 >
                     <Grid3X3
                         size={20}
-                        color={viewMode === "grid" ? "white" : Colors.gray700 }
+                        color={viewMode === "grid" ? "white" : Colors.gray700}
                     />
                 </Pressable>
                 <Pressable
@@ -371,7 +371,7 @@ const ExploreScreen = () => {
                 >
                     <List
                         size={20}
-                        color={viewMode === "list" ? "white" : Colors.gray700 }
+                        color={viewMode === "list" ? "white" : Colors.gray700}
                     />
                 </Pressable>
             </HStack>
@@ -546,10 +546,7 @@ const ExploreScreen = () => {
                                     rankingUsers?.length !== 0 &&
                                     !isLoadingRanking ? (
                                         <Fragment>
-                                            <Title
-                                            >
-                                                {t("Tops da semana")}
-                                            </Title>
+                                            <Title>{t("Tops da semana")}</Title>
                                             <FlatList
                                                 key={"rankingUsers"}
                                                 data={rankingUsers || []}
@@ -611,11 +608,7 @@ const ExploreScreen = () => {
                                         </Fragment>
                                     ) : isLoadingRanking ? (
                                         <Fragment>
-                                            <Title
-                                            
-                                            >
-                                                {t("Tops da semana")}
-                                            </Title>
+                                            <Title>{t("Tops da semana")}</Title>
                                             <FlatList
                                                 data={Array.from({ length: 6 })}
                                                 horizontal
@@ -639,11 +632,7 @@ const ExploreScreen = () => {
                                 </VStack>
 
                                 <VStack gap="$4" mt="$4">
-                                    <Title
-
-                                    >
-                                        {t("Mais pesquisados")}
-                                    </Title>
+                                    <Title>{t("Mais pesquisados")}</Title>
 
                                     <FlatList
                                         key={"mostPopularUsers"}
@@ -743,10 +732,6 @@ const ExploreScreen = () => {
                                                             }
                                                             onLike={HandleLike}
                                                             onPress={() => {
-                                                                console.log(
-                                                                    "popularUser",
-                                                                    popularUser,
-                                                                );
                                                                 router.push(
                                                                     `/(profile)/${popularUser.uuid}`,
                                                                 );
@@ -761,11 +746,7 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                    <Title
-
-                                    >
-                                        {t("Em alta no Dimber")}
-                                    </Title>
+                                    <Title>{t("Em alta no Dimber")}</Title>
 
                                     <FlatList
                                         key={"trendingUsers"}
@@ -944,11 +925,7 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "news" ? (
                             <VStack gap="$4">
-                                <Title
-
-                                >
-                                    Novidades do Dimber
-                                </Title>
+                                <Title>Novidades do Dimber</Title>
                                 <FlatList
                                     key={"recentUsers"}
                                     data={
@@ -1055,11 +1032,7 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "favorites" ? (
                             <VStack gap="$4">
-                                <Title
-
-                                >
-                                    Meus favoritos
-                                </Title>
+                                <Title>Meus favoritos</Title>
                                 <FlatList
                                     data={
                                         isLoadingFavorites &&
