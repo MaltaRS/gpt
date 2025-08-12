@@ -136,7 +136,7 @@ const StyledBadge = styled(
     {
         w: "$5",
         h: "$5",
-        bg: "$success500",
+        bg: "#32CD32",
         borderRadius: "$full",
         position: "absolute",
         right: 8,

@@ -183,7 +183,7 @@ export const ExploreCardList = ({
                                     alt={`Foto de perfil de ${name}`}
                                 />
                             )}
-                            {isOnline && <AvatarBadge bgColor="$positive" />}
+                            {isOnline && <AvatarBadge  />}
                         </Avatar>
 
                         {typeof positionRank === "number" && (

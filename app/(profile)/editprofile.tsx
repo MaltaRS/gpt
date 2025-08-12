@@ -314,8 +314,8 @@ const EditProfileScreen = () => {
                     <VStack gap="$4">
                         <Box>
                             <VStack alignItems="center" position="relative">
-                                <Avatar width={90} height={90}>
-                                    <AvatarFallbackText fontSize={40}>
+                                <Avatar width={82} height={82}>
+                                    <AvatarFallbackText fontSize={45}>
                                         {user?.name}
                                     </AvatarFallbackText>
                                     <AvatarImage

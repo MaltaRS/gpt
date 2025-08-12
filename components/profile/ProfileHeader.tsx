@@ -51,7 +51,6 @@ function isNewUser(createdAt?: string | null): boolean {
     oneMonthAgo.setMonth(currentDate.getMonth() - 1);
     return userCreationDate > oneMonthAgo;
 }
-/** -------------------------------------------------------- */
 
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     name,
@@ -74,7 +73,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     const showNewBadge = isNewUser(createdAt || undefined);
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const isOnline = onlineUsers.includes(Number(userId));
-
+    const isVerified = verifiedAt !== null;
     const NewUserBadge = () => (
         <Box
             position="absolute"
@@ -118,7 +117,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 alt={name}
                             />
                             {isOnline ? (
-                                <AvatarBadge bgColor="$positive" mr={-4}/>
+                                <AvatarBadge  mr={-4}/>
                             ) : null}
                         </Avatar>
                     </Box>
@@ -126,7 +125,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     <VStack>
                         <HStack alignItems="center" gap="$1">
                             <ProfileName>{name}</ProfileName>
-                            {verifiedAt && (
+                            {isVerified && (
                                 <MaterialIcons
                                     name="verified"
                                     size={12}

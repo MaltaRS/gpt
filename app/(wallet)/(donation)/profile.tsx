@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { Linking, Alert } from "react-native";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { useQuery } from "@tanstack/react-query";
+
 import {
-  Text,
   VStack,
   HStack,
   ButtonText,
@@ -10,25 +13,27 @@ import {
   Pressable,
   View,
 } from "@/gluestackComponents";
-import { Linking, Alert } from "react-native";
+
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Button } from "@/components/ui/Button";
 import { TabButton } from "@/components/ui/TabButton";
 import { ProfileHeader } from "@/components/tabs/donation/ProfileDonation";
+import { Caption, Heading, Label, ProfileName, Paragraph, Title} from "@/components/typography";
 
-import { useRouter, useLocalSearchParams } from "expo-router";
-
-import { useQuery } from "@tanstack/react-query";
 import {
   getInstitutionById,
   Institution,
 } from "@/connection/wallet/InstitutionConnection";
-import { Title, Paragraph } from "@/components/typography";
 
 export default function ProfileInstitution() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
+
+  // garante que o id seja string, mesmo que venha como string[] ou undefined
+  const institutionId =
+    Array.isArray(id) ? id[0] : typeof id === "string" ? id : undefined;
+
   const [activeTab, setActiveTab] = useState<"sobre" | "doadores">("sobre");
 
   const {
@@ -36,9 +41,9 @@ export default function ProfileInstitution() {
     isLoading,
     error,
   } = useQuery<Institution>({
-    queryKey: ["institution", id],
-    queryFn: () => getInstitutionById(id as string),
-    enabled: !!id,
+    queryKey: ["institution", institutionId],
+    queryFn: () => getInstitutionById(institutionId as string),
+    enabled: !!institutionId,
   });
 
   if (isLoading) {
@@ -93,37 +98,43 @@ export default function ProfileInstitution() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingVertical: 16 }}
       >
-        <Title>Sobre Nós</Title>
-        <Paragraph>
-          {institutionData.description || "Nenhuma descrição disponível."}
-        </Paragraph>
+        <VStack gap="$2">
+          <Title>Sobre Nós</Title>
+          <Paragraph>
+            {institutionData.description || "Nenhuma descrição disponível."}
+          </Paragraph>
+        </VStack>
       </ScrollView>
     </View>
   );
 
   const DonationsSection = () => (
     <VStack mt="$4" gap="$4">
-      <VStack gap="$4">
+      <VStack gap="$2">
         <Title>Razão Social</Title>
         <Paragraph>
           {institutionData.socialReason || "Razão Social não informada."}
         </Paragraph>
       </VStack>
-      <VStack gap="$4">
+
+      <VStack gap="$2">
         <Title>CNPJ</Title>
         <Paragraph>{institutionData.document || "CNPJ não informado."}</Paragraph>
       </VStack>
-      <VStack gap="$4">
+
+      <VStack gap="$2">
         <Title>Endereço</Title>
         <Paragraph>
           {institutionData.address || "Endereço não informado."}
         </Paragraph>
       </VStack>
-      <VStack gap="$4">
+
+      <VStack gap="$2">
         <Title>Contatos</Title>
         <Paragraph>{institutionData.email || "Email não informado."}</Paragraph>
         <Paragraph>{institutionData.phone || "Telefone não informado"}</Paragraph>
       </VStack>
+
       <VStack gap="$2">
         <Title>Site</Title>
         <Pressable onPress={() => handleOpenLink(institutionData.link)}>
@@ -155,10 +166,8 @@ export default function ProfileInstitution() {
           />
 
           <HStack
-            mt="$6"
-            mb="$2"
             backgroundColor="$gray100"
-            p="$4"
+            p="$1"
             borderRadius="$full"
             alignItems="center"
             justifyContent="center"
@@ -172,7 +181,7 @@ export default function ProfileInstitution() {
             />
             <TabButton
               title="Informações"
-              isActive={activeTab === "doadores"}
+              isActive={activeTab === "Informações"}
               onPress={() => setActiveTab("doadores")}
             />
           </HStack>
@@ -192,7 +201,7 @@ export default function ProfileInstitution() {
       >
         <Button
           onPress={() => {
-            router.push(`/(wallet)/(donation)/institution?id=${id}`);
+            router.push(`/(wallet)/(donation)/institution?id=${institutionId}`);
           }}
           disabled={false}
         >

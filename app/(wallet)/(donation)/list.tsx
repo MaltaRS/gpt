@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { TouchableOpacity } from "react-native";
 import { Colors } from "@/constants/Colors";
+import { Caption, Heading, Tag, Label, ProfileName, Paragraph, Title} from "@/components/typography";
 
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -175,7 +177,7 @@ export default function ListInstitution() {
             }
             style={{ width: "100%" }}
         >
-            <VStack mt="$2">
+            <VStack >
                 <HStack width="100%" alignItems="center" gap="$3">
                     <Image
                         source={{ uri: institution.image }}
@@ -183,39 +185,36 @@ export default function ListInstitution() {
                         style={{ height: 72, width: 72, borderRadius: 10 }}
                     />
 
-                    <VStack flex={1} justifyContent="center" mt="$1">
-                        <HStack alignItems="center">
-                            <Text
-                                size="md"
-                                fontFamily="$Inter_600SemiBold"
-                                color="$gray800"
-                            >
+                    <VStack flex={1} justifyContent="center" borderBottomWidth={0.8} borderBottomColor="$gray200" py="$2" >
+                        <HStack alignItems="center" gap="$1">
+                            <ProfileName    numberOfLines={1} maxWidth={260}
+                                                                                    
+
+                            > 
                                 {institution.name}
-                            </Text>
+                        </ProfileName>
+                                <MaterialIcons
+                                    name="verified"
+                                    size={12}
+                                    color={Colors.primaryDefault}
+                                />
                         </HStack>
 
-                        <Text
-                            size="xs"
-                            color="$gray600"
-                            lineHeight="$sm"
-                            fontFamily="$Inter_500Medium"
+                        <Tag
+
                         >
                             {institution.tags.length > 0
                                 ? institution.tags
                                       .map((tag) => formatTagForDisplay(tag))
                                       .join(", ")
                                 : ""}
-                        </Text>
-                        <Text
-                            size="xs"
-                            color="$gray500"
-                            fontFamily="$Inter_400Regular"
-                            mb="$2"
+                        </Tag>
+                        <Paragraph size="xs" color="$gray500"
+                           
                         >
                             {institution.city}
                             {institution.state ? ` - ${institution.state}` : ""}
-                        </Text>
-                        <Divider />
+                        </Paragraph>
                     </VStack>
                 </HStack>
             </VStack>

@@ -140,7 +140,7 @@ export const SavedSearchCard = ({
                                 />
                             )}
                             {isOnline ? (
-                                <AvatarBadge bgColor="$positive" mr={-8} />
+                                <AvatarBadge  mr={-8} />
                             ) : null}
                         </Avatar>
 
