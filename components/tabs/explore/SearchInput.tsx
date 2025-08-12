@@ -381,6 +381,10 @@ export const SearchInput = ({
                                                     tags={
                                                         searchResult.tags ?? []
                                                     }
+                                                    createdAt={
+                                                        searchResult.createdAt ??
+                                                        ""
+                                                    }
                                                     index={index}
                                                     showFavorite={true}
                                                     liked={
