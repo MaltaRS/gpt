@@ -6,11 +6,12 @@ import {
     Box,
     ScrollView,
     Pressable,
+    Text,
 } from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  { Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 export const StepCountry = memo(() => {
     const {
@@ -20,19 +21,19 @@ export const StepCountry = memo(() => {
 
     const countries = [
         { value: "BR", label: "Brasil" },
+        { value: "PT", label: "Portugal" },
         { value: "AR", label: "Argentina" },
-        { value: "CN", label: "China" },
         { value: "ES", label: "Espanha" },
         { value: "US", label: "Estados Unidos da América" },
         { value: "FR", label: "França" },
         { value: "IT", label: "Itália" },
-        { value: "PT", label: "Portugal" },
+        
     ];
 
     return (
         <>
             <Heading size="2xl">Qual é o seu país de residência?</Heading>
-            <Paragraph size="md" mb="$3">
+            <Paragraph mb="$4">
                 Selecione o país onde você mora, ele é essencial para facilitar
                 pagamentos, recebimentos e verificação do seu cadastro.
             </Paragraph>
@@ -53,17 +54,15 @@ export const StepCountry = memo(() => {
                                         justifyContent="space-between"
                                         py="$3"
                                     >
-                                        <Text
-                                            fontSize="$lg"
-                                            color="$pureBlack"
-                                            fontWeight={
+                                        <Paragraph
+                                            weight={
                                                 value === country.value
-                                                    ? "$bold"
-                                                    : "$normal"
+                                                    ? "semibold"
+                                                    : "normal"
                                             }
                                         >
                                             {country.label}
-                                        </Text>
+                                        </Paragraph>
                                         <Box
                                             w="$5"
                                             h="$5"

@@ -48,10 +48,10 @@ export const StepInterests = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="2xl" fontFamily="$Inter_600SemiBold">
+                <Heading size="2xl" mb="$2" >
                     Interesses
                 </Heading>
-                <Paragraph size="md" color="$gray600">
+                <Paragraph >
                     Selecione pelo menos 3 interesses que melhor representam
                     você
                 </Paragraph>
@@ -109,44 +109,7 @@ export const StepInterests = memo(() => {
                 </HStack>
             </ScrollView>
 
-            {selectedInterests.length > 0 && (
-                <VStack
-                    bg="$gray100"
-                    px="$4"
-                    py="$1"
-                    borderRadius="$lg"
-                    mb="$2"
-                >
-                    <Paragraph size="sm" mb="$2">
-                        Interesses selecionados ({selectedInterests.length}):
-                    </Paragraph>
-                    <VStack space="sm">
-                        {selectedInterests.map((interest, index) => (
-                            <HStack
-                                key={interest}
-                                justifyContent="space-between"
-                                alignItems="center"
-                            >
-                                <Paragraph size="sm" >
-                                    {index + 1} - {interest}
-                                </Paragraph>
-                                <Pressable
-                                    onPress={() => toggleInterest(interest)}
-                                >
-                                    <Paragraph
-                                        size="sm"
-                                        color="$primaryDefault"
-                                        fontFamily="$Inter_400Regular"
-
-                                    >
-                                        Remover
-                                    </Paragraph>
-                                </Pressable>
-                            </HStack>
-                        ))}
-                    </VStack>
-                </VStack>
-            )}
+            
         </VStack>
     );
 });

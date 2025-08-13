@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import  {Heading,  Paragraph  } from "@/components/typography";
 
 import { Alert } from "react-native";
 
@@ -146,9 +147,9 @@ export const FaceTecFlow = ({
         return (
             <VStack alignItems="center" gap="$4" py="$8">
                 <Spinner size="large" />
-                <Text textAlign="center" color="$gray600">
+                <Paragraph textAlign="center" >
                     Inicializando sistema de validação facial...
-                </Text>
+                </Paragraph>
             </VStack>
         );
     }
@@ -157,21 +158,21 @@ export const FaceTecFlow = ({
         return (
             <VStack alignItems="center" gap="$4" py="$8">
                 <AlertCircle size={48} color="#EF4444" />
-                <Text
+                <Paragraph
                     textAlign="center"
                     color="$red600"
-                    fontSize="$lg"
-                    fontWeight="$semibold"
+                    size="$lg"
+                    weight="semibold"
                 >
                     Erro na Inicialização
-                </Text>
-                <Text textAlign="center" color="$gray600">
+                </Paragraph>
+                <Text textAlign="center" >
                     Não foi possível inicializar o sistema de validação facial.
                     Verifique sua conexão e tente novamente.
                 </Text>
-                <Text textAlign="center" color="$gray500" fontSize="$sm">
+                <Paragraph textAlign="center" color="$gray600" size="sm">
                     Erro: {faceTecError}
-                </Text>
+                </Paragraph>
             </VStack>
         );
     }
@@ -188,22 +189,18 @@ export const FaceTecFlow = ({
     return (
         <VStack gap="$6" py="$4">
             <VStack alignItems="center" gap="$4">
-                <Text
+                <Heading
                     size="2xl"
-                    fontWeight="$bold"
                     textAlign="center"
-                    color="$gray900"
                 >
                     {title || defaultTitle}
-                </Text>
-                <Text
-                    fontSize="$md"
+                </Heading>
+                <Paragraph
                     textAlign="center"
-                    color="$gray600"
-                    lineHeight="$md"
+        
                 >
                     {description || defaultDescription}
-                </Text>
+                </Paragraph>
             </VStack>
 
             <Box
@@ -218,9 +215,9 @@ export const FaceTecFlow = ({
                 {getStatusIcon()}
 
                 <VStack alignItems="center" gap="$2">
-                    <Text
-                        fontSize="$lg"
-                        fontWeight="$semibold"
+                    <Paragraph
+                        size="lg"
+                        weight="semibold"
                         textAlign="center"
                         color={getStatusColor()}
                     >
@@ -232,35 +229,34 @@ export const FaceTecFlow = ({
                             "Verificação Concluída"}
                         {validationStatus.status === "error" &&
                             "Erro na Verificação"}
-                    </Text>
+                    </Paragraph>
 
                     {validationStatus.message && (
-                        <Text
-                            fontSize="$sm"
+                        <Paragraph
+                            size="sm"
                             textAlign="center"
-                            color="$gray600"
                             px="$4"
                         >
                             {validationStatus.message}
-                        </Text>
+                        </Paragraph>
                     )}
                 </VStack>
             </Box>
 
             <VStack gap="$3">
                 <VStack gap="$2">
-                    <Text fontSize="$sm" fontWeight="$medium" color="$gray800">
+                    <Paragraph size="sm" weight="medium" >
                         📱 Instruções:
-                    </Text>
-                    <Text fontSize="$sm" color="$gray600">
+                    </Paragraph>
+                    <Paragraph size="sm" color="$gray600">
                         • Posicione seu rosto centralizado na tela
-                    </Text>
-                    <Text fontSize="$sm" color="$gray600">
+                    </Paragraph>
+                    <Paragraph size="sm" color="$gray600">
                         • Mantenha boa iluminação no ambiente
-                    </Text>
-                    <Text fontSize="$sm" color="$gray600">
+                    </Paragraph>
+                    <Paragraph size="sm" color="$gray600">
                         • Siga as instruções na tela durante o processo
-                    </Text>
+                    </Paragraph>
                 </VStack>
             </VStack>
 
@@ -287,7 +283,7 @@ export const FaceTecFlow = ({
                     size="lg"
                     mt="$2"
                 >
-                    <ButtonText>Cancelar</ButtonText>
+                    <ButtonText color="#fff">Cancelar</ButtonText>
                 </Button>
             )}
 

@@ -2,6 +2,8 @@ import { Link, Redirect, useRouter } from "expo-router";
 
 import { Controller, useForm } from "react-hook-form";
 
+import { Heading, Paragraph } from "@/components/typography";
+
 import { useTranslation } from "react-i18next";
 
 import {
@@ -137,25 +139,21 @@ const WelcomeScreen = () => {
     }
 
     return (
-        <BaseContainer px="$6" py="$6">
+        <BaseContainer px="$4" py="$6">
             <ScrollView>
                 <VStack gap="$5" pt="$8" flex={1}>
                     <Box>
                         <DimberLogo width={60} height={40} />
                     </Box>
-                    <Text
-                        fontFamily="$heading"
-                        size="2xl"
-                        fontWeight="$bold"
-                        color="#000"
-                        letterSpacing="$lg"
+                    <Heading size="2xl"
+
                     >
                         {t("welcome.title")}
-                    </Text>
+                    </Heading >
                     <VStack gap="$4">
-                        <Text fontWeight="bold">
+                        <Paragraph weight="bold">
                             {t("welcome.emailOrUsernameLabel")}
-                        </Text>
+                        </Paragraph>
                         <VStack gap="$2">
                             <Controller
                                 control={control}
@@ -165,11 +163,11 @@ const WelcomeScreen = () => {
                                         variant="outline"
                                         size="lg"
                                         borderRadius={8}
-                                        borderColor="$gray400"
+                                        borderColor="$gray300"
                                         isInvalid={!!errors.emailOrUsername}
                                         $invalid-borderColor="$negative"
                                     >
-                                        <InputField
+                                        <InputField fontWeight="$normal"
                                             placeholder={t(
                                                 "welcome.emailOrUsernamePlaceholder",
                                             )}
@@ -193,10 +191,7 @@ const WelcomeScreen = () => {
                         isDisabled={!watch("emailOrUsername")}
                     >
                         <ButtonText
-                            textAlign="center"
-                            fontFamily="$heading"
-                            size="lg"
-                            fontWeight="$bold"
+
                         >
                             {t("welcome.continueButton")}
                         </ButtonText>
@@ -222,7 +217,7 @@ const WelcomeScreen = () => {
                             gap="$3"
                             justifyContent="center"
                         >
-                            <Divider w="45%" bgColor="$gray300" />
+                            <Divider w="45%"  />
                             <Text color="$gray500" size="md" mb="$1">
                                 {t("welcome.or")}
                             </Text>

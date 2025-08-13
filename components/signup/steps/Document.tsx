@@ -1,8 +1,9 @@
 import { memo } from "react";
 
-import { VStack, Text, Heading } from "@/gluestackComponents";
+import { VStack, Text } from "@/gluestackComponents";
 
 import { useFormContext } from "react-hook-form";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { MaskedInput } from "@/components/ui/MaskedInput";
 import { getDocumentMask, validateDocument } from "@/utils/documentValidation";
@@ -14,10 +15,10 @@ export const StepDocument = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Qual o seu CPF?</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Qual o seu CPF?</Heading>
+            <Paragraph mb="$4">
                 Precisamos do seu CPF para validação de identidade.
-            </Text>
+            </Paragraph>
             <VStack gap="$4">
                 <MaskedInput
                     name="document"

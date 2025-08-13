@@ -51,7 +51,6 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                 mt="$8"
                 alignSelf="center"
                 onPress={onFinish}
-                size="lg"
                 mx="$2"
             >
                 <ButtonText

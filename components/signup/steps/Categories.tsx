@@ -1,7 +1,7 @@
 import { memo, useState, useEffect } from "react";
 
 
-import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Caption, Heading, Title, Paragraph  } from "@/components/typography";
 
 import {
     fetchCategories,
@@ -127,8 +127,8 @@ export const StepCategories = memo(() => {
                 borderRadius="$full"
             >
                 <Text
-                    size="sm"
-                    fontFamily="$Inter_400Regular"
+                    size="xs"
+                    fontFamily="$Inter_500Medium"
                     color={
                         category === "Todos" ? "$primaryDefault" : "$gray800"
                     }
@@ -141,21 +141,28 @@ export const StepCategories = memo(() => {
                     key={cat.id}
                     onPress={() => setCategory(cat.name)}
                     bg={category === cat.name ? "#00A8FF25" : "$gray100"}
-                    px="$3"
-                    py="$2"
-                    borderRadius="$full"
+                    
+                                               px="$4"
+                                               py="$2"
+                                               rounded="$full"
+                                               alignItems="center"
+                                               justifyContent="center"
+                                               shadowColor="#000"
+                                               shadowOffset={{ width: 0, height: 1 }}
+                                               shadowOpacity={0.05}
+                                               shadowRadius={1.5}
                 >
-                    <Caption
-                        size="sm"
-                        fontFamily="$Inter_400Regular"
+                    <Text
+                        size="xs"
+                        fontFamily="$Inter_500Medium"
                         color={
                             category === cat.name
                                 ? "$primaryDefault"
-                                : "$gray800"
+                                : "$gray500"
                         }
                     >
                         {cat.name}
-                    </Caption>
+                    </Text>
                 </Pressable>
             ))}
         </HStack>
@@ -174,7 +181,7 @@ export const StepCategories = memo(() => {
                     <VStack key={cat} space="sm" mb="$4">
                         <Divider />
                         <HStack alignItems="center" space="sm">
-                            <TitleInfo title={cat} />
+                            <Title>{cat} </Title>
                         </HStack>
                         {subs.map((sub) => {
                             const isSelected = selectedSubcategories.some(
@@ -251,10 +258,10 @@ export const StepCategories = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="2xl" fontFamily="$Inter_600SemiBold">
+                <Heading size="2xl" mb="$2">
                     Categorias e Subcategorias
                 </Heading>
-                <Paragraph size="md" >
+                <Paragraph >
                     Selecione pelo menos uma subcategoria que melhor represente
                     você
                 </Paragraph>
@@ -271,24 +278,25 @@ export const StepCategories = memo(() => {
             )}
 
             <Input
-                w="$full"
-                variant="rounded"
-                bgColor="$gray100"
-                size="xl"
-                borderWidth={0}
-                alignItems="center"
-            >
-                <InputSlot pl="$5" pt="$1">
+                
+                    w="100%"
+                    variant="rounded"
+                    bgColor="$gray100"
+                    size="md"
+                    borderWidth={0}
+                    alignItems="center"
+                >
+                <InputSlot pl="$5" alignItems="center">
                     <InputIcon>
-                        <Search size={20} color={Colors.gray800} />
+                        <Search size={18} color={Colors.gray400} />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
                     bgColor="$gray100"
                     placeholder="Pesquisar subcategoria..."
-                    placeholderTextColor="$gray500"
-                    size="lg"
+                    placeholderTextColor="$gray400"
+                    size="md"
                     value={search}
                     onChangeText={setSearch}
                 />
@@ -386,13 +394,12 @@ export const StepCategories = memo(() => {
                                             )
                                         }
                                     >
-                                        <Text
+                                        <Paragraph
                                             size="sm"
-                                            color="$primaryDefault"
-                                            fontFamily="$Inter_400regular"
+                  
                                         >
                                             Remover
-                                        </Text>
+                                        </Paragraph>
                                     </Pressable>
                                 </HStack>
                             );

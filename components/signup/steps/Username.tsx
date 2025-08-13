@@ -135,7 +135,7 @@ export const StepUsername = memo(
         return (
             <>
                 <Heading size="2xl">Escolha um nome de usuário</Heading>
-                <Paragraph size="md" mb="$3">
+                <Paragraph  mb="$4">
                     Escolha um nome de usuário que será usado para te
                     identificar.
                 </Paragraph>

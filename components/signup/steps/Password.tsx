@@ -30,7 +30,7 @@ export const StepPassword = memo(() => {
     return (
         <>
             <Heading size="2xl">Crie uma senha</Heading>
-            <Paragraph size="md" mb="$3">
+            <Paragraph size="md" mb="$4">
                 Escolha uma senha forte com pelo menos 6 caracteres, incluindo
                 números e letras.
             </Paragraph>

@@ -88,12 +88,11 @@ export const BackLeft = ({ step, setSteps, email }: BackLeftProps) => {
     return (
         <>
             <Pressable
-                p="$3"
+                p="$2"
                 alignItems="center"
                 justifyContent="center"
                 rounded="$full"
-                w="$12"
-                bgColor="$gray200"
+                bgColor="$gray100"
                 onPress={verifyIfShouldGoBack}
             >
                 <ArrowLeft size={20} color="black" />

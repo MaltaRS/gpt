@@ -29,7 +29,7 @@ export const StepName = memo(() => {
     return (
         <>
             <Heading size="2xl">Qual o seu nome?</Heading>
-            <Paragraph size="md" mb="$3">
+            <Paragraph mb="$4">
                 Ele ficará visível para que outras pessoas possam encontrar
                 você.
             </Paragraph>
@@ -75,7 +75,7 @@ export const StepName = memo(() => {
                                 color={Colors.primaryDefault}
                             />
                             <Pressable onPress={() => onChange(!value)}>
-                                <Paragraph size="md">
+                                <Paragraph >
                                     Usar apelido?
                                 </Paragraph>
                             </Pressable>

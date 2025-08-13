@@ -6,6 +6,9 @@ import { useFormContext } from "react-hook-form";
 
 import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
 
+import  {Heading,  Paragraph  } from "@/components/typography";
+
+
 interface StepFaceValidationProps {
     onValidationComplete: () => void;
     setGlobalLoading: (loading: boolean) => void;

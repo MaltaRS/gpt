@@ -6,7 +6,6 @@ import {
     InputField,
     InputSlot,
     Text,
-    Heading,
     HStack,
     Button,
     ButtonText,
@@ -15,6 +14,7 @@ import {
 
 import { useFormContext, Controller } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
+import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { GetInvitationByCode } from "@/connection/invite/InviteConnection";
 import { Check } from "lucide-react-native";
@@ -59,11 +59,11 @@ export const StepInvite = memo(() => {
 
     return (
         <>
-            <Heading size="xl">Você tem um código de convite?</Heading>
-            <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+            <Heading size="2xl">Você tem um código de convite?</Heading>
+            <Paragraph mb="$4">
                 Se você foi convidado por alguém, insira o código aqui para
                 ganhar benefícios.
-            </Text>
+            </Paragraph>
             <VStack gap="$4">
                 <Controller
                     control={control}
@@ -97,11 +97,11 @@ export const StepInvite = memo(() => {
                                     disabled={validateInviteMutation.isPending}
                                     $disabled={{ opacity: 0.5 }}
                                 >
-                                    <Text color="$primaryDefault">
+                                    <Paragraph color="$primaryDefault">
                                         {validateInviteMutation.isPending
                                             ? "Validando..."
                                             : "Validar"}
-                                    </Text>
+                                    </Paragraph>
                                 </Pressable>
                             </InputSlot>
                         </Input>
@@ -125,7 +125,7 @@ export const StepInvite = memo(() => {
 
                 <HStack gap="$3" mt="$2" justifyContent="center">
                     <Pressable onPress={() => setShowNoInviteDialog(true)}>
-                        <Text color="$primaryDefault">Não tenho convite</Text>
+                        <Paragraph color="$primaryDefault">Não tenho convite</Paragraph>
                     </Pressable>
                 </HStack>
             </VStack>

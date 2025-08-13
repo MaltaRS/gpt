@@ -1,24 +1,17 @@
 import React, { memo, useState } from "react";
-
 import { Platform } from "react-native";
-
 import {
     VStack,
     ScrollView,
     Pressable,
     Text,
+    HStack,
+    Box,
 } from "@/gluestackComponents";
-
 import { MaskedInput } from "@/components/ui/MaskedInput";
-
 import { CalendarIcon } from "lucide-react-native";
-
 import { useFormContext, Controller } from "react-hook-form";
-
-import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
-
-import { Colors } from "@/constants/Colors";
-
+import { Heading, Paragraph } from "@/components/typography";
 import DateTimePicker from "@react-native-community/datetimepicker";
 
 export const StepBirthAndGender = memo(() => {
@@ -34,28 +27,24 @@ export const StepBirthAndGender = memo(() => {
     const [showDatePicker, setShowDatePicker] = useState(false);
 
     const genderOptions = [
-        { value: "MALE", label: "Masculino", color: Colors.blue500 },
-        { value: "FEMALE", label: "Feminino", color: Colors.pink500 },
-        {
-            value: "TRANS_MALE",
-            label: "Trans Masculino",
-            color: Colors.blue500,
-        },
-        {
-            value: "TRANS_FEMALE",
-            label: "Trans Feminino",
-            color: Colors.pink500,
-        },
-        { value: "NON_BINARY", label: "Não Binário", color: Colors.gray500 },
+        { value: "MALE", label: "Masculino" },
+        { value: "FEMALE", label: "Feminino" },
+        { value: "TRANS_MALE", label: "Trans Masculino" },
+        { value: "TRANS_FEMALE", label: "Trans Feminino" },
+        { value: "NON_BINARY", label: "Não Binário" },
     ];
 
-    const openCalendar = (onChange: (date: string) => void) => {
+    const pronounOptions = [
+        { value: "HE", label: "Ele" },
+        { value: "SHE", label: "Ela" },
+    ];
+
+    const openCalendar = () => {
         setShowDatePicker(true);
     };
 
     const onDateChange = (event: any, selectedDate?: Date) => {
         setShowDatePicker(Platform.OS === "ios");
-
         if (selectedDate) {
             const formattedDate = formatDate(selectedDate);
             setValue("birthDate", formattedDate);
@@ -79,7 +68,7 @@ export const StepBirthAndGender = memo(() => {
     return (
         <>
             <Heading size="2xl">Informações pessoais</Heading>
-            <Paragraph size="md" mb="$3">
+            <Paragraph  mb="$4" >
                 Precisamos de algumas informações para completar seu perfil.
             </Paragraph>
 
@@ -88,6 +77,7 @@ export const StepBirthAndGender = memo(() => {
                 style={{ maxHeight: 500 }}
             >
                 <VStack gap="$4">
+                    {/* SEÇÃO DATA DE NASCIMENTO (INALTERADA) */}
                     <VStack gap="$2">
                         <Heading size="md">Data de nascimento</Heading>
                         <Controller
@@ -96,194 +86,132 @@ export const StepBirthAndGender = memo(() => {
                             render={({ field: { onChange } }) => (
                                 <VStack gap="$2">
                                     <MaskedInput
-                                        mask={[
-                                            /\d/,
-                                            /\d/,
-                                            "/",
-                                            /\d/,
-                                            /\d/,
-                                            "/",
-                                            /\d/,
-                                            /\d/,
-                                            /\d/,
-                                            /\d/,
-                                        ]}
+                                        mask={[ /\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/ ]}
                                         placeholder="DD/MM/AAAA"
                                         name="birthDate"
                                         keyboardType="numeric"
                                         rightElement={
-                                            <Pressable
-                                                mr="$2"
-                                                onPress={() =>
-                                                    openCalendar(onChange)
-                                                }
-                                            >
-                                                <CalendarIcon
-                                                    size={20}
-                                                    color="gray"
-                                                />
+                                            <Pressable mr="$2" onPress={openCalendar}>
+                                                <CalendarIcon size={20} color="gray" />
                                             </Pressable>
                                         }
                                     />
-                                    <Pressable
-                                        onPress={() => openCalendar(onChange)}
-                                    >
-                                        <Text
-                                            color="$primaryDefault"
-                                            fontSize="$sm"
-                                            textAlign="center"
-                                        >
-                                            Ou toque aqui para selecionar no
-                                            calendário
+                                    <Pressable onPress={openCalendar}>
+                                        <Text color="$primaryDefault" fontSize="$sm" textAlign="center">
+                                            Ou toque aqui para selecionar no calendário
                                         </Text>
                                     </Pressable>
                                 </VStack>
                             )}
                         />
-                        {errors.birthDate?.message &&
-                            typeof errors.birthDate.message === "string" && (
-                                <Text color="$negative" fontSize="$md" mt="-$2">
-                                    {errors.birthDate.message}
-                                </Text>
-                            )}
+                        {errors.birthDate?.message && typeof errors.birthDate.message === "string" && (
+                            <Text color="$negative" fontSize="$md" mt="-$2">
+                                {errors.birthDate.message}
+                            </Text>
+                        )}
                     </VStack>
 
+                    {/* SEÇÃO SEXO (ALTERADA) */}
                     <VStack gap="$2">
                         <Heading size="md">Sexo</Heading>
                         <Controller
                             control={control}
                             name="gender"
                             render={({ field: { onChange, value } }) => (
-                                <VStack gap="$2">
-                                    {genderOptions.map((option) => (
+                                <VStack space="$0">
+                                    {genderOptions.map((option, index) => (
                                         <Pressable
                                             key={option.value}
-                                            onPress={() =>
-                                                onChange(option.value)
-                                            }
+                                            onPress={() => onChange(option.value)}
+                                            py="$4"
+                                            borderBottomWidth={index === genderOptions.length - 1 ? 0 : 1}
+                                            borderBottomColor="$gray100"
+                                            $hover={{ bg: "$gray50" }}
                                         >
-                                            <VStack
-                                                bg={
-                                                    value === option.value
-                                                        ? option.color
-                                                        : "transparent"
-                                                }
-                                                p="$2"
-                                                borderRadius={20}
-                                                borderWidth={2}
-                                                borderColor={
-                                                    value === option.value
-                                                        ? option.color
-                                                        : option.color
-                                                }
-                                            >
+                                            <HStack justifyContent="space-between" alignItems="center">
                                                 <Paragraph
-                                                    color={
-                                                        value === option.value
-                                                            ? "$white"
-                                                            : "$pureBlack"
-                                                    }
-                                                    textAlign="center"
+                                                    size="md"
+                                                    weight={value === option.value ? "semibold" : "normal"}
                                                 >
                                                     {option.label}
                                                 </Paragraph>
-                                            </VStack>
+                                                <Box
+                                                    width="$5"
+                                                    height="$5"
+                                                    borderRadius="$full"
+                                                    borderWidth={2}
+                                                    borderColor={value === option.value ? "$primaryDefault" : "$gray300"}
+                                                    bg={value === option.value ? "$primaryDefault" : "transparent"}
+                                                    alignItems="center"
+                                                    justifyContent="center"
+                                                >
+                                                    {value === option.value && (
+                                                        <Text color="white" size="xs">✓</Text>
+                                                    )}
+                                                </Box>
+                                            </HStack>
                                         </Pressable>
                                     ))}
                                 </VStack>
                             )}
                         />
-                        {errors.gender?.message &&
-                            typeof errors.gender.message === "string" && (
-                                <Text color="$negative" fontSize="$md" mt="-$2">
-                                    {errors.gender.message}
-                                </Text>
-                            )}
+                        {errors.gender?.message && typeof errors.gender.message === "string" && (
+                            <Text color="$negative" fontSize="$md" mt="$2">
+                                {errors.gender.message}
+                            </Text>
+                        )}
                     </VStack>
 
+                    {/* SEÇÃO PRONOMES (ALTERADA) */}
                     {selectedGender === "NON_BINARY" && (
                         <VStack gap="$2">
-                            <Heading size="md" fontWeight="$bold">
-                                Como gostaria de ser tratado(a)?
-                            </Heading>
+                            <Heading size="md">Como gostaria de ser tratado(a)?</Heading>
                             <Controller
                                 control={control}
                                 name="pronouns"
                                 render={({ field: { onChange, value } }) => (
-                                    <VStack gap="$2">
-                                        <Pressable
-                                            onPress={() => onChange("HE")}
-                                        >
-                                            <VStack
-                                                bg={
-                                                    value === "HE"
-                                                        ? "$primaryDefault"
-                                                        : "transparent"
-                                                }
-                                                p="$2"
-                                                borderRadius={20}
-                                                borderWidth={1}
-                                                borderColor={
-                                                    value === "HE"
-                                                        ? "$primaryDefault"
-                                                        : "$gray300"
-                                                }
+                                    <VStack space="$0">
+                                        {pronounOptions.map((option, index) => (
+                                            <Pressable
+                                                key={option.value}
+                                                onPress={() => onChange(option.value)}
+                                                py="$4"
+                                                borderBottomWidth={index === pronounOptions.length - 1 ? 0 : 1}
+                                                borderBottomColor="$gray100"
+                                                $hover={{ bg: "$gray50" }}
                                             >
-                                                <Text
-                                                    color={
-                                                        value === "HE"
-                                                            ? "$white"
-                                                            : "$pureBlack"
-                                                    }
-                                                    textAlign="center"
-                                                >
-                                                    Ele
-                                                </Text>
-                                            </VStack>
-                                        </Pressable>
-                                        <Pressable
-                                            onPress={() => onChange("SHE")}
-                                        >
-                                            <VStack
-                                                bg={
-                                                    value === "SHE"
-                                                        ? "$primaryDefault"
-                                                        : "transparent"
-                                                }
-                                                p="$2"
-                                                borderRadius={20}
-                                                borderWidth={1}
-                                                borderColor={
-                                                    value === "SHE"
-                                                        ? "$primaryDefault"
-                                                        : "$gray300"
-                                                }
-                                            >
-                                                <Text
-                                                    color={
-                                                        value === "SHE"
-                                                            ? "$white"
-                                                            : "$pureBlack"
-                                                    }
-                                                    textAlign="center"
-                                                >
-                                                    Ela
-                                                </Text>
-                                            </VStack>
-                                        </Pressable>
+                                                <HStack justifyContent="space-between" alignItems="center">
+                                                    <Paragraph
+                                                        size="md"
+                                                        weight={value === option.value ? "semibold" : "normal"}
+                                                    >
+                                                        {option.label}
+                                                    </Paragraph>
+                                                    <Box
+                                                        width="$5"
+                                                        height="$5"
+                                                        borderRadius="$full"
+                                                        borderWidth={2}
+                                                        borderColor={value === option.value ? "$primaryDefault" : "$gray300"}
+                                                        bg={value === option.value ? "$primaryDefault" : "transparent"}
+                                                        alignItems="center"
+                                                        justifyContent="center"
+                                                    >
+                                                        {value === option.value && (
+                                                            <Text color="white" size="xs">✓</Text>
+                                                        )}
+                                                    </Box>
+                                                </HStack>
+                                            </Pressable>
+                                        ))}
                                     </VStack>
                                 )}
                             />
-                            {errors.pronouns?.message &&
-                                typeof errors.pronouns.message === "string" && (
-                                    <Text
-                                        color="$negative"
-                                        fontSize="$md"
-                                        mt="-$2"
-                                    >
-                                        {errors.pronouns.message}
-                                    </Text>
-                                )}
+                            {errors.pronouns?.message && typeof errors.pronouns.message === "string" && (
+                                <Text color="$negative" fontSize="$md" mt="$2">
+                                    {errors.pronouns.message}
+                                </Text>
+                            )}
                         </VStack>
                     )}
                 </VStack>
@@ -295,16 +223,12 @@ export const StepBirthAndGender = memo(() => {
                     mode="date"
                     display={Platform.OS === "ios" ? "spinner" : "default"}
                     onChange={onDateChange}
-                    maximumDate={
-                        new Date(Date.now() - 16 * 365 * 24 * 60 * 60 * 1000)
-                    } // 16 anos atrás
-                    minimumDate={
-                        new Date(Date.now() - 120 * 365 * 24 * 60 * 60 * 1000)
-                    } // 120 anos atrás
+                    maximumDate={new Date(Date.now() - 16 * 365 * 24 * 60 * 60 * 1000)}
+                    minimumDate={new Date(Date.now() - 120 * 365 * 24 * 60 * 60 * 1000)}
                 />
             )}
         </>
-    );
+    );s
 });
 
 StepBirthAndGender.displayName = "StepBirthAndGender";
