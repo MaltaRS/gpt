@@ -233,14 +233,15 @@ const WelcomeScreen = () => {
                                 bgColor="transparent"
                                 borderColor="$black"
                                 variant="outline"
-                                justifyContent="center"
+                                justifyContent="flex-start"
                                 alignItems="center"
                                 onPress={HandleGoogleSignIn}
                             >
                                 <ButtonIcon>
-                                    <GoogleLogo width={20} height={20} />
+                                    <GoogleLogo width={19} height={19} />
                                 </ButtonIcon>
                                 <ButtonText
+                                    flex={1}
                                     textAlign="center"
                                     color="$black"
                                     size="md"

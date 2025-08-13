@@ -2,7 +2,13 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 import { ScrollView } from "react-native";
 
-import { Caption, ProfileName, Paragraph, Title, Label} from "@/components/typography";
+import {
+    Caption,
+    ProfileName,
+    Paragraph,
+    Title,
+    Label,
+} from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -300,36 +306,35 @@ const ChatsScreen = () => {
                                                 />
                                             )}
                                             {isOnline && (
-                                                <AvatarBadge mr={-10}/>
+                                                <AvatarBadge mr={-10} />
                                             )}
                                         </Avatar>
                                         <VStack gap={2}>
-                                          <HStack alignItems="center" gap="$1">
-                                            <ProfileName size="md"
-
+                                            <HStack
+                                                alignItems="center"
+                                                gap="$1"
                                             >
-                                                {contact.name}
-                                            </ProfileName>
-    
-                                               {contact.verifiedAt !== null && (
-                                                   <MaterialIcons
-                                                       name="verified"
-                                                       size={12}
-                                                       color={
-                                                           Colors.primaryDefault
-                                                       }
-                                                       style={{ marginTop: 2 }}
-                                                   />
-                                               )} 
+                                                <ProfileName size="md">
+                                                    {contact.name}
+                                                </ProfileName>
+
+                                                {contact.verifiedAt !==
+                                                    null && (
+                                                    <MaterialIcons
+                                                        name="verified"
+                                                        size={12}
+                                                        color={
+                                                            Colors.primaryDefault
+                                                        }
+                                                        style={{ marginTop: 2 }}
+                                                    />
+                                                )}
                                             </HStack>
-                                            <Label size="xs" color="$gray600"
-
-                                            >
+                                            <Label size="xs" color="$gray600">
                                                 {formatCentsToMoney(
                                                     contact.price ?? 6000,
                                                 )}
                                             </Label>
-
                                         </VStack>
                                     </Fragment>
                                 )

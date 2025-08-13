@@ -46,7 +46,7 @@ type InternalMessage = {
         content?: string;
         color: any;
         fontSize: number;
-        fontFamily: string;
+        fontFamily?: string;
     };
     items?: {
         name: string;
@@ -141,12 +141,9 @@ export const InternalMessages = ({
                             "Ao confirmar, será acrescentado um valor de 10% (R$10,00) e o destinatário será obrigado a responder. Caso não pague a resposta ficará ao critério do destinatário.",
                         color: "$gray700",
                         fontSize: 16,
-                       
                     },
                     buttons: [
                         {
-                          
-                                            
                             type: "positive",
                             text: "Garantir resposta",
                             action: () => likeToAnswer(true),
@@ -560,13 +557,11 @@ export const InternalMessages = ({
                                             onPress={button.action}
                                         >
                                             <ButtonText
-                                     
-                                                                      textAlign="center"
-                                                                      fontFamily="$Inter_600SemiBold"
-                                                                      size="xl"
-                                                                      lineHeight={24}
-                                                                      letterSpacing={0.2}
-                                                                  
+                                                textAlign="center"
+                                                fontFamily="$Inter_600SemiBold"
+                                                size="xl"
+                                                lineHeight={24}
+                                                letterSpacing={0.2}
                                                 color={
                                                     button.textColor
                                                         ? button.textColor
@@ -574,7 +569,7 @@ export const InternalMessages = ({
                                                             "positive"
                                                           ? "$primaryDefault"
                                                           : "$negative"
-                                                }      
+                                                }
                                             >
                                                 {button.text}
                                             </ButtonText>

@@ -10,7 +10,7 @@ import {
 import { useFormContext, Controller } from "react-hook-form";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import { Text, Heading, Paragraph } from "@/components/typography";
 
 import {
     Input,
@@ -50,6 +50,8 @@ export const StepEmail = memo(
 
         const checkEmail = useMemo(() => {
             return async (email: string) => {
+                email = email.toLowerCase();
+
                 setLastValueChecked(email);
                 setIsLoading(true);
                 if (setGlobalLoading) setGlobalLoading(true);
@@ -144,7 +146,7 @@ export const StepEmail = memo(
                 />
                 {errors.email?.message &&
                     typeof errors.email.message === "string" && (
-                        <Text color="$negative" fontSize="$md" mt="-$2" >
+                        <Text color="$negative" fontSize="$md" mt="-$2">
                             {errors.email.message}
                         </Text>
                     )}
