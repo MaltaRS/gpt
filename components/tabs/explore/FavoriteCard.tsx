@@ -7,12 +7,13 @@ import {
     Pressable,
     Box,
 } from "@/gluestackComponents";
+import { Title } from "@/components/typography";
 
 export type FavoriteCardProps = {
     icon: string;
     name: string;
     isOnline: boolean;
-    positionRank?: number; // novo campo opcional
+    positionRank?: number; 
     onPress: () => void;
 };
 
@@ -24,16 +25,15 @@ export const FavoriteCard = ({
     onPress,
 }: FavoriteCardProps) => {
     return (
-        <Pressable onPress={onPress} width={80} height={96} alignItems="center">
+        <Pressable onPress={onPress} width={80} height={104} alignItems="center">
             <Box position="relative">
-                <Avatar width={76} height={76} rounded="$full" bg="$gray200">
-                    <AvatarFallbackText size="xl">{name}</AvatarFallbackText>
+                <Avatar size="xl">
+                    <AvatarFallbackText >{name}</AvatarFallbackText>
                     <AvatarImage
-                        rounded="$full"
                         source={icon ? { uri: icon } : undefined}
                         alt="Foto de perfil"
                     />
-                    {isOnline && <AvatarBadge right={-1} />}
+                    {isOnline && <AvatarBadge />}
                 </Avatar>
 
                 {positionRank !== undefined && (
@@ -55,19 +55,17 @@ export const FavoriteCard = ({
                 )}
             </Box>
 
-            <Text
+            <Title
                 width="$full"
                 maxWidth={82}
                 textAlign="center"
                 fontFamily="$Inter_500Medium"
-                color="$gray500"
-                lineHeight={12}
                 numberOfLines={1}
-                fontSize="$2xs"
+                size="xs"
                 mt="$2"
             >
                 {name}
-            </Text>
+            </Title>
         </Pressable>
     );
 };

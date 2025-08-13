@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ActivityIndicator, Alert } from "react-native";
 
 import { useRouter } from "expo-router";
-import  {Text, Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { Pencil, Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 
@@ -23,6 +23,7 @@ import {
     Textarea,
     TextareaInput,
     Box,
+    Text,
 } from "@/gluestackComponents";
 
 import { Controller, useForm } from "react-hook-form";
@@ -82,13 +83,12 @@ const EditProfileHeader = ({
     <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             <Pressable onPress={onBack}>
-                <Text
+                <Paragraph
                     color="$primaryDefault"
                     size="sm"
-                    fontFamily="$Inter_500Medium"
                 >
                     Voltar
-                </Text>
+                </Paragraph>
             </Pressable>
             <Text
                 flex={1}
@@ -100,13 +100,12 @@ const EditProfileHeader = ({
                 Editar perfil
             </Text>
             <Pressable onPress={onSave} disabled={isLoading}>
-                <Text
+                <Paragraph
                     color={isLoading ? "$gray400" : "$primaryDefault"}
-                    size="sm"
-                    fontFamily="$Inter_500Medium"
+                    size="md"
                 >
                     Salvar
-                </Text>
+                </Paragraph>
             </Pressable>
         </HStack>
     </Box>
@@ -354,6 +353,8 @@ const EditProfileScreen = () => {
                                         color="$gray800"
                                         lineHeight={21}
                                         letterSpacing={0.5}
+                                                                            borderRadius="$full"
+
                                     >
                                         Nome (Como Você é conhecido)
                                     </FormControlLabelText>
@@ -381,7 +382,7 @@ const EditProfileScreen = () => {
                                             h={55}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius={20}
+                                            borderRadius={12}
                                             isInvalid={!!errors.name}
                                             $invalid-borderColor="$negative"
                                         >
@@ -400,7 +401,7 @@ const EditProfileScreen = () => {
                                 {errors.name?.message && (
                                     <Text
                                         color="$negative"
-                                        fontSize="$md"
+                                        size="md"
                                         mt="$1"
                                     >
                                         {errors.name.message}
@@ -520,7 +521,6 @@ const EditProfileScreen = () => {
                                 <FormControlLabel mb="$4">
                                     <FormControlLabelText
                                         size="md"
-                                        fontFamily="$Inter_700Bold"
                                         color="$gray800"
                                         lineHeight={21}
                                         letterSpacing={0.5}
@@ -559,7 +559,7 @@ const EditProfileScreen = () => {
                                 />
                             </FormControl>
 
-                            <Title>Informações profissionais"</Title>
+                            <Title>Informações profissionais</Title>
 
                             <ConfigItem
                                 title="Categorias"

@@ -186,7 +186,7 @@ export default function NewCard() {
                             marginTop={8}
                         >
                             <InputField
-                                fontSize="$md"
+                                size="md"
                                 fontFamily="$Inter_400Regular"
                                 placeholder="Ex: João Silva Santos"
                                 placeholderTextColor="$gray400"
@@ -257,7 +257,7 @@ export default function NewCard() {
                             shadowColor="$gray400"
                         >
                             <InputField
-                                fontSize="$md"
+                                size="md"
                                 fontFamily="$Inter_400Regular"
                                 placeholder="Ex: Cartão Principal"
                                 placeholderTextColor="$gray400"

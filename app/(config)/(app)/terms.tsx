@@ -1,5 +1,6 @@
 import { useRef, useState, Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -77,15 +78,14 @@ const TermsScreen = () => {
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
             >
-                <Text
-                    size="md"
-                    fontFamily="Inter_700Bold"
+                <Title
+
                     mb="$1"
                     px="$1"
                     mt="$6"
                 >
                     {t("Índice")}
-                </Text>
+                </Title>
                 {loading ? (
                     <PolicySkeleton />
                 ) : error ? (
@@ -97,15 +97,14 @@ const TermsScreen = () => {
                                 <TouchableOpacity
                                     key={section.id}
                                     onPress={() => handlePress(section.id)}
-                                    style={{ paddingVertical: 4 }}
+                                    style={{ paddingVertical: 6 }}
                                 >
-                                    <Text
+                                    <Paragraph
                                         size="sm"
-                                        fontFamily="Inter_400Regular"
-                                        color="#0097E6"
+                                        color="$blue700"
                                     >
                                         {section.title}
-                                    </Text>
+                                    </Paragraph>
                                 </TouchableOpacity>
                             ))}
                         </Box>
@@ -118,14 +117,12 @@ const TermsScreen = () => {
                                 mb="$2"
                                 px="$1"
                             >
-                                <Text
+                                <Title
                                     size="sm"
-                                    fontFamily="Inter_700Bold"
-                                    color="$gray800"
                                     mb="$3"
                                 >
                                     {section.title}
-                                </Text>
+                                </Title>
                                 {section.contents
                                     .slice(0, 5)
                                     .map((paragraph: string, idx: number) => (
@@ -135,22 +132,18 @@ const TermsScreen = () => {
                                             alignItems="flex-start"
                                             mb="$2"
                                         >
-                                            <Text
+                                            <Paragraph
                                                 size="sm"
-                                                fontFamily="Inter_400Regular"
                                                 mr="$2"
-                                                color="$gray700"
                                             >
                                                 {"•"}
-                                            </Text>
-                                            <Text
-                                                flex={1}
+                                            </Paragraph>
+                                            <Paragraph
                                                 size="sm"
-                                                fontFamily="Inter_400Regular"
-                                                color="$gray700"
+                                                flex={1}
                                             >
                                                 {paragraph}
-                                            </Text>
+                                            </Paragraph>
                                         </Box>
                                     ))}
                             </Box>

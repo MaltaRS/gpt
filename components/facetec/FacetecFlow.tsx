@@ -189,7 +189,7 @@ export const FaceTecFlow = ({
         <VStack gap="$6" py="$4">
             <VStack alignItems="center" gap="$4">
                 <Text
-                    fontSize="$2xl"
+                    size="2xl"
                     fontWeight="$bold"
                     textAlign="center"
                     color="$gray900"

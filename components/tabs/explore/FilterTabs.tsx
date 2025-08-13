@@ -211,8 +211,10 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
             >
                 <View style={styles.filterTabContent}>
                     <Text
-                        fontSize="$xs"
-                        color="$gray400"
+                        size="xs"
+                        color="$gray500"
+                        fontFamily="$Inter_500Medium"
+                        fontWeight="$medium"
                         style={[
                             styles.filterTabText,
                             hasValue && styles.filterTabTextActive,
@@ -279,8 +281,8 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                                 activeOpacity={0.8}
                             >
                                 <Text
-                                    fontSize="$md"
-                                    fontFamily="$Inter_600SemiBold"
+                                    size="md"
+                                    fontFamily="$Inter_500Medium"
                                     color="$primaryDefault"
                                 >
                                     {t("Limpar filtros")}
@@ -468,6 +470,7 @@ const styles = StyleSheet.create({
     },
     filterTabText: {
         marginRight: 4,
+       
     },
     filterTabTextActive: {
         color: Colors.primaryDefault,

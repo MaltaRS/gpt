@@ -174,7 +174,7 @@ export default function ConfigDefinedValueMsgScreen() {
 
             <Notice
                   title="Preço Dinâmico!"
-                  description="O preço será gerado dinâmicamente de acordo com oferta, demanda com base nas leituras e recebimentos de mensagem"
+                  description="O preço é calculado dinamicamente conforme a oferta e a procura, com base no volume de mensagens lidas e recebidas."
                   iconName="alert-circle"
               />
               </VStack>

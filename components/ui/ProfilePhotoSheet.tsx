@@ -33,7 +33,7 @@ export const ProfilePhotoSheet = ({
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose} zIndex={999}>
             <ActionsheetBackdrop bg="rgba(0, 0, 0, 0.7)" />
-            <ActionsheetContent borderRadius="$2xl" bg="$white" zIndex={999}>
+            <ActionsheetContent borderRadius={20} bg="$white" zIndex={999}>
                 <ActionsheetDragIndicatorWrapper>
                     <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>

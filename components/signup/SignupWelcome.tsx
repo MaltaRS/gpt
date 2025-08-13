@@ -32,7 +32,7 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                 </Box>
                 <VStack alignItems="center" gap="$2">
                     <Text
-                        fontSize="$2xl"
+                        size="2xl"
                         fontWeight="$bold"
                         textAlign="center"
                         color="#222"

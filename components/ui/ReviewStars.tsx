@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Pressable, GestureResponderEvent } from "react-native";
+import { Caption, ProfileName, Paragraph, Title, Label} from "@/components/typography";
 
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 
@@ -156,9 +157,8 @@ export const ReviewStars = ({
 
     return (
         <VStack flex={1} justifyContent="center" alignItems="center" px={24}>
-            <Text
-                fontSize={22}
-                fontWeight="bold"
+            <Title 
+                size="lg"
                 marginBottom={24}
                 textAlign="center"
             >
@@ -166,7 +166,7 @@ export const ReviewStars = ({
                     "review.title",
                     "Como foi sua experiência com esse contato?",
                 )}
-            </Text>
+            </Title>
             <Box flexDirection="row" marginBottom={16}>
                 {[0, 1, 2, 3, 4].map((i) => {
                     let filled = animatedRating >= i + 1;
@@ -187,16 +187,16 @@ export const ReviewStars = ({
                     );
                 })}
             </Box>
-            <Text color="$gray500" fontSize={16} marginBottom={32}>
+            <Paragraph size="sm" marginBottom={32}>
                 {t("review.subtitle", "Seu feedback é anônimo")}
-            </Text>
+            </Paragraph>
             <Button
                 mt="$2"
                 onPress={handleSubmit}
                 isDisabled={rating === 0 || mutation.isPending}
             >
                 {mutation.isPending && <ActivityIndicator size="small" />}
-                <ButtonText fontFamily="$medium" textAlign="center">
+                <ButtonText >
                     {t("review.submit", "Enviar avaliação")}
                 </ButtonText>
             </Button>

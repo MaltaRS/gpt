@@ -85,12 +85,12 @@ const StyledRoot = styled(
                 },
 
                 xl: {
-                    w: "$24",
-                    h: "$24",
+                    w: "$20",
+                    h: "$20",
 
                     _badge: {
-                        w: "$6",
-                        h: "$6",
+                        w: "$4",
+                        h: "$4",
                     },
                     _image: {
                         w: "$full",
@@ -98,7 +98,7 @@ const StyledRoot = styled(
                     },
 
                     _text: {
-                        props: { size: "3xl" },
+                        props: { size: "2xl" },
                     },
                 },
 
@@ -139,7 +139,7 @@ const StyledBadge = styled(
         bg: "#32CD32",
         borderRadius: "$full",
         position: "absolute",
-        right: 8,
+        right: -2,
         bottom: 8,
         borderColor: "white",
         borderWidth: 2,
