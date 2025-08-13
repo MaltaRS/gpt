@@ -111,7 +111,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                                 source={icon ? { uri: icon } : undefined}
                                 alt={name}
                             />
-                            {isOnline ? <AvatarBadge mr={-4} /> : null}
+                            {isOnline ? <AvatarBadge /> : null}
                         </Avatar>
                     </Box>
 
