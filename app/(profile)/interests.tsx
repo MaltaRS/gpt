@@ -16,7 +16,7 @@ import { useAuth } from "@/Context/AuthProvider";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import  {Heading, Label, Paragraph  } from "@/components/typography";
+import { Paragraph } from "@/components/typography";
 
 import { updateProfile } from "@/connection/auth/UserConnection";
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -91,43 +91,49 @@ const InterestsScreen = () => {
         <BaseContainer>
             {/* Header igual ao CategoriesScreen */}
             <HeaderContainer title="Editar Perfil" />
-            
+
             <VStack flex={1} gap="$2" pt="$6">
-                <Paragraph 
-                    mb="$4"
-                >
-                    {t("interests.instruction")}
-                </Paragraph>
+                <Paragraph mb="$4">{t("interests.instruction")}</Paragraph>
 
                 <ScrollView
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 120 }}
                     flex={1}
                 >
-                    <VStack space="$0">
+                    <VStack gap="$0">
                         {interests.map((interest, index) => (
                             <Pressable
                                 key={interest}
                                 onPress={() => toggleInterest(interest)}
                                 py="$4"
-                                borderBottomWidth={index === interests.length - 1 ? 0 : 1}
+                                borderBottomWidth={
+                                    index === interests.length - 1 ? 0 : 1
+                                }
                                 borderBottomColor="$gray100"
                                 $hover={{
-                                    bg: "$gray50"
+                                    bg: "$gray50",
                                 }}
                             >
-                                <HStack 
-                                    justifyContent="space-between" 
+                                <HStack
+                                    justifyContent="space-between"
                                     alignItems="center"
                                 >
-                                    <Paragraph 
+                                    <Paragraph
                                         size="md"
-                                        weight={selectedInterests.includes(interest) ? "medium" : "normal"}
-                                        color={selectedInterests.includes(interest) ? "$primaryDefault" : "$gray900"}
+                                        weight={
+                                            selectedInterests.includes(interest)
+                                                ? "medium"
+                                                : "regular"
+                                        }
+                                        color={
+                                            selectedInterests.includes(interest)
+                                                ? "$primaryDefault"
+                                                : "$gray900"
+                                        }
                                     >
                                         {interest}
                                     </Paragraph>
-                                    
+
                                     <Box
                                         width="$5"
                                         height="$5"
@@ -146,8 +152,12 @@ const InterestsScreen = () => {
                                         alignItems="center"
                                         justifyContent="center"
                                     >
-                                        {selectedInterests.includes(interest) && (
-                                            <Text color="white" size="xs">✓</Text>
+                                        {selectedInterests.includes(
+                                            interest,
+                                        ) && (
+                                            <Text color="white" size="xs">
+                                                ✓
+                                            </Text>
                                         )}
                                     </Box>
                                 </HStack>
@@ -167,7 +177,6 @@ const InterestsScreen = () => {
                         <Text size="sm" fontFamily="Inter_600SemiBold" mb="$2">
                             Interesses selecionados ({selectedInterests.length})
                         </Text>
-                        
                     </VStack>
                 )}
 
@@ -181,10 +190,7 @@ const InterestsScreen = () => {
                     {isPending ? (
                         <ActivityIndicator size="small" color="#fff" />
                     ) : (
-                        <ButtonText
-                        >
-                            Salvar
-                        </ButtonText>
+                        <ButtonText>Salvar</ButtonText>
                     )}
                 </Button>
             </VStack>
@@ -193,4 +199,3 @@ const InterestsScreen = () => {
 };
 
 export default InterestsScreen;
-

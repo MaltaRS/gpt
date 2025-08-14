@@ -92,7 +92,7 @@ export default function CategoryScreen() {
             });
 
             // TODO: Redirecionar para a proxima tela caso tenha vindo do convite;
-            router.replace("/(profile)/myprofile");
+            router.replace(`/(profile)/${user?.uuid}`);
         },
         onError: (e) => {
             console.log(e);
@@ -312,14 +312,14 @@ export default function CategoryScreen() {
                         </InputIcon>
                     </InputSlot>
                     <InputField
-                      pl="$3"
-                      bgColor="$gray100"
-                      placeholder="Pesquisar"
-                      fontFamily="$Inter_400Regular"
-                      placeholderTextColor={Colors.gray400}
-                      size="md"
-                      value={search}
-                      onChangeText={setSearch}
+                        pl="$3"
+                        bgColor="$gray100"
+                        placeholder="Pesquisar"
+                        fontFamily="$Inter_400Regular"
+                        placeholderTextColor={Colors.gray400}
+                        size="md"
+                        value={search}
+                        onChangeText={setSearch}
                     />
                     {search.trim() !== "" && (
                         <InputSlot
@@ -374,7 +374,6 @@ export default function CategoryScreen() {
                                         <Text
                                             size="sm"
                                             fontWeight="$Inter_500Medium"
-                                            
                                         >
                                             {index + 1} -{" "}
                                             {getDisplayName(

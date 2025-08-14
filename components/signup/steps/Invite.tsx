@@ -1,10 +1,9 @@
-import React, { memo, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 
 import {
     VStack,
     Input,
     InputField,
-    InputSlot,
     Text,
     HStack,
     Pressable,
@@ -33,6 +32,7 @@ export const StepInvite = memo(() => {
     const [showNoInviteDialog, setShowNoInviteDialog] = useState(false);
     const [inviteCode, setInviteCode] = useState("");
     const [inviteValidated, setInviteValidated] = useState(false);
+    const lastValidatedCodeRef = useRef<string | null>(null);
 
     const validateInviteMutation = useMutation({
         mutationFn: (code: string) => GetInvitationByCode(code),
@@ -40,28 +40,35 @@ export const StepInvite = memo(() => {
             setInviteValidated(true);
             setValue("inviteCode", invitation.code);
             setValue("inviterId", invitation.inviterId);
+            lastValidatedCodeRef.current = invitation.code;
         },
         onError: () => {
             setInviteValidated(false);
         },
     });
 
-    const handleValidateInvite = async () => {
-        if (!inviteCode.trim()) {
-            setShowNoInviteDialog(true);
+    useEffect(() => {
+        const isEightUpperAlphaNum = /^[A-Z0-9]{8}$/.test(inviteCode);
+
+        if (!isEightUpperAlphaNum) {
+            setInviteValidated(false);
             return;
         }
 
-        try {
-            await validateInviteMutation.mutateAsync(inviteCode.trim());
-        } catch (error) {
-            console.error("Erro ao validar convite:", error);
-        }
-    };
+        if (lastValidatedCodeRef.current === inviteCode) return;
+        const timer = setTimeout(() => {
+            if (!validateInviteMutation.isPending) {
+                validateInviteMutation.mutate(inviteCode);
+            }
+        }, 500);
+
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [inviteCode]);
 
     return (
         <>
-            <Heading size="xl">Você tem um código de convite?</Heading>
+            <Heading>Você tem um código de convite?</Heading>
             <Paragraph mb="$4">
                 Se você foi convidado por alguém, insira o código aqui para
                 ganhar benefícios.
@@ -83,8 +90,12 @@ export const StepInvite = memo(() => {
                             <InputField
                                 placeholder="Digite o código de convite"
                                 onChangeText={(text) => {
-                                    onChange(text);
-                                    setInviteCode(text);
+                                    const sanitized = text
+                                        .toUpperCase()
+                                        .replace(/[^A-Z0-9]/g, "")
+                                        .slice(0, 8);
+                                    onChange(sanitized);
+                                    setInviteCode(sanitized);
                                     setInviteValidated(false);
                                     // Zera inviterId caso o usuário edite o código
                                     setValue("inviterId", undefined);
@@ -93,21 +104,9 @@ export const StepInvite = memo(() => {
                                 value={value}
                                 ref={ref}
                                 autoCapitalize="characters"
+                                maxLength={8}
                                 flex={1}
                             />
-                            <InputSlot pr="$2">
-                                <Pressable
-                                    onPress={handleValidateInvite}
-                                    disabled={validateInviteMutation.isPending}
-                                    $disabled={{ opacity: 0.5 }}
-                                >
-                                    <Paragraph color="$primaryDefault">
-                                        {validateInviteMutation.isPending
-                                            ? "Validando..."
-                                            : "Validar"}
-                                    </Paragraph>
-                                </Pressable>
-                            </InputSlot>
                         </Input>
                     )}
                 />
@@ -118,12 +117,13 @@ export const StepInvite = memo(() => {
                         </Text>
                     )}
 
-                {/* Erro específico quando o código não foi validado mas é necessário */}
-                {!inviteValidated && !!inviteCode && (
-                    <Text color="$negative" fontSize="$sm">
-                        Valide o código de convite antes de continuar.
-                    </Text>
-                )}
+                {inviteCode.length === 8 &&
+                    !validateInviteMutation.isPending &&
+                    !inviteValidated && (
+                        <Text color="$negative" fontSize="$sm">
+                            Código de convite inválido.
+                        </Text>
+                    )}
 
                 {inviteValidated && (
                     <HStack gap="$2" alignItems="center">
