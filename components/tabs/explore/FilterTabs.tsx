@@ -428,7 +428,6 @@ const styles = StyleSheet.create({
     headerRight: {
         flexDirection: "row",
         alignItems: "center",
-        marginTop: 4.5,
     },
     badge: {
         backgroundColor: Colors.primaryDefault,

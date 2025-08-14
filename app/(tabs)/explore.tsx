@@ -321,7 +321,7 @@ const ExploreScreen = () => {
   const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
 
   const { width } = useWindowDimensions();
-  const CARD_GAP = 10;
+  const CARD_GAP = 16;
   const NUM_CARDS = 2;
   const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
 
@@ -573,7 +573,7 @@ const ExploreScreen = () => {
                   ) : null}
                 </VStack>
 
-                <VStack gap="$4" mt="$4">
+                <VStack gap="$4" mt="$3">
                   <Title>{t("Mais pesquisados")}</Title>
 
                   <FlatList
@@ -587,6 +587,7 @@ const ExploreScreen = () => {
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={{
                       paddingRight: 16,
+                      
                     }}
                     ListEmptyComponent={
                       !isLoadingPopularUsers && popularUsers.length === 0 ? (
@@ -781,9 +782,9 @@ const ExploreScreen = () => {
                 )}
               </VStack>
             ) : activeNavTab === "news" ? (
-              <VStack gap="$4">
+              <VStack gap="$4" >
                 <Title>Novidades do Dimber</Title>
-                <FlatList
+                <FlatList px="3"
                   key={"recentUsers"}
                   data={
                     isLoadingRecentUsers && recentUsers.length === 0
@@ -794,7 +795,7 @@ const ExploreScreen = () => {
                   numColumns={2}
                   columnWrapperStyle={{
                     gap: 16,
-                    marginBottom: 14,
+                    marginBottom: 16,
                   }}
                   ListEmptyComponent={
                     !isLoadingRecentUsers && recentUsers.length === 0 ? (
@@ -854,7 +855,7 @@ const ExploreScreen = () => {
             ) : activeNavTab === "favorites" ? (
               <VStack gap="$4">
                 <Title>Meus favoritos</Title>
-                <FlatList
+                <FlatList px="3"
                   data={
                     isLoadingFavorites && favoriteUsers.length === 0
                       ? Array.from({ length: 6 })
@@ -864,7 +865,7 @@ const ExploreScreen = () => {
                   numColumns={2}
                   columnWrapperStyle={{
                     gap: 16,
-                    marginBottom: 14,
+                    marginBottom: 16,
                   }}
                   ListEmptyComponent={
                     !isLoadingFavorites && favoriteUsers.length === 0 ? (

@@ -20,7 +20,8 @@ import {
 } from "@/gluestackComponents";
 
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
-
+import LogoDimber from "@/assets/icons/LogoDimber.svg";
+import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 import DimberLogo from "@/assets/icons/dimberLogo.svg";
 import GoogleLogo from "@/assets/icons/google.svg";
 
@@ -141,17 +142,18 @@ const WelcomeScreen = () => {
     return (
         <BaseContainer px="$4" py="$6">
             <ScrollView>
-                <VStack gap="$5" pt="$8" flex={1}>
-                    <Box>
-                        <DimberLogo width={60} height={40} />
-                    </Box>
+                <VStack gap="$4" pt="$8" flex={1}>
+                    <HStack gap="$2" alignItems="center">
+                        <DimberLogo marginBottom="-10" marginLeft="-2" width={44} height={28} />
+                        <LogoDimber width={148} height={35} />
+                    </HStack>
                     <Heading size="2xl"
 
                     >
                         {t("welcome.title")}
                     </Heading >
                     <VStack gap="$4">
-                        <Paragraph weight="bold">
+                        <Paragraph weight="semibold">
                             {t("welcome.emailOrUsernameLabel")}
                         </Paragraph>
                         <VStack gap="$2">

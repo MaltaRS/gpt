@@ -6,7 +6,6 @@ import {
     ButtonIcon,
     Spinner,
     ButtonText,
-    Heading,
     Input,
     InputField,
     InputIcon,
@@ -25,6 +24,8 @@ import { EyeOff, Eye } from "lucide-react-native";
 import api from "@/utils/api";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
+
+import { Heading, Paragraph } from "@/components/typography";
 
 import { useAuth } from "@/Context/AuthProvider";
 
@@ -115,18 +116,16 @@ const PasswordScreen = () => {
                             // @ts-ignore
                             router.replace("(auth)/");
                         }}
-                        style={{
-                            backgroundColor: Colors.gray200,
-                        }}
+
                     />
                 </HStack>
                 <VStack gap="$4">
-                    <Heading size="xl">{t("password.title")}</Heading>
-                    <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                    <Heading size="2xl">{t("password.title")}</Heading>
+                    <Paragraph mb="$4">
                         {t("password.description")}
-                    </Text>
+                    </Paragraph>
                     <VStack gap="$4">
-                        <Text fontWeight="bold">Senha</Text>
+                        <Paragraph weight="bold">Senha</Paragraph>
                         <Controller
                             control={control}
                             name="password"
@@ -174,19 +173,17 @@ const PasswordScreen = () => {
                                     {errors.password.message}
                                 </Text>
                             )}
-                        <Text
+                        <Paragraph
                             pt="$4"
-                            fontSize={17}
+                            weight="semibold"
                             color="$primaryDefault"
-                            fontFamily="$heading"
-                            lineHeight={20}
                             textAlign="center"
                             onPress={() => {
                                 router.push("/(auth)/reset-password");
                             }}
                         >
                             {t("password.forgotPassword")}
-                        </Text>
+                        </Paragraph>
                     </VStack>
                 </VStack>
             </VStack>
@@ -207,10 +204,7 @@ const PasswordScreen = () => {
                     )}
                     {!isLoading && (
                         <ButtonText
-                            textAlign="center"
-                            fontFamily="$heading"
-                            size="lg"
-                            fontWeight="$bold"
+
                         >
                             {t("password.loginButton")}
                         </ButtonText>

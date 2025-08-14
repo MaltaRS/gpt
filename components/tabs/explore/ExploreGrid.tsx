@@ -40,19 +40,19 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const { width } = useWindowDimensions();
 
-    const CARD_GAP = 10;
+    const CARD_GAP = 16;
     const NUM_CARDS = 2;
     const CARD_WIDTH = (width - CARD_GAP * (NUM_CARDS - 1) - 32) / NUM_CARDS;
 
     const data = isLoading ? Array.from({ length: 6 }) : users;
 
     return (
-        <VStack gap="$4" mr="$1">
+        <VStack gap="$4" px="3">
             <FlatList
                 data={data}
                 showsVerticalScrollIndicator={false}
                 numColumns={2}
-                columnWrapperStyle={{ gap: 16, marginBottom: 14 }}
+                columnWrapperStyle={{ gap: 16, marginBottom: 16 }}
                 refreshing={isLoading && users.length > 0}
                 onEndReached={onLoadMore}
                 onEndReachedThreshold={0.5}

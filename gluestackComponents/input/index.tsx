@@ -318,10 +318,10 @@ const StyledInputField = styled(
   TextInput,
   {
     flex: 1,
-    color: "$text900",
+    color: "$gray800",
     props: {
       placeholderTextColor: "$text400",
-      fontFamily: "$Inter_500Medium",
+      fontFamily: "$Inter_400Regular",
     },
     _web: {
       cursor: "text",
