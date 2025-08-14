@@ -53,8 +53,11 @@ api.interceptors.response.use(
 
                     return api(error.config);
                 }
-            } catch (refreshError) {
-                console.error("Erro ao tentar renovar o token:", refreshError);
+            } catch (refreshError: any) {
+                console.error(
+                    "Erro ao tentar renovar o token:",
+                    refreshError.response.data,
+                );
                 return Promise.reject(refreshError);
             }
         }

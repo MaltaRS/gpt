@@ -7,18 +7,20 @@ import {
     InputSlot,
     Text,
     HStack,
-    Button,
-    ButtonText,
     Pressable,
 } from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
+
 import { useMutation } from "@tanstack/react-query";
-import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 import { GetInvitationByCode } from "@/connection/invite/InviteConnection";
+
 import { Check } from "lucide-react-native";
+
+import { Heading, Paragraph } from "@/components/typography";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
+
 import { Colors } from "@/constants/Colors";
 
 export const StepInvite = memo(() => {
@@ -59,7 +61,7 @@ export const StepInvite = memo(() => {
 
     return (
         <>
-            <Heading size="2xl">Você tem um código de convite?</Heading>
+            <Heading size="xl">Você tem um código de convite?</Heading>
             <Paragraph mb="$4">
                 Se você foi convidado por alguém, insira o código aqui para
                 ganhar benefícios.
@@ -84,6 +86,8 @@ export const StepInvite = memo(() => {
                                     onChange(text);
                                     setInviteCode(text);
                                     setInviteValidated(false);
+                                    // Zera inviterId caso o usuário edite o código
+                                    setValue("inviterId", undefined);
                                 }}
                                 onBlur={onBlur}
                                 value={value}
@@ -114,6 +118,13 @@ export const StepInvite = memo(() => {
                         </Text>
                     )}
 
+                {/* Erro específico quando o código não foi validado mas é necessário */}
+                {!inviteValidated && !!inviteCode && (
+                    <Text color="$negative" fontSize="$sm">
+                        Valide o código de convite antes de continuar.
+                    </Text>
+                )}
+
                 {inviteValidated && (
                     <HStack gap="$2" alignItems="center">
                         <Check size={20} color={Colors.positive} />
@@ -125,7 +136,9 @@ export const StepInvite = memo(() => {
 
                 <HStack gap="$3" mt="$2" justifyContent="center">
                     <Pressable onPress={() => setShowNoInviteDialog(true)}>
-                        <Paragraph color="$primaryDefault">Não tenho convite</Paragraph>
+                        <Paragraph color="$primaryDefault">
+                            Não tenho convite
+                        </Paragraph>
                     </Pressable>
                 </HStack>
             </VStack>

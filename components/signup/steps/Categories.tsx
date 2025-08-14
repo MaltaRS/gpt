@@ -1,7 +1,6 @@
 import { memo, useState, useEffect } from "react";
 
-
-import  {Caption, Heading, Title, Paragraph  } from "@/components/typography";
+import { Heading, Title, Paragraph } from "@/components/typography";
 
 import {
     fetchCategories,
@@ -24,7 +23,7 @@ import {
     Box,
     Pressable,
     ScrollView,
-    Text, 
+    Text,
 } from "@/gluestackComponents";
 
 import { useQuery } from "@tanstack/react-query";
@@ -35,7 +34,6 @@ import { useFormContext } from "react-hook-form";
 
 import { Colors } from "@/constants/Colors";
 
-import TitleInfo from "@/components/ui/TitleInfo";
 import { Button } from "@/components/ui/Button";
 
 import { applyGenderSuffix } from "@/utils/genderUtils";
@@ -141,16 +139,15 @@ export const StepCategories = memo(() => {
                     key={cat.id}
                     onPress={() => setCategory(cat.name)}
                     bg={category === cat.name ? "#00A8FF25" : "$gray100"}
-                    
-                                               px="$4"
-                                               py="$2"
-                                               rounded="$full"
-                                               alignItems="center"
-                                               justifyContent="center"
-                                               shadowColor="#000"
-                                               shadowOffset={{ width: 0, height: 1 }}
-                                               shadowOpacity={0.05}
-                                               shadowRadius={1.5}
+                    px="$4"
+                    py="$2"
+                    rounded="$full"
+                    alignItems="center"
+                    justifyContent="center"
+                    shadowColor="#000"
+                    shadowOffset={{ width: 0, height: 1 }}
+                    shadowOpacity={0.05}
+                    shadowRadius={1.5}
                 >
                     <Text
                         size="xs"
@@ -261,7 +258,7 @@ export const StepCategories = memo(() => {
                 <Heading size="2xl" mb="$2">
                     Categorias e Subcategorias
                 </Heading>
-                <Paragraph >
+                <Paragraph>
                     Selecione pelo menos uma subcategoria que melhor represente
                     você
                 </Paragraph>
@@ -278,14 +275,13 @@ export const StepCategories = memo(() => {
             )}
 
             <Input
-                
-                    w="100%"
-                    variant="rounded"
-                    bgColor="$gray100"
-                    size="md"
-                    borderWidth={0}
-                    alignItems="center"
-                >
+                w="100%"
+                variant="rounded"
+                bgColor="$gray100"
+                size="md"
+                borderWidth={0}
+                alignItems="center"
+            >
                 <InputSlot pl="$5" alignItems="center">
                     <InputIcon>
                         <Search size={18} color={Colors.gray400} />
@@ -377,9 +373,7 @@ export const StepCategories = memo(() => {
                                     justifyContent="space-between"
                                     alignItems="center"
                                 >
-                                    <Paragraph
-                                        size="sm"
-                                    >
+                                    <Paragraph size="sm">
                                         {index + 1} -{" "}
                                         {getDisplayName(
                                             sub.name,
@@ -394,12 +388,7 @@ export const StepCategories = memo(() => {
                                             )
                                         }
                                     >
-                                        <Paragraph
-                                            size="sm"
-                  
-                                        >
-                                            Remover
-                                        </Paragraph>
+                                        <Paragraph size="sm">Remover</Paragraph>
                                     </Pressable>
                                 </HStack>
                             );

@@ -144,6 +144,20 @@ const createUserFormSchema = z
     })
     .refine(
         (data) => {
+            // Se for conta profissional, convite é obrigatório
+            if (data.type === "PROFESSIONAL") {
+                return Boolean(data.inviteCode) && Boolean(data.inviterId);
+            }
+            return true;
+        },
+        {
+            message:
+                "O código de convite é obrigatório para contas profissionais.",
+            path: ["inviteCode"],
+        },
+    )
+    .refine(
+        (data) => {
             if (data.gender === "NON_BINARY" && !data.pronouns) {
                 return false;
             }
@@ -934,9 +948,7 @@ const SignUp = () => {
                             )}
 
                             {!isGlobalLoading && (
-                                <ButtonText >
-                                    Continuar
-                                </ButtonText>
+                                <ButtonText>Continuar</ButtonText>
                             )}
                         </Button>
                     )}
