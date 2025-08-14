@@ -162,58 +162,49 @@ export const ExploreCardList = ({
                 p="$2"
             >
                 <HStack gap="$3" alignItems="center" flex={1}>
-                    <Box
-                        position="relative"
-                        width={72}
-                        height={72}
-                        overflow="visible"
-                    >
-                        <Avatar
-                            width={72}
-                            height={72}
-                            rounded="$full"
-                            bgColor="$gray200"
-                        >
-                            <AvatarFallbackText fontSize="$lg">
-                                {name}
-                            </AvatarFallbackText>
-                            {!!icon && (
-                                <AvatarImage
-                                    source={{ uri: icon }}
-                                    alt={`Foto de perfil de ${name}`}
-                                />
-                            )}
-                            {isOnline && <AvatarBadge  />}
-                        </Avatar>
 
-                        {typeof positionRank === "number" && (
-                            <Box
-                                position="absolute"
-                                top={-6}
-                                right={-6}
-                                bgColor={Colors.primaryDefault}
-                                px="$2"
-                                py="$1"
-                                minWidth={22}
-                                height={18}
-                                borderBottomLeftRadius={8}
-                                borderTopRightRadius={10}
-                                zIndex={10}
-                                alignItems="center"
-                                justifyContent="center"
-                                pointerEvents="none"
-                            >
-                                <Label
-                                    size="xs"
-                                    weight="bold"
-                                    color="$white"
-                                    textAlign="center"
-                                >
-                                    {positionRank}º
-                                </Label>
-                            </Box>
+                    <Avatar size="xl"
+                    >
+                        <AvatarFallbackText >
+                            {name}
+                        </AvatarFallbackText>
+                        {!!icon && (
+                            <AvatarImage
+                                source={{ uri: icon }}
+                                alt={`Foto de perfil de ${name}`}
+                            />
                         )}
-                    </Box>
+                        {isOnline && <AvatarBadge  />}
+                    </Avatar>
+
+                    {typeof positionRank === "number" && (
+                        <Box
+                            position="absolute"
+                            top={-6}
+                            right={-6}
+                            bgColor={Colors.primaryDefault}
+                            px="$2"
+                            py="$1"
+                            minWidth={22}
+                            height={18}
+                            borderBottomLeftRadius={8}
+                            borderTopRightRadius={10}
+                            zIndex={10}
+                            alignItems="center"
+                            justifyContent="center"
+                            pointerEvents="none"
+                        >
+                            <Label
+                                size="xs"
+                                weight="bold"
+                                color="$white"
+                                textAlign="center"
+                            >
+                                {positionRank}º
+                            </Label>
+                        </Box>
+                    )}
+
 
                     <VStack
                         justifyContent="space-between"

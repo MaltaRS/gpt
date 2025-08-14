@@ -85,7 +85,6 @@ const EditProfileHeader = ({
             <Pressable onPress={onBack}>
                 <Paragraph
                     color="$primaryDefault"
-                    size="sm"
                 >
                     Voltar
                 </Paragraph>
@@ -102,7 +101,6 @@ const EditProfileHeader = ({
             <Pressable onPress={onSave} disabled={isLoading}>
                 <Paragraph
                     color={isLoading ? "$gray400" : "$primaryDefault"}
-                    size="md"
                 >
                     Salvar
                 </Paragraph>
@@ -313,7 +311,7 @@ const EditProfileScreen = () => {
                     <VStack gap="$4">
                         <Box>
                             <VStack alignItems="center" position="relative">
-                                <Avatar width={82} height={82}>
+                                <Avatar width={96} height={96}>
                                     <AvatarFallbackText fontSize={45}>
                                         {user?.name}
                                     </AvatarFallbackText>
@@ -347,17 +345,7 @@ const EditProfileScreen = () => {
                         <VStack space="xl">
                             <FormControl>
                                 <FormControlLabel>
-                                    <FormControlLabelText
-                                        size="md"
-                                        fontFamily="$Inter_700Bold"
-                                        color="$gray800"
-                                        lineHeight={21}
-                                        letterSpacing={0.5}
-                                                                            borderRadius="$full"
-
-                                    >
-                                        Nome (Como Você é conhecido)
-                                    </FormControlLabelText>
+                                    <Label size="md">Nome completo</Label>
                                 </FormControlLabel>
                                 <FormControlHelper>
                                     <FormControlLabelText
@@ -382,7 +370,7 @@ const EditProfileScreen = () => {
                                             h={55}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius={12}
+                                            borderRadius={10}
                                             isInvalid={!!errors.name}
                                             $invalid-borderColor="$negative"
                                         >
@@ -411,15 +399,7 @@ const EditProfileScreen = () => {
 
                             <FormControl>
                                 <FormControlLabel mb="$4">
-                                    <FormControlLabelText
-                                        size="md"
-                                        fontFamily="$Inter_700Bold"
-                                        color="$gray800"
-                                        lineHeight={21}
-                                        letterSpacing={0.5}
-                                    >
-                                        Usuário
-                                    </FormControlLabelText>
+                                    <Label size="md">Usuário</Label>
                                 </FormControlLabel>
                                 <Controller
                                     control={control}
@@ -432,7 +412,7 @@ const EditProfileScreen = () => {
                                             h={55}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius={20}
+                                            borderRadius={10}
                                             isInvalid={!!errors.username}
                                             $invalid-borderColor="$negative"
                                         >
@@ -467,15 +447,7 @@ const EditProfileScreen = () => {
                                     mb="$4"
                                 >
                                     <FormControlLabel w="50%">
-                                        <FormControlLabelText
-                                            size="md"
-                                            fontFamily="$Inter_700Bold"
-                                            color="$gray800"
-                                            lineHeight={21}
-                                            letterSpacing={0.5}
-                                        >
-                                            Bio
-                                        </FormControlLabelText>
+                                        <Label size="md">Bio</Label>
                                     </FormControlLabel>
                                     <Text
                                         w="50%"
@@ -497,7 +469,7 @@ const EditProfileScreen = () => {
                                             minHeight={60}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius={20}
+                                            borderRadius={10}
                                             isInvalid={!!errors.bio}
                                             style={{ height: "auto" }}
                                         >
@@ -519,14 +491,7 @@ const EditProfileScreen = () => {
 
                             <FormControl>
                                 <FormControlLabel mb="$4">
-                                    <FormControlLabelText
-                                        size="md"
-                                        color="$gray800"
-                                        lineHeight={21}
-                                        letterSpacing={0.5}
-                                    >
-                                        Sobre
-                                    </FormControlLabelText>
+                                    <Label size="md">Sobre mim</Label>
                                 </FormControlLabel>
                                 <Controller
                                     control={control}
@@ -539,7 +504,7 @@ const EditProfileScreen = () => {
                                             minHeight={100}
                                             borderColor="$gray200"
                                             borderWidth={1}
-                                            borderRadius={20}
+                                            borderRadius={10}
                                             isInvalid={!!errors.about}
                                             style={{ height: "auto" }}
                                         >

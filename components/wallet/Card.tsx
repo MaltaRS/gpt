@@ -15,6 +15,8 @@ import Feather from "@expo/vector-icons/Feather";
 
 import { Trash2, Check } from "lucide-react-native";
 
+import { Heading, Paragraph, Title, Label } from "@/components/typography";
+
 import { Colors } from "@/constants/Colors";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -122,25 +124,25 @@ export const Card = ({
 
                     <VStack>
                         {newCard ? (
-                            <Text size="lg" color="$gray800" fontFamily="$Inter_400Regular">
+                            <Title size="md">
                                 Adicionar novo cartão
-                            </Text>
+                            </Title>
                         ) : (
                             <Fragment>
                                 <HStack alignItems="center" gap="$2">
-                                    <Text size="xl" color="$gray800" fontFamily="$Inter_600SemiBold">
+                                    <Title size="md"> 
                                         {name}
-                                    </Text>
+                                    </Title>
                                     {isDefault && !isSelected && (
-                                        <Text size="xs" color="$green500"   fontFamily="$Inter_400Regular">
+                                        <Paragraph size="xs" color="$green500" >
                                             Padrão
-                                        </Text>
+                                        </Paragraph>
                                     )}
                                 </HStack>
 
-                                <Text size="md" color="$gray600">
+                                <Paragraph size="md" color="$gray700">
                                     {description}
-                                </Text>
+                                </Paragraph>
                             </Fragment>
                         )}
                     </VStack>
@@ -160,15 +162,15 @@ export const Card = ({
                                     <Pressable {...triggerProps}>
                                         <Box
                                             p="$2"
-                                            bgColor="$white"
+                                            bgColor="$gray100"
                                             rounded="$full"
                                             alignItems="center"
                                             justifyContent="center"
                                         >
                                             <Feather
                                                 name="more-vertical"
-                                                size={24}
-                                                color="black"
+                                                size={18}
+                                                color={Colors.gray700}
                                             />
                                         </Box>
                                     </Pressable>
@@ -179,19 +181,17 @@ export const Card = ({
                                 onPress={handleRemoveCard}
                                 justifyContent="flex-start"
                                 alignItems="center"
-                                py="$3"
+                                py="$2"
                                 textValue="Remover Cartão"
                             >
-                                <Box rounded="$full" bgColor="$gray200" p="$3">
+                                <Box rounded="$full" bgColor="$gray100" p="$3">
                                     <Trash2 size={20} color={Colors.gray700} />
                                 </Box>
-                                <Text
+                                <Paragraph
                                     ml="$3"
-                                    color="$gray700"
-                                    fontWeight="$medium"
                                 >
                                     Remover Cartão
-                                </Text>
+                                </Paragraph>
                             </Menu.Item>
                         </Menu>
                     ) : null)}

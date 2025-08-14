@@ -285,16 +285,16 @@ const AccountType = () => {
                                                         </Input>
                                                         {codeError && (<HStack alignItems="center" space="xs"><AlertCircle size={16} color="red" /><Text fontSize={14} color="$error600">{codeError}</Text></HStack>)}
                                                         {codeSuccess && (<HStack alignItems="center" space="xs"><CheckCircle size={16} color="green" /><Text fontSize={14} color="$success600">Código válido! Redirecionando...</Text></HStack>)}
-                                                        <Button mb="$4" isDisabled={isValidatingCode || !inviteCode || codeSuccess} onPress={handleVerifyCode}>
+                                                        <Button mt="$4" isDisabled={isValidatingCode || !inviteCode || codeSuccess} onPress={handleVerifyCode}>
                                                             {isValidatingCode ? (<HStack space="sm" alignItems="center"><Spinner color="white" /><ButtonText>Verificando...</ButtonText></HStack>) : (<ButtonText>Verificar</ButtonText>)}
                                                         </Button>
                                                     </Fragment>
                                                 ) : (
                                                     <Fragment>
-                                                        <Paragraph size="sm" color="$gray700" mb="$1">
+                                                        <Paragraph size="sm" color="$gray700" mb="$4">
                                                             Digite o seu CPF para solicitar o convite, ele é essencial para futuros saques bancários.
                                                         </Paragraph>
-                                                        <Input variant="outline" size="md" isInvalid={!!cpfError} mb="$2" height={48}>
+                                                        <Input variant="outline" size="md" isInvalid={!!cpfError} mb="$4" height={48}>
                                                             <MaskInput value={cpf} onChangeText={(text) => {setCpf(text); const cleanCpf = text.replace(/\D/g, ""); if (cleanCpf.length === 11 && !validateDocument(cleanCpf)) {setCpfError("CPF inválido");} else {setCpfError(null);}}} mask={[/\d/,/\d/,/\d/,".",/\d/,/\d/,/\d/,".",/\d/,/\d/,/\d/,"-",/\d/,/\d/,]} placeholder="000.000.000-00" keyboardType="numeric" maxLength={14} style={{ fontSize: 16, flex: 1, paddingHorizontal: 12 }} />
                                                         </Input>
                                                         {cpfError && (<HStack alignItems="center" space="xs"><AlertCircle size={16} color="red" /><Text fontSize={14} color="$error600">{cpfError}</Text></HStack>)}

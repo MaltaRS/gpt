@@ -103,7 +103,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 <HStack px="$1" flex={1} alignItems="center" gap="$4">
                     <Box position="relative" width={82} height={82}>
                         {showNewBadge && <NewUserBadge />}
-                        <Avatar width={82} height={82}>
+                        <Avatar size="xl">
                             <AvatarFallbackText size="2xl">
                                 {name}
                             </AvatarFallbackText>
@@ -117,7 +117,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
                     <VStack>
                         <HStack alignItems="center" gap="$1">
-                            <ProfileName>{name}</ProfileName>
+                            <ProfileName size="md">{name}</ProfileName>
                             {isVerified && (
                                 <MaterialIcons
                                     name="verified"
@@ -143,18 +143,19 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                     <Pressable
                         onPress={() => router.push("/editprofile")}
                         borderRadius="$full"
-                        p="$3"
+                        p="$2"
                         alignItems="center"
                         justifyContent="center"
                         mx="$10"
                         mb="$2"
                         borderWidth={1}
-                        borderColor="$gray200"
+                        bgColor="$primaryDefault"
+                        borderColor="$primaryDefault"
                     >
                         <MaterialIcons
                             name="edit"
                             size={18}
-                            color={Colors.gray800}
+                            color={Colors.white}
                         />
                     </Pressable>
                 ) : (

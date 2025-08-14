@@ -1,4 +1,5 @@
 import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
+import { Colors } from "@/constants/Colors";
 
 import { Bell, Search } from "lucide-react-native";
 
@@ -27,7 +28,7 @@ export const MainTitle = ({
                     <Text
                         fontSize={26}
                         fontFamily="$Inter_700Bold"
-                        color={!hide ? "$gray800" : "#00000000"}
+                        color={!hide ? "$gray800" : "$gray800"}
                     >
                         {title}
                     </Text>
@@ -36,11 +37,14 @@ export const MainTitle = ({
             {!hide && (
                 <HStack gap="$4">
                     <Pressable onPress={onPressSearch}>
-                        <Search size={24} color="$gray800" />
+                        <Search size={24} color={Colors.gray900} />
                     </Pressable>
+                </HStack>    
+                     )}
+                 <HStack gap="$4">
                     <Pressable onPress={onPressNotifications} pr={6}>
                         <Box position="relative">
-                            <Bell size={24} color="$gray800" />
+                            <Bell size={24} color={Colors.gray900} />
                             {notificationsCount > 0 && (
                                 <Box
                                     position="absolute"
@@ -68,7 +72,7 @@ export const MainTitle = ({
                         </Box>
                     </Pressable>
                 </HStack>
-            )}
+           
         </HStack>
     );
 };

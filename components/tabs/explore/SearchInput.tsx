@@ -220,7 +220,7 @@ export const SearchInput = ({
                         alignItems="center"
                         justifyContent="center"
                     >
-                        <Spinner size="large" />
+                        <Spinner size="large" style={{ marginTop: 190 }}/>
                     </VStack>
                 ) : (
                     <VStack>
@@ -271,17 +271,16 @@ export const SearchInput = ({
                                 )}
                                 {value === "" ? (
                                     recentSearchs.length === 0 ? (
-                                        <Text
+                                        <Paragraph
                                             textAlign="center"
                                             color="$gray500"
                                             mt="$1"
                                             px="$4"
-                                            fontSize="$sm"
-                                            fontFamily="$Inter_400Regular"
+                                            size="sm"
                                         >
                                             Tente buscar por nomes de usuários,
                                             emails, nomes completos ou apelidos.
-                                        </Text>
+                                        </Paragraph>
                                     ) : (
                                         <VStack>
                                             {recentSearchs.map(

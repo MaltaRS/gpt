@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import TitleInfo from "@/components/ui/TitleInfo";
 import { Notice } from "@/components/ui/Notice";
+import { Heading, Paragraph, Title, Label } from "@/components/typography";
 
 import { useStripe, CardField } from "@stripe/stripe-react-native";
 import {
@@ -13,6 +13,7 @@ import {
     ButtonText,
     ScrollView,
     VStack,
+    HStack,
 } from "@/gluestackComponents";
 
 import MaskInput from "react-native-mask-input";
@@ -130,21 +131,18 @@ export default function NewCard() {
         <BaseContainer gap="$4">
             <HeaderContainer title="Cartões" />
             <VStack space="xs" mt="$2">
-                <TitleInfo title="Adicionar novo cartão" />
+                <Title>Adicionar novo cartão</Title>
 
-                <Text
-                    fontFamily="$Inter_400Regular"
-                    fontSize="$sm"
-                    color="$gray600"
-                    lineHeight={20}
+                <Paragraph
+
                 >
                     Preencha os dados abaixo para cadastrar um novo método de
                     pagamento de forma segura
-                </Text>
+                </Paragraph>
             </VStack>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-                <TitleInfo title="Dados do cartão" />
+                <Label>Dados do cartão</Label>
 
                 <Box
                     mb="$4"
@@ -169,7 +167,7 @@ export default function NewCard() {
                     />
                 </Box>
 
-                <TitleInfo title="Nome impresso no cartão" />
+                <Label>Nome impresso no cartão</Label>
                 <Controller
                     control={control}
                     name="name"
@@ -199,7 +197,7 @@ export default function NewCard() {
                     )}
                 />
 
-                <TitleInfo title="CPF/CNPJ do titular" />
+                <Label>CPF/CNPJ do titular</Label>
                 <Controller
                     control={control}
                     name="document"
@@ -238,7 +236,7 @@ export default function NewCard() {
                     )}
                 />
 
-                <TitleInfo title="Apelido" />
+                <Label>Apelido</Label>
                 <Controller
                     control={control}
                     name="nickname"
@@ -280,9 +278,8 @@ export default function NewCard() {
             </ScrollView>
 
             {!isKeyboardVisible && (
-                <Box
-                    mb="$3"
-                    alignItems="center"
+                <Box  
+                    mb="$2"
                     justifyContent="flex-end"
                     flex={1}
                 >
@@ -292,9 +289,7 @@ export default function NewCard() {
                         disabled={isPending || isProcessing}
                     >
                         <ButtonText
-                            textAlign="center"
-                            fontFamily="$heading"
-                            size="xl"
+
                         >
                             {isPending || isProcessing
                                 ? "Processando..."

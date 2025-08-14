@@ -89,8 +89,8 @@ const StyledRoot = styled(
                     h: "$20",
 
                     _badge: {
-                        w: "$4",
-                        h: "$4",
+                        w: "$3",
+                        h: "$3",
                     },
                     _image: {
                         w: "$full",
@@ -107,8 +107,8 @@ const StyledRoot = styled(
                     h: "$32",
 
                     _badge: {
-                        w: "$8",
-                        h: "$8",
+                        w: "$4",
+                        h: "$4",
                     },
                     _image: {
                         w: "$full",
@@ -139,8 +139,8 @@ const StyledBadge = styled(
         bg: "#32CD32",
         borderRadius: "$full",
         position: "absolute",
-        right: -2,
-        bottom: 8,
+        right: 0,
+        bottom: 10,
         borderColor: "white",
         borderWidth: 2,
     },

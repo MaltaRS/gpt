@@ -38,7 +38,7 @@ export const GoBack = ({
                   })}
             {...style}
         >
-            <Icon size={iconSize} color={Colors.gray800} />
+            <Icon size={iconSize} color={Colors.gray900} />
         </Pressable>
     );
 };

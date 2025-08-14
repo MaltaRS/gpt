@@ -124,13 +124,10 @@ export const SavedSearchCard = ({
                     padding="$2"
                 >
                     <HStack gap="$3" alignItems="center" flex={1}>
-                        <Avatar
-                            width={72}
-                            height={72}
-                            rounded="$full"
-                            bgColor="$gray200"
+                        <Avatar size="xl"
+
                         >
-                            <AvatarFallbackText fontSize={24}>
+                            <AvatarFallbackText >
                                 {name}
                             </AvatarFallbackText>
                             {icon && (
@@ -140,7 +137,7 @@ export const SavedSearchCard = ({
                                 />
                             )}
                             {isOnline ? (
-                                <AvatarBadge  mr={-8} />
+                                <AvatarBadge/>
                             ) : null}
                         </Avatar>
 
@@ -159,7 +156,7 @@ export const SavedSearchCard = ({
                             >
                                 <VStack gap={2} flex={1}>
                                     <HStack alignItems="center">
-                                        <ProfileName
+                                        <ProfileName size="md"
                                             style={{ flexShrink: 1 }}
                                             numberOfLines={1}
                                         >

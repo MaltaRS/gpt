@@ -1,4 +1,11 @@
 import { useEffect, useState } from "react";
+import  { 
+    Caption, 
+    Heading, 
+    Label, 
+    ProfileName, 
+    Paragraph, 
+    Title  } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -134,6 +141,9 @@ const ChatsScreen = () => {
             <MainTitle
                 title="Conversas"
                 onPressNotifications={() => router.push("/notifications")}
+                notificationsCount={notificationsCount}
+                hide={true}
+
             />
             <Input
                 mt="$2"
@@ -169,15 +179,15 @@ const ChatsScreen = () => {
                         <VStack alignItems="center" flex={1} mt="$4">
                             <EmptyChats width={180} height={180} />
                             <Box>
-                                <Text
+                                <Paragraph
                                     size="md"
                                     textAlign="center"
-                                    color="$gray800"
-                                    fontFamily="$Inter_700Bold"
+                                    weight="bold"
+
                                 >
                                     Envie uma mensagem e aguarde o início de uma
                                     nova conexão.
-                                </Text>
+                                </Paragraph>
                             </Box>
                         </VStack>
                     ) : (

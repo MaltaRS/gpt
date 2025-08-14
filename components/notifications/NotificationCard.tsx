@@ -8,6 +8,8 @@ import User from "@/assets/icons/appIcons/userAdd.svg";
 import NewFeat from "@/assets/icons/appIcons/newFeat.svg";
 import MessagePositive from "@/assets/icons/appIcons/messagePositive.svg";
 import MessageNegative from "@/assets/icons/appIcons/messageNegative.svg";
+import { Caption, Title, ProfileName, Paragraph, Price } from "@/components/typography";
+import { Colors } from "@/constants/Colors";
 
 import { Hand } from "lucide-react-native";
 
@@ -35,7 +37,7 @@ export const NotificationCard = ({
         PAYMENT_SUCCEEDED: <MessagePositive />,
         PAYMENT_FAILED: <MessageNegative />,
         FEATURE: <NewFeat />,
-        WELCOME: <Hand color="black" />,
+        WELCOME: <Hand color={Colors.gray700} />,
     };
 
     return (
@@ -63,16 +65,15 @@ export const NotificationCard = ({
                 )}
             </Box>
             <VStack flex={1} gap="$1" mt="$2">
-                <Text
+                <Title
                     size="md"
-                    fontFamily="$Inter_600SemiBold"
-                    color="$gray800"
+
                 >
                     {title}
-                </Text>
-                <Text size="sm" fontFamily="$Inter_500Medium" color="$gray600">
+                </Title>
+                <Paragraph size="sm"  color="$gray700">
                     {description}
-                </Text>
+                </Paragraph>
                 <Divider mt="$3"/>
             </VStack>
         </HStack>

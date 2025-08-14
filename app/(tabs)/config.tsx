@@ -12,7 +12,7 @@ import {
   Divider,
 } from "@/gluestackComponents";
 import { MainTitle } from "@/components/ui/MainTitle";
-
+import { useNotifications } from "@/hooks/NotificationHook";
 import { Text, Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
@@ -45,16 +45,15 @@ import React from "react";
 
 const ConfigScreen = () => {
   const router = useRouter();
+  const { notificationsCount } = useNotifications();
   const { user } = useAuth();
   const { signOut } = useGoogleAuth();
   const { t } = useTranslation();
   const [modalVisible, setModalVisible] = useState(false);
 
-  // ---- VERIFICAÇÃO: calcula selo a partir do verifiedAt do usuário ----
   const isVerified =
     (typeof user?.verifiedAt === "string" && user?.verifiedAt.trim().length > 0) ||
     user?.verifiedAt === true;
-  // --------------------------------------------------------------------
 
   const handleSignOut = async () => {
     setModalVisible(false);
@@ -68,6 +67,8 @@ const ConfigScreen = () => {
         <MainTitle
             title="Configurações"
             onPressNotifications={() => router.push("/notifications")}
+            notificationsCount={notificationsCount}
+            hide={true}
         />
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 36 }}>
@@ -82,13 +83,12 @@ const ConfigScreen = () => {
                     </Avatar>
                   </GlueBox>
                   <VStack flex={1} gap="$1">
-                    {/* Nome + selo de verificado */}
                     <HStack alignItems="center" gap="$1">
                       <ProfileName size="md">{user?.name}</ProfileName>
                       {isVerified && <MaterialIcons name="verified" size={14} color={Colors.primaryDefault} />}
                     </HStack>
 
-                    <Paragraph size="xs">{t("config.viewProfile")}</Paragraph>
+                    <Paragraph size="sm">{t("config.viewProfile")}</Paragraph>
                   </VStack>
                   <ChevronRight size={20} color={Colors.gray300} />
                 </HStack>

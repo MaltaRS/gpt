@@ -5,7 +5,7 @@ const StyledRoot = styled(
     ActivityIndicator,
     {
         props: {
-            color: "$primary500",
+            color: "$primaryDefault",
         },
     },
     {

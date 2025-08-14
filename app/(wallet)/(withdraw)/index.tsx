@@ -13,6 +13,10 @@ import {
     Dimensions,
 } from "react-native";
 import { Notice } from "@/components/ui/Notice";
+import { Caption, 
+    Title, 
+    Paragraph,
+    Label, } from "@/components/typography";
 
 import {
     HStack,
@@ -22,7 +26,6 @@ import {
     Box
 } from "@/gluestackComponents";
 
-import TitleInfo from "@/components/ui/TitleInfo";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Colors } from "@/constants/Colors";
 import { useRouter } from "expo-router";
@@ -155,7 +158,16 @@ const WithdrawScreen = () => {
             activeOpacity={0.85}
         >
             <HStack alignItems="center" space="md">
-                <Box style={styles.iconContainer}>{icon}</Box>
+                
+                <Box
+                  style={[
+                    styles.iconContainer,
+                    selectedMethod === method && styles.SelectIconContainer,
+                  ]}
+                >
+                  {icon}
+                </Box>
+
                 <VStack>
                     <Text style={[
                         styles.checkboxTitle,
@@ -206,7 +218,7 @@ const WithdrawScreen = () => {
                 <HeaderContainer title="Saque" />
                 <Box style={styles.card}>
                     <VStack alignItems="center" py="$2">
-                        <Text style={styles.balanceLabel}>Saldo Disponível</Text>
+                        <Paragraph size="sm">Saldo Disponível</Paragraph>
                         <Text style={styles.balanceAmount}>
                             {isBalanceLoading ? "Carregando..." : formattedBalance}
                         </Text>
@@ -227,7 +239,7 @@ const WithdrawScreen = () => {
                 </Box>
 
                 <Animated.View style={[{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-                    <Text style={styles.sectionLabel}>Valor do Saque</Text>
+                    <Label >Valor do Saque</Label>
                     <Box style={styles.amountInputContainer}>
                         <TextInput
                             style={styles.amountInput}
@@ -256,7 +268,7 @@ const WithdrawScreen = () => {
 
                 <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
                     <VStack gap="$2">
-                        <Text style={styles.sectionLabel}>Método de Saque</Text>
+                        <Label >Método de Saque</Label>
                         <HStack gap="$4" mb="$3" mt="$1">
                             <CheckboxOption
                                 method="pix"
@@ -264,7 +276,7 @@ const WithdrawScreen = () => {
                                 subtitle="Instantâneo"
                                 fee="Grátis"
                                 time="Já"
-                                icon={<MaterialIcons name="pix" size={24} color={selectedMethod === 'pix' ? '#00a8ff' : Colors.gray500} />}
+                                icon={<MaterialIcons name="pix" size={18} color={selectedMethod === 'pix' ? '#fff' : Colors.gray700} />}
                             />
                             <CheckboxOption
                                 method="bank"
@@ -272,7 +284,7 @@ const WithdrawScreen = () => {
                                 subtitle="TED"
                                 fee="R$ 3,50"
                                 time="1 dia"
-                                icon={<Icon name="bank" size={24} color={selectedMethod === 'bank' ? '#00a8ff' : Colors.gray500} />}
+                                icon={<Icon name="bank" size={18} color={selectedMethod === 'bank' ? '#fff' : Colors.gray700} />}
                             />
                         </HStack>
                         {selectedMethod === "pix" ? (
@@ -453,43 +465,52 @@ const styles = StyleSheet.create({
     checkboxContainer: {
         flex: 1,
         padding: 14,
-        backgroundColor: Colors.gray100,
+        backgroundColor: Colors.white,
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: Colors.gray200,
+        borderColor: Colors.gray300,
     },
     checkboxContainerSelected: {
-        backgroundColor: "#00a8ff18",
+        backgroundColor: "#fff",
         borderColor: Colors.primaryDefault,
     },
     checkboxTitle: {
-        fontSize: 15,
+        fontSize: 16,
         fontFamily: "Inter_600SemiBold",
-        color: Colors.gray500,
+        color: Colors.gray700,
         marginBottom: 1,
     },
     checkboxSubtitle: {
         fontSize: 13,
         fontFamily: "Inter_400Regular",
-        color: Colors.gray500,
+        color: Colors.gray700,
         marginBottom: 2,
     },
     checkboxTag: {
         fontSize: 12,
-        fontFamily: "Inter_400Regular",
-        color: Colors.gray400,
+        fontFamily: "Inter_500Medium",
+        color: Colors.gray700,
         marginRight: 6,
     },
     selectedText: {
-        color: "#00a8ff",
+        color: Colors.gray800,
     },
     selectedTag: {
         fontSize: 12,
-        fontFamily: "Inter_400Regular",
-        color: "#00a8ff",
+        fontFamily: "Inter_500Medium",
+        color: Colors.gray800,
         marginRight: 6,
     },
     iconContainer: {
+        backgroundColor : Colors.gray100,
+        borderRadius: 30,
+        padding: 6,
+        marginLeft: 6,
+    },
+    SelectIconContainer: {
+        backgroundColor : Colors.primaryDefault,
+        borderRadius: 30,
+        padding: 6,
         marginLeft: 6,
     },
     textInput: {

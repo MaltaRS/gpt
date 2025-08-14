@@ -61,13 +61,10 @@ export const SavedSearchCard = ({
                 pl="$0"
             >
                 <HStack gap="$3" flex={1}>
-                    <Avatar
-                        width={64}
-                        height={64}
-                        rounded="$full"
-                        bgColor="$gray200"
+                    <Avatar size="xl"
+
                     >
-                        <AvatarFallbackText fontSize={24}>
+                        <AvatarFallbackText>
                             {name}
                         </AvatarFallbackText>
                         {icon && (

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 
 import { useRouter } from "expo-router";
+import { Heading, Paragraph, Title, Label } from "@/components/typography";
 
 import { ScrollView, VStack, HStack } from "@/gluestackComponents";
 
