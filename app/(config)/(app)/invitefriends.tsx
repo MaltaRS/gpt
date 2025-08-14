@@ -65,9 +65,7 @@ export default function SharedDimberScreen() {
                 <HeaderContainer title={t("invite.header")} />
                     <VStack px="$4" py="$16" gap="$6" width="100%" >
                         
-                        {/* Hero Section */}
                         <VStack alignItems="center" gap="$6">
-                            {/* Ícone Principal com Background Gradient */}
                             <Box
                                 bg="$blue50"
                                 borderRadius="$full"
@@ -75,13 +73,11 @@ export default function SharedDimberScreen() {
                                 position="relative"
                             >
                                 <Gift size={48} color="#00A8FF" />
-                                {/* Sparkle decorativo */}
                                 <Box position="absolute" top="$1" right="$1">
                                     <Sparkles size={16} color="#F59E0B" />
                                 </Box>
                             </Box>
 
-                            {/* Título Principal */}
                             <VStack alignItems="center" gap="$2" maxWidth="$80">
                                 <Title size="2xl" textAlign="center"> Compartilhe o Dimber com seus amigos</Title>
                                 <Paragraph textAlign="center">
@@ -90,7 +86,6 @@ export default function SharedDimberScreen() {
                             </VStack>
                         </VStack>
 
-                        {/* Card do QR Code */}
                         <Box
                             bg="$white"
                             borderRadius="2xl"
@@ -100,7 +95,6 @@ export default function SharedDimberScreen() {
                             borderColor="$gray100"
                         >
                             <VStack alignItems="center" space="lg">
-                                {/* QR Code com decoração */}
                                 <Box
                                     bg="$gray50"
                                     borderRadius="$xl"
@@ -143,22 +137,18 @@ export default function SharedDimberScreen() {
                         <VStack position="absolute" bottom={0}left={0} right={0} backgroundColor="$white" p="$3" pb="$6" >
 
                             <Button
-                                size="lg"
                                 variant="solid"
                                 action="primary"
                                 onPress={compartilharCodigo}
                             >
-                                <HStack alignItems="center" >
-                                    <AntDesign name="sharealt" size={18} color="white" />
+                                <HStack alignItems="center" gap="$2" >
+                                   <AntDesign name="sharealt" size={18} color="white" />
                                     <ButtonText 
-                                      textAlign="center"
-                                      fontFamily="$Inter_600SemiBold"
-                                      fontSize="$lg"
-                                      lineHeight={24}
-                                      letterSpacing={0.2}
+
                                     >
                                         {t("Share Code")}
                                     </ButtonText>
+                                     
                                   </HStack>
                             </Button>
                             

@@ -16,6 +16,8 @@ import { useAuth } from "@/Context/AuthProvider";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import  {Heading, Label, Paragraph  } from "@/components/typography";
+
 import { updateProfile } from "@/connection/auth/UserConnection";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
@@ -91,19 +93,12 @@ const InterestsScreen = () => {
             <HeaderContainer title="Editar Perfil" />
             
             <VStack flex={1} gap="$2" pt="$6">
-                {/* Instrução */}
-                <Text 
-                    size="sm" 
-                    color="$gray600" 
+                <Paragraph 
                     mb="$4"
-                    textAlign="center"
-                    fontFamily="Inter_300Light"
-                    lineHeight="$lg"
                 >
                     {t("interests.instruction")}
-                </Text>
+                </Paragraph>
 
-                {/* Lista de interesses em formato vertical minimalista */}
                 <ScrollView
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 120 }}
@@ -125,16 +120,14 @@ const InterestsScreen = () => {
                                     justifyContent="space-between" 
                                     alignItems="center"
                                 >
-                                    <Text 
+                                    <Paragraph 
                                         size="md"
-                                        fontFamily={selectedInterests.includes(interest) ? "Inter_400Regular" : "Inter_300Light"}
-                                        color={selectedInterests.includes(interest) ? "$gray900" : "$gray800"}
-                                        letterSpacing="$xs"
+                                        weight={selectedInterests.includes(interest) ? "medium" : "normal"}
+                                        color={selectedInterests.includes(interest) ? "$primaryDefault" : "$gray900"}
                                     >
                                         {interest}
-                                    </Text>
+                                    </Paragraph>
                                     
-                                    {/* Indicador circular igual ao CategoriesScreen */}
                                     <Box
                                         width="$5"
                                         height="$5"
@@ -163,7 +156,6 @@ const InterestsScreen = () => {
                     </VStack>
                 </ScrollView>
 
-                {/* Seção de interesses selecionados (similar ao CategoriesScreen) */}
                 {selectedInterests.length > 0 && (
                     <VStack
                         bg="$gray100"
@@ -179,9 +171,7 @@ const InterestsScreen = () => {
                     </VStack>
                 )}
 
-                {/* Botão de salvar igual ao CategoriesScreen */}
                 <Button
-                    size="xl"
                     mt="$2"
                     mb="$2"
                     variant="solid"
@@ -192,8 +182,6 @@ const InterestsScreen = () => {
                         <ActivityIndicator size="small" color="#fff" />
                     ) : (
                         <ButtonText
-                            size="lg"
-                            fontFamily="Inter_600SemiBold"
                         >
                             Salvar
                         </ButtonText>

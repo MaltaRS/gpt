@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { Alert } from "react-native";
 import type { SvgProps } from "react-native-svg";
+import  {Heading, Label, Paragraph  } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 
@@ -149,10 +150,10 @@ const SocialScreen = () => {
                     }}
                 />
 
-                <Text fontSize="$sm" color="$gray900" mt="$6" mb="$4">
+                <Paragraph  mt="$6" mb="$4">
                     Conecte suas redes sociais para aumentar sua visibilidade e
                     facilitar o acesso ao seu conteúdo.
-                </Text>
+                </Paragraph>
 
                 <ScrollView
                     showsVerticalScrollIndicator={false}
@@ -165,20 +166,18 @@ const SocialScreen = () => {
                             const IconComponent = social.icon;
                             return (
                                 <Box key={social.name}>
-                                    <Text
-                                        fontSize="$md"
-                                        color="$gray900"
+                                    <Label
+                                        size="md"
                                         mb="$2"
-                                        fontFamily="$Inter_500Medium"
                                     >
                                         {social.name}
-                                    </Text>
+                                    </Label>
                                     <Input
                                         size="xl"
                                         borderWidth={0.7}
                                         height="$12"
                                         borderColor="$gray300"
-                                        borderRadius="$lg"
+                                        borderRadius={8}
                                     >
                                         <InputSlot
                                             alignItems="center"

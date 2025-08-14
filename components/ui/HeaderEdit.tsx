@@ -19,7 +19,7 @@ export const HeaderEdit = ({
     };
     showTitle?: boolean;
 }) => (
-    <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
+    <Box bg="$white" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             {backButton && <GoBack onPress={backButton?.onPress} />}
             {showTitle && (

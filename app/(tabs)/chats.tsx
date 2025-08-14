@@ -134,7 +134,6 @@ const ChatsScreen = () => {
             <MainTitle
                 title="Conversas"
                 onPressNotifications={() => router.push("/notifications")}
-                notificationsCount={notificationsCount}
             />
             <Input
                 mt="$2"

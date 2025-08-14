@@ -11,6 +11,7 @@ import {
   Box as GlueBox,
   Divider,
 } from "@/gluestackComponents";
+import { MainTitle } from "@/components/ui/MainTitle";
 
 import { Text, Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
@@ -63,8 +64,11 @@ const ConfigScreen = () => {
   
   return (
     <BaseContainer>
-      <VStack flex={1} gap="$4">
-        <HeaderContainer title={t("config.title")} />
+      <VStack flex={1} gap="$2">
+        <MainTitle
+            title="Configurações"
+            onPressNotifications={() => router.push("/notifications")}
+        />
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 36 }}>
           <VStack gap="$2">
