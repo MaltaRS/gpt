@@ -1,5 +1,4 @@
 import { Dispatch, Fragment, SetStateAction, useEffect, useState } from "react";
-
 import { useRouter } from "expo-router";
 
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
@@ -16,13 +15,11 @@ import {
     Text,
     VStack,
 } from "@/gluestackComponents";
-
 import { toast } from "burnt";
 
 import { ConversationPriority } from "@/Context/ChatProvider";
 
 import { Button } from "../ui/Button";
-
 import { formatMoney } from "@/utils/money";
 
 type InternalMessagesProps = {

@@ -2,13 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 import { ScrollView } from "react-native";
 
-import {
-    Caption,
-    ProfileName,
-    Paragraph,
-    Title,
-    Label,
-} from "@/components/typography";
+import { ProfileName, Label } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -55,6 +49,7 @@ import { formatCentsToMoney } from "@/utils/money";
 import { toast } from "burnt";
 
 import { MaterialIcons } from "@expo/vector-icons";
+import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { Colors } from "@/constants/Colors";
 
@@ -361,13 +356,14 @@ const ChatsScreen = () => {
                                 }
                             />
                         ) : (
-                            <VStack flex={1}>
+                            <VStack flex={1} position="relative">
                                 <ImageBackground
                                     source={require("@/assets/images/chatBackground.png")}
                                     w="$full"
                                     h="$full"
                                     resizeMode="cover"
                                     zIndex={2}
+                                    position="relative"
                                     alt="Imagem de fundo do chat"
                                 >
                                     {!contactConversation && isLoading ? (
@@ -396,6 +392,11 @@ const ChatsScreen = () => {
                                             contentContainerStyle={{
                                                 zIndex: 3,
                                                 paddingHorizontal: 12,
+                                                paddingBottom:
+                                                    contactConversation?.isFinished &&
+                                                    !contactConversation?.isCreator
+                                                        ? 96
+                                                        : 12,
                                             }}
                                         >
                                             {contact &&
@@ -449,6 +450,76 @@ const ChatsScreen = () => {
                                             />
                                         </ScrollView>
                                     )}
+                                    {contactConversation?.isFinished &&
+                                        !contactConversation?.isCreator && (
+                                            <Box
+                                                position="absolute"
+                                                bottom={0}
+                                                left={0}
+                                                right={0}
+                                                zIndex={10}
+                                            >
+                                                <HStack
+                                                    py="$2"
+                                                    px="$8"
+                                                    height={56}
+                                                    borderTopStartRadius={16}
+                                                    borderTopEndRadius={16}
+                                                    bg="$white"
+                                                    elevation={12}
+                                                    sx={{
+                                                        shadowColor: "#000",
+                                                        shadowOffset: {
+                                                            width: 0,
+                                                            height: 2,
+                                                        },
+                                                        shadowOpacity: 0.25,
+                                                        shadowRadius: 3.84,
+                                                    }}
+                                                    alignItems="center"
+                                                    justifyContent="center"
+                                                    position="relative"
+                                                >
+                                                    <Box
+                                                        position="absolute"
+                                                        top={0}
+                                                        left="$1/2"
+                                                        transform={[
+                                                            {
+                                                                translateX:
+                                                                    "-6%",
+                                                            },
+                                                        ]}
+                                                        elevation={120}
+                                                        bg="$gray100"
+                                                        h={36}
+                                                        w={72}
+                                                        borderBottomLeftRadius="$full"
+                                                        borderBottomRightRadius="$full"
+                                                    />
+                                                    <Pressable
+                                                        mt="-$16"
+                                                        bgColor="$primaryDefault"
+                                                        rounded="$full"
+                                                        w={56}
+                                                        h={56}
+                                                        elevation={120}
+                                                        alignItems="center"
+                                                        justifyContent="center"
+                                                        onPress={() => {
+                                                            router.push(
+                                                                "/chats?category=priority",
+                                                            );
+                                                        }}
+                                                    >
+                                                        <DimberLogoWhite
+                                                            width={32}
+                                                            height={32}
+                                                        />
+                                                    </Pressable>
+                                                </HStack>
+                                            </Box>
+                                        )}
                                     {(contactConversation?.answersCount ?? 1) >
                                         0 &&
                                         (contactConversation?.messages.length ??
