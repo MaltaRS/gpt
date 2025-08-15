@@ -169,10 +169,10 @@ const RootLayout = () => {
                 <Stack.Screen name="(wallet)/(withdraw)/index" />
 
                 {/* Profile */}
-                <Stack.Screen name="(profile)/categories" />
-                <Stack.Screen name="(profile)/interests" />
-                <Stack.Screen name="(profile)/editprofile" />
-                <Stack.Screen name="(profile)/social" />
+                <Stack.Screen name="(profile)/(screens)/categories" />
+                <Stack.Screen name="(profile)/(screens)/interests" />
+                <Stack.Screen name="(profile)/(screens)/editprofile" />
+                <Stack.Screen name="(profile)/(screens)/social" />
             </Stack>
         </GluestackUIProvider>
     );

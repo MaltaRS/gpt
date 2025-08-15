@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { Alert } from "react-native";
 import type { SvgProps } from "react-native-svg";
-import  {Heading, Label, Paragraph  } from "@/components/typography";
+import { Heading, Label, Paragraph } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 
@@ -150,7 +150,7 @@ const SocialScreen = () => {
                     }}
                 />
 
-                <Paragraph  mt="$6" mb="$4">
+                <Paragraph mt="$6" mb="$4">
                     Conecte suas redes sociais para aumentar sua visibilidade e
                     facilitar o acesso ao seu conteúdo.
                 </Paragraph>
@@ -166,10 +166,7 @@ const SocialScreen = () => {
                             const IconComponent = social.icon;
                             return (
                                 <Box key={social.name}>
-                                    <Label
-                                        size="md"
-                                        mb="$2"
-                                    >
+                                    <Label size="md" mb="$2">
                                         {social.name}
                                     </Label>
                                     <Input

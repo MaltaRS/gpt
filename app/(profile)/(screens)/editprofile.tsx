@@ -3,7 +3,14 @@ import { useState } from "react";
 import { ActivityIndicator, Alert } from "react-native";
 
 import { useRouter } from "expo-router";
-import  {Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import {
+    Title,
+    SubTitle,
+    Caption,
+    Heading,
+    Label,
+    Paragraph,
+} from "@/components/typography";
 
 import { Pencil, Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 
@@ -83,11 +90,7 @@ const EditProfileHeader = ({
     <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             <Pressable onPress={onBack}>
-                <Paragraph
-                    color="$primaryDefault"
-                >
-                    Voltar
-                </Paragraph>
+                <Paragraph color="$primaryDefault">Voltar</Paragraph>
             </Pressable>
             <Text
                 flex={1}
@@ -99,9 +102,7 @@ const EditProfileHeader = ({
                 Editar perfil
             </Text>
             <Pressable onPress={onSave} disabled={isLoading}>
-                <Paragraph
-                    color={isLoading ? "$gray400" : "$primaryDefault"}
-                >
+                <Paragraph color={isLoading ? "$gray400" : "$primaryDefault"}>
                     Salvar
                 </Paragraph>
             </Pressable>
@@ -387,11 +388,7 @@ const EditProfileScreen = () => {
                                     )}
                                 />
                                 {errors.name?.message && (
-                                    <Text
-                                        color="$negative"
-                                        size="md"
-                                        mt="$1"
-                                    >
+                                    <Text color="$negative" size="md" mt="$1">
                                         {errors.name.message}
                                     </Text>
                                 )}
@@ -529,17 +526,27 @@ const EditProfileScreen = () => {
                             <ConfigItem
                                 title="Categorias"
                                 icon={Tag}
-                                onPress={() => router.push("/categories")}
+                                onPress={() =>
+                                    router.push(
+                                        "/(profile)/(screens)/categories",
+                                    )
+                                }
                             />
                             <ConfigItem
                                 title="Interesses"
                                 icon={Heart}
-                                onPress={() => router.push("/interests")}
+                                onPress={() =>
+                                    router.push(
+                                        "/(profile)/(screens)/interests",
+                                    )
+                                }
                             />
                             <ConfigItem
                                 title="Social"
                                 icon={Share2}
-                                onPress={() => router.push("/social")}
+                                onPress={() =>
+                                    router.push("/(profile)/(screens)/social")
+                                }
                             />
                             <ConfigItem
                                 title="Verificar conta"

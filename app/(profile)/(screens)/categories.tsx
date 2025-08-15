@@ -410,11 +410,11 @@ export default function CategoryScreen() {
                     mb="$2"
                     variant="solid"
                     action="primary"
-                    onPress={() =>
+                    onPress={() => {
                         updateUserProfile({
                             categories: selectedSubcategories.map((s) => s.id),
-                        })
-                    }
+                        });
+                    }}
                 >
                     {isPending ? (
                         <ActivityIndicator size="small" color="#fff" />

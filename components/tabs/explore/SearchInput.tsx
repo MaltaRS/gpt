@@ -1,11 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Colors } from "@/constants/Colors";
-import {
-    Caption,
-    Paragraph,
-    ProfileName,
-    Title,
-} from "@/components/typography";
+import { Paragraph, Title } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 import {
@@ -220,7 +215,7 @@ export const SearchInput = ({
                         alignItems="center"
                         justifyContent="center"
                     >
-                        <Spinner size="large" style={{ marginTop: 190 }}/>
+                        <Spinner size="large" style={{ marginTop: 190 }} />
                     </VStack>
                 ) : (
                     <VStack>

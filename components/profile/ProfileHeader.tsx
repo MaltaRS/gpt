@@ -141,7 +141,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
                 {!shouldGetUserData ? (
                     <Pressable
-                        onPress={() => router.push("/editprofile")}
+                        onPress={() =>
+                            router.push("/(profile)/(screens)/editprofile")
+                        }
                         borderRadius="$full"
                         p="$2"
                         alignItems="center"

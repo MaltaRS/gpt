@@ -116,14 +116,11 @@ const PasswordScreen = () => {
                             // @ts-ignore
                             router.replace("(auth)/");
                         }}
-
                     />
                 </HStack>
                 <VStack gap="$4">
                     <Heading size="2xl">{t("password.title")}</Heading>
-                    <Paragraph mb="$4">
-                        {t("password.description")}
-                    </Paragraph>
+                    <Paragraph mb="$4">{t("password.description")}</Paragraph>
                     <VStack gap="$4">
                         <Paragraph weight="bold">Senha</Paragraph>
                         <Controller
@@ -203,11 +200,7 @@ const PasswordScreen = () => {
                         </ButtonIcon>
                     )}
                     {!isLoading && (
-                        <ButtonText
-
-                        >
-                            {t("password.loginButton")}
-                        </ButtonText>
+                        <ButtonText>{t("password.loginButton")}</ButtonText>
                     )}
                 </Button>
             </VStack>

@@ -11,9 +11,9 @@ export default function CategoriesSkeleton() {
                         width={100}
                         height={20}
                         borderRadius={8}
-                        mb={4}
+                        style={{ marginBottom: 4 }}
                     />
-                    <Box height={1} bg="$gray200" mb={8} />
+                    <Box height={1} bg="$gray200" style={{ marginBottom: 8 }} />
                     {[1, 2, 3, 4].map((_, j) => (
                         <Pressable key={j} py="$2">
                             <HStack

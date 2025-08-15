@@ -20,10 +20,7 @@ export const SkeletonBox = ({
     style,
     ...props
 }: SkeletonBoxProps) => {
-    // Validação corrigida - width e height devem ser números para a animação
-    const numericWidth = typeof width === "number" ? width : 100; // fallback para animação
-    const numericHeight = typeof height === "number" ? height : 20; // fallback para animação
-
+    const numericWidth = typeof width === "number" ? width : 100;
     const shimmerAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {

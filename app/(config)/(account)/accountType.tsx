@@ -19,7 +19,6 @@ import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { Heading, Paragraph, Title } from "@/components/typography";
-import TitleInfo from "@/components/ui/TitleInfo";
 import { User, Briefcase, AlertCircle, CheckCircle } from "lucide-react-native";
 import { useAuth } from "@/Context/AuthProvider";
 import { toast } from "burnt";
@@ -58,11 +57,6 @@ const AccountType = () => {
                 queryClient.invalidateQueries({
                     queryKey: ["authenticatedUser"],
                 });
-                if (user?.gender) {
-                    router.push("/gender");
-                } else {
-                    router.push("/categories");
-                }
             },
             onError: (error: any) => {
                 toast({
@@ -108,26 +102,22 @@ const AccountType = () => {
                 await UseInvitation({ code: inviteCode });
                 setCodeSuccess(true);
                 await updateUserAccountType("PROFESSIONAL");
-                queryClient.setQueryData(["authenticatedUser"], (old: any) => ({
-                    ...old,
-                    type: "PROFESSIONAL",
-                }));
                 toast({
                     title: "Código válido",
                     message: "Redirecionando...",
                     haptic: "success",
                 });
                 setTimeout(() => {
-                    if (user?.gender) {
-                        router.push("/(profile)/gender");
-                    } else {
-                        router.push("/(profile)/categories");
+                    if (!user?.gender) {
+                        router.push("/(config)/(account)/gender");
+                    } else if (user?.subcategories) {
+                        router.push("/(profile)/(screens)/categories");
                     }
                 }, 1000);
             } catch (err: any) {
                 setCodeError(
                     err?.response?.data?.message ||
-                        "Código de convite inválido.",
+                    "Código de convite inválido.",
                 );
             } finally {
                 setIsValidatingCode(false);
@@ -289,7 +279,7 @@ const AccountType = () => {
 
                                     {user?.type === "REGULAR" &&
                                         selectedAccountType ===
-                                            "PROFESSIONAL" &&
+                                        "PROFESSIONAL" &&
                                         !user?.wasProfessional && (
                                             <VStack mt="$6" space="sm">
                                                 <Title>Validar conta</Title>
@@ -370,18 +360,17 @@ const AccountType = () => {
                                                                 onChangeText={
                                                                     setInviteCode
                                                                 }
-                                                                size="sm"
                                                                 fontFamily="$Inter_400Regular"
                                                                 maxLength={8}
                                                             />
                                                             <InputSlot pr="$3">
                                                                 {codeSuccess && (
-                                                                    <InputIcon
-                                                                        as={
-                                                                            CheckCircle
-                                                                        }
-                                                                        color="$green600"
-                                                                    />
+                                                                    <InputIcon>
+                                                                        <CheckCircle
+                                                                            size={16}
+                                                                            color="green"
+                                                                        />
+                                                                    </InputIcon>
                                                                 )}
                                                             </InputSlot>
                                                         </Input>
@@ -438,7 +427,6 @@ const AccountType = () => {
                                                         >
                                                             {isValidatingCode ? (
                                                                 <HStack
-                                                                    space="sm"
                                                                     alignItems="center"
                                                                 >
                                                                     <Spinner color="white" />
@@ -491,7 +479,7 @@ const AccountType = () => {
                                                                         );
                                                                     if (
                                                                         cleanCpf.length ===
-                                                                            11 &&
+                                                                        11 &&
                                                                         !validateDocument(
                                                                             cleanCpf,
                                                                         )
@@ -523,6 +511,7 @@ const AccountType = () => {
                                                                 ]}
                                                                 placeholder="000.000.000-00"
                                                                 keyboardType="numeric"
+                                                                autoCapitalize="characters"
                                                                 maxLength={14}
                                                                 style={{
                                                                     fontSize: 16,
@@ -562,7 +551,6 @@ const AccountType = () => {
                                                         >
                                                             {isUpdatingProfile ? (
                                                                 <HStack
-                                                                    space="sm"
                                                                     alignItems="center"
                                                                 >
                                                                     <Spinner color="white" />
@@ -587,29 +575,29 @@ const AccountType = () => {
                     </VStack>
                 </ScrollView>
 
-                {selectedAccountType === "REGULAR" ||
-                    ((selectedAccountType === "PROFESSIONAL" &&
-                        user?.wasProfessional) && (
-                            <VStack pt="$2" bg="$white">
-                                <Button
-                                    mb="$4"
-                                    isDisabled={
-                                        isSaving ||
-                                        selectedAccountType === user?.type
-                                    }
-                                    onPress={handleSave}
-                                >
-                                    {isSaving ? (
-                                        <HStack space="sm" alignItems="center">
-                                            <Spinner color="white" />
-                                            <ButtonText>Salvando...</ButtonText>
-                                        </HStack>
-                                    ) : (
-                                        <ButtonText>Salvar</ButtonText>
-                                    )}
-                                </Button>
-                            </VStack>
-                        ))}
+                {(selectedAccountType === "REGULAR" ||
+                    (selectedAccountType === "PROFESSIONAL" &&
+                        user?.wasProfessional)) && (
+                        <VStack pt="$2" bg="$white">
+                            <Button
+                                mb="$4"
+                                isDisabled={
+                                    isSaving ||
+                                    selectedAccountType === user?.type
+                                }
+                                onPress={handleSave}
+                            >
+                                {isSaving ? (
+                                    <HStack space="sm" alignItems="center">
+                                        <Spinner color="white" />
+                                        <ButtonText>Salvando...</ButtonText>
+                                    </HStack>
+                                ) : (
+                                    <ButtonText>Salvar</ButtonText>
+                                )}
+                            </Button>
+                        </VStack>
+                    )}
             </VStack>
         </BaseContainer>
     );

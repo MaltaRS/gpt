@@ -45,7 +45,7 @@ const GenderScreen = () => {
             });
             queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
             toast({ title: "Gênero salvo com sucesso!", haptic: "success" });
-            router.replace("/(profile)/categories");
+            router.replace("/(profile)/(screens)/categories");
         } catch (e: any) {
             console.error(e.response.data.message);
             toast({
