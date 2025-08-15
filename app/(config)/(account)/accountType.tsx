@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { useState, useEffect, Fragment } from "react";
 import { useRouter } from "expo-router";
 import {
@@ -38,7 +39,6 @@ const AccountType = () => {
     const { user } = useAuth();
     const queryClient = useQueryClient();
 
-    // --- INÍCIO DA LÓGICA ORIGINAL (NÃO ALTERADA) ---
     const [isSaving, setIsSaving] = useState(false);
     const [selectedAccountType, setSelectedAccountType] = useState<
         "REGULAR" | "PROFESSIONAL" | null
@@ -170,7 +170,6 @@ const AccountType = () => {
             setIsSaving(false);
         }
     };
-    // --- FIM DA LÓGICA ORIGINAL ---
 
     const LoadingSkeleton = () => (
         <VStack gap="$4" mt="$6">
@@ -242,7 +241,6 @@ const AccountType = () => {
     return (
         <BaseContainer>
             <VStack flex={1} justifyContent="space-between">
-                {/* Área de conteúdo com rolagem */}
                 <ScrollView flex={1} showsVerticalScrollIndicator={false}>
                     <VStack pb="$4">
                         <HeaderContainer title="Tipo de conta" />
@@ -590,8 +588,8 @@ const AccountType = () => {
                 </ScrollView>
 
                 {selectedAccountType === "REGULAR" ||
-                    (selectedAccountType === "PROFESSIONAL" &&
-                        user?.wasProfessional && (
+                    ((selectedAccountType === "PROFESSIONAL" &&
+                        user?.wasProfessional) && (
                             <VStack pt="$2" bg="$white">
                                 <Button
                                     mb="$4"
