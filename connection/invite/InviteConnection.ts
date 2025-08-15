@@ -11,17 +11,13 @@ export interface IInvitation {
     id: number;
     code: string;
     inviterId: number;
-    usedById?: number;
-    usedAt?: string;
     createdAt: string;
     inviter: IUser;
-    usedBy?: IUser;
 }
 
 export interface CreateInviteDto {
     code: string;
     inviterId: number;
-    usedById?: number;
 }
 
 export interface UseInviteDto {
