@@ -174,15 +174,26 @@ const AccountType = () => {
 
     const LoadingSkeleton = () => (
         <VStack gap="$4" mt="$6">
-            <SkeletonBox width="80%" height={32} />
-            <SkeletonBox width="100%" height={40} />
+            <SkeletonBox width={80} height={32} />
+            <SkeletonBox width={100} height={40} />
             {[1, 2].map((i) => (
-                <SkeletonBox key={i} width="100%" height={100} borderRadius="$lg" />
+                <SkeletonBox
+                    key={i}
+                    width={100}
+                    height={100}
+                    borderRadius="$lg"
+                />
             ))}
         </VStack>
     );
 
-    const AccountCard = ({ title, description, icon: IconComponent, isSelected, onSelect }: any) => (
+    const AccountCard = ({
+        title,
+        description,
+        icon: IconComponent,
+        isSelected,
+        onSelect,
+    }: any) => (
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
@@ -192,19 +203,21 @@ const AccountType = () => {
             bg={isSelected ? "$white" : "$white"}
         >
             <HStack space="md" alignItems="center">
-                <Box 
-                    bg={isSelected ? "$primaryDefault" : "$gray100"} 
-                    p="$3" 
+                <Box
+                    bg={isSelected ? "$primaryDefault" : "$gray100"}
+                    p="$3"
                     borderRadius="$full"
                 >
-                    <IconComponent 
-                        size={24} 
-                        color={isSelected ? Colors.white : Colors.gray500} 
+                    <IconComponent
+                        size={24}
+                        color={isSelected ? Colors.white : Colors.gray500}
                     />
                 </Box>
                 <VStack flex={1}>
                     <Heading size="md">{title}</Heading>
-                    <Paragraph size="sm" mt="$1">{description}</Paragraph>
+                    <Paragraph size="sm" mt="$1">
+                        {description}
+                    </Paragraph>
                 </VStack>
                 <Box
                     width="$5"
@@ -216,7 +229,11 @@ const AccountType = () => {
                     alignItems="center"
                     justifyContent="center"
                 >
-                    {isSelected && <Text color="white" size="xs">✓</Text>}
+                    {isSelected && (
+                        <Text color="white" size="xs">
+                            ✓
+                        </Text>
+                    )}
                 </Box>
             </HStack>
         </Pressable>
@@ -236,8 +253,8 @@ const AccountType = () => {
                                 <Fragment>
                                     <VStack gap="$4" mt="$2">
                                         <Paragraph>
-                                            Defina o tipo de conta ideal para a sua experiência
-                                            no Dimber.
+                                            Defina o tipo de conta ideal para a
+                                            sua experiência no Dimber.
                                         </Paragraph>
                                     </VStack>
 
@@ -246,30 +263,86 @@ const AccountType = () => {
                                             title="Conta Pessoal"
                                             description="Ideal para se conectar e enviar mensagens. Seu perfil não aparecerá em buscas públicas."
                                             icon={User}
-                                            isSelected={selectedAccountType === "REGULAR"}
-                                            onSelect={() => handleSelectAccountType("REGULAR")}
+                                            isSelected={
+                                                selectedAccountType ===
+                                                "REGULAR"
+                                            }
+                                            onSelect={() =>
+                                                handleSelectAccountType(
+                                                    "REGULAR",
+                                                )
+                                            }
                                         />
                                         <AccountCard
                                             title="Conta Profissional"
                                             description="Ideal para personalidades ou para quem presta serviços. Permite receber mensagens pagas e seu perfil aparecerá nas buscas."
                                             icon={Briefcase}
-                                            isSelected={selectedAccountType === "PROFESSIONAL"}
-                                            onSelect={() => handleSelectAccountType("PROFESSIONAL")}
+                                            isSelected={
+                                                selectedAccountType ===
+                                                "PROFESSIONAL"
+                                            }
+                                            onSelect={() =>
+                                                handleSelectAccountType(
+                                                    "PROFESSIONAL",
+                                                )
+                                            }
                                         />
                                     </VStack>
 
                                     {user?.type === "REGULAR" &&
-                                        selectedAccountType === "PROFESSIONAL" && (
+                                        selectedAccountType ===
+                                            "PROFESSIONAL" &&
+                                        !user?.wasProfessional && (
                                             <VStack mt="$6" space="sm">
                                                 <Title>Validar conta</Title>
-                                                <HStack mt="$2" space="md" alignItems="center" justifyContent="center">
-                                                    <Pressable onPress={() => setHasInvite(true)} w="50%" ml="$3">
-                                                        <Text size="sm" color={hasInvite ? "$gray800" : "$gray400"} fontFamily={hasInvite ? "$Inter_500Medium" : "$Inter_400Regular"}>
+                                                <HStack
+                                                    mt="$2"
+                                                    space="md"
+                                                    alignItems="center"
+                                                    justifyContent="center"
+                                                >
+                                                    <Pressable
+                                                        onPress={() =>
+                                                            setHasInvite(true)
+                                                        }
+                                                        w="50%"
+                                                        ml="$3"
+                                                    >
+                                                        <Text
+                                                            size="sm"
+                                                            color={
+                                                                hasInvite
+                                                                    ? "$gray800"
+                                                                    : "$gray400"
+                                                            }
+                                                            fontFamily={
+                                                                hasInvite
+                                                                    ? "$Inter_500Medium"
+                                                                    : "$Inter_400Regular"
+                                                            }
+                                                        >
                                                             Possuo convite
                                                         </Text>
                                                     </Pressable>
-                                                    <Pressable onPress={() => setHasInvite(false)} w="50%">
-                                                        <Text size="sm" color={!hasInvite ? "$gray800" : "$gray400"} fontFamily={!hasInvite ? "$Inter_500Medium" : "$Inter_400Regular"}>
+                                                    <Pressable
+                                                        onPress={() =>
+                                                            setHasInvite(false)
+                                                        }
+                                                        w="50%"
+                                                    >
+                                                        <Text
+                                                            size="sm"
+                                                            color={
+                                                                !hasInvite
+                                                                    ? "$gray800"
+                                                                    : "$gray400"
+                                                            }
+                                                            fontFamily={
+                                                                !hasInvite
+                                                                    ? "$Inter_500Medium"
+                                                                    : "$Inter_400Regular"
+                                                            }
+                                                        >
                                                             Não possuo convite
                                                         </Text>
                                                     </Pressable>
@@ -277,29 +350,234 @@ const AccountType = () => {
 
                                                 {hasInvite ? (
                                                     <Fragment>
-                                                        <Input variant="outline" size="md" isDisabled={isValidatingCode || codeSuccess} isInvalid={!!codeError} height={48} mt="$1" mb="$2">
-                                                            <InputField placeholder="Digite o código de convite" value={inviteCode} onChangeText={setInviteCode} size="sm" fontFamily="$Inter_400Regular" maxLength={8} />
+                                                        <Input
+                                                            variant="outline"
+                                                            size="md"
+                                                            isDisabled={
+                                                                isValidatingCode ||
+                                                                codeSuccess
+                                                            }
+                                                            isInvalid={
+                                                                !!codeError
+                                                            }
+                                                            height={48}
+                                                            mt="$1"
+                                                            mb="$2"
+                                                        >
+                                                            <InputField
+                                                                placeholder="Digite o código de convite"
+                                                                value={
+                                                                    inviteCode
+                                                                }
+                                                                onChangeText={
+                                                                    setInviteCode
+                                                                }
+                                                                size="sm"
+                                                                fontFamily="$Inter_400Regular"
+                                                                maxLength={8}
+                                                            />
                                                             <InputSlot pr="$3">
-                                                                {codeSuccess && (<InputIcon as={CheckCircle} color="$green600" />)}
+                                                                {codeSuccess && (
+                                                                    <InputIcon
+                                                                        as={
+                                                                            CheckCircle
+                                                                        }
+                                                                        color="$green600"
+                                                                    />
+                                                                )}
                                                             </InputSlot>
                                                         </Input>
-                                                        {codeError && (<HStack alignItems="center" space="xs"><AlertCircle size={16} color="red" /><Text fontSize={14} color="$error600">{codeError}</Text></HStack>)}
-                                                        {codeSuccess && (<HStack alignItems="center" space="xs"><CheckCircle size={16} color="green" /><Text fontSize={14} color="$success600">Código válido! Redirecionando...</Text></HStack>)}
-                                                        <Button mt="$4" isDisabled={isValidatingCode || !inviteCode || codeSuccess} onPress={handleVerifyCode}>
-                                                            {isValidatingCode ? (<HStack space="sm" alignItems="center"><Spinner color="white" /><ButtonText>Verificando...</ButtonText></HStack>) : (<ButtonText>Verificar</ButtonText>)}
+                                                        {codeError && (
+                                                            <HStack
+                                                                alignItems="center"
+                                                                space="xs"
+                                                            >
+                                                                <AlertCircle
+                                                                    size={16}
+                                                                    color="red"
+                                                                />
+                                                                <Text
+                                                                    fontSize={
+                                                                        14
+                                                                    }
+                                                                    color="$error600"
+                                                                >
+                                                                    {codeError}
+                                                                </Text>
+                                                            </HStack>
+                                                        )}
+                                                        {codeSuccess && (
+                                                            <HStack
+                                                                alignItems="center"
+                                                                space="xs"
+                                                            >
+                                                                <CheckCircle
+                                                                    size={16}
+                                                                    color="green"
+                                                                />
+                                                                <Text
+                                                                    fontSize={
+                                                                        14
+                                                                    }
+                                                                    color="$success600"
+                                                                >
+                                                                    Código
+                                                                    válido!
+                                                                    Redirecionando...
+                                                                </Text>
+                                                            </HStack>
+                                                        )}
+                                                        <Button
+                                                            mt="$4"
+                                                            isDisabled={
+                                                                isValidatingCode ||
+                                                                !inviteCode ||
+                                                                codeSuccess
+                                                            }
+                                                            onPress={
+                                                                handleVerifyCode
+                                                            }
+                                                        >
+                                                            {isValidatingCode ? (
+                                                                <HStack
+                                                                    space="sm"
+                                                                    alignItems="center"
+                                                                >
+                                                                    <Spinner color="white" />
+                                                                    <ButtonText>
+                                                                        Verificando...
+                                                                    </ButtonText>
+                                                                </HStack>
+                                                            ) : (
+                                                                <ButtonText>
+                                                                    Verificar
+                                                                </ButtonText>
+                                                            )}
                                                         </Button>
                                                     </Fragment>
                                                 ) : (
                                                     <Fragment>
-                                                        <Paragraph size="sm" color="$gray700" mb="$4">
-                                                            Digite o seu CPF para solicitar o convite, ele é essencial para futuros saques bancários.
+                                                        <Paragraph
+                                                            size="sm"
+                                                            color="$gray700"
+                                                            mb="$4"
+                                                        >
+                                                            Digite o seu CPF
+                                                            para solicitar o
+                                                            convite, ele é
+                                                            essencial para
+                                                            futuros saques
+                                                            bancários.
                                                         </Paragraph>
-                                                        <Input variant="outline" size="md" isInvalid={!!cpfError} mb="$4" height={48}>
-                                                            <MaskInput value={cpf} onChangeText={(text) => {setCpf(text); const cleanCpf = text.replace(/\D/g, ""); if (cleanCpf.length === 11 && !validateDocument(cleanCpf)) {setCpfError("CPF inválido");} else {setCpfError(null);}}} mask={[/\d/,/\d/,/\d/,".",/\d/,/\d/,/\d/,".",/\d/,/\d/,/\d/,"-",/\d/,/\d/,]} placeholder="000.000.000-00" keyboardType="numeric" maxLength={14} style={{ fontSize: 16, flex: 1, paddingHorizontal: 12 }} />
+                                                        <Input
+                                                            variant="outline"
+                                                            size="md"
+                                                            isInvalid={
+                                                                !!cpfError
+                                                            }
+                                                            mb="$4"
+                                                            height={48}
+                                                        >
+                                                            <MaskInput
+                                                                value={cpf}
+                                                                onChangeText={(
+                                                                    text,
+                                                                ) => {
+                                                                    setCpf(
+                                                                        text,
+                                                                    );
+                                                                    const cleanCpf =
+                                                                        text.replace(
+                                                                            /\D/g,
+                                                                            "",
+                                                                        );
+                                                                    if (
+                                                                        cleanCpf.length ===
+                                                                            11 &&
+                                                                        !validateDocument(
+                                                                            cleanCpf,
+                                                                        )
+                                                                    ) {
+                                                                        setCpfError(
+                                                                            "CPF inválido",
+                                                                        );
+                                                                    } else {
+                                                                        setCpfError(
+                                                                            null,
+                                                                        );
+                                                                    }
+                                                                }}
+                                                                mask={[
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    ".",
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    ".",
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                    "-",
+                                                                    /\d/,
+                                                                    /\d/,
+                                                                ]}
+                                                                placeholder="000.000.000-00"
+                                                                keyboardType="numeric"
+                                                                maxLength={14}
+                                                                style={{
+                                                                    fontSize: 16,
+                                                                    flex: 1,
+                                                                    paddingHorizontal: 12,
+                                                                }}
+                                                            />
                                                         </Input>
-                                                        {cpfError && (<HStack alignItems="center" space="xs"><AlertCircle size={16} color="red" /><Text fontSize={14} color="$error600">{cpfError}</Text></HStack>)}
-                                                        <Button isDisabled={!cpf || !!cpfError || isUpdatingProfile} onPress={handleVerifyCode}>
-                                                            {isUpdatingProfile ? (<HStack space="sm" alignItems="center"><Spinner color="white" /><ButtonText>Salvando...</ButtonText></HStack>) : (<ButtonText>Solicitar convite</ButtonText>)}
+                                                        {cpfError && (
+                                                            <HStack
+                                                                alignItems="center"
+                                                                space="xs"
+                                                            >
+                                                                <AlertCircle
+                                                                    size={16}
+                                                                    color="red"
+                                                                />
+                                                                <Text
+                                                                    fontSize={
+                                                                        14
+                                                                    }
+                                                                    color="$error600"
+                                                                >
+                                                                    {cpfError}
+                                                                </Text>
+                                                            </HStack>
+                                                        )}
+                                                        <Button
+                                                            isDisabled={
+                                                                !cpf ||
+                                                                !!cpfError ||
+                                                                isUpdatingProfile
+                                                            }
+                                                            onPress={
+                                                                handleVerifyCode
+                                                            }
+                                                        >
+                                                            {isUpdatingProfile ? (
+                                                                <HStack
+                                                                    space="sm"
+                                                                    alignItems="center"
+                                                                >
+                                                                    <Spinner color="white" />
+                                                                    <ButtonText>
+                                                                        Salvando...
+                                                                    </ButtonText>
+                                                                </HStack>
+                                                            ) : (
+                                                                <ButtonText>
+                                                                    Solicitar
+                                                                    convite
+                                                                </ButtonText>
+                                                            )}
                                                         </Button>
                                                     </Fragment>
                                                 )}
@@ -311,25 +589,29 @@ const AccountType = () => {
                     </VStack>
                 </ScrollView>
 
-                {/* Área do botão, fora da ScrollView */}
-                {selectedAccountType === "REGULAR" && (
-                    <VStack  pt="$2" bg="$white">
-                        <Button
-                            mb="$4" // Margem para segurança em diferentes telas
-                            isDisabled={isSaving || selectedAccountType === user?.type}
-                            onPress={handleSave}
-                        >
-                            {isSaving ? (
-                                <HStack space="sm" alignItems="center">
-                                    <Spinner color="white" />
-                                    <ButtonText>Salvando...</ButtonText>
-                                </HStack>
-                            ) : (
-                                <ButtonText>Salvar</ButtonText>
-                            )}
-                        </Button>
-                    </VStack>
-                )}
+                {selectedAccountType === "REGULAR" ||
+                    (selectedAccountType === "PROFESSIONAL" &&
+                        user?.wasProfessional && (
+                            <VStack pt="$2" bg="$white">
+                                <Button
+                                    mb="$4"
+                                    isDisabled={
+                                        isSaving ||
+                                        selectedAccountType === user?.type
+                                    }
+                                    onPress={handleSave}
+                                >
+                                    {isSaving ? (
+                                        <HStack space="sm" alignItems="center">
+                                            <Spinner color="white" />
+                                            <ButtonText>Salvando...</ButtonText>
+                                        </HStack>
+                                    ) : (
+                                        <ButtonText>Salvar</ButtonText>
+                                    )}
+                                </Button>
+                            </VStack>
+                        ))}
             </VStack>
         </BaseContainer>
     );

@@ -36,10 +36,7 @@ export type User = {
     }[];
     tags: string[];
     interests: string[];
-    subcategories?: {
-        id: number;
-        name: string;
-    }[];
+    wasProfessional: boolean;
     favoriteCount: number;
     messageCount: number;
     averageRating: number | null;
@@ -47,8 +44,13 @@ export type User = {
     createdAt: string;
     lastAccessAt: string;
     price: number | null;
+    hasEnrollment?: boolean;
+    subcategories?: {
+        id: number;
+        name: string;
+    }[];
+    nickname?: string;
     invite?: boolean;
-    hasEnrollment: boolean;
 };
 
 type AuthContextData = {
@@ -92,14 +94,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
             const { user, session } = data;
 
-            if (
-                user &&
-                user.type === "PROFESSIONAL" &&
-                user.hasEnrollment === false
-            ) {
-                setIsEnrollmentRequired(true);
-                return null;
-            }
+            // if (
+            //     user &&
+            //     user.type === "PROFESSIONAL" &&
+            //     user.hasEnrollment === false
+            // ) {
+            //     setIsEnrollmentRequired(true);
+            //     return null;
+            // }
 
             if (
                 session.isFacialVerificationNeeded &&
