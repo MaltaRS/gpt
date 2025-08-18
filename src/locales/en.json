@@ -20,6 +20,41 @@
         "regular": {
             "title": "Regular Account",
             "description": "Your profile will be private and hidden from receiving paid messages."
+        },
+        "description": "Choose the ideal account type for your Dimber experience.",
+        "cards": {
+            "personal": {
+                "title": "Personal account",
+                "description": "Perfect for connecting and sending messages. Your profile will not appear in public searches."
+            },
+            "professional": {
+                "title": "Professional account",
+                "description": "For personalities or service providers. Allows receiving paid messages and your profile can appear in searches."
+            }
+        },
+        "validation": {
+            "title": "Validate account",
+            "haveInvite": "I have an invite",
+            "noInvite": "I don't have an invite",
+            "cpfInfo": "Enter your CPF to request an invite. It’s essential for future bank withdrawals."
+        },
+        "placeholders": {
+            "inviteCode": "Enter invite code",
+            "cpf": "000.000.000-00"
+        },
+        "messages": {
+            "inviteValid": "Valid code! Redirecting..."
+        },
+        "errors": {
+            "invalidInvite": "Invalid invite code.",
+            "invalidCPF": "Invalid CPF"
+        },
+        "toasts": {
+            "inviteValidTitle": "Valid code",
+            "redirectMsg": "Redirecting...",
+            "documentSavedTitle": "Saved",
+            "documentSavedMsg": "Document updated successfully.",
+            "documentErrorMsg": "Failed to update document."
         }
     },
     "blocked": {
@@ -255,5 +290,15 @@
         "userNotFound": "We couldn't find a user with those credentials.",
         "invalidEmailOrUsername": "Enter a valid email or username.",
         "requiredField": "Email or username is required."
+    },
+    "common": {
+        "save": "Save",
+        "saving": "Saving...",
+        "verify": "Verify",
+        "verifying": "Verifying...",
+        "updated": "Updated",
+        "success": "Success.",
+        "error": "Error",
+        "updateFailed": "Failed to update."
     }
 }

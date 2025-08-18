@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
     },
     disabledInput: {
-        backgroundColor: Colors.gray200,
+        backgroundColor: Colors.gray100,
         borderColor: Colors.gray300,
         color: Colors.gray500,
     },

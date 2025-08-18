@@ -28,6 +28,8 @@ import { CreatePendingUser } from "@/connection/auth/PendingUserConnection";
 
 import { toast } from "burnt";
 
+import { Heading, Paragraph } from "@/components/typography";
+
 import { StepBasicFlowComplete } from "@/components/signup/steps/BasicComplete";
 import { StepFaceValidation } from "@/components/signup/steps/FaceValidation";
 import { StepBirthAndGender } from "@/components/signup/steps/BirthDate";
@@ -849,16 +851,13 @@ const SignUp = () => {
                                 )}
                             </Button>
 
-                            <Pressable onPress={handleBasicFlowComplete}>
-                                <Text
-                                    textAlign="center"
+                            <Button  variant="outline" bgColor="$white" onPress={handleBasicFlowComplete}>
+                                <ButtonText
                                     color="$primaryDefault"
-                                    size="md"
-                                    textDecorationLine="underline"
                                 >
                                     Não, obrigado! Vou deixar para depois.
-                                </Text>
-                            </Pressable>
+                                </ButtonText>
+                            </Button>
                         </VStack>
                     )}
 
@@ -895,8 +894,7 @@ const SignUp = () => {
 
                                     {!isGlobalLoading && (
                                         <ButtonText
-                                            textAlign="center"
-                                            size="md"
+
                                         >
                                             Finalizar
                                         </ButtonText>
@@ -958,8 +956,7 @@ const SignUp = () => {
                         onPress={sendVerificationEmail}
                         disabled={resendCodeTiming !== 0}
                     >
-                        <Text
-                            textAlign="center"
+                        <Paragraph
                             color={
                                 resendCodeTiming === 0
                                     ? "$primaryDefault"
@@ -973,7 +970,7 @@ const SignUp = () => {
                             {resendCodeTiming !== 0
                                 ? `${resendCodeTiming}s`
                                 : ""}
-                        </Text>
+                        </Paragraph>
                     </Pressable>
                 )}
             </VStack>

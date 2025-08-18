@@ -13,6 +13,40 @@ import { CalendarIcon } from "lucide-react-native";
 import { useFormContext, Controller } from "react-hook-form";
 import { Heading, Paragraph } from "@/components/typography";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { Colors } from "@/constants/Colors"
+
+// Placeholder icons - replace with actual icon imports from your project
+import MaleIcon from "@/assets/icons/male.svg";
+import FemaleIcon from "@/assets/icons/female.svg";
+import TransMaleIcon from "@/assets/icons/trans_male.svg";
+import TransFemaleIcon from "@/assets/icons/trans_female.svg";
+import NonBinaryIcon from "@/assets/icons/non_binary.svg";
+import HeIcon from "@/assets/icons/he.svg";
+import SheIcon from "@/assets/icons/she.svg";
+
+const GENDER_ICONS = {
+  MALE: MaleIcon,
+  FEMALE: FemaleIcon,
+  TRANS_MALE: TransMaleIcon,
+  TRANS_FEMALE: TransFemaleIcon,
+  NON_BINARY: NonBinaryIcon,
+};
+
+const PRONOUN_ICONS = {
+  HE: HeIcon,
+  SHE: SheIcon,
+};
+
+const IconComponent = ({ type, value, color }) => {
+  let Icon;
+  if (type === 'gender') {
+    Icon = GENDER_ICONS[value];
+  } else if (type === 'pronoun') {
+    Icon = PRONOUN_ICONS[value];
+  }
+  if (!Icon) return null;
+  return <Icon width={20} height={20} color={color} />;
+};
 
 export const StepBirthAndGender = memo(() => {
     const {
@@ -129,12 +163,22 @@ export const StepBirthAndGender = memo(() => {
                                             $hover={{ bg: "$gray50" }}
                                         >
                                             <HStack justifyContent="space-between" alignItems="center">
-                                                <Paragraph
-                                                    size="md"
-                                                    weight={value === option.value ? "semibold" : "normal"}
-                                                >
-                                                    {option.label}
-                                                </Paragraph>
+                                                <HStack alignItems="center" gap="$2">
+                                                   <Box  width=" 36"
+                                                       height="36"
+                                                       borderRadius={ 18}
+                                                       alignItems= "center"
+                                                       justifyContent= "center"
+                                                       backgroundColor={option.value === "MALE" ? "$primaryLight" : option.value === "TRANS_MALE" ? "$primaryLight" : option.value === "FEMALE" ? "$pink100" : option.value === "TRANS_FEMALE" ? "$pink100": "$gray100"}>
+                                                    <IconComponent type="gender" value={option.value} color={option.value === "MALE" ? Colors.primaryDefault : option.value === "TRANS_MALE" ? Colors.primaryDefault : option.value === "FEMALE" ? Colors.pink400 : option.value === "TRANS_FEMALE" ? Colors.pink400 : Colors.gray700 }/>
+                                                  </Box>
+                                                  <Paragraph
+                                                      size="md"
+                                                      weight={value === option.value ? "semibold" : "normal"}
+                                                  >
+                                                      {option.label}
+                                                  </Paragraph>
+                                                </HStack>
                                                 <Box
                                                     width="$5"
                                                     height="$5"
@@ -181,12 +225,22 @@ export const StepBirthAndGender = memo(() => {
                                                 $hover={{ bg: "$gray50" }}
                                             >
                                                 <HStack justifyContent="space-between" alignItems="center">
+                                                  <HStack alignItems="center" gap="$2">
+                                                    <Box  width=" 36"
+                                                       height="36"
+                                                       borderRadius={ 18}
+                                                       alignItems= "center"
+                                                       justifyContent= "center"
+                                                       backgroundColor={option.value === "HE" ? "$primaryLight" : option.value === "SHE" ? "$pink100" : "$gray100"}>
+                                                    <IconComponent type="pronoun" value={option.value} color={option.value === "HE" ? Colors.primaryDefault : option.value === "SHE" ? Colors.pink400 : Colors.gray700} />
+                                                  </Box>
                                                     <Paragraph
                                                         size="md"
                                                         weight={value === option.value ? "semibold" : "normal"}
                                                     >
                                                         {option.label}
                                                     </Paragraph>
+                                                  </HStack>
                                                     <Box
                                                         width="$5"
                                                         height="$5"
@@ -228,7 +282,9 @@ export const StepBirthAndGender = memo(() => {
                 />
             )}
         </>
-    );s
+    );
 });
 
 StepBirthAndGender.displayName = "StepBirthAndGender";
+
+

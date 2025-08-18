@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cabeça maior -->
+    <circle cx="16" cy="10" r="6"/>
+    <!-- Ombros mais amplos -->
+    <path d="M7 28c0-5 4-9 9-9s9 4 9 9"/>
+</svg>

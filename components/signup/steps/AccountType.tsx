@@ -68,7 +68,7 @@ export const StepAccountType = memo(
                                             // Estilo de card padronizado
                                             borderWidth={2}
                                             borderColor={isSelected ? "$primaryDefault" : "$gray200"}
-                                            borderRadius="$lg"
+                                            borderRadius="$2xl"
                                             p="$4"
                                             bg={isSelected ? "$white" : "$white"}
                                         >
