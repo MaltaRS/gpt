@@ -11,10 +11,7 @@ import AntDesign from "@expo/vector-icons/AntDesign";
 import { QrCodeSvg, plainRenderer } from "react-native-qr-svg";
 import { Gift, Sparkles } from "lucide-react-native";
 import { Paragraph, Title } from "@/components/typography";
-import {
-    GetMyInvitations,
-    GenerateInvitation,
-} from "@/connection/invite/InviteConnection";
+import { GenerateInvitation } from "@/connection/invite/InviteConnection";
 
 export default function SharedDimberScreen() {
     const { t } = useTranslation();
@@ -26,16 +23,8 @@ export default function SharedDimberScreen() {
         let isMounted = true;
         const loadOrCreateInvite = async () => {
             try {
-                const invitations = await GetMyInvitations();
-                // Prefer permanent invite when available
-                const permanent = invitations?.find((i) => i.isPermanent);
-                let invite = permanent || invitations?.[0];
-                if (!invite) {
-                    invite = await GenerateInvitation();
-                }
-                if (isMounted && invite?.code) {
-                    setCodigoIndicacao(invite.code);
-                }
+                const invite = await GenerateInvitation();
+                if (isMounted && invite?.code) setCodigoIndicacao(invite.code);
             } catch (error) {
                 console.error("Erro ao carregar/criar convite:", error);
             }
