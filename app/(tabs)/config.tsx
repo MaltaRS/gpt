@@ -13,7 +13,7 @@ import {
 } from "@/gluestackComponents";
 import { MainTitle } from "@/components/ui/MainTitle";
 import { useNotifications } from "@/hooks/NotificationHook";
-import { ProfileName, Paragraph, Title } from "@/components/typography";
+import { ProfileName, Paragraph, Title, Heading } from "@/components/typography";
 
 import { useRouter } from "expo-router";
 import {
@@ -63,6 +63,7 @@ const ConfigScreen = () => {
                     onPressNotifications={() => router.push("/notifications")}
                     notificationsCount={notificationsCount}
                     hide={true}
+                    
                 />
 
                 <ScrollView

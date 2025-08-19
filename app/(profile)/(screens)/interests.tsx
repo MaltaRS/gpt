@@ -127,8 +127,8 @@ const InterestsScreen = () => {
                                         }
                                         color={
                                             selectedInterests.includes(interest)
-                                                ? "$primaryDefault"
-                                                : "$gray900"
+                                                ? "$gray900"
+                                                : "$gray700"
                                         }
                                     >
                                         {interest}

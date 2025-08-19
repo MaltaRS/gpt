@@ -134,12 +134,18 @@ export default function ExtractsPay() {
                         justifyContent="center"
                         backgroundColor={isActive ? "#00A8FF20" : "$gray100"}
                     >
-                        {icon}
+                                            {icon && (
+                                              <icon.type
+                                                {...icon.props}
+                                                color={isActive ? Colors.primaryDefault : Colors.gray700}
+                                                size={22}
+                                              />
+                                            )}
                     </Box>
                     <Text
                       fontSize={11}
                       fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"}
-                      color={isActive ? "$primaryDefault" : "$gray500"}
+                      color={isActive ? "$primaryDefault" : "$gray700"}
                     >
                         {title}
                     </Text>

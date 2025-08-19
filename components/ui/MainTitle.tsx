@@ -1,6 +1,9 @@
 import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
 import { Colors } from "@/constants/Colors";
 
+import { ProfileName, Paragraph, Title, Heading } from "@/components/typography";
+
+
 import { Bell, Search } from "lucide-react-native";
 
 type MainTitleProps = {
@@ -25,13 +28,11 @@ export const MainTitle = ({
             <HStack alignItems="center" gap="$2">
                 {logo}
                 {title && (
-                    <Text
-                        fontSize={26}
-                        fontFamily="$Inter_700Bold"
-                        color={!hide ? "$gray800" : "$gray800"}
+                    <Heading 
+                        size="2xl"
                     >
                         {title}
-                    </Text>
+                    </Heading>
                 )}
             </HStack>
             {!hide && (

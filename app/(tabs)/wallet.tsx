@@ -29,6 +29,8 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 
+import { ProfileName, Paragraph, Title, Heading } from "@/components/typography";
+
 import Available from "@/assets/icons/appIcons/available.svg";
 import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
@@ -56,20 +58,18 @@ const MainTitle = React.memo(
         onToggleBalance: () => void;
     }) => {
         return (
-            <HStack
-                mb="$2"
-                justifyContent="space-between"
-                alignItems="flex-end"
-                zIndex={3}
-                marginBottom={25}
-            >
-                <HStack alignItems="flex-end" gap="$2">
-                    <HStack alignItems="flex-end" gap="6">
-                        <View style={{ marginBottom: -1 }}>{iconLogo}</View>
-                        {logo}
-                    </HStack>
+        <HStack justifyContent="space-between" alignItems="center" zIndex={3}>
+         
+            
+                <HStack alignItems="center" gap="$2">
+                    <Heading
+                         size="2xl"
+                    >
+                        Carteira
+                    </Heading>
                 </HStack>
-                <HStack gap="$4" alignItems="center">
+                            
+                <HStack gap="$4" mr={6}>
                     <Pressable onPress={onToggleBalance} hitSlop={10} mr={12}>
                         <Feather
                             name={isBalanceVisible ? "eye" : "eye-off"}
@@ -77,7 +77,8 @@ const MainTitle = React.memo(
                             color={Colors.gray800}
                         />
                     </Pressable>
-                    <Pressable onPress={onPressNotifications} pr={6}>
+              
+                    <Pressable onPress={onPressNotifications} pr={6} >
                         <Box position="relative">
                             <Bell size={24} color={Colors.gray800} />
                             {notificationsCount > 0 && (
@@ -122,6 +123,7 @@ const SaldoContainer = React.memo(
         onWithdraw,
         onCards,
         onDonate,
+        iconColor,
     }: any) => {
         return (
             <VStack w="$full" alignItems="center">
@@ -145,7 +147,7 @@ const SaldoContainer = React.memo(
                             size="xs"
                             lineHeight={20}
                             fontFamily="$Inter_500Medium"
-                            color="$gray500"
+                            color="$gray600"
                         >
                             Saldo total
                         </Text>
@@ -174,7 +176,7 @@ const SaldoContainer = React.memo(
                             <Text
                                 size="xs"
                                 lineHeight={13}
-                                color="$gray500"
+                                color="$gray700"
                                 fontFamily="$Inter_300Light"
                             >
                                 {categoryTitle}
@@ -201,14 +203,14 @@ const SaldoContainer = React.memo(
                                     <Withdraw
                                         width={26}
                                         height={26}
-                                        color={Colors.gray500}
+                                        color={iconColor}
                                     />
                                 </Box>
                                 <Text
                                     mt={1}
                                     fontSize={11}
                                     fontFamily="$Inter_300Light"
-                                    color="$gray500"
+                                    color="$gray700"
                                 >
                                     Sacar
                                 </Text>
@@ -232,14 +234,14 @@ const SaldoContainer = React.memo(
                                     <Card
                                         width={20}
                                         height={20}
-                                        color={Colors.gray500}
+                                        color={iconColor}
                                     />
                                 </Box>
                                 <Text
                                     mt={1}
                                     fontSize={11}
                                     fontFamily="$Inter_300Light"
-                                    color="$gray500"
+                                    color="$gray700"
                                 >
                                     Cartões
                                 </Text>
@@ -263,14 +265,14 @@ const SaldoContainer = React.memo(
                                     <Donation
                                         width={20}
                                         height={20}
-                                        color={Colors.gray500}
+                                        color={iconColor}
                                     />
                                 </Box>
                                 <Text
                                     mt={1}
                                     fontSize={11}
                                     fontFamily="$Inter_300Light"
-                                    color="$gray500"
+                                    color="$gray700"
                                 >
                                     Doar
                                 </Text>
@@ -305,22 +307,29 @@ const TabButton = React.memo(
                 activeOpacity={0.7}
             >
                 <VStack alignItems="center" space="xs">
-                    <Box
-                        width={44}
-                        height={44}
-                        borderRadius={22}
-                        alignItems="center"
-                        justifyContent="center"
-                        backgroundColor={isActive ? "#00A8FF20" : "$gray100"}
-                    >
-                        {icon}
-                    </Box>
+                  <Box
+                    width={44}
+                    height={44}
+                    borderRadius={22}
+                    alignItems="center"
+                    justifyContent="center"
+                    backgroundColor={isActive ? "rgba(0,168,255,0.12)" : "$gray100"}
+                  >
+                    {icon && (
+                      <icon.type
+                        {...icon.props}
+                        color={isActive ? Colors.primaryDefault : Colors.gray700}
+                        size={22}
+                      />
+                    )}
+                  </Box>
+
                     <Text
                         fontSize={11}
                         fontFamily={
                             isActive ? "$Inter_600SemiBold" : "$Inter_300Light"
                         }
-                        color={isActive ? "$primaryDefault" : "$gray500"}
+                        color={isActive ? "$primaryDefault" : "$gray700"}
                     >
                         {title}
                     </Text>
@@ -462,7 +471,7 @@ export default function WalletScreen() {
                 title: "Mediação",
                 Icon: (p: { color: string }) => (
                     <Mediation width={23} height={23} {...p} />
-                ),
+                ), 
             },
             {
                 key: "processing",
@@ -479,19 +488,18 @@ export default function WalletScreen() {
         <BaseContainer>
             <MainTitle
                 onPressNotifications={() => router.push("/notifications")}
-                iconLogo={<IconLogoDimber width={36} height={25} />}
-                logo={<LogoDimber width={117} height={28} />}
-                notificationsCount={notificationsCount}
+s                notificationsCount={notificationsCount}
                 isBalanceVisible={isBalanceVisible}
                 onToggleBalance={() => setIsBalanceVisible((v) => !v)}
             />
 
-            <VStack
+            <VStack 
                 borderWidth={1}
                 bg="$white"
                 borderColor="$gray200"
                 elevation={0}
                 borderRadius={20}
+                marginTop="$6"
             >
                 <HStack alignItems="center" padding="$4">
                     <SaldoContainer
@@ -504,6 +512,7 @@ export default function WalletScreen() {
                         onDonate={() =>
                             router.push("/(wallet)/(donation)/list")
                         }
+                        iconColor={Colors.gray700}
                     />
                 </HStack>
                 <Divider />
@@ -519,11 +528,7 @@ export default function WalletScreen() {
                                 title={title}
                                 icon={
                                     <Icon
-                                        color={
-                                            activeTab === key
-                                                ? Colors.primaryDefault
-                                                : Colors.gray500
-                                        }
+                                        color={Colors.gray700}
                                     />
                                 }
                                 isActive={activeTab === key}
@@ -543,13 +548,11 @@ export default function WalletScreen() {
                     marginTop={24}
                     marginBottom={2}
                 >
-                    <Text
-                        fontSize={16}
-                        fontFamily="$Inter_600SemiBold"
-                        color="$gray800"
+                    <Title
+
                     >
                         Últimas Transações
-                    </Text>
+                    </Title>
                     <TouchableOpacity
                         onPress={() => router.push("/(wallet)/extract")}
                         style={styles.pillButton}
@@ -558,7 +561,7 @@ export default function WalletScreen() {
                             px="$1"
                             fontSize={11}
                             fontFamily="$Inter_400Regular"
-                            color="$gray500"
+                            color="$gray700"
                         >
                             {t("wallet.viewAll")}
                         </Text>
@@ -597,7 +600,6 @@ export default function WalletScreen() {
     );
 }
 
-// ------------ Styles ------------------
 
 const styles = StyleSheet.create({
     pillButton: {
@@ -622,3 +624,5 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
 });
+
+
