@@ -27,7 +27,9 @@ export default function SharedDimberScreen() {
         const loadOrCreateInvite = async () => {
             try {
                 const invitations = await GetMyInvitations();
-                let invite = invitations?.[0];
+                // Prefer permanent invite when available
+                const permanent = invitations?.find((i) => i.isPermanent);
+                let invite = permanent || invitations?.[0];
                 if (!invite) {
                     invite = await GenerateInvitation();
                 }

@@ -12,6 +12,8 @@ export interface IInvitation {
     code: string;
     inviterId: number;
     createdAt: string;
+    type?: "REGULAR" | "PROFESSIONAL";
+    isPermanent?: boolean;
     inviter: IUser;
 }
 
@@ -69,6 +71,14 @@ export const GenerateInvitation = async (): Promise<IInvitation> => {
     const { data } = await api.post<IInvitation>("/invite/generate");
     return data;
 };
+
+export const GenerateProfessionalInvitation =
+    async (): Promise<IInvitation> => {
+        const { data } = await api.post<IInvitation>(
+            "/invite/generate-professional",
+        );
+        return data;
+    };
 
 export const UseInvitation = async (
     useInviteDto: UseInviteDto,

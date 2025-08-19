@@ -285,6 +285,8 @@ const SignUp = () => {
 
     const [timeLeft, setTimeLeft] = useState(0);
 
+    const [basicUserCreated, setBasicUserCreated] = useState(false);
+
     useEffect(() => {
         if (timeLeft === 0) return;
 
@@ -385,31 +387,66 @@ const SignUp = () => {
         setIsGlobalLoading(true);
 
         try {
-            const userDataToSend: CreateUserApiData = {
-                email: data.email,
-                name: data.name,
-                password: data.password,
-                country: data.country,
-                birthDate: data.birthDate,
-                gender: data.gender,
-                pronouns: data.pronouns,
-                type: data.type || "REGULAR",
-                nickname: data.useNickname ? data.nickname : undefined,
-                ...(data.username && { username: data.username }),
-                ...(expoPushToken && { expoPushToken }),
-                ...(data.document && { document: data.document }),
-                ...(data.inviteCode && { inviteCode: data.inviteCode }),
-                ...(data.inviterId && { inviterId: data.inviterId }),
-                ...(data.categories && { categories: data.categories }),
-                ...(data.interests && { interests: data.interests }),
-            };
+            if (basicUserCreated) {
+                const updatePayload: any = {
+                    ...(data.useNickname && data.nickname
+                        ? { nickname: data.nickname }
+                        : {}),
+                    ...(data.username ? { username: data.username } : {}),
+                    ...(data.categories ? { categories: data.categories } : {}),
+                    ...(data.interests ? { interests: data.interests } : {}),
+                    ...(data.document ? { document: data.document } : {}),
+                };
 
-            const { data: userData } = await api.post("/user", userDataToSend);
+                if (Object.keys(updatePayload).length > 0) {
+                    await api.put("/user", updatePayload);
+                }
 
-            await signIn({
-                email: userData.email,
-                password: data.password,
-            });
+                if (data.type === "PROFESSIONAL") {
+                    await api.put("/user/account-type", {
+                        type: "PROFESSIONAL",
+                    });
+                }
+
+                if (data.inviteCode) {
+                    await api.post("/invite/use", { code: data.inviteCode });
+                }
+            } else {
+                const userDataToSend: CreateUserApiData = {
+                    email: data.email,
+                    name: data.name,
+                    password: data.password,
+                    country: data.country,
+                    birthDate: data.birthDate,
+                    gender: data.gender,
+                    pronouns: data.pronouns,
+                    type: data.type || "REGULAR",
+                    nickname: data.useNickname ? data.nickname : undefined,
+                    ...(data.username && { username: data.username }),
+                    ...(expoPushToken && { expoPushToken }),
+                    ...(data.document && { document: data.document }),
+                    ...(data.inviteCode && { inviteCode: data.inviteCode }),
+                    ...(data.inviterId && { inviterId: data.inviterId }),
+                    ...(data.categories && { categories: data.categories }),
+                    ...(data.interests && { interests: data.interests }),
+                };
+
+                const { data: userData } = await api.post(
+                    "/user",
+                    userDataToSend,
+                );
+
+                await signIn({
+                    email: userData.email,
+                    password: data.password,
+                });
+                setBasicUserCreated(true);
+                SecureStoreUnencrypted.saveItem(
+                    "signup_basic_complete",
+                    "true",
+                );
+                SecureStoreUnencrypted.saveItem("needsAdvancedSetup", "true");
+            }
 
             SecureStoreUnencrypted.deleteItem("verified_email");
 
@@ -433,6 +470,8 @@ const SignUp = () => {
                     activeStep: nextStep,
                 });
             } else {
+                SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
+                SecureStoreUnencrypted.deleteItem("signup_basic_complete");
                 router.replace("/signup-welcome");
             }
         } catch (error: any) {
@@ -453,6 +492,8 @@ const SignUp = () => {
             setFaceValidated(true);
 
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
+            SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
+            SecureStoreUnencrypted.deleteItem("signup_basic_complete");
 
             router.replace("/signup-welcome");
         } catch (error: any) {
@@ -654,31 +695,75 @@ const SignUp = () => {
         ],
     );
 
-    const switchToAdvancedFlow = () => {
-        setIsBasicFlow(false);
+    const switchToAdvancedFlow = async () => {
+        if (isGlobalLoading) return;
+        setIsGlobalLoading(true);
 
-        const accountType = getValues("type");
-        const basicStepsLength = getBasicFlowSteps().length;
+        try {
+            if (!basicUserCreated) {
+                const userDataToSend: CreateUserApiData = {
+                    email: getValues("email")!,
+                    name: getValues("name")!,
+                    password: getValues("password")!,
+                    country: getValues("country")!,
+                    birthDate: getValues("birthDate")!,
+                    gender: getValues("gender")!,
+                    pronouns: getValues("pronouns"),
+                    type: "REGULAR",
+                    ...(expoPushToken && { expoPushToken }),
+                };
 
-        let advancedSteps: Step[];
+                const { data: userData } = await api.post(
+                    "/user",
+                    userDataToSend,
+                );
 
-        if (accountType === "PROFESSIONAL") {
-            advancedSteps = getProfessionalAdvancedFlowSteps();
-        } else {
-            advancedSteps = getRegularAdvancedFlowSteps();
+                await signIn({
+                    email: userData.email,
+                    password: getValues("password")!,
+                });
+
+                SecureStoreUnencrypted.deleteItem("verified_email");
+                setBasicUserCreated(true);
+                SecureStoreUnencrypted.saveItem(
+                    "signup_basic_complete",
+                    "true",
+                );
+                SecureStoreUnencrypted.saveItem("needsAdvancedSetup", "true");
+            }
+
+            setIsBasicFlow(false);
+
+            const accountType = getValues("type");
+            const basicStepsLength = getBasicFlowSteps().length;
+
+            let advancedSteps: Step[];
+
+            if (accountType === "PROFESSIONAL") {
+                advancedSteps = getProfessionalAdvancedFlowSteps();
+            } else {
+                advancedSteps = getRegularAdvancedFlowSteps();
+            }
+
+            const stepsWithoutLast = advancedSteps
+                .slice(0, basicStepsLength - 1)
+                .concat(advancedSteps.slice(basicStepsLength));
+
+            setSteps({
+                steps: stepsWithoutLast.map((step, index) => ({
+                    ...step,
+                    active: index === basicStepsLength - 1,
+                })),
+                activeStep: basicStepsLength - 1,
+            });
+        } catch (error: any) {
+            Alert.alert(
+                "Erro",
+                `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
+            );
+        } finally {
+            setIsGlobalLoading(false);
         }
-
-        const stepsWithoutLast = advancedSteps
-            .slice(0, basicStepsLength - 1)
-            .concat(advancedSteps.slice(basicStepsLength));
-
-        setSteps({
-            steps: stepsWithoutLast.map((step, index) => ({
-                ...step,
-                active: index === basicStepsLength - 1,
-            })),
-            activeStep: basicStepsLength - 1,
-        });
     };
 
     const handleBasicFlowComplete = async () => {
@@ -736,6 +821,27 @@ const SignUp = () => {
     }, [getBasicFlowSteps, verifiedEmail, steps.steps.length]);
 
     useEffect(() => {
+        const needsAdvancedSetup =
+            SecureStoreUnencrypted.getItem("needsAdvancedSetup");
+
+        if (needsAdvancedSetup === "true") {
+            setIsBasicFlow(true);
+
+            const basicSteps = getBasicFlowSteps();
+            const lastIndex = basicSteps.length - 1;
+
+            setSteps({
+                steps: basicSteps.map((step, index) => ({
+                    ...step,
+                    active: index === lastIndex,
+                })),
+                activeStep: lastIndex,
+            });
+
+            setBasicUserCreated(true);
+            return;
+        }
+
         const needsFaceValidation = SecureStoreUnencrypted.getItem(
             "needsFaceValidation",
         );
@@ -851,10 +957,12 @@ const SignUp = () => {
                                 )}
                             </Button>
 
-                            <Button  variant="outline" bgColor="$white" onPress={handleBasicFlowComplete}>
-                                <ButtonText
-                                    color="$primaryDefault"
-                                >
+                            <Button
+                                variant="outline"
+                                bgColor="$white"
+                                onPress={handleBasicFlowComplete}
+                            >
+                                <ButtonText color="$primaryDefault">
                                     Não, obrigado! Vou deixar para depois.
                                 </ButtonText>
                             </Button>
@@ -893,11 +1001,7 @@ const SignUp = () => {
                                     )}
 
                                     {!isGlobalLoading && (
-                                        <ButtonText
-
-                                        >
-                                            Finalizar
-                                        </ButtonText>
+                                        <ButtonText>Finalizar</ButtonText>
                                     )}
                                 </Button>
                             </VStack>

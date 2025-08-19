@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import { Image, Share, Alert, StyleSheet, Animated } from "react-native";
+import { Share, Alert, StyleSheet, Animated } from "react-native";
 
 import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
@@ -9,13 +9,11 @@ import { useMutation } from "@tanstack/react-query";
 
 import {
     Text,
-    Heading,
     VStack,
     HStack,
-    ScrollView,
     ButtonText,
     Pressable,
-    Box
+    Box,
 } from "@/gluestackComponents";
 
 import HeaderContainer from "@/components/ui/HeaderContainer";
@@ -25,40 +23,18 @@ import { Button } from "@/components/ui/Button";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
-import {
-  QrCodeSvg,
-  plainRenderer,
-} from 'react-native-qr-svg';
-import { 
-    Share2, 
-    Copy, 
-    Gift, 
-    QrCode, 
-    Users, 
-    Sparkles,
-    Heart,
-    Star
-} from "lucide-react-native";
+import { Gift, Sparkles } from "lucide-react-native";
 
-
-
-
-
-// @ts-ignore
-import iconQRCode from "@/assets/images/iconqrcode.png";
-
-// @ts-ignore
-import iconGift from "@/assets/images/icongift.png";
 import { Colors } from "@/constants/Colors";
 
-
 import {
-    GenerateInvitation,
+    GenerateProfessionalInvitation,
     GetMyInvitations,
     GetInviteStats,
     IInvitation,
     InviteStats,
 } from "@/connection/invite/InviteConnection";
+import { fetchUser } from "@/connection/auth/UserConnection";
 import { Paragraph, Title } from "@/components/typography";
 
 export default function SharedDimberScreen() {
@@ -68,24 +44,36 @@ export default function SharedDimberScreen() {
     const [myInvitations, setMyInvitations] = useState<IInvitation[]>([]);
     const [inviteStats, setInviteStats] = useState<InviteStats | null>(null);
     const [loading, setLoading] = useState(true);
+    const [allowed, setAllowed] = useState<boolean>(false);
     const router = useRouter();
 
-    // Load initial data
     useEffect(() => {
         const loadData = async () => {
             try {
                 setLoading(true);
+                const session = await fetchUser();
+                const canInvite = session?.user?.invite === true;
+                setAllowed(canInvite);
+                if (!canInvite) {
+                    router.back();
+                    return;
+                }
+
                 const [invitations, stats] = await Promise.all([
                     GetMyInvitations(),
                     GetInviteStats(),
                 ]);
 
-                setMyInvitations(invitations);
+                const professionalInvites = (invitations || []).filter(
+                    (inv) => inv.type === "PROFESSIONAL",
+                );
+                setMyInvitations(professionalInvites);
                 setInviteStats(stats);
 
-                // Set the most recent invitation code if exists
-                if (invitations.length > 0) {
-                    setReferralCode(invitations[0].code);
+                if (professionalInvites.length > 0) {
+                    setReferralCode(professionalInvites[0].code);
+                } else {
+                    setReferralCode("");
                 }
             } catch (error) {
                 console.error("Error loading invite data:", error);
@@ -118,11 +106,10 @@ export default function SharedDimberScreen() {
     }, [referralCode]);
 
     const generateCodeMutation = useMutation({
-        mutationFn: () => GenerateInvitation(),
+        mutationFn: () => GenerateProfessionalInvitation(),
         onSuccess: (newInvitation) => {
             setReferralCode(newInvitation.code);
             setMyInvitations((prev) => [newInvitation, ...prev]);
-            // Update stats
             if (inviteStats) {
                 setInviteStats({
                     ...inviteStats,
@@ -171,156 +158,168 @@ export default function SharedDimberScreen() {
 
     return (
         <BaseContainer>
-            <VStack flex={1} >
+            <VStack flex={1}>
                 <HeaderContainer title="Convidar Personalidades" />
-                    <VStack px="$4" py="$16" gap="$6" width="100%">
-                       
-                           {/* Hero Section */}
-                            <VStack alignItems="center" gap="$6">
-                                {/* Ícone Principal com Background Gradient */}
-                                <Box
-                                    bg="$blue50"
-                                    borderRadius="$full"
-                                    p="$6"
-                                    position="relative"
-                                >
-                                    <Gift size={48} color="#00A8FF" />
-                                    {/* Sparkle decorativo */}
-                                    <Box position="absolute" top="$1" right="$1">
-                                        <Sparkles size={16} color="#F59E0B" />
-                                    </Box>
-                                </Box>
-    
-                                {/* Título Principal */}
-                                <VStack alignItems="center"  gap="$2" maxWidth="$80" >
-                                      <Title size="2xl" textAlign="center"> Compartilhe o Dimber com seus amigos</Title>
-                                                        
-                                </VStack>
-                            </VStack>
-                            
+                <VStack px="$4" py="$16" gap="$6" width="100%">
+                    {/* Hero Section */}
+                    <VStack alignItems="center" gap="$6">
+                        {/* Ícone Principal com Background Gradient */}
+                        <Box
+                            bg="$blue50"
+                            borderRadius="$full"
+                            p="$6"
+                            position="relative"
+                        >
+                            <Gift size={48} color="#00A8FF" />
+                            {/* Sparkle decorativo */}
+                            <Box position="absolute" top="$1" right="$1">
+                                <Sparkles size={16} color="#F59E0B" />
+                            </Box>
+                        </Box>
 
-                        <VStack style={styles.codeSection}>
-                            {!referralCode ? (
-                                <VStack style={styles.generateCodeContainer}>
-                                    <Paragraph textAlign="center">
-                                        Gere seu código de indicação para
-                                        começar a compartilhar
-                                    </Paragraph>
-                                    <Button
-                                        borderRadius={300}
-                                        marginTop={10}
-                                        size="lg"
-                                        onPress={handleGenerateCode}
-                                        style={styles.generateButton}
-                                    >
-                                        <FontAwesome5
-                                            name="magic"
-                                            size={18}
-                                            color="#FFF"
-                                            style={{ marginRight: 8 }}
-                                        />
-                                        <ButtonText 
-                                        fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_400Regular" >
-                                            Gerar Meu Código
-                                        </ButtonText>
-                                    </Button>
-                                </VStack>
-                            ) : (
-                                <Animated.View
-                                    style={[
-                                        styles.codeContainer,
-                                        { opacity: fadeAnim },
-                                    ]}
-                                >
-                                    <VStack style={styles.codeWrapper}>
-                                        <HStack style={styles.codeHeader}>
-                                            <FontAwesome5
-                                                name="ticket-alt"
-                                                size={16}
-                                                color="#00A8FF"
-                                            />
-                                            <Paragraph textAlign="center" >
-                                                Código único para cada indicação.
-                                            </Paragraph>
-                                        </HStack>
-
-                                        <HStack style={styles.codeDisplay}>
-                                            <Text style={styles.codeText}>
-                                                {referralCode}
-                                            </Text>
-                                            <Pressable
-                                                onPress={handleCopyCode}
-                                                style={styles.copyButton}
-                                            >
-                                                <MaterialIcons
-                                                    name="content-copy"
-                                                    size={22}
-                                                    color="#FFF"
-                                                />
-                                            </Pressable>
-                                        </HStack>
-
-                                        <HStack style={styles.actionButtons}>
-                                            <Button
-                                                variant="outline"
-                                                onPress={handleGenerateCode}
-                                                disabled={cooldown > 0}
-                                                style={[
-                                                    styles.newCodeButton,
-                                                    cooldown > 0 &&
-                                                        styles.disabledButton,
-                                                ]}
-                                            >
-                                                <ButtonText fontSize="$sm" color="white" textAlign="center" fontFamily="$Inter_500Medium" >
-                                                    {cooldown > 0
-                                                        ? `Aguarde ${cooldown}s para gerar um novo código`
-                                                        : "Gerar novo código"}
-                                                </ButtonText>
-                                            </Button>
-                                        </HStack>
-                                    </VStack>
-                                </Animated.View>
-                            )}
+                        {/* Título Principal */}
+                        <VStack alignItems="center" gap="$2" maxWidth="$80">
+                            <Title size="2xl" textAlign="center">
+                                {" "}
+                                Compartilhe o Dimber com seus amigos
+                            </Title>
                         </VStack>
+                    </VStack>
 
-                        {referralCode && (
+                    <VStack style={styles.codeSection}>
+                        {!referralCode ? (
+                            <VStack style={styles.generateCodeContainer}>
+                                <Paragraph textAlign="center">
+                                    Gere seu código de indicação para começar a
+                                    compartilhar
+                                </Paragraph>
+                                <Button
+                                    borderRadius={300}
+                                    marginTop={10}
+                                    size="lg"
+                                    onPress={handleGenerateCode}
+                                    style={styles.generateButton}
+                                >
+                                    <FontAwesome5
+                                        name="magic"
+                                        size={18}
+                                        color="#FFF"
+                                        style={{ marginRight: 8 }}
+                                    />
+                                    <ButtonText
+                                        fontSize="$sm"
+                                        color="white"
+                                        textAlign="center"
+                                        fontFamily="$Inter_400Regular"
+                                    >
+                                        Gerar Meu Código
+                                    </ButtonText>
+                                </Button>
+                            </VStack>
+                        ) : (
                             <Animated.View
                                 style={[
-                                    styles.qrSection,
+                                    styles.codeContainer,
                                     { opacity: fadeAnim },
                                 ]}
                             >
-                               
+                                <VStack style={styles.codeWrapper}>
+                                    <HStack style={styles.codeHeader}>
+                                        <FontAwesome5
+                                            name="ticket-alt"
+                                            size={16}
+                                            color="#00A8FF"
+                                        />
+                                        <Paragraph textAlign="center">
+                                            Código único para cada indicação.
+                                        </Paragraph>
+                                    </HStack>
+
+                                    <HStack style={styles.codeDisplay}>
+                                        <Text style={styles.codeText}>
+                                            {referralCode}
+                                        </Text>
+                                        <Pressable
+                                            onPress={handleCopyCode}
+                                            style={styles.copyButton}
+                                        >
+                                            <MaterialIcons
+                                                name="content-copy"
+                                                size={22}
+                                                color="#FFF"
+                                            />
+                                        </Pressable>
+                                    </HStack>
+
+                                    <HStack style={styles.actionButtons}>
+                                        <Button
+                                            variant="outline"
+                                            onPress={handleGenerateCode}
+                                            disabled={cooldown > 0}
+                                            style={[
+                                                styles.newCodeButton,
+                                                cooldown > 0 &&
+                                                    styles.disabledButton,
+                                            ]}
+                                        >
+                                            <ButtonText
+                                                fontSize="$sm"
+                                                color="white"
+                                                textAlign="center"
+                                                fontFamily="$Inter_500Medium"
+                                            >
+                                                {cooldown > 0
+                                                    ? `Aguarde ${cooldown}s para gerar um novo código`
+                                                    : "Gerar novo código"}
+                                            </ButtonText>
+                                        </Button>
+                                    </HStack>
+                                </VStack>
                             </Animated.View>
                         )}
-
                     </VStack>
 
-                    
-                        <VStack 
-                         alignItems="center" justifyContent="center"
-                         position="absolute" bottom={0}left={0} right={0} backgroundColor="$white" p="$3" pb="$6" >
-                            <Text fontSize="$sm" color="$gray500" marginBottom={4} textAlign="center" fontFamily="$Inter_500Medium">
-                                Ficou com alguma dúvida?
-                            </Text>
-                            <Pressable
-                                onPress={() =>
-                                    router.push("/(config)/(app)/terms")
-                                }
-                                style={styles.termsButton}
-                            >
-                                <Paragraph
-                                color={Colors.primaryDefault}
-                                >
-                                    Leia nossos termos e condições
-                                </Paragraph>
-                                <MaterialIcons
-                                    name="arrow-forward"
-                                    size={16}
-                                    color="#00A8FF"
-                                />
-                            </Pressable>
-                        </VStack>
+                    {referralCode && (
+                        <Animated.View
+                            style={[styles.qrSection, { opacity: fadeAnim }]}
+                        ></Animated.View>
+                    )}
+                </VStack>
+
+                <VStack
+                    alignItems="center"
+                    justifyContent="center"
+                    position="absolute"
+                    bottom={0}
+                    left={0}
+                    right={0}
+                    backgroundColor="$white"
+                    p="$3"
+                    pb="$6"
+                >
+                    <Text
+                        fontSize="$sm"
+                        color="$gray500"
+                        marginBottom={4}
+                        textAlign="center"
+                        fontFamily="$Inter_500Medium"
+                    >
+                        Ficou com alguma dúvida?
+                    </Text>
+                    <Pressable
+                        onPress={() => router.push("/(config)/(app)/terms")}
+                        style={styles.termsButton}
+                    >
+                        <Paragraph color={Colors.primaryDefault}>
+                            Leia nossos termos e condições
+                        </Paragraph>
+                        <MaterialIcons
+                            name="arrow-forward"
+                            size={16}
+                            color="#00A8FF"
+                        />
+                    </Pressable>
+                </VStack>
             </VStack>
         </BaseContainer>
     );
@@ -373,7 +372,7 @@ const styles = StyleSheet.create({
         padding: 18,
         paddingVertical: 10,
         alignItems: "center",
-        borderColor: Colors.gray500 ,
+        borderColor: Colors.gray500,
         borderWidth: 0.2,
     },
     generateText: {
@@ -400,7 +399,7 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.06,
         shadowRadius: 15,
-        borderColor: Colors.gray500 ,
+        borderColor: Colors.gray500,
         borderWidth: 0.2,
     },
     codeHeader: {
@@ -451,13 +450,13 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     newCodeButton: {
-        width: '100%',
+        width: "100%",
         borderColor: "#00A8FF",
         borderRadius: 50,
     },
     disabledButton: {
         borderRadius: 500,
-        width: '100%',
+        width: "100%",
         backgroundColor: "#00A8FF",
     },
     qrSection: {

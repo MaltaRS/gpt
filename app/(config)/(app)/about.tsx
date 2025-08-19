@@ -8,29 +8,28 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import ConfigItem from "@/components/config/ConfigItem";
 
-
 const About = () => {
-  const router = useRouter();
-  const { t } = useTranslation();
+    const router = useRouter();
+    const { t } = useTranslation();
 
-  return (
-    <BaseContainer>
-     <HeaderContainer title={t("about.title")} />
-      <VStack flex={1} mt="$6">
-          <ConfigItem
-              title={t("about.terms")}
-              icon={FileText}
-              onPress={() => router.push("/(config)/(app)/terms")}
-            />
+    return (
+        <BaseContainer>
+            <HeaderContainer title={t("about.title")} />
+            <VStack flex={1} mt="$6">
+                <ConfigItem
+                    title={t("about.terms")}
+                    icon={FileText as any}
+                    onPress={() => router.push("/(config)/(app)/terms")}
+                />
 
-           <ConfigItem
-                title={t("about.privacy")}
-                icon={Shield}
-                onPress={() => router.push("/(config)/(app)/privacy")}
-            />
-      </VStack>
-    </BaseContainer>
-  );
+                <ConfigItem
+                    title={t("about.privacy")}
+                    icon={Shield as any}
+                    onPress={() => router.push("/(config)/(app)/privacy")}
+                />
+            </VStack>
+        </BaseContainer>
+    );
 };
 
 export default About;
