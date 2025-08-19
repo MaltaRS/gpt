@@ -7,7 +7,6 @@ import { Heading, Paragraph } from "@/components/typography";
 import { useTranslation } from "react-i18next";
 
 import {
-    Box,
     ButtonIcon,
     ButtonText,
     Divider,
@@ -21,7 +20,6 @@ import {
 
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
-import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 import DimberLogo from "@/assets/icons/dimberLogo.svg";
 import GoogleLogo from "@/assets/icons/google.svg";
 
@@ -35,6 +33,7 @@ import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 
 import api from "@/utils/api";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 
 import { z } from "zod";
 
@@ -122,9 +121,11 @@ const WelcomeScreen = () => {
     };
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
+    const needsAdvancedSetup =
+        SecureStoreUnencrypted.getItem("needsAdvancedSetup") === "true";
 
     if (isAuthenticated) {
-        if (isEnrollmentRequired) {
+        if (isEnrollmentRequired || needsAdvancedSetup) {
             return <Redirect href="/(auth)/signup" />;
         }
 
@@ -144,14 +145,15 @@ const WelcomeScreen = () => {
             <ScrollView>
                 <VStack gap="$4" pt="$8" flex={1}>
                     <HStack gap="$2" alignItems="center">
-                        <DimberLogo marginBottom="-10" marginLeft="-2" width={44} height={28} />
+                        <DimberLogo
+                            marginBottom="-10"
+                            marginLeft="-2"
+                            width={44}
+                            height={28}
+                        />
                         <LogoDimber width={148} height={35} />
                     </HStack>
-                    <Heading size="2xl"
-
-                    >
-                        {t("welcome.title")}
-                    </Heading >
+                    <Heading size="2xl">{t("welcome.title")}</Heading>
                     <VStack gap="$4">
                         <Paragraph weight="semibold">
                             {t("welcome.emailOrUsernameLabel")}
@@ -169,7 +171,8 @@ const WelcomeScreen = () => {
                                         isInvalid={!!errors.emailOrUsername}
                                         $invalid-borderColor="$negative"
                                     >
-                                        <InputField fontWeight="$normal"
+                                        <InputField
+                                            fontWeight="$normal"
                                             placeholder={t(
                                                 "welcome.emailOrUsernamePlaceholder",
                                             )}
@@ -192,11 +195,7 @@ const WelcomeScreen = () => {
                         onPress={handleSubmit(HandleLogin)}
                         isDisabled={!watch("emailOrUsername")}
                     >
-                        <ButtonText
-
-                        >
-                            {t("welcome.continueButton")}
-                        </ButtonText>
+                        <ButtonText>{t("welcome.continueButton")}</ButtonText>
                     </Button>
                     <Link href="/(auth)/signup" asChild>
                         <Text
@@ -219,7 +218,7 @@ const WelcomeScreen = () => {
                             gap="$3"
                             justifyContent="center"
                         >
-                            <Divider w="45%"  />
+                            <Divider w="45%" />
                             <Text color="$gray500" size="md" mb="$1">
                                 {t("welcome.or")}
                             </Text>
