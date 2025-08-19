@@ -7,6 +7,7 @@ import { Heading, Paragraph } from "@/components/typography";
 import { useTranslation } from "react-i18next";
 
 import {
+    Box,
     ButtonIcon,
     ButtonText,
     Divider,
@@ -33,7 +34,7 @@ import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 
 import api from "@/utils/api";
-import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+import { useSignupStore } from "@/stores/signupStore";
 
 import { z } from "zod";
 
@@ -121,8 +122,7 @@ const WelcomeScreen = () => {
     };
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
-    const needsAdvancedSetup =
-        SecureStoreUnencrypted.getItem("needsAdvancedSetup") === "true";
+    const { needsAdvancedSetup } = useSignupStore();
 
     if (isAuthenticated) {
         if (isEnrollmentRequired || needsAdvancedSetup) {
@@ -145,15 +145,12 @@ const WelcomeScreen = () => {
             <ScrollView>
                 <VStack gap="$4" pt="$8" flex={1}>
                     <HStack gap="$2" alignItems="center">
-                        <DimberLogo
-                            marginBottom="-10"
-                            marginLeft="-2"
-                            width={44}
-                            height={28}
-                        />
+                        <Box mb={-10} ml={-2}>
+                            <DimberLogo width={44} height={28} />
+                        </Box>
                         <LogoDimber width={148} height={35} />
                     </HStack>
-                    <Heading size="2xl">{t("welcome.title")}</Heading>
+                    <Heading level={1}>{t("welcome.title")}</Heading>
                     <VStack gap="$4">
                         <Paragraph weight="semibold">
                             {t("welcome.emailOrUsernameLabel")}

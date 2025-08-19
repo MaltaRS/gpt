@@ -50,7 +50,11 @@ import { BackLeft } from "@/components/ui/BackArrow";
 import { Button } from "@/components/ui/Button";
 import { Terms } from "@/components/ui/Terms";
 
-import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+import {
+    SecureStoreUnencrypted,
+    SecureStoreEncrypted,
+} from "@/utils/SecureStorage";
+import { useSignupStore } from "@/stores/signupStore";
 import { useExpoPushToken } from "@/utils/expoNotification";
 import { validateDocument } from "@/utils/documentValidation";
 import api from "@/utils/api";
@@ -268,7 +272,53 @@ const SignUp = () => {
         },
     });
 
-    const { handleSubmit, getValues } = formProps;
+    const {
+        handleSubmit,
+        getValues,
+        setValue,
+        reset,
+        formState: { errors },
+    } = formProps;
+
+    // Bind form to Zustand persisted store
+    const {
+        values: savedValues,
+        needsAdvancedSetup: storeNeedsAdvancedSetup,
+        setValues: setStoreValues,
+        setValue: setStoreValue,
+        setNeedsAdvancedSetup,
+        setSignupBasicComplete,
+        setBasicUserCreated,
+    } = useSignupStore();
+
+    // Rehydrate from store on mount or when store changes
+    useEffect(() => {
+        if (savedValues) {
+            const { password, confirm_password, ...rest } = savedValues as any;
+            reset({
+                ...getValues(),
+                ...rest,
+                ...(password ? { password, confirm_password: password } : {}),
+            });
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // Watch form and push into store
+    useEffect(() => {
+        const sub = formProps.watch((vals) => {
+            const {
+                password: watchedPassword,
+                confirm_password: _ignored,
+                ...rest
+            } = (vals as any) || {};
+            setStoreValues(rest);
+            if (watchedPassword) {
+                setStoreValue("password", watchedPassword);
+            }
+        });
+        return () => sub.unsubscribe();
+    }, [formProps, setStoreValues, setStoreValue]);
 
     const [isGlobalLoading, setIsGlobalLoading] = useState(false);
 
@@ -284,8 +334,6 @@ const SignUp = () => {
     });
 
     const [timeLeft, setTimeLeft] = useState(0);
-
-    const [basicUserCreated, setBasicUserCreated] = useState(false);
 
     useEffect(() => {
         if (timeLeft === 0) return;
@@ -387,7 +435,7 @@ const SignUp = () => {
         setIsGlobalLoading(true);
 
         try {
-            if (basicUserCreated) {
+            if (useSignupStore.getState().basicUserCreated) {
                 const updatePayload: any = {
                     ...(data.useNickname && data.nickname
                         ? { nickname: data.nickname }
@@ -441,11 +489,8 @@ const SignUp = () => {
                     password: data.password,
                 });
                 setBasicUserCreated(true);
-                SecureStoreUnencrypted.saveItem(
-                    "signup_basic_complete",
-                    "true",
-                );
-                SecureStoreUnencrypted.saveItem("needsAdvancedSetup", "true");
+                setSignupBasicComplete(true);
+                setNeedsAdvancedSetup(true);
             }
 
             SecureStoreUnencrypted.deleteItem("verified_email");
@@ -470,8 +515,10 @@ const SignUp = () => {
                     activeStep: nextStep,
                 });
             } else {
-                SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
-                SecureStoreUnencrypted.deleteItem("signup_basic_complete");
+                setNeedsAdvancedSetup(false);
+                setSignupBasicComplete(false);
+                SecureStoreUnencrypted.deleteItem("signup_form");
+                SecureStoreEncrypted.deleteItem("signup_form_password");
                 router.replace("/signup-welcome");
             }
         } catch (error: any) {
@@ -494,6 +541,8 @@ const SignUp = () => {
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
             SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
             SecureStoreUnencrypted.deleteItem("signup_basic_complete");
+            SecureStoreUnencrypted.deleteItem("signup_form");
+            SecureStoreEncrypted.deleteItem("signup_form_password");
 
             router.replace("/signup-welcome");
         } catch (error: any) {
@@ -700,7 +749,7 @@ const SignUp = () => {
         setIsGlobalLoading(true);
 
         try {
-            if (!basicUserCreated) {
+            if (!useSignupStore.getState().basicUserCreated) {
                 const userDataToSend: CreateUserApiData = {
                     email: getValues("email")!,
                     name: getValues("name")!,
@@ -725,11 +774,8 @@ const SignUp = () => {
 
                 SecureStoreUnencrypted.deleteItem("verified_email");
                 setBasicUserCreated(true);
-                SecureStoreUnencrypted.saveItem(
-                    "signup_basic_complete",
-                    "true",
-                );
-                SecureStoreUnencrypted.saveItem("needsAdvancedSetup", "true");
+                setSignupBasicComplete(true);
+                setNeedsAdvancedSetup(true);
             }
 
             setIsBasicFlow(false);
@@ -790,6 +836,8 @@ const SignUp = () => {
             });
 
             SecureStoreUnencrypted.deleteItem("verified_email");
+            SecureStoreUnencrypted.deleteItem("signup_form");
+            SecureStoreEncrypted.deleteItem("signup_form_password");
 
             router.replace("/signup-welcome");
         } catch (error: any) {
@@ -821,10 +869,7 @@ const SignUp = () => {
     }, [getBasicFlowSteps, verifiedEmail, steps.steps.length]);
 
     useEffect(() => {
-        const needsAdvancedSetup =
-            SecureStoreUnencrypted.getItem("needsAdvancedSetup");
-
-        if (needsAdvancedSetup === "true") {
+        if (storeNeedsAdvancedSetup) {
             setIsBasicFlow(true);
 
             const basicSteps = getBasicFlowSteps();
