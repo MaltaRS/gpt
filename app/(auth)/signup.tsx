@@ -272,15 +272,8 @@ const SignUp = () => {
         },
     });
 
-    const {
-        handleSubmit,
-        getValues,
-        setValue,
-        reset,
-        formState: { errors },
-    } = formProps;
+    const { handleSubmit, getValues, reset } = formProps;
 
-    // Bind form to Zustand persisted store
     const {
         values: savedValues,
         needsAdvancedSetup: storeNeedsAdvancedSetup,
@@ -291,7 +284,6 @@ const SignUp = () => {
         setBasicUserCreated,
     } = useSignupStore();
 
-    // Rehydrate from store on mount or when store changes
     useEffect(() => {
         if (savedValues) {
             const { password, confirm_password, ...rest } = savedValues as any;
@@ -304,7 +296,6 @@ const SignUp = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    // Watch form and push into store
     useEffect(() => {
         const sub = formProps.watch((vals) => {
             const {
@@ -934,6 +925,17 @@ const SignUp = () => {
                                 step={steps.activeStep}
                                 setSteps={setSteps}
                                 email={verifiedEmail}
+                                isAccountTypeStep={
+                                    !isBasicFlow &&
+                                    steps.steps[
+                                        steps.activeStep
+                                    ]?.fields?.includes("type")
+                                }
+                                onExitAdvanced={() => {
+                                    // go to welcome without advanced
+                                    setNeedsAdvancedSetup(false);
+                                    router.replace("/signup-welcome");
+                                }}
                             />
                             <HStack gap="$1">
                                 {steps.steps.map((step, index) => (

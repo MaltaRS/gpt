@@ -21,26 +21,30 @@ import { Colors } from "@/constants/Colors";
 
 type ConfirmationModalProps = {
     isOpen: boolean;
+    message: string;
+    title: string;
     onConfirm: () => void;
     onClose: () => void;
-    title: string;
     showCloseButton?: boolean;
     confirmText?: string;
+    confirmTextSize?: number;
     cancelText?: string;
-    message: string;
+    cancelTextSize?: number;
     invert?: boolean;
 };
 
 export const ConfirmationModal = ({
     isOpen,
-    onClose,
-    onConfirm,
-    confirmText = "Sim",
-    cancelText = "Cancelar",
     title,
     message,
+    confirmTextSize = 16,
+    cancelTextSize = 16,
     invert,
+    confirmText = "Sim",
+    cancelText = "Cancelar",
     showCloseButton = true,
+    onClose,
+    onConfirm,
 }: ConfirmationModalProps) => {
     return (
         <AlertDialog isOpen={isOpen} onClose={onClose}>
@@ -104,6 +108,7 @@ export const ConfirmationModal = ({
                                             color="$gray600"
                                             fontFamily="$Inter_600SemiBold"
                                             letterSpacing={0.2}
+                                            fontSize={cancelTextSize}
                                         >
                                             {cancelText}
                                         </ButtonText>
@@ -123,6 +128,7 @@ export const ConfirmationModal = ({
                                         textAlign="center"
                                         fontFamily="$Inter_600SemiBold"
                                         letterSpacing={0.2}
+                                        fontSize={confirmTextSize}
                                     >
                                         {confirmText}
                                     </ButtonText>
@@ -144,6 +150,7 @@ export const ConfirmationModal = ({
                                         textAlign="center"
                                         fontFamily="$Inter_600SemiBold"
                                         letterSpacing={0.2}
+                                        fontSize={confirmTextSize}
                                     >
                                         {confirmText}
                                     </ButtonText>
@@ -162,6 +169,7 @@ export const ConfirmationModal = ({
                                             color="$gray600"
                                             fontFamily="$Inter_600SemiBold"
                                             letterSpacing={0.2}
+                                            fontSize={cancelTextSize}
                                         >
                                             {cancelText}
                                         </ButtonText>
