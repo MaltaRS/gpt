@@ -16,6 +16,8 @@ export { ProfileName } from "./ProfileName";
 export type { ProfileNameProps } from "./ProfileName";
 export { Tag } from "./Tag";
 export type { TagProps } from "./Tag";
+export { TabText } from "./TabText";
+export type { TabTextProps } from "./TabText";
 export { Title } from "./Title";
 export type { TitleProps } from "./Title";
 export { Price } from "./Price";

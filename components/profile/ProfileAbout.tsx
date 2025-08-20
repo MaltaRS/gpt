@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Pressable } from "react-native";
-import { VStack, Box, HStack, Divider } from "@/gluestackComponents";
+import { VStack, Box, HStack, Divider, Text } from "@/gluestackComponents";
 import { CategoryTag } from "./CategoryTag";
 import TitleInfo from "../ui/TitleInfo";
-import  {Text, Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Title, SubTitle, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
 interface ProfileAboutProps {
   content: string | null | undefined;
@@ -30,7 +30,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
 
   return (
     <VStack gap="$4">
-      <TitleInfo title="Sobre mim" />
+      <Title>Sobre mim</Title>
 
       <Paragraph
         size="sm"
@@ -42,14 +42,12 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
       <VStack >
         {shouldShowMore && (
           <Pressable onPress={() => setIsExpanded(!isExpanded)}>
-            <Text 
+            <Paragraph 
               color="$primaryDefault"
-              fontFamily="$Inter_400Regular"
-              fontSize="$sm"
-              lineHeight={14}
+              size="sm"
             >
               {isExpanded ? "Ver menos" : "Ver mais"}
-            </Text>
+            </Paragraph>
           </Pressable>
         )}
 
@@ -59,7 +57,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
 
       {shouldShowCategories && (
         <VStack gap="$4">
-          <TitleInfo title="Categorias" />
+          <Title>Categorias</Title>
 
           <VStack>
             <HStack flexWrap="wrap">

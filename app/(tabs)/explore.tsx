@@ -2,8 +2,9 @@ import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Keyboard, useWindowDimensions } from "react-native";
 import { Colors } from "@/constants/Colors";
-import { Title } from "@/components/typography";
+import { Title, TabText } from "@/components/typography";
 import { useRouter } from "expo-router";
+import { Trophy, Compass, Megaphone, Heart } from "lucide-react-native";
 
 import {
   HStack,
@@ -359,56 +360,46 @@ const ExploreScreen = () => {
 
   const NavigationTabs = () => {
     const NavTabButton = ({
-      id,
-      icon,
       label,
       isActive,
       onPress,
+      renderIcon,
     }: {
-      id: string;
-      icon?: React.ReactNode;
       label: string;
       isActive: boolean;
       onPress: () => void;
+      renderIcon?: (active: boolean) => React.ReactNode;
     }) => (
       <Pressable
+        borderRadius="$full"
         onPress={onPress}
+        bg={isActive ? "$primaryLight" : "$gray100"}
         style={{
-          flex: 1,
+          flex: 1, // não forçar largura
           alignItems: "center",
-          paddingHorizontal: 4,
+          justifyContent: "center",
+          paddingHorizontal: 8,
+          paddingVertical: 8,
         }}
+        accessibilityRole="button"
+        accessibilityLabel={label}
       >
-        <Text
-          // padronizado com Explore 2
-          size="md"
-          lineHeight={16}
-          letterSpacing={-0.2}
-          fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"}
-          color={isActive ? "$primaryDefault" : "$gray600"}
-        >
-          {label}
-        </Text>
-        {isActive && (
-          <View
-            style={{
-              bottom: 0,
-              width: "40%",
-              height: 2,
-              backgroundColor: Colors.primaryDefault,
-              borderRadius: 1,
-              marginTop: 8,
-            }}
-          />
-        )}
+        <HStack alignItems="center" gap="4">
+          {renderIcon?.(isActive)}
+          <TabText
+            color={isActive ? "$primaryDefault" : ""}
+            numberOfLines={1}
+          >
+            {label}
+          </TabText>
+        </HStack>
       </Pressable>
     );
 
     return (
       <VStack>
-        <HStack justifyContent="space-between" mr="$2" ml="$2">
+        <HStack justifyContent="space-between" gap="$3">
           <NavTabButton
-            id="Destaques"
             label="Destaques"
             isActive={activeNavTab === "home"}
             onPress={() => {
@@ -416,9 +407,11 @@ const ExploreScreen = () => {
               setIsSearching(false);
               setIsSearchIconActive(false);
             }}
+            renderIcon={(active) => (
+              <Trophy size={14} color={active ? Colors.primaryDefault : Colors.gray700} />
+            )}
           />
           <NavTabButton
-            id="explore"
             label="Explorar"
             isActive={activeNavTab === "explore"}
             onPress={() => {
@@ -426,9 +419,11 @@ const ExploreScreen = () => {
               setIsSearching(false);
               setIsSearchIconActive(false);
             }}
+            renderIcon={(active) => (
+              <Compass size={14} color={active ? Colors.primaryDefault : Colors.gray700} />
+            )}
           />
           <NavTabButton
-            id="news"
             label="Novidades"
             isActive={activeNavTab === "news"}
             onPress={() => {
@@ -436,9 +431,11 @@ const ExploreScreen = () => {
               setIsSearching(false);
               setIsSearchIconActive(false);
             }}
+            renderIcon={(active) => (
+              <Megaphone size={14} color={active ? Colors.primaryDefault : Colors.gray700} />
+            )}
           />
           <NavTabButton
-            id="favorites"
             label="Favoritos"
             isActive={activeNavTab === "favorites"}
             onPress={() => {
@@ -446,6 +443,9 @@ const ExploreScreen = () => {
               setIsSearching(false);
               setIsSearchIconActive(false);
             }}
+            renderIcon={(active) => (
+              <Heart size={14} color={active ? Colors.primaryDefault : Colors.gray700} />
+            )}
           />
         </HStack>
       </VStack>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Box, HStack, Text } from "@/gluestackComponents";
+import { TabText } from "@/components/typography";
 
 interface CategoryTagProps {
     name: string;
@@ -16,13 +17,10 @@ export const CategoryTag: React.FC<CategoryTagProps> = ({ name }) => {
                     borderWidth={1}
                     borderColor="$gray300"
                 >
-                    <Text
-                        color="$gray500"
-                        fontSize="$xs"
-                        textAlign="center"
+                    <TabText
                     >
                         {name}
-                    </Text>
+                    </TabText>
                 </Box>
             </HStack>
         </Box>

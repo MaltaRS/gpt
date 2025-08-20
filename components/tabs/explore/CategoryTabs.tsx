@@ -6,6 +6,8 @@ import {
     Box,
 } from "@/gluestackComponents";
 
+import { TabText } from "@/components/typography";
+
 export type Category = {
     name: string;
     filterName: string;
@@ -56,20 +58,18 @@ export const CategoryTabs = ({
                                     onSelectCategory(category.filterName)
                                 }
                             >
-                                <Text
+                                <TabText
                                     color={
                                         isSelectedCategory
                                             ? type === "darkBlue"
                                                 ? "$white"
                                                 : "$primaryDefault"
-                                            : "$gray500"
+                                            : ""
                                     }
-                                     size="xs"
-                                    fontWeight="$medium"
-                                    fontFamily="$Inter_500Medium"
+                                
                                 >
                                     {category.name}
-                                </Text>
+                                </TabText>
                             </Pressable>
                         );
                     })}

@@ -11,7 +11,7 @@ import {
     GestureResponderEvent,
 } from "react-native";
 
-import { Title } from "@/components/typography";
+import { Title, TabText } from "@/components/typography";
 
 import { X, ChevronDown, SlidersHorizontal } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -210,18 +210,14 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                 activeOpacity={0.85}
             >
                 <View style={styles.filterTabContent}>
-                    <Text
-                        size="xs"
-                        color="$gray500"
-                        fontFamily="$Inter_500Medium"
-                        fontWeight="$medium"
+                    <TabText
                         style={[
                             styles.filterTabText,
                             hasValue && styles.filterTabTextActive,
                         ]}
                     >
                         {label}
-                    </Text>
+                    </TabText>
                     {hasValue ? (
                         <Pressable
                             style={styles.removeButton}
@@ -231,7 +227,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                             <X size={14} color={Colors.primaryDefault} />
                         </Pressable>
                     ) : (
-                        <ChevronDown size={16} color={Colors.gray400} />
+                        <ChevronDown size={14} color={Colors.gray700} />
                     )}
                 </View>
             </TouchableOpacity>
@@ -240,7 +236,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
 
     return (
         <VStack gap="$4" mb="-$1">
-            <ScrollView
+            <ScrollView 
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 style={styles.scrollView}
@@ -446,6 +442,9 @@ const styles = StyleSheet.create({
     },
     scrollView: {
         paddingLeft: 0,
+       
+        
+        
     },
     scrollContent: {
         paddingRight: 16,
