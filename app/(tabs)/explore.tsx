@@ -2,7 +2,7 @@ import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Keyboard, useWindowDimensions } from "react-native";
 import { Colors } from "@/constants/Colors";
-import { Title, TabText } from "@/components/typography";
+import { Title, TabText, Tag } from "@/components/typography";
 import { useRouter } from "expo-router";
 import { Trophy, Compass, Megaphone, Heart } from "lucide-react-native";
 
@@ -233,7 +233,7 @@ const ExploreScreen = () => {
           <Pressable onPress={onPressSearch}>
             <Search
               size={24}
-              // alinhado ao padrão do Explore 2
+              // alinhado ao padrÃ£o do Explore 2
               color={isSearchIconActive ? Colors.primaryDefault : "black"}
             />
           </Pressable>
@@ -375,7 +375,7 @@ const ExploreScreen = () => {
         onPress={onPress}
         bg={isActive ? "$primaryLight" : "$gray100"}
         style={{
-          flex: 1, // não forçar largura
+          flex: 1, // nÃ£o forÃ§ar largura
           alignItems: "center",
           justifyContent: "center",
           paddingHorizontal: 8,
@@ -460,7 +460,7 @@ const ExploreScreen = () => {
   };
 
   const EmptyListComponent = ({
-    message = "Nenhum usuário encontrado com esse filtro.",
+    message = "Nenhum usuÃ¡rio encontrado com esse filtro.",
     title = "Nada por aqui...",
     suggestion = "Tente alterar ou limpar seus filtros",
     onPress,
@@ -574,7 +574,30 @@ const ExploreScreen = () => {
                 </VStack>
 
                 <VStack gap="$4" mt="$3">
-                  <Title>{t("Mais pesquisados")}</Title>
+
+                <Pressable
+                  w="$full"
+                  onPress={() => {
+                    setActiveNavTab("explore");
+                    setIsSearching(false);
+                    setIsSearchIconActive(false);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={t("wallet.viewAll")}
+                  hitSlop={8}
+                >
+                  <HStack w="$full" alignItems="center" justifyContent="space-between">
+                    <Title>{t("Mais pesquisados")}</Title>
+                
+                    <Tag
+                      size="xs"
+                      letterSpacing={-0.3}
+                      color="$primaryDefault"
+                    >
+                      {t("wallet.viewAll")}
+                    </Tag>
+                  </HStack>
+                </Pressable>  
 
                   <FlatList
                     key={"mostPopularUsers"}
@@ -592,9 +615,9 @@ const ExploreScreen = () => {
                     ListEmptyComponent={
                       !isLoadingPopularUsers && popularUsers.length === 0 ? (
                         <EmptyListComponent
-                          message="Nenhum usuário encontrado com esse filtro"
+                          message="Nenhum usuÃ¡rio encontrado com esse filtro"
                           onPress={() => {
-                            /* lógica para buscar novamente ou abrir filtros */
+                            /* lÃ³gica para buscar novamente ou abrir filtros */
                           }}
                         />
                       ) : null
@@ -650,7 +673,29 @@ const ExploreScreen = () => {
                     }}
                   />
 
-                  <Title>{t("Em alta no Dimber")}</Title>
+                     <Pressable
+                        w="$full"
+                        onPress={() => {
+                          setActiveNavTab("explore");
+                          setIsSearching(false);
+                          setIsSearchIconActive(false);
+                        }}
+                        accessibilityRole="button"
+                        accessibilityLabel={t("wallet.viewAll")}
+                        hitSlop={8}
+                      >
+                        <HStack w="$full" alignItems="center" justifyContent="space-between">
+                          <Title>{t("Em alta no Dimber")}</Title>
+                      
+                          <Tag
+                            size="xs"
+                            letterSpacing={-0.3}
+                            color="$primaryDefault"
+                          >
+                            {t("wallet.viewAll")}
+                          </Tag>
+                        </HStack>
+                      </Pressable>  
 
                   <FlatList
                     key={"trendingUsers"}
@@ -668,9 +713,9 @@ const ExploreScreen = () => {
                     ListEmptyComponent={
                       !isLoadingTrendingUsers && trendingUsers.length === 0 ? (
                         <EmptyListComponent
-                          message="Nenhum usuário encontrado com esse filtro"
+                          message="Nenhum usuÃ¡rio encontrado com esse filtro"
                           onPress={() => {
-                            /* lógica para buscar novamente ou abrir filtros */
+                            /* lÃ³gica para buscar novamente ou abrir filtros */
                           }}
                         />
                       ) : null
@@ -735,9 +780,9 @@ const ExploreScreen = () => {
                 <ViewModeSelector />
                 {!isLoadingPopularUsers && popularUsers.length === 0 ? (
                   <EmptyListComponent
-                    message="Nenhum usuário encontrado com esse filtro"
+                    message="Nenhum usuÃ¡rio encontrado com esse filtro"
                     onPress={() => {
-                      /* lógica para buscar novamente ou abrir filtros */
+                      /* lÃ³gica para buscar novamente ou abrir filtros */
                     }}
                   />
                 ) : viewMode === "grid" ? (
@@ -800,9 +845,9 @@ const ExploreScreen = () => {
                   ListEmptyComponent={
                     !isLoadingRecentUsers && recentUsers.length === 0 ? (
                       <EmptyListComponent
-                        message="Nenhum usuário encontrado com esse filtro"
+                        message="Nenhum usuÃ¡rio encontrado com esse filtro"
                         onPress={() => {
-                          /* lógica para buscar novamente ou abrir filtros */
+                          /* lÃ³gica para buscar novamente ou abrir filtros */
                         }}
                       />
                     ) : null
@@ -870,9 +915,9 @@ const ExploreScreen = () => {
                   ListEmptyComponent={
                     !isLoadingFavorites && favoriteUsers.length === 0 ? (
                       <EmptyListComponent
-                        message="Nenhum usuário encontrado com esse filtro"
+                        message="Nenhum usuÃ¡rio encontrado com esse filtro"
                         onPress={() => {
-                          /* lógica para buscar novamente ou abrir filtros */
+                          /* lÃ³gica para buscar novamente ou abrir filtros */
                         }}
                       />
                     ) : null

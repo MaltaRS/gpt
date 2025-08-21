@@ -216,8 +216,8 @@ export default function HelpScreen() {
                             alignItems="center"
                             width="100%"
                           >
-                            <AccordionTitleText
-                            >
+                            <AccordionTitleText 
+                            > 
                               {item.title}
                             </AccordionTitleText>
                             {isExpanded ? (

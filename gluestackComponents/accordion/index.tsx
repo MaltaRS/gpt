@@ -15,21 +15,21 @@ const StyleRoot = styled(
       color: "$gray900",
     },
     _contentText: {
-      color: "$gray800",
+      color: "$gray700",
     },
     variants: {
       size: {
         sm: {
           _titleText: {
             fontSize: "$sm",
-            fontFamily: "$body",
-            fontWeight: "$bold",
+            fontFamily: "$Inter_600SemiBold",
+            fontWeight: "$semibold",
             lineHeight: "$sm",
           },
           _contentText: {
             fontSize: "$sm",
-            fontFamily: "$body",
-            fontWeight: "$normal",
+            fontFamily: "$Inter_400Regular",
+            fontWeight: "$regular",
             lineHeight: "$sm",
           },
         },
@@ -90,7 +90,7 @@ const StyleRoot = styled(
     },
     defaultProps: {
       theme: "light",
-      size: "md",
+      size: "sm",
       variant: "filled",
     },
   },
@@ -229,7 +229,7 @@ const StyledText = styled(
       },
     },
     defaultProps: {
-      size: "md",
+      size: "sm",
     },
   },
   {
@@ -313,7 +313,7 @@ const StyledIcon = styled(
       },
     },
     props: {
-      size: "md",
+      size: "sm",
     },
   },
   {

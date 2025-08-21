@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 import { ActivityIndicator } from "react-native";
 
-import TitleInfo from "@/components/ui/TitleInfo";
+import { Heading, Paragraph, Title, TabText } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -164,17 +164,15 @@ export default function CategoryScreen() {
                 shadowRadius={1.5}
                 key="Todos"
                 onPress={() => setCategory("Todos")}
-                bg={category === "Todos" ? "#00A8FF25" : "$gray100"}
+                bg={category === "Todos" ? "$primaryLight" : "$gray100"}
             >
-                <Text
-                    size="xs"
-                    fontFamily="$Inter_400Regular"
+                <TabText
                     color={
-                        category === "Todos" ? "$primaryDefault" : "$gray800"
+                        category === "Todos" ? "$primaryDefault" : ""
                     }
                 >
                     Todos
-                </Text>
+                </TabText>
             </Pressable>
             {categories?.map((cat) => (
                 <Pressable
@@ -185,17 +183,15 @@ export default function CategoryScreen() {
                     py="$2"
                     borderRadius="$full"
                 >
-                    <Text
-                        size="xs"
-                        fontFamily="$Inter_400Regular"
+                    <TabText
                         color={
                             category === cat.name
                                 ? "$primaryDefault"
-                                : "$gray800"
+                                : ""
                         }
                     >
                         {cat.name}
-                    </Text>
+                    </TabText>
                 </Pressable>
             ))}
         </HStack>
@@ -214,7 +210,7 @@ export default function CategoryScreen() {
                     <VStack key={cat} space="sm" mb="$4">
                         <Divider />
                         <HStack alignItems="center" space="sm">
-                            <TitleInfo title={cat} />
+                            <Title>{cat}</Title>
                         </HStack>
                         {subs.map((sub) => {
                             const isSelected = selectedSubcategories.some(
@@ -240,20 +236,18 @@ export default function CategoryScreen() {
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Text
-                                            size="md"
-                                            fontFamily="$Inter_400Regular"
+                                        <Paragraph
                                             color={
                                                 disabled
-                                                    ? "$gray500"
-                                                    : "$gray800"
+                                                    ? "$gray400"
+                                                    : ""
                                             }
                                         >
                                             {getDisplayName(
                                                 sub.name,
                                                 sub.metadata,
                                             )}
-                                        </Text>
+                                        </Paragraph>
                                         <Box
                                             width="$5"
                                             height="$5"
@@ -354,10 +348,10 @@ export default function CategoryScreen() {
                         mt="$2"
                         mb="$2"
                     >
-                        <Text size="sm" fontWeight="$Inter_600SemiBold" mb="$2">
+                        <Paragraph size="sm" weight="semibold" color="$gray600" mb="$2">
                             Subcategorias selecionadas (
                             {selectedSubcategories.length}/{MAX_SUBCATEGORIES}):
-                        </Text>
+                        </Paragraph>
                         <VStack space="sm">
                             {selectedSubcategories.map((sub, index) => {
                                 // Encontrar a subcategoria original para obter o metadata
@@ -371,16 +365,17 @@ export default function CategoryScreen() {
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Text
+                                        <Paragraph
                                             size="sm"
-                                            fontWeight="$Inter_500Medium"
+                                            weight="medium"
+                                            color="$gray600"
                                         >
                                             {index + 1} -{" "}
                                             {getDisplayName(
                                                 sub.name,
                                                 originalSub?.metadata,
                                             )}
-                                        </Text>
+                                        </Paragraph>
                                         <Pressable
                                             onPress={() =>
                                                 handleToggleSubcategory(
@@ -389,13 +384,12 @@ export default function CategoryScreen() {
                                                 )
                                             }
                                         >
-                                            <Text
+                                            <Paragraph
                                                 size="sm"
                                                 color="$primaryDefault"
-                                                fontFamily="$Inter_400regular"
                                             >
                                                 Remover
-                                            </Text>
+                                            </Paragraph>
                                         </Pressable>
                                     </HStack>
                                 );
