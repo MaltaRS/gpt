@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
+import { useRouter } from "expo-router";
 import {
   VStack,
   HStack,
@@ -15,13 +16,24 @@ import {
   AccordionContent,
   AccordionContentText,
   Divider,
+  Pressable,
+  Menu,
   Text,
 } from "@/gluestackComponents";
-import { Search, X, ChevronDown, ChevronUp } from "lucide-react-native";
+
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import {
+  Search,
+  X,
+  ChevronDown,
+  ChevronUp,
+  FilePlus2,
+  FolderOpen,
+} from "lucide-react-native";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Colors } from "@/constants/Colors";
 import { CategoryTabs, Category } from "@/components/tabs/explore/CategoryTabs";
+import { GoBack } from "@/components/ui/GoBack";
 
 import {
   GetAllHelpScreens,
@@ -32,7 +44,12 @@ import {
   IHelpScreen,
 } from "@/connection/help/HelpConnection";
 
+// Modal de novo chamado (conforme combinado)
+import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
+
 export default function HelpScreen() {
+  const router = useRouter();
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
@@ -40,7 +57,8 @@ export default function HelpScreen() {
   const [filteredItems, setFilteredItems] = useState<IHelpScreen[]>([]);
   const [loading, setLoading] = useState(true);
   const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
-  const [countedIds, setCountedIds] = useState<Set<string>>(new Set()); // controla o que já contou nesta sessão
+  const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
+  const [showNewTicket, setShowNewTicket] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
@@ -142,9 +160,71 @@ export default function HelpScreen() {
     }
   };
 
+  const LocalHeaderContainer = () => (
+    <HStack justifyContent="space-between" alignItems="center">
+      <GoBack onPress={() => router.back()} />
+      <Text
+        flex={1}
+        textAlign="center"
+        fontFamily="$Inter_500Medium"
+        fontSize={16}
+        color={Colors.gray800}
+        lineHeight={24}
+      >
+        Ajuda
+      </Text>
+      <Menu
+        placement="bottom right"
+        bgColor="$white"
+        rounded={12}
+        py="$0"
+        trigger={({ ...triggerProps }) => (
+          <Pressable
+            p="$2"
+            borderRadius="full"
+            alignItems="center"
+            justifyContent="center"
+            rounded={18}
+            {...triggerProps}
+          >
+            <MaterialIcons name="support-agent" size={24} color={Colors.gray800} />
+          </Pressable>
+        )}
+      >
+        <Menu.Item
+          onPress={() => setShowNewTicket(true)}
+          justifyContent="flex-start"
+          alignItems="center"
+          py="$3"
+          pl="$4"
+          textValue="Abrir chamado"
+        >
+          <FilePlus2 size={16} color={Colors.gray800} />
+          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+            Abrir chamado
+          </Text>
+        </Menu.Item>
+
+        <Menu.Item
+          onPress={() => router.push("/(help)/tickets")} // ajuste a rota se necessário
+          justifyContent="flex-start"
+          alignItems="center"
+          py="$3"
+          pl="$4"
+          textValue="Meus chamados"
+        >
+          <FolderOpen size={16} color={Colors.gray800} />
+          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+            Meus chamados
+          </Text>
+        </Menu.Item>
+      </Menu>
+    </HStack>
+  );
+
   return (
     <BaseContainer>
-      <HeaderContainer title="Ajuda" />
+      <LocalHeaderContainer />
 
       <VStack pt="$6" gap="$4">
         <Input
@@ -216,8 +296,7 @@ export default function HelpScreen() {
                             alignItems="center"
                             width="100%"
                           >
-                            <AccordionTitleText 
-                            > 
+                            <AccordionTitleText>
                               {item.title}
                             </AccordionTitleText>
                             {isExpanded ? (
@@ -231,10 +310,8 @@ export default function HelpScreen() {
                     </AccordionHeader>
 
                     <AccordionContent>
-                      <VStack space="md" >
-                        <AccordionContentText >
-                          {item.body}
-                        </AccordionContentText>
+                      <VStack space="md">
+                        <AccordionContentText>{item.body}</AccordionContentText>
 
                         {item.image && (
                           <Image
@@ -252,7 +329,7 @@ export default function HelpScreen() {
                       </VStack>
                     </AccordionContent>
 
-                    {!isLast && <Divider/>}
+                    {!isLast && <Divider />}
                   </AccordionItem>
                 );
               })}
@@ -260,6 +337,12 @@ export default function HelpScreen() {
           )}
         </ScrollView>
       </VStack>
+
+      {/* Modal: Abrir novo chamado */}
+      <HelpNewTicket
+        isOpen={showNewTicket}
+        onClose={() => setShowNewTicket(false)}
+      />
     </BaseContainer>
   );
 }
