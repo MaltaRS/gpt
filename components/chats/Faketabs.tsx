@@ -23,7 +23,7 @@ export const FakeTabs = () => {
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
-                router.push(`/chats/${firstConversation.id}`);
+                router.push(`/(conversations)/${firstConversation.id}`);
             } else {
                 toast({
                     title: "Nenhuma conversa disponível",

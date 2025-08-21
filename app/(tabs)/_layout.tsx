@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
     Tabs,
     TabList,
@@ -6,16 +8,21 @@ import {
     TabTriggerProps,
 } from "expo-router/ui";
 
+import { useRouter } from "expo-router";
+
 import { Box, HStack, Pressable } from "@/gluestackComponents";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { useAuth } from "@/Context/AuthProvider";
-import { TabButton } from "@/components/tabs/TabButton";
+
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
-import { useRouter } from "expo-router";
+
 import { findFirstEligibleConversation } from "@/connection/conversations/ConversationConnection";
-import { useState } from "react";
+
+import { TabButton } from "@/components/tabs/TabButton";
+
+import { toast } from "burnt";
 
 export type TabName = "chats" | "explore" | "wallet" | "config";
 
@@ -61,15 +68,18 @@ export default function TabLayout() {
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
-                // Navegar para a conversa específica
-                router.push(`/chats/${firstConversation.id}`);
+                router.push(`/(conversations)/${firstConversation.id}`);
             } else {
-                // Se não há conversa elegível, navegar para a lista de conversas prioritárias
+                toast({
+                    title: "Nenhuma conversa disponível",
+                    message: "Nenhuma conversa encontrada",
+                    haptic: "error",
+                    duration: 3000,
+                });
                 router.push("/chats?category=priority");
             }
         } catch (error) {
             console.error("Erro ao buscar primeira conversa:", error);
-            // Em caso de erro, navegar para a lista de conversas prioritárias
             router.push("/chats?category=priority");
         } finally {
             setIsLoading(false);
