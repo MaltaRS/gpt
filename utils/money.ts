@@ -1,6 +1,7 @@
 export const formatMoney = (amount: number | string) => {
     return amount.toLocaleString("pt-Br", {
         style: "currency",
+        maximumFractionDigits: 2,
         currency: "BRL",
     });
 };

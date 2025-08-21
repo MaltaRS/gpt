@@ -2,18 +2,16 @@ import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Notice } from "@/components/ui/Notice";
-import { Heading, Paragraph, Title, Label } from "@/components/typography";
+import { Paragraph, Title, Label } from "@/components/typography";
 
 import { useStripe, CardField } from "@stripe/stripe-react-native";
 import {
     Box,
     Input,
     InputField,
-    Text,
     ButtonText,
     ScrollView,
     VStack,
-    HStack,
 } from "@/gluestackComponents";
 
 import MaskInput from "react-native-mask-input";
@@ -133,9 +131,7 @@ export default function NewCard() {
             <VStack space="xs" mt="$2">
                 <Title>Adicionar novo cartão</Title>
 
-                <Paragraph
-
-                >
+                <Paragraph>
                     Preencha os dados abaixo para cadastrar um novo método de
                     pagamento de forma segura
                 </Paragraph>
@@ -278,19 +274,13 @@ export default function NewCard() {
             </ScrollView>
 
             {!isKeyboardVisible && (
-                <Box  
-                    mb="$2"
-                    justifyContent="flex-end"
-                    flex={1}
-                >
+                <Box mb="$2" justifyContent="flex-end" flex={1}>
                     <Button
                         onPress={handleSubmit(onSubmit)}
                         mb="$4"
                         disabled={isPending || isProcessing}
                     >
-                        <ButtonText
-
-                        >
+                        <ButtonText>
                             {isPending || isProcessing
                                 ? "Processando..."
                                 : "Continuar"}

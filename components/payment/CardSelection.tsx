@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, useEffect } from "react";
 
 import {
     VStack,
@@ -31,12 +31,14 @@ type CardSelectionProps = {
     onCardSelected: (cardId: number) => void;
     onInstallmentsSelected: (installments: number) => void;
     selectedCardId?: number | null;
+    onNoCardsAvailable?: () => void;
 };
 
 export const CardSelection = ({
     onCardSelected,
     onInstallmentsSelected,
     selectedCardId,
+    onNoCardsAvailable,
 }: CardSelectionProps) => {
     const [selectedInstallments, setSelectedInstallments] = useState("1");
 
@@ -44,6 +46,13 @@ export const CardSelection = ({
         queryKey: ["paymentMethods"],
         queryFn: getPaymentMethods,
     });
+
+    // Notify parent when no cards are available
+    useEffect(() => {
+        if (!isLoading && paymentMethodsData?.paymentMethods.length === 0) {
+            onNoCardsAvailable?.();
+        }
+    }, [isLoading, paymentMethodsData, onNoCardsAvailable]);
 
     const handleCardPress = (cardId: number) => {
         onCardSelected(cardId);
@@ -90,7 +99,7 @@ export const CardSelection = ({
                                         <SkeletonBox
                                             width={34}
                                             height={34}
-                                            borderRadius="$full"
+                                            borderRadius={17}
                                         />
                                         <VStack gap="$2">
                                             <SkeletonBox

@@ -5,9 +5,10 @@ import {
     useMemo,
     useState,
     useEffect,
+    useCallback,
 } from "react";
 
-import { Dimensions } from "react-native";
+import { Dimensions, Modal, InteractionManager } from "react-native";
 
 import * as Clipboard from "expo-clipboard";
 
@@ -61,6 +62,7 @@ import { toast } from "burnt";
 
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { useSocket } from "@/Context/SocketProvider";
+import { useRouter } from "expo-router";
 
 type ConfirmationProps = {
     conversationId: string;
@@ -78,6 +80,7 @@ export const Confirmation = ({
     const { user } = useAuth();
     const queryClient = useQueryClient();
     const { socket } = useSocket();
+    const router = useRouter();
 
     const { data: paymentMethodsData } = useQuery({
         queryKey: ["paymentMethods"],
@@ -129,10 +132,40 @@ export const Confirmation = ({
 
     const [showDetailsExpanded, setShowDetailsExpanded] = useState(true);
 
+    const cleanupModals = useCallback(() => {
+        setShowMethodSelection(false);
+        setShowCardSelection(false);
+        setShowSummary(false);
+        setShowReceipt(false);
+        setSendToPayment(false);
+        setIsPolling(false);
+    }, [setSendToPayment]);
+
     const [pixConfirmed, setPixConfirmed] = useState(false);
+
+    const [hasNoCards, setHasNoCards] = useState(false);
+
+    const [showRedirectModal, setShowRedirectModal] = useState(false);
+
+    const [isTransitioning, setIsTransitioning] = useState(false);
 
     const handleMethodsSelected = (methods: PaymentMethods) => {
         setSelectedPaymentMethods(methods);
+    };
+
+    const handleNoCardsAvailable = () => {
+        setHasNoCards(true);
+    };
+
+    const handleNavigateToNewCard = () => {
+        setShowRedirectModal(true);
+        setIsTransitioning(true);
+        cleanupModals();
+        InteractionManager.runAfterInteractions(() => {
+            setTimeout(() => {
+                router.replace("/(wallet)/(card)/newcard");
+            }, 100);
+        });
     };
 
     const handleProceedToSummary = () => {
@@ -359,7 +392,22 @@ export const Confirmation = ({
         if (!socket || !user?.id) return;
         socket.emit("joinUserRoom", { userId: user.id });
 
-        const handlePixPaymentConfirmed = (data: any) => {
+        return () => {
+            if (socket) {
+                socket.off("pixPaymentConfirmed");
+            }
+            cleanupModals();
+        };
+    }, [socket, user?.id, cleanupModals]);
+
+    useEffect(() => {
+        return () => {
+            cleanupModals();
+        };
+    }, [cleanupModals]);
+
+    const handlePixPaymentConfirmed = useCallback(
+        (data: any) => {
             setIsPolling(false);
             let successfullAt = undefined;
             if (Array.isArray(data.statusHistory)) {
@@ -380,12 +428,17 @@ export const Confirmation = ({
                 setShowSummary(false);
                 setShowReceipt(true);
             }, 3500);
-        };
+        },
+        [queryClient],
+    );
+
+    useEffect(() => {
+        if (!socket) return;
         socket.on("pixPaymentConfirmed", handlePixPaymentConfirmed);
         return () => {
             socket.off("pixPaymentConfirmed", handlePixPaymentConfirmed);
         };
-    }, [socket, user?.id, queryClient]);
+    }, [socket, handlePixPaymentConfirmed]);
 
     return (
         <Fragment>
@@ -509,10 +562,15 @@ export const Confirmation = ({
                                     handleInstallmentsSelected
                                 }
                                 selectedCardId={selectedPaymentMethods.cardId}
+                                onNoCardsAvailable={handleNoCardsAvailable}
                             />
                             <Button
                                 mt="$4"
-                                onPress={handleProceedFromCardSelection}
+                                onPress={
+                                    hasNoCards
+                                        ? handleNavigateToNewCard
+                                        : handleProceedFromCardSelection
+                                }
                             >
                                 <ButtonText
                                     textAlign="center"
@@ -520,7 +578,7 @@ export const Confirmation = ({
                                     size="lg"
                                     fontWeight="$bold"
                                 >
-                                    Continuar
+                                    {hasNoCards ? "Cadastrar" : "Continuar"}
                                 </ButtonText>
                             </Button>
                         </VStack>
@@ -673,7 +731,7 @@ export const Confirmation = ({
                                                     Valor total
                                                 </Text>
                                                 <Text
-                                                   fontFamily="$Inter_600SemiBold"
+                                                    fontFamily="$Inter_600SemiBold"
                                                     color="#000"
                                                     size="md"
                                                 >
@@ -793,6 +851,45 @@ export const Confirmation = ({
                 selectedInstallments={selectedInstallments}
                 successfullAt={transactionInfo.successfullAt}
             />
+            <Modal
+                transparent
+                visible={showRedirectModal || isTransitioning}
+                animationType="fade"
+                statusBarTranslucent
+            >
+                <Box
+                    position="absolute"
+                    top={0}
+                    left={0}
+                    width="100%"
+                    height="100%"
+                    bgColor="rgba(0, 0, 0, 0.7)"
+                    justifyContent="center"
+                    alignItems="center"
+                    pointerEvents="auto"
+                >
+                    <VStack
+                        bgColor="white"
+                        borderRadius={12}
+                        padding={24}
+                        alignItems="center"
+                        minWidth={220}
+                        space="md"
+                    >
+                        <HStack alignItems="center" gap="$3">
+                            <Spinner size="large" />
+                            <Text
+                                fontFamily="$Inter_600SemiBold"
+                                fontSize={16}
+                                color="$gray800"
+                                textAlign="center"
+                            >
+                                Redirecionando...
+                            </Text>
+                        </HStack>
+                    </VStack>
+                </Box>
+            </Modal>
         </Fragment>
     );
 };

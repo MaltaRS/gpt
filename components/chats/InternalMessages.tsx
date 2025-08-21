@@ -47,7 +47,7 @@ type InternalMessage = {
     };
     items?: {
         name: string;
-        value: string;
+        value: number;
     }[];
     buttons: {
         type: "positive" | "negative";
@@ -164,9 +164,9 @@ export const InternalMessages = ({
                     },
                     items: paymentItems.map((item) => ({
                         name: item.name,
-                        value: ((item.amount * item.quantity) / 100)
-                            .toFixed(2)
-                            .replace(".", ","),
+                        value: Number(
+                            ((item.amount * item.quantity) / 100).toFixed(2),
+                        ),
                     })),
                     buttons: [
                         {
@@ -487,9 +487,7 @@ export const InternalMessages = ({
                                         <VStack gap="$1">
                                             {msg.items
                                                 .filter(
-                                                    (item) =>
-                                                        parseFloat(item.value) >
-                                                        0,
+                                                    (item) => item.value > 0,
                                                 )
                                                 .map((item, i) => (
                                                     <HStack
@@ -506,7 +504,9 @@ export const InternalMessages = ({
                                                             color="$gray600"
                                                             fontSize={14}
                                                         >
-                                                            R$ {item.value}
+                                                            {formatMoney(
+                                                                item.value,
+                                                            )}
                                                         </Text>
                                                     </HStack>
                                                 ))}
@@ -533,9 +533,7 @@ export const InternalMessages = ({
                                                     msg.items.reduce(
                                                         (acc, item) =>
                                                             acc +
-                                                            parseFloat(
-                                                                item.value,
-                                                            ),
+                                                            Number(item.value),
                                                         0,
                                                     ),
                                                 )}
@@ -630,9 +628,7 @@ export const InternalMessages = ({
                                                     {msg.items
                                                         .filter(
                                                             (item) =>
-                                                                parseFloat(
-                                                                    item.value,
-                                                                ) > 0,
+                                                                item.value > 0,
                                                         )
                                                         .map((item, i) => (
                                                             <HStack
@@ -653,8 +649,9 @@ export const InternalMessages = ({
                                                                         14
                                                                     }
                                                                 >
-                                                                    R${" "}
-                                                                    {item.value}
+                                                                    {formatMoney(
+                                                                        item.value,
+                                                                    )}
                                                                 </Text>
                                                             </HStack>
                                                         ))}
@@ -684,7 +681,7 @@ export const InternalMessages = ({
                                                             msg.items.reduce(
                                                                 (acc, item) =>
                                                                     acc +
-                                                                    parseFloat(
+                                                                    Number(
                                                                         item.value,
                                                                     ),
                                                                 0,

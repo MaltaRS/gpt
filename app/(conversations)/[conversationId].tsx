@@ -206,7 +206,11 @@ const ChatsScreen = () => {
             ...prev,
             {
                 name: "Resposta",
-                amount: (contactConversation?.contact.price ?? 10000) * 0.1,
+                amount: Number(
+                    (
+                        (contactConversation?.contact.price ?? 10000) * 0.1
+                    ).toFixed(2),
+                ),
                 quantity: need ? 1 : 0,
             },
         ]);
