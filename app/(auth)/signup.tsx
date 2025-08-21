@@ -421,9 +421,6 @@ const SignUp = () => {
         try {
             if (useSignupStore.getState().basicUserCreated) {
                 const updatePayload: any = {
-                    ...(data.useNickname && data.nickname
-                        ? { nickname: data.nickname }
-                        : {}),
                     ...(data.username ? { username: data.username } : {}),
                     ...(data.categories ? { categories: data.categories } : {}),
                     ...(data.interests ? { interests: data.interests } : {}),
