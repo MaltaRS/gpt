@@ -114,6 +114,32 @@ const ChatsScreen = () => {
             return true;
         }
 
+        if (
+            user &&
+            user.type === "PROFESSIONAL" &&
+            answersCount > 0 &&
+            !isCreator &&
+            !needReply
+        ) {
+            const hasToPay =
+                messages.every((message: any) => message.deliveredAt == null) &&
+                isCreator;
+            const hasOtherBlockingConditions =
+                hasToPay ||
+                (isPresenting && messages.length === 0) ||
+                ((isPresenting ||
+                    (contactTotalAnswers > 1 && answersCount > 0)) &&
+                    !isCreator &&
+                    messages.length > 0) ||
+                (!isCreator &&
+                    contactAnswersCount === 0 &&
+                    contactTotalAnswers <= 2) ||
+                (!isCreator && contactTotalAnswers > 2) ||
+                (!isCreator && priority === "LOW");
+
+            if (!hasOtherBlockingConditions) return true;
+        }
+
         const blockingConditions = [
             // 1. Precisa pagar para enviar mensagem
             () =>
@@ -148,8 +174,8 @@ const ChatsScreen = () => {
             // 8. Precisa definir prioridade
             () => !isCreator && priority === "LOW",
 
-            // 9. Aguardando resposta como não criador
-            () => answersCount <= 0 && !isCreator,
+            // 9. Aguardando resposta como não criador (só bloqueia se ainda não respondeu nenhuma vez)
+            () => answersCount <= 0 && !isCreator && !isFinished,
         ];
 
         return !blockingConditions.some((condition) => condition());
