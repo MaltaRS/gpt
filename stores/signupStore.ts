@@ -80,7 +80,6 @@ export const useSignupStore = create<SignupStoreState>()(
                     signupBasicComplete: false,
                     basicUserCreated: false,
                     awaitingApproval: false,
-                    proceedWithoutInviteRequested: false,
                 })),
         }),
         {

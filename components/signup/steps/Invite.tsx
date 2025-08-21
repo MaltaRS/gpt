@@ -74,6 +74,25 @@ export const StepInvite = memo(
             // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [inviteCode]);
 
+        useEffect(() => {
+            const isEightUpperAlphaNum = /^[A-Z0-9]{8}$/.test(inviteCode);
+
+            if (
+                isEightUpperAlphaNum &&
+                !inviteValidated &&
+                !validateInviteMutation.isPending
+            ) {
+                setValue("proceedWithoutInvite", false);
+            } else if (inviteValidated) {
+                setValue("proceedWithoutInvite", false);
+            }
+        }, [
+            inviteCode,
+            inviteValidated,
+            validateInviteMutation.isPending,
+            setValue,
+        ]);
+
         return (
             <>
                 <Heading>Você tem um código de convite?</Heading>
@@ -160,8 +179,8 @@ export const StepInvite = memo(
                         setValue("proceedWithoutInvite", true);
                         setSignupBasicComplete(true);
                         setProceedWithoutInviteRequested(true);
-                        onProceedWithoutInvite();
                         setShowNoInviteDialog(false);
+                        onProceedWithoutInvite();
                     }}
                     confirmTextSize={14}
                     cancelTextSize={14}

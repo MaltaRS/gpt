@@ -125,6 +125,8 @@ const WelcomeScreen = () => {
     const isAuthenticated = !!user && !loading && !isSigningOut;
     const { needsAdvancedSetup } = useSignupStore();
 
+    console.log(isAwaitingApproval);
+
     if (isAwaitingApproval) {
         return <Redirect href="/(auth)/awaiting-approval" />;
     }

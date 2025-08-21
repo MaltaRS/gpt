@@ -114,11 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 return user;
             }
 
-            if (
-                user &&
-                user.type === "PROFESSIONAL" &&
-                user.isAwaitingApproval
-            ) {
+            if (user && user.isAwaitingApproval) {
                 setIsAwaitingApproval(true);
                 return null;
             } else {

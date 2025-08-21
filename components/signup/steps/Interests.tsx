@@ -1,6 +1,6 @@
 import { memo, useState, useEffect } from "react";
 
-import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import { Title, Paragraph } from "@/components/typography";
 
 import {
     VStack,
@@ -12,6 +12,7 @@ import {
 } from "@/gluestackComponents";
 
 import { useFormContext } from "react-hook-form";
+import { useSignupStore } from "@/stores/signupStore";
 
 const interests = [
     "Finanças e Economia",
@@ -31,10 +32,29 @@ export const StepInterests = memo(() => {
         setValue,
         formState: { errors },
     } = useFormContext();
+    const { values: savedValues } = useSignupStore();
     const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+    const [isInitialized, setIsInitialized] = useState(false);
 
     useEffect(() => {
-        setValue("interests", selectedInterests);
+        // Carregar dados salvos da store apenas uma vez na inicialização
+        if (
+            !isInitialized &&
+            savedValues.interests &&
+            savedValues.interests.length > 0
+        ) {
+            setSelectedInterests(savedValues.interests);
+            setIsInitialized(true);
+        }
+    }, [savedValues.interests, isInitialized]);
+
+    useEffect(() => {
+        // Atualizar o form apenas quando necessário, com debounce
+        const timeoutId = setTimeout(() => {
+            setValue("interests", selectedInterests);
+        }, 100);
+
+        return () => clearTimeout(timeoutId);
     }, [selectedInterests, setValue]);
 
     const toggleInterest = (interest: string) => {
@@ -48,10 +68,8 @@ export const StepInterests = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="2xl" mb="$2" >
-                    Interesses
-                </Heading>
-                <Paragraph >
+                <Title mb="$2">Interesses</Title>
+                <Paragraph>
                     Selecione pelo menos 3 interesses que melhor representam
                     você
                 </Paragraph>
@@ -108,8 +126,6 @@ export const StepInterests = memo(() => {
                     ))}
                 </HStack>
             </ScrollView>
-
-            
         </VStack>
     );
 });
