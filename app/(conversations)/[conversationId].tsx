@@ -28,6 +28,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useAuth } from "@/Context/AuthProvider";
 import { ConversationPriority, useChatContext } from "@/Context/ChatProvider";
+import { User } from "@/Context/AuthProvider";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
@@ -42,6 +43,7 @@ import { Confirmation } from "@/components/payment/Confirmation";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { BackLeft } from "@/components/ui/BackArrow";
 import { ReviewStars } from "@/components/ui/ReviewStars";
+import { FakeTabs } from "@/components/chats/Faketabs";
 import { GoBack } from "@/components/ui/GoBack";
 
 import { formatCentsToMoney } from "@/utils/money";
@@ -49,7 +51,6 @@ import { formatCentsToMoney } from "@/utils/money";
 import { toast } from "burnt";
 
 import { MaterialIcons } from "@expo/vector-icons";
-import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { Colors } from "@/constants/Colors";
 
@@ -79,6 +80,80 @@ const ChatsScreen = () => {
         queryFn: () => findConversationById(conversationId),
         staleTime: 20000,
     });
+
+    const shouldShowFakeTabs = (
+        user: User | null | undefined,
+        contactConversation: any,
+        isLoading: boolean,
+    ) => {
+        if (!user || user.type !== "PROFESSIONAL") {
+            return false;
+        }
+
+        if (isLoading) {
+            return false;
+        }
+
+        if (!contactConversation) {
+            return false;
+        }
+
+        const {
+            isCreator,
+            isFinished,
+            needReply,
+            answersCount,
+            messages,
+            isPresenting,
+            contactAnswersCount,
+            contactTotalAnswers,
+            priority,
+        } = contactConversation;
+
+        if (isFinished && !isCreator) {
+            return true;
+        }
+
+        const blockingConditions = [
+            // 1. Precisa pagar para enviar mensagem
+            () =>
+                messages.every((message: any) => message.deliveredAt == null) &&
+                isCreator,
+
+            // 2. Aguardando apresentação
+            () => isPresenting && messages.length === 0,
+
+            // 3. Resposta obrigatória pendente
+            () => needReply,
+
+            // 4. Precisa responder mensagem opcional
+            () =>
+                (isPresenting ||
+                    (contactTotalAnswers > 1 && answersCount > 0)) &&
+                !isCreator &&
+                messages.length > 0,
+
+            // 5. Aguardando resposta como criador
+            () => answersCount <= 0 && isCreator,
+
+            // 6. Precisa conceder direitos de resposta
+            () =>
+                !isCreator &&
+                contactAnswersCount === 0 &&
+                contactTotalAnswers <= 2,
+
+            // 7. Já deu todos os direitos de resposta
+            () => !isCreator && contactTotalAnswers > 2,
+
+            // 8. Precisa definir prioridade
+            () => !isCreator && priority === "LOW",
+
+            // 9. Aguardando resposta como não criador
+            () => answersCount <= 0 && !isCreator,
+        ];
+
+        return !blockingConditions.some((condition) => condition());
+    };
 
     const {
         joinConversation,
@@ -450,76 +525,11 @@ const ChatsScreen = () => {
                                             />
                                         </ScrollView>
                                     )}
-                                    {contactConversation?.isFinished &&
-                                        !contactConversation?.isCreator && (
-                                            <Box
-                                                position="absolute"
-                                                bottom={0}
-                                                left={0}
-                                                right={0}
-                                                zIndex={10}
-                                            >
-                                                <HStack
-                                                    py="$2"
-                                                    px="$8"
-                                                    height={56}
-                                                    borderTopStartRadius={16}
-                                                    borderTopEndRadius={16}
-                                                    bg="$white"
-                                                    elevation={12}
-                                                    sx={{
-                                                        shadowColor: "#000",
-                                                        shadowOffset: {
-                                                            width: 0,
-                                                            height: 2,
-                                                        },
-                                                        shadowOpacity: 0.25,
-                                                        shadowRadius: 3.84,
-                                                    }}
-                                                    alignItems="center"
-                                                    justifyContent="center"
-                                                    position="relative"
-                                                >
-                                                    <Box
-                                                        position="absolute"
-                                                        top={0}
-                                                        left="$1/2"
-                                                        transform={[
-                                                            {
-                                                                translateX:
-                                                                    "-6%",
-                                                            },
-                                                        ]}
-                                                        elevation={120}
-                                                        bg="$gray100"
-                                                        h={36}
-                                                        w={72}
-                                                        borderBottomLeftRadius="$full"
-                                                        borderBottomRightRadius="$full"
-                                                    />
-                                                    <Pressable
-                                                        mt="-$16"
-                                                        bgColor="$primaryDefault"
-                                                        rounded="$full"
-                                                        w={56}
-                                                        h={56}
-                                                        elevation={120}
-                                                        alignItems="center"
-                                                        justifyContent="center"
-                                                        onPress={() => {
-                                                            router.push(
-                                                                "/chats?category=priority",
-                                                            );
-                                                        }}
-                                                    >
-                                                        <DimberLogoWhite
-                                                            width={32}
-                                                            height={32}
-                                                        />
-                                                    </Pressable>
-                                                </HStack>
-                                            </Box>
-                                        )}
+                                    {shouldShowFakeTabs(
+                                        user,
+                                        contactConversation,
+                                        isLoading,
+                                    ) && <FakeTabs />}
                                     {(contactConversation?.answersCount ?? 1) >
                                         0 &&
                                         (contactConversation?.messages.length ??
