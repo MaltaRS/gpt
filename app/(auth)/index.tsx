@@ -48,6 +48,7 @@ const WelcomeScreen = () => {
         loading,
         isFacialVerificationRequired,
         isEnrollmentRequired,
+        isAwaitingApproval,
     } = useAuth();
 
     const isKeyboardVisible = useKeyboardVisibility();
@@ -123,6 +124,10 @@ const WelcomeScreen = () => {
 
     const isAuthenticated = !!user && !loading && !isSigningOut;
     const { needsAdvancedSetup } = useSignupStore();
+
+    if (isAwaitingApproval) {
+        return <Redirect href="/(auth)/awaiting-approval" />;
+    }
 
     if (isAuthenticated) {
         if (isEnrollmentRequired || needsAdvancedSetup) {

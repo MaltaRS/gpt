@@ -27,6 +27,8 @@ type SignupStoreState = {
     needsAdvancedSetup: boolean;
     signupBasicComplete: boolean;
     basicUserCreated: boolean;
+    awaitingApproval: boolean;
+    proceedWithoutInviteRequested: boolean;
     setValues: (values: Partial<SignupValues>) => void;
     setValue: <K extends keyof SignupValues>(
         key: K,
@@ -35,6 +37,8 @@ type SignupStoreState = {
     setNeedsAdvancedSetup: (value: boolean) => void;
     setSignupBasicComplete: (value: boolean) => void;
     setBasicUserCreated: (value: boolean) => void;
+    setAwaitingApproval: (value: boolean) => void;
+    setProceedWithoutInviteRequested: (value: boolean) => void;
     resetAll: () => void;
 };
 
@@ -53,6 +57,8 @@ export const useSignupStore = create<SignupStoreState>()(
             needsAdvancedSetup: false,
             signupBasicComplete: false,
             basicUserCreated: false,
+            awaitingApproval: false,
+            proceedWithoutInviteRequested: false,
             setValues: (values) =>
                 set((state) => ({ values: { ...state.values, ...values } })),
             setValue: (key, value) =>
@@ -63,12 +69,18 @@ export const useSignupStore = create<SignupStoreState>()(
                 set(() => ({ signupBasicComplete: value })),
             setBasicUserCreated: (value) =>
                 set(() => ({ basicUserCreated: value })),
+            setAwaitingApproval: (value) =>
+                set(() => ({ awaitingApproval: value })),
+            setProceedWithoutInviteRequested: (value) =>
+                set(() => ({ proceedWithoutInviteRequested: value })),
             resetAll: () =>
                 set(() => ({
                     values: {},
                     needsAdvancedSetup: false,
                     signupBasicComplete: false,
                     basicUserCreated: false,
+                    awaitingApproval: false,
+                    proceedWithoutInviteRequested: false,
                 })),
         }),
         {
@@ -79,6 +91,9 @@ export const useSignupStore = create<SignupStoreState>()(
                 needsAdvancedSetup: state.needsAdvancedSetup,
                 signupBasicComplete: state.signupBasicComplete,
                 basicUserCreated: state.basicUserCreated,
+                awaitingApproval: state.awaitingApproval,
+                proceedWithoutInviteRequested:
+                    state.proceedWithoutInviteRequested,
             }),
         },
     ),

@@ -51,6 +51,7 @@ export type User = {
     }[];
     nickname?: string;
     invite?: boolean;
+    isAwaitingApproval?: boolean;
 };
 
 type AuthContextData = {
@@ -60,6 +61,7 @@ type AuthContextData = {
     loading: boolean;
     isFacialVerificationRequired: boolean;
     isEnrollmentRequired: boolean;
+    isAwaitingApproval: boolean;
     signIn: (data: SignInData) => Promise<User | null>;
     signOut: () => Promise<void>;
     bioReminder: {
@@ -84,6 +86,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     const [isFacialVerificationRequired, setIsFacialVerificationRequired] =
         useState(false);
     const [isEnrollmentRequired, setIsEnrollmentRequired] = useState(false);
+    const [isAwaitingApproval, setIsAwaitingApproval] = useState(false);
 
     const { data: user, isLoading } = useQuery<User | null>({
         queryKey: ["authenticatedUser"],
@@ -94,21 +97,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
             const { user, session } = data;
 
-            // if (
-            //     user &&
-            //     user.type === "PROFESSIONAL" &&
-            //     user.hasEnrollment === false
-            // ) {
-            //     setIsEnrollmentRequired(true);
-            //     return null;
-            // }
+            if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.hasEnrollment === false
+            ) {
+                setIsEnrollmentRequired(true);
+                return user;
+            }
 
             if (
                 session.isFacialVerificationNeeded &&
                 !session.isFacialVerificationCompleted
             ) {
                 setIsFacialVerificationRequired(true);
+                return user;
+            }
+
+            if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.isAwaitingApproval
+            ) {
+                setIsAwaitingApproval(true);
                 return null;
+            } else {
+                setIsAwaitingApproval(false);
             }
 
             return user;
@@ -131,12 +145,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             authEventEmitter.removeListener("force-logout", handleForceLogout);
         };
     }, [isSigningOut, router]);
-
-    useEffect(() => {
-        if (isEnrollmentRequired) {
-            router.replace("/(auth)/signup");
-        }
-    }, [isEnrollmentRequired, router]);
 
     const signInMutation = useMutation<User | null, Error, SignInData>({
         mutationFn: async (data: SignInData) => {
@@ -169,6 +177,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             ) {
                 setIsFacialVerificationRequired(true);
                 return null;
+            }
+
+            if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.isAwaitingApproval
+            ) {
+                setIsAwaitingApproval(true);
+                return null;
+            } else {
+                setIsAwaitingApproval(false);
             }
 
             return user;
@@ -205,6 +224,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             authEventEmitter.emit("unauthenticated");
             setIsFacialVerificationRequired(false);
             setIsEnrollmentRequired(false);
+            setIsAwaitingApproval(false);
 
             SecureStoreEncrypted.deleteItem("accessToken");
             SecureStoreEncrypted.deleteItem("refreshToken");
@@ -241,6 +261,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
                 loading: isLoading,
                 isFacialVerificationRequired,
                 isEnrollmentRequired,
+                isAwaitingApproval,
                 signIn,
                 signOut,
                 bioReminder,

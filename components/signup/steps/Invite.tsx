@@ -19,141 +19,161 @@ import { Check } from "lucide-react-native";
 
 import { Heading, Paragraph } from "@/components/typography";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
+import { useSignupStore } from "@/stores/signupStore";
 
 import { Colors } from "@/constants/Colors";
 
-export const StepInvite = memo(() => {
-    const {
-        control,
-        formState: { errors },
-        setValue,
-    } = useFormContext();
+type StepInviteProps = {
+    onProceedWithoutInvite: () => void;
+};
 
-    const [showNoInviteDialog, setShowNoInviteDialog] = useState(false);
-    const [inviteCode, setInviteCode] = useState("");
-    const [inviteValidated, setInviteValidated] = useState(false);
-    const lastValidatedCodeRef = useRef<string | null>(null);
+export const StepInvite = memo(
+    ({ onProceedWithoutInvite }: StepInviteProps) => {
+        const {
+            control,
+            formState: { errors },
+            setValue,
+        } = useFormContext();
 
-    const validateInviteMutation = useMutation({
-        mutationFn: (code: string) => GetInvitationByCode(code),
-        onSuccess: (invitation) => {
-            setInviteValidated(true);
-            setValue("inviteCode", invitation.code);
-            setValue("inviterId", invitation.inviterId);
-            lastValidatedCodeRef.current = invitation.code;
-        },
-        onError: () => {
-            setInviteValidated(false);
-        },
-    });
+        const [showNoInviteDialog, setShowNoInviteDialog] = useState(false);
+        const { setSignupBasicComplete, setProceedWithoutInviteRequested } =
+            useSignupStore();
+        const [inviteCode, setInviteCode] = useState("");
+        const [inviteValidated, setInviteValidated] = useState(false);
+        const lastValidatedCodeRef = useRef<string | null>(null);
 
-    useEffect(() => {
-        const isEightUpperAlphaNum = /^[A-Z0-9]{8}$/.test(inviteCode);
+        const validateInviteMutation = useMutation({
+            mutationFn: (code: string) => GetInvitationByCode(code),
+            onSuccess: (invitation) => {
+                setInviteValidated(true);
+                setValue("inviteCode", invitation.code);
+                setValue("inviterId", invitation.inviterId);
+                lastValidatedCodeRef.current = invitation.code;
+            },
+            onError: () => {
+                setInviteValidated(false);
+            },
+        });
 
-        if (!isEightUpperAlphaNum) {
-            setInviteValidated(false);
-            return;
-        }
+        useEffect(() => {
+            const isEightUpperAlphaNum = /^[A-Z0-9]{8}$/.test(inviteCode);
 
-        if (lastValidatedCodeRef.current === inviteCode) return;
-        const timer = setTimeout(() => {
-            if (!validateInviteMutation.isPending) {
-                validateInviteMutation.mutate(inviteCode);
+            if (!isEightUpperAlphaNum) {
+                setInviteValidated(false);
+                return;
             }
-        }, 500);
 
-        return () => clearTimeout(timer);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [inviteCode]);
+            if (lastValidatedCodeRef.current === inviteCode) return;
+            const timer = setTimeout(() => {
+                if (!validateInviteMutation.isPending) {
+                    validateInviteMutation.mutate(inviteCode);
+                }
+            }, 500);
 
-    return (
-        <>
-            <Heading>Você tem um código de convite?</Heading>
-            <Paragraph mb="$4">
-                Se você foi convidado por alguém, insira o código aqui para
-                ganhar benefícios.
-            </Paragraph>
-            <VStack gap="$4">
-                <Controller
-                    control={control}
-                    name="inviteCode"
-                    render={({
-                        field: { onBlur, onChange, ref, value, disabled },
-                    }) => (
-                        <Input
-                            variant="underlined"
-                            size="lg"
-                            isDisabled={disabled}
-                            isInvalid={!!errors.inviteCode}
-                            $invalid-borderColor="$negative"
-                        >
-                            <InputField
-                                placeholder="Digite o código de convite"
-                                onChangeText={(text) => {
-                                    const sanitized = text
-                                        .toUpperCase()
-                                        .replace(/[^A-Z0-9]/g, "")
-                                        .slice(0, 8);
-                                    onChange(sanitized);
-                                    setInviteCode(sanitized);
-                                    setInviteValidated(false);
-                                    // Zera inviterId caso o usuário edite o código
-                                    setValue("inviterId", undefined);
-                                }}
-                                onBlur={onBlur}
-                                value={value}
-                                ref={ref}
-                                autoCapitalize="characters"
-                                maxLength={8}
-                                flex={1}
-                            />
-                        </Input>
+            return () => clearTimeout(timer);
+            // eslint-disable-next-line react-hooks/exhaustive-deps
+        }, [inviteCode]);
+
+        return (
+            <>
+                <Heading>Você tem um código de convite?</Heading>
+                <Paragraph mb="$4">
+                    Se você foi convidado por alguém, insira o código aqui para
+                    ganhar benefícios.
+                </Paragraph>
+                <VStack gap="$4">
+                    <Controller
+                        control={control}
+                        name="inviteCode"
+                        render={({
+                            field: { onBlur, onChange, ref, value, disabled },
+                        }) => (
+                            <Input
+                                variant="underlined"
+                                size="lg"
+                                isDisabled={disabled}
+                                isInvalid={!!errors.inviteCode}
+                                $invalid-borderColor="$negative"
+                            >
+                                <InputField
+                                    placeholder="Digite o código de convite"
+                                    onChangeText={(text) => {
+                                        const sanitized = text
+                                            .toUpperCase()
+                                            .replace(/[^A-Z0-9]/g, "")
+                                            .slice(0, 8);
+                                        onChange(sanitized);
+                                        setInviteCode(sanitized);
+                                        setInviteValidated(false);
+                                        // Zera inviterId caso o usuário edite o código
+                                        setValue("inviterId", undefined);
+                                    }}
+                                    onBlur={onBlur}
+                                    value={value}
+                                    ref={ref}
+                                    autoCapitalize="characters"
+                                    maxLength={8}
+                                    flex={1}
+                                />
+                            </Input>
+                        )}
+                    />
+                    {errors.inviteCode?.message &&
+                        typeof errors.inviteCode.message === "string" && (
+                            <Text color="$negative" fontSize="$md" mt="-$2">
+                                {errors.inviteCode.message}
+                            </Text>
+                        )}
+
+                    {inviteCode.length === 8 &&
+                        !validateInviteMutation.isPending &&
+                        !inviteValidated && (
+                            <Text color="$negative" fontSize="$sm">
+                                Código de convite inválido.
+                            </Text>
+                        )}
+
+                    {inviteValidated && (
+                        <HStack gap="$2" alignItems="center">
+                            <Check size={20} color={Colors.positive} />
+                            <Text color="$positive" fontSize="$md">
+                                Código de convite válido!
+                            </Text>
+                        </HStack>
                     )}
-                />
-                {errors.inviteCode?.message &&
-                    typeof errors.inviteCode.message === "string" && (
-                        <Text color="$negative" fontSize="$md" mt="-$2">
-                            {errors.inviteCode.message}
-                        </Text>
-                    )}
 
-                {inviteCode.length === 8 &&
-                    !validateInviteMutation.isPending &&
-                    !inviteValidated && (
-                        <Text color="$negative" fontSize="$sm">
-                            Código de convite inválido.
-                        </Text>
-                    )}
-
-                {inviteValidated && (
-                    <HStack gap="$2" alignItems="center">
-                        <Check size={20} color={Colors.positive} />
-                        <Text color="$positive" fontSize="$md">
-                            Código de convite válido!
-                        </Text>
+                    <HStack gap="$3" mt="$2" justifyContent="center">
+                        <Pressable onPress={() => setShowNoInviteDialog(true)}>
+                            <Paragraph color="$primaryDefault">
+                                Não tenho convite
+                            </Paragraph>
+                        </Pressable>
                     </HStack>
-                )}
+                </VStack>
 
-                <HStack gap="$3" mt="$2" justifyContent="center">
-                    <Pressable onPress={() => setShowNoInviteDialog(true)}>
-                        <Paragraph color="$primaryDefault">
-                            Não tenho convite
-                        </Paragraph>
-                    </Pressable>
-                </HStack>
-            </VStack>
-
-            <ConfirmationModal
-                isOpen={showNoInviteDialog}
-                onClose={() => setShowNoInviteDialog(false)}
-                onConfirm={() => setShowNoInviteDialog(false)}
-                showCloseButton={false}
-                confirmText="Entendi"
-                title="Aguardar Convite"
-                message="Para prosseguir você precisará aguardar ser convidado por alguém."
-            />
-        </>
-    );
-});
+                <ConfirmationModal
+                    isOpen={showNoInviteDialog}
+                    onClose={() => setShowNoInviteDialog(false)}
+                    onConfirm={() => {
+                        setValue("inviteCode", undefined);
+                        setValue("inviterId", undefined);
+                        setValue("proceedWithoutInvite", true);
+                        setSignupBasicComplete(true);
+                        setProceedWithoutInviteRequested(true);
+                        onProceedWithoutInvite();
+                        setShowNoInviteDialog(false);
+                    }}
+                    confirmTextSize={14}
+                    cancelTextSize={14}
+                    showCloseButton
+                    confirmText="Prosseguir sem convite"
+                    cancelText="Esperar convite"
+                    title="Sem convite"
+                    message="Você pode esperar por um convite ou continuar sem ele agora."
+                />
+            </>
+        );
+    },
+);
 
 StepInvite.displayName = "StepInvite";

@@ -3,27 +3,33 @@ import { memo } from "react";
 import { VStack, Text } from "@/gluestackComponents";
 
 import { useFormContext } from "react-hook-form";
-import  {Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import { Heading, Paragraph } from "@/components/typography";
 
 import { MaskedInput } from "@/components/ui/MaskedInput";
-import { getDocumentMask, validateDocument } from "@/utils/documentValidation";
+import {
+    getDocumentMask,
+    getDocumentPlaceholder,
+} from "@/utils/documentValidation";
 
 export const StepDocument = memo(() => {
     const {
         formState: { errors },
+        watch,
     } = useFormContext();
+
+    const document = watch("document") ?? "";
 
     return (
         <>
-            <Heading size="2xl">Qual o seu CPF?</Heading>
+            <Heading level={1}>Qual o seu CPF?</Heading>
             <Paragraph mb="$4">
                 Precisamos do seu CPF para validação de identidade.
             </Paragraph>
             <VStack gap="$4">
                 <MaskedInput
                     name="document"
-                    placeholder="000.000.000-00"
-                    mask={getDocumentMask("")}
+                    placeholder={getDocumentPlaceholder(document)}
+                    mask={getDocumentMask(document)}
                     keyboardType="numeric"
                 />
                 {errors.document?.message &&

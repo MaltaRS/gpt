@@ -27,13 +27,15 @@ export function MaskedInput({
             render={({ field: { onChange, value } }) => (
                 <Input variant="underlined" size="lg">
                     <MaskInput
-                        value={value}
-                        onChangeText={onChange}
+                        value={value ?? ""}
+                        onChangeText={(text, rawText) => onChange(text)}
                         mask={mask}
                         placeholder={placeholder}
+                        placeholderTextColor="#9ca3af"
                         keyboardType={keyboardType}
                         style={{
                             fontSize: 16,
+                            color: "#111827",
                             flex: 1,
                             paddingVertical: 12,
                             paddingHorizontal: 0,

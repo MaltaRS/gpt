@@ -19,7 +19,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { set, z } from "zod";
 
 import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
@@ -139,6 +139,7 @@ const createUserFormSchema = z
             .optional(),
         inviteCode: z.string().optional(),
         inviterId: z.number().optional(),
+        proceedWithoutInvite: z.boolean().optional(),
         categories: z
             .array(z.number())
             .min(1, "Selecione pelo menos uma categoria.")
@@ -150,8 +151,8 @@ const createUserFormSchema = z
     })
     .refine(
         (data) => {
-            // Se for conta profissional, convite é obrigatório
-            if (data.type === "PROFESSIONAL") {
+            // Se for profissional, convite é obrigatório a menos que opte por prosseguir sem convite
+            if (data.type === "PROFESSIONAL" && !data.proceedWithoutInvite) {
                 return Boolean(data.inviteCode) && Boolean(data.inviterId);
             }
             return true;
@@ -193,6 +194,7 @@ const createUserFormSchema = z
             inviterId: data.inviterId,
             categories: data.categories,
             interests: data.interests,
+            proceedWithoutInvite: data.proceedWithoutInvite ?? false,
         };
     });
 
@@ -272,16 +274,20 @@ const SignUp = () => {
         },
     });
 
-    const { handleSubmit, getValues, reset } = formProps;
+    const { handleSubmit, getValues, reset, setValue } = formProps;
+
+    const { isAwaitingApproval } = useAuth();
 
     const {
         values: savedValues,
         needsAdvancedSetup: storeNeedsAdvancedSetup,
+        proceedWithoutInviteRequested,
         setValues: setStoreValues,
         setValue: setStoreValue,
         setNeedsAdvancedSetup,
         setSignupBasicComplete,
         setBasicUserCreated,
+        setAwaitingApproval,
     } = useSignupStore();
 
     useEffect(() => {
@@ -295,6 +301,12 @@ const SignUp = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useEffect(() => {
+        if (isAwaitingApproval) {
+            setValue("proceedWithoutInvite", true);
+        }
+    }, [isAwaitingApproval, setValue]);
 
     useEffect(() => {
         const sub = formProps.watch((vals) => {
@@ -441,14 +453,14 @@ const SignUp = () => {
                     await api.put("/user", updatePayload);
                 }
 
+                if (data.inviteCode) {
+                    await api.post("/invite/use", { code: data.inviteCode });
+                }
+
                 if (data.type === "PROFESSIONAL") {
                     await api.put("/user/account-type", {
                         type: "PROFESSIONAL",
                     });
-                }
-
-                if (data.inviteCode) {
-                    await api.post("/invite/use", { code: data.inviteCode });
                 }
             } else {
                 const userDataToSend: CreateUserApiData = {
@@ -486,17 +498,10 @@ const SignUp = () => {
 
             SecureStoreUnencrypted.deleteItem("verified_email");
 
-            if (
-                isBasicFlow &&
-                steps.activeStep === getBasicFlowSteps().length - 1
-            ) {
-                router.replace("/signup-welcome");
-            } else if (data.type === "PROFESSIONAL") {
+            if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
-                const nextStep = steps.steps.findIndex((step) =>
-                    step.fields.includes("faceValidation"),
-                );
+                const nextStep = steps.activeStep + 1;
 
                 setSteps({
                     steps: steps.steps.map((step, index) => ({
@@ -505,6 +510,16 @@ const SignUp = () => {
                     })),
                     activeStep: nextStep,
                 });
+
+                setNeedsAdvancedSetup(false);
+                setSignupBasicComplete(false);
+                SecureStoreUnencrypted.deleteItem("signup_form");
+                SecureStoreEncrypted.deleteItem("signup_form_password");
+            } else if (
+                isBasicFlow &&
+                steps.activeStep === getBasicFlowSteps().length - 1
+            ) {
+                router.replace("/signup-welcome");
             } else {
                 setNeedsAdvancedSetup(false);
                 setSignupBasicComplete(false);
@@ -535,7 +550,12 @@ const SignUp = () => {
             SecureStoreUnencrypted.deleteItem("signup_form");
             SecureStoreEncrypted.deleteItem("signup_form_password");
 
-            router.replace("/signup-welcome");
+            if (proceedWithoutInviteRequested) {
+                setAwaitingApproval(true);
+                router.replace("/(auth)/awaiting-approval");
+            } else {
+                router.replace("/signup-welcome");
+            }
         } catch (error: any) {
             Alert.alert(
                 "Erro",
@@ -710,7 +730,13 @@ const SignUp = () => {
                 fields: ["document"],
             },
             {
-                component: <StepInvite />,
+                component: (
+                    <StepInvite
+                        onProceedWithoutInvite={async () => {
+                            await handleSubmit(OnSubmit)();
+                        }}
+                    />
+                ),
                 active: false,
                 fields: ["inviteCode", "inviterId"],
             },
@@ -730,6 +756,7 @@ const SignUp = () => {
             getBasicFlowSteps,
             handleFaceValidationSuccess,
             setIsGlobalLoading,
+            handleSubmit,
             setGlobalError,
             handleAccountTypeSelection,
         ],
