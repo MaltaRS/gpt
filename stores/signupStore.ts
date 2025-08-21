@@ -40,6 +40,7 @@ type SignupStoreState = {
     setAwaitingApproval: (value: boolean) => void;
     setProceedWithoutInviteRequested: (value: boolean) => void;
     resetAll: () => void;
+    clearStorage: () => void;
 };
 
 const encryptedStorage = {
@@ -80,7 +81,21 @@ export const useSignupStore = create<SignupStoreState>()(
                     signupBasicComplete: false,
                     basicUserCreated: false,
                     awaitingApproval: false,
+                    proceedWithoutInviteRequested: false,
                 })),
+            clearStorage: () => {
+                // Limpa o estado em memória
+                set(() => ({
+                    values: {},
+                    needsAdvancedSetup: false,
+                    signupBasicComplete: false,
+                    basicUserCreated: false,
+                    awaitingApproval: false,
+                    proceedWithoutInviteRequested: false,
+                }));
+                // Limpa o armazenamento persistido
+                SecureStoreEncrypted.deleteItem("signup-store");
+            },
         }),
         {
             name: "signup-store",

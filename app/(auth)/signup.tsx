@@ -482,7 +482,7 @@ const SignUp = () => {
 
             SecureStoreUnencrypted.deleteItem("verified_email");
 
-            useSignupStore.getState().resetAll();
+            useSignupStore.getState().clearStorage();
 
             if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
@@ -536,6 +536,8 @@ const SignUp = () => {
 
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
             SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
+
+            useSignupStore.getState().clearStorage();
 
             if (proceedWithoutInviteRequested) {
                 setAwaitingApproval(true);
@@ -842,6 +844,8 @@ const SignUp = () => {
             });
 
             SecureStoreUnencrypted.deleteItem("verified_email");
+
+            useSignupStore.getState().clearStorage();
 
             router.replace("/signup-welcome");
         } catch (error: any) {
