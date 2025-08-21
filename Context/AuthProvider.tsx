@@ -116,7 +116,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
             if (user && user.isAwaitingApproval) {
                 setIsAwaitingApproval(true);
-                return null;
+                return user;
             } else {
                 setIsAwaitingApproval(false);
             }
