@@ -6,10 +6,6 @@ export type ReasonCode =
   | "inappropriate_content"
   | "fake_profile"
   | "scam"
-  | "hate_speech"
-  | "violence"
-  | "copyright"
-  | "underage"
   | "other";
 
 export interface ComplaintReasonOption {

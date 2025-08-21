@@ -24,8 +24,18 @@ import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
 import {
   complaintsService,
-  ComplaintReason, // { code, name, description }
+  ComplaintReason, // { code, name, description, (id?) }
 } from "@/connection/complaints/ComplaintsService";
+
+/** Ordem fallback quando a API não mandar id */
+const REASON_ORDER_BY_CODE: Record<string, number> = {
+  spam: 1,
+  harassment: 2,
+  inappropriate_content: 3,
+  fake_profile: 4,
+  scam: 5,
+  other: 99,
+};
 
 type ReportUserProps = {
   reportedId: string; // id do usuário a ser denunciado (string; converteremos p/ number)
@@ -67,7 +77,23 @@ export const ReportUser = ({
       try {
         setLoadingReasons(true);
         const reasons = await complaintsService.getReasons();
-        setAvailableReasons(reasons);
+
+        // chave de ordenação: usa id numérico se existir; senão usa ordem por code
+        const getSortKey = (r: ComplaintReason) => {
+          const maybeId: any = (r as any)?.id;
+          const numericId =
+            typeof maybeId === "number"
+              ? maybeId
+              : typeof maybeId === "string" && !isNaN(Number(maybeId))
+              ? Number(maybeId)
+              : undefined;
+
+          if (typeof numericId === "number") return numericId;
+          return REASON_ORDER_BY_CODE[r.code] ?? 9999;
+        };
+
+        const sorted = [...reasons].sort((a, b) => getSortKey(a) - getSortKey(b));
+        setAvailableReasons(sorted);
       } catch (err: any) {
         console.error("Erro ao carregar motivos de denúncia:", err);
         Alert.alert(
