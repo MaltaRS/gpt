@@ -101,3 +101,31 @@ export const clearConversation = async (conversationId: string) => {
 export const deleteConversation = async (conversationId: string) => {
     await api.delete(`/conversation/${conversationId}/delete-conversation`);
 };
+
+export type FirstEligibleConversation = {
+    id: number;
+    participant: {
+        id: number;
+        name: string;
+        email: string;
+        icon: string | null;
+        verifiedAt: string | null;
+        price: number;
+    };
+    lastMessage: {
+        id: number;
+        senderId: number;
+        createdAt: string;
+        deliveredAt: string;
+    };
+    priority: ConversationPriority;
+    createdAt: string;
+};
+
+export const findFirstEligibleConversation =
+    async (): Promise<FirstEligibleConversation | null> => {
+        const { data } = await api.get<FirstEligibleConversation | null>(
+            "/conversation/first-eligible",
+        );
+        return data;
+    };
