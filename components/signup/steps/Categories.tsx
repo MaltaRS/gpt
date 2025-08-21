@@ -1,6 +1,6 @@
 import { memo, useState, useEffect } from "react";
 
-import { Heading, Title, Paragraph } from "@/components/typography";
+import { Title, Paragraph } from "@/components/typography";
 
 import {
     fetchCategories,
@@ -31,6 +31,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, Search, X, AlertCircle } from "lucide-react-native";
 
 import { useFormContext } from "react-hook-form";
+import { useSignupStore } from "@/stores/signupStore";
 
 import { Colors } from "@/constants/Colors";
 
@@ -46,6 +47,7 @@ export const StepCategories = memo(() => {
         formState: { errors },
         watch,
     } = useFormContext();
+    const { values: savedValues } = useSignupStore();
 
     const [category, setCategory] = useState<string>("Todos");
     const [selectedSubcategories, setSelectedSubcategories] = useState<
@@ -53,11 +55,38 @@ export const StepCategories = memo(() => {
     >([]);
     const [showLimitAlert, setShowLimitAlert] = useState(false);
     const [search, setSearch] = useState("");
+    const [isInitialized, setIsInitialized] = useState(false);
 
     const { data: categories, isLoading: isLoadingCategories } = useQuery({
         queryKey: ["categories"],
         queryFn: fetchCategories,
     });
+
+    useEffect(() => {
+        // Carregar dados salvos da store apenas uma vez na inicialização
+        if (
+            !isInitialized &&
+            savedValues.categories &&
+            savedValues.categories.length > 0 &&
+            categories
+        ) {
+            const savedCategoryIds = savedValues.categories;
+            const allSubs = categories.flatMap((cat) =>
+                cat.subcategories.map((sub) => ({
+                    id: sub.id,
+                    name: sub.name,
+                    category: cat.name,
+                })),
+            );
+
+            const savedSubcategories = allSubs.filter((sub) =>
+                savedCategoryIds.includes(sub.id),
+            );
+
+            setSelectedSubcategories(savedSubcategories);
+            setIsInitialized(true);
+        }
+    }, [savedValues.categories, categories, isInitialized]);
 
     const getFilteredSubcategories = () => {
         if (!categories) return [];
@@ -108,10 +137,15 @@ export const StepCategories = memo(() => {
     };
 
     useEffect(() => {
-        setValue(
-            "categories",
-            selectedSubcategories.map((s) => s.id),
-        );
+        // Atualizar o form apenas quando necessário, com debounce
+        const timeoutId = setTimeout(() => {
+            setValue(
+                "categories",
+                selectedSubcategories.map((s) => s.id),
+            );
+        }, 100);
+
+        return () => clearTimeout(timeoutId);
     }, [selectedSubcategories, setValue]);
 
     const CategoryTabs = () => (
@@ -255,9 +289,7 @@ export const StepCategories = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="2xl" mb="$2">
-                    Categorias e Subcategorias
-                </Heading>
+                <Title mb="$2">Categorias e Subcategorias</Title>
                 <Paragraph>
                     Selecione pelo menos uma subcategoria que melhor represente
                     você

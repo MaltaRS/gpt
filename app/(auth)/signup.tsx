@@ -58,6 +58,7 @@ import { useSignupStore } from "@/stores/signupStore";
 import { useExpoPushToken } from "@/utils/expoNotification";
 import { validateDocument } from "@/utils/documentValidation";
 import api from "@/utils/api";
+import { validateBirthDate } from "@/utils/dateValidation";
 
 const createUserFormSchema = z
     .object({
@@ -80,38 +81,16 @@ const createUserFormSchema = z
         country: z.string({ required_error: "O país é obrigatório." }),
         birthDate: z
             .string({ required_error: "A data de nascimento é obrigatória." })
-            .refine(
-                (date) => {
-                    const birthDate = new Date(
-                        date.split("/").reverse().join("-"),
-                    );
+            .superRefine((value, ctx) => {
+                const result = validateBirthDate(value);
 
-                    const today = new Date();
-
-                    const age = today.getFullYear() - birthDate.getFullYear();
-
-                    return age >= 16;
-                },
-                {
-                    message: "Você deve ter pelo menos 16 anos.",
-                },
-            )
-            .refine(
-                (date) => {
-                    const birthDate = new Date(
-                        date.split("/").reverse().join("-"),
-                    );
-
-                    const today = new Date();
-
-                    const age = today.getFullYear() - birthDate.getFullYear();
-
-                    return age <= 102;
-                },
-                {
-                    message: "Você deve ter menos de 102 anos.",
-                },
-            ),
+                if (!result.valid) {
+                    ctx.addIssue({
+                        code: z.ZodIssueCode.custom,
+                        message: result.error || "Data de nascimento inválida.",
+                    });
+                }
+            }),
         gender: z.enum(
             ["MALE", "FEMALE", "TRANS_MALE", "TRANS_FEMALE", "NON_BINARY"],
             {
@@ -290,6 +269,8 @@ const SignUp = () => {
         setAwaitingApproval,
     } = useSignupStore();
 
+    console.log(proceedWithoutInviteRequested);
+
     useEffect(() => {
         if (savedValues) {
             const { password, confirm_password, ...rest } = savedValues as any;
@@ -415,14 +396,14 @@ const SignUp = () => {
             setTimeLeft(0);
         }
 
-        const activeStep = getNextStep();
+        const nextStep = getNextStep();
 
         setSteps({
             steps: steps.steps.map((step, index) => ({
                 ...step,
-                active: index === activeStep,
+                active: index === nextStep,
             })),
-            activeStep,
+            activeStep: nextStep,
         });
     }, [
         formProps,
@@ -447,6 +428,9 @@ const SignUp = () => {
                     ...(data.categories ? { categories: data.categories } : {}),
                     ...(data.interests ? { interests: data.interests } : {}),
                     ...(data.document ? { document: data.document } : {}),
+                    ...(data.proceedWithoutInvite && {
+                        isAwaitingApproval: true,
+                    }),
                 };
 
                 if (Object.keys(updatePayload).length > 0) {
@@ -457,7 +441,10 @@ const SignUp = () => {
                     await api.post("/invite/use", { code: data.inviteCode });
                 }
 
-                if (data.type === "PROFESSIONAL") {
+                if (
+                    data.type === "PROFESSIONAL" &&
+                    !data.proceedWithoutInvite
+                ) {
                     await api.put("/user/account-type", {
                         type: "PROFESSIONAL",
                     });
@@ -498,33 +485,39 @@ const SignUp = () => {
 
             SecureStoreUnencrypted.deleteItem("verified_email");
 
+            useSignupStore.getState().resetAll();
+
             if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
-                const nextStep = steps.activeStep + 1;
+                setIsBasicFlow(false);
+                const advancedSteps = getProfessionalAdvancedFlowSteps();
+                const faceStep = advancedSteps.findIndex((step) =>
+                    step.fields.includes("faceValidation"),
+                );
 
                 setSteps({
-                    steps: steps.steps.map((step, index) => ({
+                    steps: advancedSteps.map((step, idx) => ({
                         ...step,
-                        active: index === nextStep,
+                        active: idx === faceStep,
                     })),
-                    activeStep: nextStep,
+                    activeStep: faceStep,
                 });
 
                 setNeedsAdvancedSetup(false);
-                setSignupBasicComplete(false);
-                SecureStoreUnencrypted.deleteItem("signup_form");
-                SecureStoreEncrypted.deleteItem("signup_form_password");
             } else if (
                 isBasicFlow &&
                 steps.activeStep === getBasicFlowSteps().length - 1
             ) {
+                console.log("basic flow complete");
+
+                setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
             } else {
+                console.log("basic flow not complete");
+
                 setNeedsAdvancedSetup(false);
-                setSignupBasicComplete(false);
-                SecureStoreUnencrypted.deleteItem("signup_form");
-                SecureStoreEncrypted.deleteItem("signup_form_password");
+                setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
             }
         } catch (error: any) {
@@ -546,9 +539,6 @@ const SignUp = () => {
 
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
             SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
-            SecureStoreUnencrypted.deleteItem("signup_basic_complete");
-            SecureStoreUnencrypted.deleteItem("signup_form");
-            SecureStoreEncrypted.deleteItem("signup_form_password");
 
             if (proceedWithoutInviteRequested) {
                 setAwaitingApproval(true);
@@ -733,6 +723,7 @@ const SignUp = () => {
                 component: (
                     <StepInvite
                         onProceedWithoutInvite={async () => {
+                            console.log("proceeding without invite");
                             await handleSubmit(OnSubmit)();
                         }}
                     />
@@ -854,8 +845,6 @@ const SignUp = () => {
             });
 
             SecureStoreUnencrypted.deleteItem("verified_email");
-            SecureStoreUnencrypted.deleteItem("signup_form");
-            SecureStoreEncrypted.deleteItem("signup_form_password");
 
             router.replace("/signup-welcome");
         } catch (error: any) {
@@ -1065,7 +1054,41 @@ const SignUp = () => {
                             <VStack gap="$3" mt="$1">
                                 <Button
                                     onPress={handleSubmit(OnSubmit)}
-                                    isDisabled={isGlobalLoading || globalError}
+                                    isDisabled={
+                                        isGlobalLoading ||
+                                        globalError ||
+                                        (() => {
+                                            const isInviteStep =
+                                                steps.steps[
+                                                    steps.activeStep
+                                                ]?.fields?.includes(
+                                                    "inviteCode",
+                                                );
+                                            if (isInviteStep) {
+                                                const inviteCode =
+                                                    getValues("inviteCode");
+                                                const inviterId =
+                                                    getValues("inviterId");
+                                                const proceedWithoutInvite =
+                                                    getValues(
+                                                        "proceedWithoutInvite",
+                                                    );
+                                                const type = getValues("type");
+
+                                                if (type === "PROFESSIONAL") {
+                                                    const hasValidInvite =
+                                                        inviteCode && inviterId;
+                                                    const canProceedWithoutInvite =
+                                                        proceedWithoutInvite;
+                                                    return (
+                                                        !hasValidInvite &&
+                                                        !canProceedWithoutInvite
+                                                    );
+                                                }
+                                            }
+                                            return false;
+                                        })()
+                                    }
                                     mb="$0"
                                 >
                                     {isGlobalLoading && (
@@ -1142,6 +1165,7 @@ const SignUp = () => {
                             }
                             textDecorationColor="$primaryDefault"
                             textDecorationLine="underline"
+                            textAlign="center"
                             disabled={resendCodeTiming !== 0}
                         >
                             Reenviar código{" "}

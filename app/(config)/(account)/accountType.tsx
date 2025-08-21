@@ -34,8 +34,8 @@ import { Input } from "@/components/ui/Input";
 import { Colors } from "@/constants/Colors";
 
 const AccountType = () => {
-    const router = useRouter();
     const { user } = useAuth();
+    const router = useRouter();
     const queryClient = useQueryClient();
 
     const [isSaving, setIsSaving] = useState(false);
@@ -168,7 +168,7 @@ const AccountType = () => {
             {[1, 2].map((i) => (
                 <SkeletonBox
                     key={i}
-                    width={100}
+                    width="100%"
                     height={100}
                     borderRadius="$lg"
                 />
@@ -203,7 +203,7 @@ const AccountType = () => {
                     />
                 </Box>
                 <VStack flex={1}>
-                    <Heading size="md">{title}</Heading>
+                    <Heading level={3}>{title}</Heading>
                     <Paragraph size="sm" mt="$1">
                         {description}
                     </Paragraph>
@@ -227,6 +227,39 @@ const AccountType = () => {
             </HStack>
         </Pressable>
     );
+
+    if (user?.isAwaitingApproval) {
+        return (
+            <BaseContainer>
+                <VStack flex={1}>
+                    <HeaderContainer title="Tipo de conta" />
+                    <VStack flex={1} justifyContent="center" alignItems="center" px="$6">
+                        <Box
+                            bg="$gray50"
+                            p="$6"
+                            borderRadius="$lg"
+                            borderWidth={1}
+                            borderColor="$gray200"
+                            width="100%"
+                            alignItems="center"
+                        >
+                            <Briefcase size={48} color={Colors.gray600} />
+                            <Heading level={1} mt="$4" textAlign="center">
+                                Análise em Andamento
+                            </Heading>
+                            <Paragraph size="md" mt="$2" textAlign="center" color="$gray600">
+                                Sua solicitação para se tornar um profissional está sendo analisada.
+                                Isso pode levar alguns dias. Você será notificado assim que a análise for concluída.
+                            </Paragraph>
+                            <Paragraph size="sm" mt="$4" textAlign="center" color="$gray500">
+                                Enquanto isso, você pode continuar usando sua conta pessoal normalmente.
+                            </Paragraph>
+                        </Box>
+                    </VStack>
+                </VStack>
+            </BaseContainer>
+        );
+    }
 
     return (
         <BaseContainer>

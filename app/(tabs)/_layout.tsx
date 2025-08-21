@@ -14,6 +14,8 @@ import { useAuth } from "@/Context/AuthProvider";
 import { TabButton } from "@/components/tabs/TabButton";
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { useRouter } from "expo-router";
+import { findFirstEligibleConversation } from "@/connection/conversations/ConversationConnection";
+import { useState } from "react";
 
 export type TabName = "chats" | "explore" | "wallet" | "config";
 
@@ -24,10 +26,9 @@ export type TabProps = {
 
 export default function TabLayout() {
     const router = useRouter();
-
     const { user } = useAuth();
-
     const isKeyboardVisible = useKeyboardVisibility();
+    const [isLoading, setIsLoading] = useState(false);
 
     const tabs: TabProps[] = [
         {
@@ -51,6 +52,29 @@ export default function TabLayout() {
             href: "/config",
         },
     ];
+
+    const handleLogoPress = async () => {
+        if (isLoading) return;
+
+        try {
+            setIsLoading(true);
+            const firstConversation = await findFirstEligibleConversation();
+
+            if (firstConversation) {
+                // Navegar para a conversa específica
+                router.push(`/chats/${firstConversation.id}`);
+            } else {
+                // Se não há conversa elegível, navegar para a lista de conversas prioritárias
+                router.push("/chats?category=priority");
+            }
+        } catch (error) {
+            console.error("Erro ao buscar primeira conversa:", error);
+            // Em caso de erro, navegar para a lista de conversas prioritárias
+            router.push("/chats?category=priority");
+        } finally {
+            setIsLoading(false);
+        }
+    };
 
     return (
         <Tabs>
@@ -97,9 +121,8 @@ export default function TabLayout() {
                                 elevation={120}
                                 alignItems="center"
                                 justifyContent="center"
-                                onPress={() => {
-                                    router.push("/chats?category=priority");
-                                }}
+                                onPress={handleLogoPress}
+                                disabled={isLoading}
                             >
                                 <DimberLogoWhite width={32} height={32} />
                             </Pressable>
