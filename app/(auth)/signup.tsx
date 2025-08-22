@@ -269,8 +269,6 @@ const SignUp = () => {
         setAwaitingApproval,
     } = useSignupStore();
 
-    console.log(proceedWithoutInviteRequested);
-
     useEffect(() => {
         if (savedValues) {
             const { password, confirm_password, ...rest } = savedValues as any;

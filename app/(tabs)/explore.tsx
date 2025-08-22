@@ -958,7 +958,7 @@ const ExploreScreen = () => {
                                 {!isLoadingPopularUsers &&
                                 popularUsers.length === 0 ? (
                                     <EmptyListComponent
-                                        message="Nenhum usuÃ¡rio encontrado com esse filtro"
+                                        message="Nenhum usuário encontrado com esse filtro"
                                         onPress={() => {
                                             /* logica para buscar novamente ou abrir filtros */
                                         }}
@@ -969,9 +969,6 @@ const ExploreScreen = () => {
                                             ...user,
                                             id: user.id.toString(),
                                             price: Number(user.price) || 0,
-                                            averageRating:
-                                                (user.averageRating ?? 0) / 2,
-                                            ratingCount: user.ratingCount || 0,
                                             isFavorited:
                                                 user.isFavorited || false,
                                             createdAt: user.createdAt || "",
@@ -996,9 +993,6 @@ const ExploreScreen = () => {
                                             createdAt: user.createdAt || "",
                                             icon: user.icon || "",
                                             tags: user.tags || [],
-                                            averageRating:
-                                                (user.averageRating ?? 0) / 2,
-                                            ratingCount: user.ratingCount || 0,
                                             liked: user.isFavorited || false,
                                             onLike: HandleLike,
                                             verifiedAt: user.verifiedAt ?? null,
