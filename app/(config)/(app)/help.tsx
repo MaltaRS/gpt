@@ -206,7 +206,7 @@ export default function HelpScreen() {
         </Menu.Item>
 
         <Menu.Item
-          onPress={() => router.push("/(help)/tickets")} // ajuste a rota se necessário
+          onPress={() => router.push("/(config)/(app)/help/tickets")}
           justifyContent="flex-start"
           alignItems="center"
           py="$3"
