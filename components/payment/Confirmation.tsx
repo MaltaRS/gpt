@@ -229,7 +229,12 @@ export const Confirmation = ({
     const pollTransaction = async (id: string) => {
         setIsPolling(true);
         setShowSummary(false);
+        let attempts = 0;
+        const maxAttempts = 10;
+
         const intervalId = setInterval(async () => {
+            attempts++;
+
             try {
                 const transaction = await findTransactionById(id);
                 if (transaction && transaction.status === "SUCCESS") {
@@ -261,12 +266,26 @@ export const Confirmation = ({
                     });
 
                     setShowReceipt(true);
+                } else if (attempts >= maxAttempts) {
+                    clearInterval(intervalId);
+                    setIsPolling(false);
+                    toast({
+                        title: "Erro ao processar pagamento. Tente novamente.",
+                        preset: "error",
+                    });
+                    handleCloseSummary({ success: false });
                 }
             } catch (error) {
                 console.error("Erro ao buscar transação:", error);
-                clearInterval(intervalId);
-                setIsPolling(false);
-                toast({ title: "Erro ao buscar transação", preset: "error" });
+                if (attempts >= maxAttempts) {
+                    clearInterval(intervalId);
+                    setIsPolling(false);
+                    toast({
+                        title: "Erro ao processar pagamento. Tente novamente.",
+                        preset: "error",
+                    });
+                    handleCloseSummary({ success: false });
+                }
             }
         }, 1200);
     };
