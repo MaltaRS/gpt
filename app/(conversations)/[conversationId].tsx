@@ -173,10 +173,43 @@ const ChatsScreen = () => {
 
             // 8. Precisa definir prioridade
             () => !isCreator && priority === "LOW",
-
-            // 9. Aguardando resposta como não criador (só bloqueia se ainda não respondeu nenhuma vez)
-            () => answersCount <= 0 && !isCreator && !isFinished,
         ];
+
+        console.log("🔍 VERIFICANDO CONDIÇÕES DE BLOQUEIO PARA:", {
+            conversationId,
+            userType: user?.type,
+            isCreator,
+            isFinished,
+            messagesCount: messages?.length || 0,
+        });
+
+        const conditionDescriptions = [
+            "1. Precisa pagar para enviar mensagem",
+            "2. Aguardando apresentação",
+            "3. Resposta obrigatória pendente",
+            "4. Precisa responder mensagem opcional",
+            "5. Aguardando resposta como criador",
+            "6. Precisa conceder direitos de resposta",
+            "7. Já deu todos os direitos de resposta",
+            "8. Precisa definir prioridade",
+        ];
+
+        const triggeredCondition = blockingConditions.find((condition) =>
+            condition(),
+        );
+        if (triggeredCondition) {
+            // Encontrar o índice da condição para identificar qual é
+            const conditionIndex = blockingConditions.findIndex(
+                (condition) => condition === triggeredCondition,
+            );
+            console.log(
+                `🚫 CONDIÇÃO DE BLOQUEIO ATINGIDA: ${conditionDescriptions[conditionIndex]}`,
+            );
+        } else {
+            console.log(
+                "✅ NENHUMA CONDIÇÃO DE BLOQUEIO ATINGIDA - Chat liberado",
+            );
+        }
 
         return !blockingConditions.some((condition) => condition());
     };

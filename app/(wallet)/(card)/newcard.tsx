@@ -154,12 +154,8 @@ export default function NewCard() {
                     <CardField
                         postalCodeEnabled={false}
                         style={{ width: "100%", height: 48 }}
-                        onCardChange={(cardDetails) => {
-                            console.log(cardDetails);
-                        }}
-                        onFocus={(focusedField) => {
-                            console.log(focusedField);
-                        }}
+                        onCardChange={(cardDetails) => {}}
+                        onFocus={(focusedField) => {}}
                     />
                 </Box>
 
