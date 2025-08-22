@@ -51,7 +51,7 @@ export const MessageText = ({
     const parsedContent = parseMessageContent(sanitizedContent);
 
     return (
-        <Text
+        <Paragraph
             size={preview ? "sm" : "md"}
             color={preview ? "$gray800" : "$gray900"}
             fontFamily="$Inter_400Regular"
@@ -59,20 +59,18 @@ export const MessageText = ({
             alignItems="center"
         >
             {parsedContent.map((part, index) => (
-                <Text
+                <Paragraph
                     key={index}
                     size={preview ? "sm" : "md"}
-                    color={preview ? "$gray500" : "$gray900"}
-                    style={{
-                        fontWeight: part.bold ? "bold" : "normal",
-                    }}
+                    color={preview ? "$gray500" : "$gray800"}
+                   weight= { part.bold ? "bold" : "normal"}
                 >
                     {part.text}
-                </Text>
+                </Paragraph>
             ))}
             {rightSpace && (
                 <Box width={rightSpace} height={17} marginBottom="-$2" />
             )}
-        </Text>
+        </Paragraph>
     );
 };

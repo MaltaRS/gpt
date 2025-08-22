@@ -389,10 +389,8 @@ const ChatsScreen = () => {
                             ) : (
                                 contact && (
                                     <Fragment>
-                                        <Avatar
-                                            width={52}
-                                            height={52}
-                                            rounded="$full"
+                                        <Avatar size="sm"
+
                                         >
                                             <AvatarFallbackText>
                                                 {contact.name}
@@ -406,7 +404,7 @@ const ChatsScreen = () => {
                                                 />
                                             )}
                                             {isOnline && (
-                                                <AvatarBadge mr={-10} />
+                                                <AvatarBadge/>
                                             )}
                                         </Avatar>
                                         <VStack gap={2}>

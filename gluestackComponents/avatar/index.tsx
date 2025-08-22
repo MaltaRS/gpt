@@ -31,12 +31,12 @@ const StyledRoot = styled(
                 },
 
                 sm: {
-                    w: "$8",
-                    h: "$8",
+                    w: "$10",
+                    h: "$10",
 
                     _badge: {
-                        w: "$2",
-                        h: "$2",
+                        w: "$2.5",
+                        h: "$2.5",
                     },
                     _image: {
                         w: "$full",
@@ -49,8 +49,8 @@ const StyledRoot = styled(
                 },
 
                 md: {
-                    w: "$12",
-                    h: "$12",
+                    w: "$16",
+                    h: "$16",
 
                     _badge: {
                         w: "$3",
@@ -71,8 +71,8 @@ const StyledRoot = styled(
                     h: "$16",
 
                     _badge: {
-                        w: "$4",
-                        h: "$4",
+                        w: "$3",
+                        h: "$3",
                     },
                     _image: {
                         w: "$full",
@@ -89,8 +89,8 @@ const StyledRoot = styled(
                     h: "$20",
 
                     _badge: {
-                        w: "$3",
-                        h: "$3",
+                        w: "$4",
+                        h: "$4",
                     },
                     _image: {
                         w: "$full",
@@ -107,8 +107,8 @@ const StyledRoot = styled(
                     h: "$32",
 
                     _badge: {
-                        w: "$4",
-                        h: "$4",
+                        w: "$5",
+                        h: "$5",
                     },
                     _image: {
                         w: "$full",
@@ -139,7 +139,7 @@ const StyledBadge = styled(
         bg: "#32CD32",
         borderRadius: "$full",
         position: "absolute",
-        right: 0,
+        right: -3,
         bottom: 10,
         borderColor: "white",
         borderWidth: 2,

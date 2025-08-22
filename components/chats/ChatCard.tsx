@@ -74,30 +74,19 @@ export const ChatCard = ({
 
     return (
         <Pressable
-            pt="$5"
-            px="$2"
+            pt="$4"
             onPress={HandleOpenConversation}
             onLongPress={onLongPress}
         >
-            <HStack gap="$4" alignItems="center">
+            <HStack gap="$4" alignItems="center" >
                 <Avatar
-                    width={64}
-                    height={64}
-                    ml="-$1"
-                    bgColor={
-                        !false
-                            ? "$gray200"
-                            : chat.priority === "HIGH"
-                              ? "#E0A10A"
-                              : "#bde6fd"
-                    }
+                    size="lg"
                 >
-                    <AvatarFallbackText rounded="$lg">
+                    <AvatarFallbackText >
                         {name}
                     </AvatarFallbackText>
                     {icon && (
                         <AvatarImage
-                            rounded="$full"
                             source={{
                                 uri: icon,
                             }}
@@ -105,7 +94,7 @@ export const ChatCard = ({
                         />
                     )}
 
-                    {isOnline && <AvatarBadge mr={-8}/>}
+                    {isOnline && <AvatarBadge />}
                 </Avatar>
                 <VStack flex={1}>
                     <ProfileName size="md">

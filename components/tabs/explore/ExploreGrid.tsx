@@ -93,7 +93,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                                 price={userData.price.toString()}
                                 liked={userData.isFavorited}
                                 averageRating={
-                                    (userData.averageRating ?? 0) / 2
+                                    (userData.averageRating ?? 0) 
                                 }
                                 ratingCount={userData.ratingCount}
                                 createdAt={userData.createdAt}
