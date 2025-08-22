@@ -53,7 +53,7 @@ export const PaymentMethodsDetails = ({
                             size="lg"
                         >
                             R${" "}
-                            {formattedBalance < totalAmount
+                            {formattedBalance > totalAmount
                                 ? formattedBalance
                                 : totalAmount}
                         </Text>
