@@ -76,11 +76,15 @@ export default function TabLayout() {
                     haptic: "error",
                     duration: 3000,
                 });
-                router.push("/chats?category=priority");
             }
         } catch (error) {
             console.error("Erro ao buscar primeira conversa:", error);
-            router.push("/chats?category=priority");
+            toast({
+                title: "Erro ao buscar primeira conversa",
+                message: "Erro ao buscar primeira conversa",
+                haptic: "error",
+                duration: 3000,
+            });
         } finally {
             setIsLoading(false);
         }
