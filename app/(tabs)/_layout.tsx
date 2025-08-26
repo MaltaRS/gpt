@@ -21,8 +21,7 @@ import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { findFirstEligibleConversation } from "@/connection/conversations/ConversationConnection";
 
 import { TabButton } from "@/components/tabs/TabButton";
-
-import { toast } from "burnt";
+import { NoConversationModal } from "@/components/ui/NoConversationModal";
 
 export type TabName = "chats" | "explore" | "wallet" | "config";
 
@@ -36,6 +35,8 @@ export default function TabLayout() {
     const { user } = useAuth();
     const isKeyboardVisible = useKeyboardVisibility();
     const [isLoading, setIsLoading] = useState(false);
+    const [showNoConversationModal, setShowNoConversationModal] =
+        useState(false);
 
     const tabs: TabProps[] = [
         {
@@ -70,21 +71,11 @@ export default function TabLayout() {
             if (firstConversation) {
                 router.push(`/(conversations)/${firstConversation.id}`);
             } else {
-                toast({
-                    title: "Nenhuma conversa disponível",
-                    message: "Nenhuma conversa encontrada",
-                    haptic: "error",
-                    duration: 3000,
-                });
+                setShowNoConversationModal(true);
             }
         } catch (error) {
             console.error("Erro ao buscar primeira conversa:", error);
-            toast({
-                title: "Erro ao buscar primeira conversa",
-                message: "Erro ao buscar primeira conversa",
-                haptic: "error",
-                duration: 3000,
-            });
+            setShowNoConversationModal(true);
         } finally {
             setIsLoading(false);
         }
@@ -153,6 +144,10 @@ export default function TabLayout() {
                     )}
                 </HStack>
             </TabList>
+            <NoConversationModal
+                isOpen={showNoConversationModal}
+                onClose={() => setShowNoConversationModal(false)}
+            />
         </Tabs>
     );
 }

@@ -8,12 +8,14 @@ import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { findFirstEligibleConversation } from "@/connection/conversations/ConversationConnection";
 
-import { toast } from "burnt";
+import { NoConversationModal } from "@/components/ui/NoConversationModal";
 
 export const FakeTabs = () => {
     const router = useRouter();
 
     const [isLoading, setIsLoading] = useState(false);
+    const [showNoConversationModal, setShowNoConversationModal] =
+        useState(false);
 
     const handleLogoPress = async () => {
         if (isLoading) return;
@@ -25,21 +27,11 @@ export const FakeTabs = () => {
             if (firstConversation) {
                 router.push(`/(conversations)/${firstConversation.id}`);
             } else {
-                toast({
-                    title: "Nenhuma conversa disponível",
-                    message: "Nenhuma conversa encontrada",
-                    haptic: "error",
-                    duration: 3000,
-                });
+                setShowNoConversationModal(true);
             }
         } catch (error) {
             console.error("Erro ao buscar primeira conversa:", error);
-            toast({
-                title: "Erro ao buscar primeira conversa",
-                message: "Erro ao buscar primeira conversa",
-                haptic: "error",
-                duration: 3000,
-            });
+            setShowNoConversationModal(true);
         } finally {
             setIsLoading(false);
         }
@@ -99,6 +91,10 @@ export const FakeTabs = () => {
                     <DimberLogoWhite width={32} height={32} />
                 </Pressable>
             </HStack>
+            <NoConversationModal
+                isOpen={showNoConversationModal}
+                onClose={() => setShowNoConversationModal(false)}
+            />
         </Box>
     );
 };
