@@ -268,11 +268,11 @@ export const InternalMessages = ({
                 active: true,
             });
         } else if (
-            (isPresenting || (contactTotalAnswers > 1 && answersCount > 0)) &&
+            (isPresenting || (contactTotalAnswers > 0 && answersCount > 0)) &&
             !isCreator &&
             messages.length > 0
         ) {
-            const isReplic = contactTotalAnswers > 1 && answersCount > 0;
+            const isReplic = contactTotalAnswers > 0 && answersCount > 0;
             msgs.push({
                 text: {
                     title: "Mensagem sem resposta obrigatória",

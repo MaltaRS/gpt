@@ -166,11 +166,7 @@ export default function CategoryScreen() {
                 onPress={() => setCategory("Todos")}
                 bg={category === "Todos" ? "$primaryLight" : "$gray100"}
             >
-                <TabText
-                    color={
-                        category === "Todos" ? "$primaryDefault" : ""
-                    }
-                >
+                <TabText color={category === "Todos" ? "$primaryDefault" : ""}>
                     Todos
                 </TabText>
             </Pressable>
@@ -184,11 +180,7 @@ export default function CategoryScreen() {
                     borderRadius="$full"
                 >
                     <TabText
-                        color={
-                            category === cat.name
-                                ? "$primaryDefault"
-                                : ""
-                        }
+                        color={category === cat.name ? "$primaryDefault" : ""}
                     >
                         {cat.name}
                     </TabText>
@@ -237,11 +229,7 @@ export default function CategoryScreen() {
                                         alignItems="center"
                                     >
                                         <Paragraph
-                                            color={
-                                                disabled
-                                                    ? "$gray400"
-                                                    : ""
-                                            }
+                                            color={disabled ? "$gray400" : ""}
                                         >
                                             {getDisplayName(
                                                 sub.name,
@@ -348,7 +336,12 @@ export default function CategoryScreen() {
                         mt="$2"
                         mb="$2"
                     >
-                        <Paragraph size="sm" weight="semibold" color="$gray600" mb="$2">
+                        <Paragraph
+                            size="sm"
+                            weight="semibold"
+                            color="$gray600"
+                            mb="$2"
+                        >
                             Subcategorias selecionadas (
                             {selectedSubcategories.length}/{MAX_SUBCATEGORIES}):
                         </Paragraph>
