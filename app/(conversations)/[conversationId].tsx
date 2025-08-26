@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 
-import { ScrollView } from "react-native";
+import { ScrollView, Animated, Easing } from "react-native";
 
 import { ProfileName, Label } from "@/components/typography";
 
@@ -155,7 +155,7 @@ const ChatsScreen = () => {
             // 4. Precisa responder mensagem opcional
             () =>
                 (isPresenting ||
-                    (contactTotalAnswers > 1 && answersCount > 0)) &&
+                    (contactTotalAnswers > 0 && answersCount > 0)) &&
                 !isCreator &&
                 messages.length > 0,
 
@@ -233,6 +233,11 @@ const ChatsScreen = () => {
     );
 
     const scrollViewRef = useRef<ScrollView | null>(null);
+
+    // Estados para controlar a tela de avaliação com delay
+    const [showReviewScreen, setShowReviewScreen] = useState(false);
+    const [reviewAnimation] = useState(new Animated.Value(0));
+    const [showReviewButton, setShowReviewButton] = useState(false);
 
     const likeAnswer = (need: boolean) => {
         setPaymentItems((prev) => [
@@ -347,42 +352,138 @@ const ChatsScreen = () => {
     const isFinished = contactConversation?.isFinished;
     const isCreator = contactConversation?.isCreator;
 
+    useEffect(() => {
+        const shouldShowReview =
+            isCreator &&
+            !isReviewed &&
+            isFinished &&
+            contactConversation &&
+            !isLoading;
+
+        if (shouldShowReview) {
+            setShowReviewButton(true);
+
+            const timer = setTimeout(() => {
+                setShowReviewScreen(true);
+                Animated.timing(reviewAnimation, {
+                    toValue: 1,
+                    duration: 800,
+                    easing: Easing.out(Easing.cubic),
+                    useNativeDriver: true,
+                }).start();
+            }, 3000);
+
+            return () => clearTimeout(timer);
+        } else {
+            setShowReviewScreen(false);
+            setShowReviewButton(false);
+            reviewAnimation.setValue(0);
+        }
+    }, [
+        isCreator,
+        isReviewed,
+        isFinished,
+        contactConversation,
+        isLoading,
+        reviewAnimation,
+    ]);
+
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const isOnline = onlineUsers.includes(Number(contact?.id));
 
     return (
         <BaseContainer px="$0" pt={36}>
-            {isCreator && !isReviewed && isFinished ? (
-                <VStack flex={1} justifyContent="center" alignItems="center">
+            {showReviewButton && !showReviewScreen ? (
+                <VStack
+                    flex={1}
+                    justifyContent="center"
+                    alignItems="center"
+                    px="$6"
+                >
                     <Box position="absolute" top="$6" left="$4" zIndex={1000}>
                         <BackLeft />
                     </Box>
-                    {user && contact && conversationId ? (
-                        <ReviewStars
-                            reviewerId={Number(user.id)}
-                            reviewedUserId={Number(contact.id)}
-                            conversationId={Number(conversationId)}
-                            onSuccess={() => {
-                                toast({
-                                    title: t(
-                                        "review.success",
-                                        "Avaliação enviada com sucesso",
-                                    ),
-                                    haptic: "success",
-                                    preset: "done",
-                                });
-                                router.back();
-                            }}
-                        />
-                    ) : (
-                        <Box>
-                            <Text>
-                                Ocorreu um erro ao carregar a avaliação, tente
-                                novamente mais tarde
+                    <VStack alignItems="center" gap="$4">
+                        <Text
+                            fontSize="$xl"
+                            fontWeight="$bold"
+                            color="$gray800"
+                            textAlign="center"
+                        >
+                            Conversa Finalizada
+                        </Text>
+                        <Text
+                            fontSize="$md"
+                            color="$gray600"
+                            textAlign="center"
+                            lineHeight="$lg"
+                        >
+                            Agora você pode avaliar o profissional pelo serviço
+                            prestado. Esta avaliação ajuda outros usuários a
+                            encontrarem os melhores profissionais.
+                        </Text>
+                        <Box mt="$4">
+                            <Text fontSize="$sm" color="$gray500">
+                                Carregando avaliação...
                             </Text>
                         </Box>
-                    )}
+                    </VStack>
                 </VStack>
+            ) : showReviewScreen ? (
+                <Animated.View
+                    style={{
+                        flex: 1,
+                        opacity: reviewAnimation,
+                        transform: [
+                            {
+                                scale: reviewAnimation.interpolate({
+                                    inputRange: [0, 1],
+                                    outputRange: [0.8, 1],
+                                }),
+                            },
+                        ],
+                    }}
+                >
+                    <VStack
+                        flex={1}
+                        justifyContent="center"
+                        alignItems="center"
+                    >
+                        <Box
+                            position="absolute"
+                            top="$6"
+                            left="$4"
+                            zIndex={1000}
+                        >
+                            <BackLeft />
+                        </Box>
+                        {user && contact && conversationId ? (
+                            <ReviewStars
+                                reviewerId={Number(user.id)}
+                                reviewedUserId={Number(contact.id)}
+                                conversationId={Number(conversationId)}
+                                onSuccess={() => {
+                                    toast({
+                                        title: t(
+                                            "review.success",
+                                            "Avaliação enviada com sucesso!",
+                                        ),
+                                        haptic: "success",
+                                        preset: "done",
+                                    });
+                                    router.back();
+                                }}
+                            />
+                        ) : (
+                            <Box>
+                                <Text>
+                                    Ocorreu um erro ao carregar a avaliação,
+                                    tente novamente mais tarde
+                                </Text>
+                            </Box>
+                        )}
+                    </VStack>
+                </Animated.View>
             ) : (
                 <>
                     <HStack
