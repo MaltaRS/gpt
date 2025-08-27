@@ -7,7 +7,7 @@ import { ProfileName, Label } from "@/components/typography";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 // ✅ ADICIONAR: Import do modal FaceTec
-import { FaceTecVerificationModal } from '@/components/facetec/FaceTecVerificationModal';
+import { FaceTecVerificationModal } from "@/components/facetec/FaceTecVerificationModal";
 
 import {
     Avatar,
@@ -76,7 +76,7 @@ const ChatsScreen = () => {
 
     // ✅ ADICIONAR: States para FaceTec
     const [showFaceTecModal, setShowFaceTecModal] = useState(false);
-    const [pendingMessage, setPendingMessage] = useState('');
+    const [pendingMessage, setPendingMessage] = useState("");
 
     const { conversationId } = useLocalSearchParams<{
         conversationId: string;
@@ -205,7 +205,6 @@ const ChatsScreen = () => {
             condition(),
         );
         if (triggeredCondition) {
-            // Encontrar o índice da condição para identificar qual é
             const conditionIndex = blockingConditions.findIndex(
                 (condition) => condition === triggeredCondition,
             );
@@ -241,38 +240,31 @@ const ChatsScreen = () => {
 
     const scrollViewRef = useRef<ScrollView | null>(null);
 
-    // Estados para controlar a tela de avaliação com delay
     const [showReviewScreen, setShowReviewScreen] = useState(false);
     const [reviewAnimation] = useState(new Animated.Value(0));
     const [showReviewButton, setShowReviewButton] = useState(false);
 
-    // ✅ ADICIONAR: Função para verificar se é resposta obrigatória
     const isObligatoryReply = () => {
         if (!contactConversation || !user) return false;
-        
-        // Se é usuário PROFESSIONAL e não é criador da conversa
+
         if (user.type === "PROFESSIONAL" && !contactConversation.isCreator) {
-            // Se ainda não respondeu nenhuma vez (primeira resposta obrigatória)
             if (contactConversation.totalAnswers === 0) {
                 return true;
             }
         }
-        
+
         return false;
     };
 
-    // ✅ CORRIGIDO: Função modificada de envio
     const handleSendMessage = () => {
         if (!message.trim()) return;
-        
-        // Se é resposta obrigatória, mostrar FaceTec
+
         if (isObligatoryReply()) {
             setPendingMessage(message);
             setShowFaceTecModal(true);
             return;
         }
-        
-        // Senão, enviar direto
+
         setMessage("");
         sendMessage({
             conversationId,
@@ -280,34 +272,31 @@ const ChatsScreen = () => {
         });
     };
 
-    // ✅ CORRIGIDO: Função para enviar após verificação FaceTec
     const handleFaceTecSuccess = (verificationData: any) => {
         try {
-            console.log('🎉 FaceTec verificação bem-sucedida:', verificationData);
-            
-            // Enviar mensagem com dados de verificação
+            console.log(
+                "🎉 FaceTec verificação bem-sucedida:",
+                verificationData,
+            );
+
             sendMessage({
                 conversationId,
                 content: pendingMessage,
-                faceTecVerification: verificationData
             });
-            
-            // Limpar estados
-            setMessage('');
-            setPendingMessage('');
+
+            setMessage("");
+            setPendingMessage("");
             setShowFaceTecModal(false);
-            
-            // Toast de sucesso
+
             toast({
                 title: "Verificação concluída",
                 message: "Resposta obrigatória enviada com sucesso",
                 preset: "done",
                 haptic: "success",
             });
-            
         } catch (error) {
-            console.error('❌ Erro ao enviar mensagem após FaceTec:', error);
-            
+            console.error("❌ Erro ao enviar mensagem após FaceTec:", error);
+
             toast({
                 title: "Erro ao enviar",
                 message: "Tente novamente",
@@ -316,15 +305,11 @@ const ChatsScreen = () => {
         }
     };
 
-    // ✅ CORRIGIDO: Função para tratar erro do FaceTec
     const handleFaceTecError = (error: string) => {
-        console.log('❌ FaceTec erro:', error);
-        
-        // Fechar modal silenciosamente
+        console.log("❌ FaceTec erro:", error);
+
         setShowFaceTecModal(false);
-        setPendingMessage('');
-        
-        // NÃO mostrar toast de erro - deixar o usuário tentar novamente sem pressão
+        setPendingMessage("");
     };
 
     const likeAnswer = (need: boolean) => {
@@ -623,9 +608,7 @@ const ChatsScreen = () => {
                                                     alt={`Foto de perfil de ${contact.name}`}
                                                 />
                                             )}
-                                            {isOnline && (
-                                                <AvatarBadge/>
-                                            )}
+                                            {isOnline && <AvatarBadge />}
                                         </Avatar>
                                         <VStack gap={2}>
                                             <HStack
@@ -654,7 +637,7 @@ const ChatsScreen = () => {
                                             >
                                                 <Label size="sm">
                                                     {formatCentsToMoney(
-                                                        contact.price,
+                                                        contact.price ?? 6000,
                                                     )}
                                                 </Label>
                                                 {isOnline && (
@@ -832,7 +815,9 @@ const ChatsScreen = () => {
                                                             py="$2"
                                                             mr="$1"
                                                             bgColor="$primaryDefault"
-                                                            onPress={handleSendMessage}
+                                                            onPress={
+                                                                handleSendMessage
+                                                            }
                                                         >
                                                             <Text
                                                                 color="white"
@@ -868,13 +853,11 @@ const ChatsScreen = () => {
                             setSendToPayment={setSendToPayment}
                         />
                     )}
-
-                    {/* ✅ CORRIGIDO: Modal FaceTec com handlers separados */}
                     <FaceTecVerificationModal
                         isOpen={showFaceTecModal}
                         onClose={() => {
                             setShowFaceTecModal(false);
-                            setPendingMessage('');
+                            setPendingMessage("");
                         }}
                         onVerificationSuccess={handleFaceTecSuccess}
                         onVerificationError={handleFaceTecError}
@@ -888,4 +871,3 @@ const ChatsScreen = () => {
 };
 
 export default ChatsScreen;
-

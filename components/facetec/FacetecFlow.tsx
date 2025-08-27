@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import  {Heading,  Paragraph  } from "@/components/typography";
+import { Heading, Paragraph } from "@/components/typography";
 
 import { Alert } from "react-native";
 
@@ -147,7 +147,7 @@ export const FaceTecFlow = ({
         return (
             <VStack alignItems="center" gap="$4" py="$8">
                 <Spinner size="large" />
-                <Paragraph textAlign="center" >
+                <Paragraph textAlign="center">
                     Inicializando sistema de validação facial...
                 </Paragraph>
             </VStack>
@@ -166,7 +166,7 @@ export const FaceTecFlow = ({
                 >
                     Erro na Inicialização
                 </Paragraph>
-                <Text textAlign="center" >
+                <Text textAlign="center">
                     Não foi possível inicializar o sistema de validação facial.
                     Verifique sua conexão e tente novamente.
                 </Text>
@@ -189,16 +189,10 @@ export const FaceTecFlow = ({
     return (
         <VStack gap="$6" py="$4">
             <VStack alignItems="center" gap="$4">
-                <Heading
-                    size="2xl"
-                    textAlign="center"
-                >
+                <Heading size="2xl" textAlign="center">
                     {title || defaultTitle}
                 </Heading>
-                <Paragraph
-                    textAlign="center"
-        
-                >
+                <Paragraph textAlign="center">
                     {description || defaultDescription}
                 </Paragraph>
             </VStack>
@@ -232,11 +226,7 @@ export const FaceTecFlow = ({
                     </Paragraph>
 
                     {validationStatus.message && (
-                        <Paragraph
-                            size="sm"
-                            textAlign="center"
-                            px="$4"
-                        >
+                        <Paragraph size="sm" textAlign="center" px="$4">
                             {validationStatus.message}
                         </Paragraph>
                     )}
@@ -245,7 +235,7 @@ export const FaceTecFlow = ({
 
             <VStack gap="$3">
                 <VStack gap="$2">
-                    <Paragraph size="sm" weight="medium" >
+                    <Paragraph size="sm" weight="medium">
                         📱 Instruções:
                     </Paragraph>
                     <Paragraph size="sm" color="$gray600">

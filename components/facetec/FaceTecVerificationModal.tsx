@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
     Modal,
     ModalBackdrop,
@@ -14,12 +14,11 @@ import {
     Icon,
     CloseIcon,
     ButtonText,
-} from '@/gluestackComponents';
-import { Button } from '@/components/ui/Button';
-import { useFaceTecActions } from '@/FaceTec/useFaceTecActions';
-import { useTranslation } from 'react-i18next';
-import { MaterialIcons } from '@expo/vector-icons';
-import { Colors } from '@/constants/Colors';
+} from "@/gluestackComponents";
+import { Button } from "@/components/ui/Button";
+import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";
+import { MaterialIcons } from "@expo/vector-icons";
+import { Colors } from "@/constants/Colors";
 
 interface FaceTecVerificationModalProps {
     isOpen: boolean;
@@ -30,84 +29,89 @@ interface FaceTecVerificationModalProps {
     description?: string;
 }
 
-export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> = ({
+export const FaceTecVerificationModal: React.FC<
+    FaceTecVerificationModalProps
+> = ({
     isOpen,
     onClose,
     onVerificationSuccess,
     onVerificationError,
     title = "Verificação de Identidade",
-    description = "Para garantir a segurança, precisamos verificar sua identidade antes de enviar esta resposta obrigatória."
+    description = "Para garantir a segurança, precisamos verificar sua identidade antes de enviar esta resposta obrigatória.",
 }) => {
-    const { t } = useTranslation();
-    const { 
-        isInitialized, 
-        isLoading: faceTecLoading, 
+    const {
+        isInitialized,
+        isLoading: faceTecLoading,
         error: faceTecError,
-        startVerification 
+        startVerification,
     } = useFaceTecActions();
 
     const [isVerifying, setIsVerifying] = useState(false);
-    const [verificationStep, setVerificationStep] = useState<'ready' | 'scanning' | 'processing'>('ready');
+    const [verificationStep, setVerificationStep] = useState<
+        "ready" | "scanning" | "processing"
+    >("ready");
 
     const handleStartVerification = async () => {
         if (!isInitialized) {
-            onVerificationError('FaceTec não está inicializado');
+            onVerificationError("FaceTec não está inicializado");
             return;
         }
 
         try {
             setIsVerifying(true);
-            setVerificationStep('scanning');
+            setVerificationStep("scanning");
 
-            await startVerification((success, data, error) => {
-                setVerificationStep('processing');
-                
+            await startVerification(({ success, error, data }: any) => {
+                setVerificationStep("processing");
+
                 setTimeout(() => {
                     if (success && data) {
                         onVerificationSuccess(data);
                         onClose();
                     } else {
-                        onVerificationError(error || 'Falha na verificação facial');
+                        onVerificationError(
+                            error || "Falha na verificação facial",
+                        );
                     }
                     setIsVerifying(false);
-                    setVerificationStep('ready');
+                    setVerificationStep("ready");
                 }, 1000);
             });
         } catch (error) {
             setIsVerifying(false);
-            setVerificationStep('ready');
-            onVerificationError('Erro ao iniciar verificação facial');
+            setVerificationStep("ready");
+            onVerificationError("Erro ao iniciar verificação facial");
         }
     };
 
     const handleCancel = () => {
         setIsVerifying(false);
-        setVerificationStep('ready');
+        setVerificationStep("ready");
         onClose();
     };
 
     const getStepContent = () => {
         switch (verificationStep) {
-            case 'scanning':
+            case "scanning":
                 return {
-                    icon: 'face-retouching-natural',
-                    title: 'Escaneando...',
-                    description: 'Mantenha seu rosto centralizado na câmera',
-                    color: Colors.primary
+                    icon: "face-retouching-natural",
+                    title: "Escaneando...",
+                    description: "Mantenha seu rosto centralizado na câmera",
+                    color: Colors.primaryDefault,
                 };
-            case 'processing':
+            case "processing":
                 return {
-                    icon: 'verified',
-                    title: 'Processando...',
-                    description: 'Verificando sua identidade',
-                    color: Colors.success
+                    icon: "verified",
+                    title: "Processando...",
+                    description: "Verificando sua identidade",
+                    color: Colors.success600,
                 };
             default:
                 return {
-                    icon: 'security',
+                    icon: "security",
                     title: title,
                     description: description,
-                    color: Colors.primary
+                    color: Colors.negative,
                 };
         }
     };
@@ -116,11 +120,14 @@ export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> =
 
     return (
         <Modal isOpen={isOpen} onClose={handleCancel} size="md">
-            <ModalBackdrop />
+            <ModalBackdrop bgColor="#00000030" />
             <ModalContent>
                 <ModalHeader>
                     <VStack space="xs" flex={1}>
-                        <HStack justifyContent="space-between" alignItems="center">
+                        <HStack
+                            justifyContent="space-between"
+                            alignItems="center"
+                        >
                             <Text fontSize="$lg" fontWeight="$bold">
                                 Verificação FaceTec
                             </Text>
@@ -133,27 +140,32 @@ export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> =
 
                 <ModalBody>
                     <VStack space="lg" alignItems="center" py="$4">
-                        {/* Ícone de status */}
                         <VStack alignItems="center" space="md">
                             {isVerifying ? (
-                                <Spinner size="large" color={stepContent.color} />
+                                <Spinner
+                                    size="large"
+                                    color={stepContent.color}
+                                />
                             ) : (
-                                <MaterialIcons 
-                                    name={stepContent.icon as any} 
-                                    size={64} 
-                                    color={stepContent.color} 
+                                <MaterialIcons
+                                    name={stepContent.icon as any}
+                                    size={64}
+                                    color={stepContent.color}
                                 />
                             )}
                         </VStack>
 
-                        {/* Título e descrição */}
                         <VStack space="sm" alignItems="center">
-                            <Text fontSize="$xl" fontWeight="$semibold" textAlign="center">
+                            <Text
+                                fontSize="$xl"
+                                fontWeight="$semibold"
+                                textAlign="center"
+                            >
                                 {stepContent.title}
                             </Text>
-                            <Text 
-                                fontSize="$sm" 
-                                color="$textLight600" 
+                            <Text
+                                fontSize="$sm"
+                                color="$textLight600"
                                 textAlign="center"
                                 px="$4"
                             >
@@ -161,25 +173,36 @@ export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> =
                             </Text>
                         </VStack>
 
-                        {/* Status de erro do FaceTec */}
                         {faceTecError && (
-                            <VStack 
-                                bg="$error50" 
-                                p="$3" 
-                                rounded="$md" 
-                                borderWidth={1} 
+                            <VStack
+                                bg="$error50"
+                                p="$3"
+                                rounded="$md"
+                                borderWidth={1}
                                 borderColor="$error200"
                             >
-                                <Text fontSize="$sm" color="$error600" textAlign="center">
+                                <Text
+                                    fontSize="$sm"
+                                    color="$error600"
+                                    textAlign="center"
+                                >
                                     {faceTecError}
                                 </Text>
                             </VStack>
                         )}
 
-                        {/* Instruções */}
-                        {verificationStep === 'ready' && (
-                            <VStack space="xs" bg="$blue50" p="$3" rounded="$md">
-                                <Text fontSize="$sm" fontWeight="$medium" color="$blue800">
+                        {verificationStep === "ready" && (
+                            <VStack
+                                space="xs"
+                                bg="$blue50"
+                                p="$3"
+                                rounded="$md"
+                            >
+                                <Text
+                                    fontSize="$sm"
+                                    fontWeight="$medium"
+                                    color="$blue800"
+                                >
                                     Instruções:
                                 </Text>
                                 <Text fontSize="$xs" color="$blue700">
@@ -198,30 +221,31 @@ export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> =
 
                 <ModalFooter>
                     <VStack space="sm" flex={1}>
-                        {verificationStep === 'ready' && (
+                        {verificationStep === "ready" && (
                             <HStack space="sm" flex={1}>
                                 <Button
                                     variant="outline"
                                     flex={1}
                                     onPress={handleCancel}
                                     disabled={isVerifying}
-                                >
-                                </Button>
+                                ></Button>
                                 <Button
                                     flex={1}
                                     onPress={handleStartVerification}
-                                    disabled={!isInitialized || faceTecLoading || isVerifying}
-                                >
-                              
-                                </Button>
+                                    disabled={
+                                        !isInitialized ||
+                                        faceTecLoading ||
+                                        isVerifying
+                                    }
+                                ></Button>
                             </HStack>
                         )}
 
-                        {verificationStep !== 'ready' && (
+                        {verificationStep !== "ready" && (
                             <Button
                                 variant="outline"
                                 onPress={handleCancel}
-                                disabled={verificationStep === 'processing'}
+                                disabled={verificationStep === "processing"}
                             >
                                 <ButtonText>Cancelar Verificação</ButtonText>
                             </Button>
@@ -232,4 +256,3 @@ export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> =
         </Modal>
     );
 };
-
