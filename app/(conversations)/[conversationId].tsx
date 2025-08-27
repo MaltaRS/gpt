@@ -6,6 +6,9 @@ import { ProfileName, Label } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
+// ✅ ADICIONAR: Import do modal FaceTec
+import { FaceTecVerificationModal } from '@/components/facetec/FaceTecVerificationModal';
+
 import {
     Avatar,
     AvatarBadge,
@@ -70,6 +73,10 @@ const ChatsScreen = () => {
     const [paymentItems, setPaymentItems] = useState<PaymentItems>([]);
 
     const [sendToPayment, setSendToPayment] = useState(false);
+
+    // ✅ ADICIONAR: States para FaceTec
+    const [showFaceTecModal, setShowFaceTecModal] = useState(false);
+    const [pendingMessage, setPendingMessage] = useState('');
 
     const { conversationId } = useLocalSearchParams<{
         conversationId: string;
@@ -238,6 +245,87 @@ const ChatsScreen = () => {
     const [showReviewScreen, setShowReviewScreen] = useState(false);
     const [reviewAnimation] = useState(new Animated.Value(0));
     const [showReviewButton, setShowReviewButton] = useState(false);
+
+    // ✅ ADICIONAR: Função para verificar se é resposta obrigatória
+    const isObligatoryReply = () => {
+        if (!contactConversation || !user) return false;
+        
+        // Se é usuário PROFESSIONAL e não é criador da conversa
+        if (user.type === "PROFESSIONAL" && !contactConversation.isCreator) {
+            // Se ainda não respondeu nenhuma vez (primeira resposta obrigatória)
+            if (contactConversation.totalAnswers === 0) {
+                return true;
+            }
+        }
+        
+        return false;
+    };
+
+    // ✅ CORRIGIDO: Função modificada de envio
+    const handleSendMessage = () => {
+        if (!message.trim()) return;
+        
+        // Se é resposta obrigatória, mostrar FaceTec
+        if (isObligatoryReply()) {
+            setPendingMessage(message);
+            setShowFaceTecModal(true);
+            return;
+        }
+        
+        // Senão, enviar direto
+        setMessage("");
+        sendMessage({
+            conversationId,
+            content: message,
+        });
+    };
+
+    // ✅ CORRIGIDO: Função para enviar após verificação FaceTec
+    const handleFaceTecSuccess = (verificationData: any) => {
+        try {
+            console.log('🎉 FaceTec verificação bem-sucedida:', verificationData);
+            
+            // Enviar mensagem com dados de verificação
+            sendMessage({
+                conversationId,
+                content: pendingMessage,
+                faceTecVerification: verificationData
+            });
+            
+            // Limpar estados
+            setMessage('');
+            setPendingMessage('');
+            setShowFaceTecModal(false);
+            
+            // Toast de sucesso
+            toast({
+                title: "Verificação concluída",
+                message: "Resposta obrigatória enviada com sucesso",
+                preset: "done",
+                haptic: "success",
+            });
+            
+        } catch (error) {
+            console.error('❌ Erro ao enviar mensagem após FaceTec:', error);
+            
+            toast({
+                title: "Erro ao enviar",
+                message: "Tente novamente",
+                preset: "error",
+            });
+        }
+    };
+
+    // ✅ CORRIGIDO: Função para tratar erro do FaceTec
+    const handleFaceTecError = (error: string) => {
+        console.log('❌ FaceTec erro:', error);
+        
+        // Fechar modal silenciosamente
+        setShowFaceTecModal(false);
+        setPendingMessage('');
+        
+        // NÃO mostrar toast de erro - deixar o usuário tentar novamente sem pressão
+    };
 
     const likeAnswer = (need: boolean) => {
         setPaymentItems((prev) => [
@@ -523,9 +611,7 @@ const ChatsScreen = () => {
                             ) : (
                                 contact && (
                                     <Fragment>
-                                        <Avatar size="sm"
-
-                                        >
+                                        <Avatar size="sm">
                                             <AvatarFallbackText>
                                                 {contact.name}
                                             </AvatarFallbackText>
@@ -562,11 +648,24 @@ const ChatsScreen = () => {
                                                     />
                                                 )}
                                             </HStack>
-                                            <Label size="xs" color="$gray600">
-                                                {formatCentsToMoney(
-                                                    contact.price ?? 6000,
+                                            <HStack
+                                                alignItems="center"
+                                                gap="$1"
+                                            >
+                                                <Label size="sm">
+                                                    {formatCentsToMoney(
+                                                        contact.price,
+                                                    )}
+                                                </Label>
+                                                {isOnline && (
+                                                    <Label
+                                                        size="sm"
+                                                        color="$green600"
+                                                    >
+                                                        • Online
+                                                    </Label>
                                                 )}
-                                            </Label>
+                                            </HStack>
                                         </VStack>
                                     </Fragment>
                                 )
@@ -580,20 +679,13 @@ const ChatsScreen = () => {
                                 sendMessage={sendMessage}
                                 setFormActive={setFormActive}
                                 conversationId={conversationId}
-                                recipientSettings={{
-                                    chatSettings:
-                                        contactConversation?.contactSettings
-                                            ?.chatSettings ?? {},
-                                    priceSettings:
-                                        contactConversation?.contactSettings
-                                            ?.priceSettings ?? {},
-                                }}
-                                contactPrice={
-                                    contactConversation?.contact.price ?? 10000
+                                contactPrice={contact?.price ?? 10000}
+                                recipientSettings={
+                                    contactConversation?.contactSettings
                                 }
                             />
                         ) : (
-                            <VStack flex={1} position="relative">
+                            <VStack flex={1}>
                                 <ImageBackground
                                     source={require("@/assets/images/chatBackground.png")}
                                     w="$full"
@@ -740,15 +832,7 @@ const ChatsScreen = () => {
                                                             py="$2"
                                                             mr="$1"
                                                             bgColor="$primaryDefault"
-                                                            onPress={() => {
-                                                                setMessage("");
-
-                                                                sendMessage({
-                                                                    conversationId,
-                                                                    content:
-                                                                        message,
-                                                                });
-                                                            }}
+                                                            onPress={handleSendMessage}
                                                         >
                                                             <Text
                                                                 color="white"
@@ -784,6 +868,19 @@ const ChatsScreen = () => {
                             setSendToPayment={setSendToPayment}
                         />
                     )}
+
+                    {/* ✅ CORRIGIDO: Modal FaceTec com handlers separados */}
+                    <FaceTecVerificationModal
+                        isOpen={showFaceTecModal}
+                        onClose={() => {
+                            setShowFaceTecModal(false);
+                            setPendingMessage('');
+                        }}
+                        onVerificationSuccess={handleFaceTecSuccess}
+                        onVerificationError={handleFaceTecError}
+                        title="Resposta Obrigatória"
+                        description="Esta é sua primeira resposta a uma mensagem paga. Para garantir a autenticidade, precisamos verificar sua identidade."
+                    />
                 </>
             )}
         </BaseContainer>
@@ -791,3 +888,4 @@ const ChatsScreen = () => {
 };
 
 export default ChatsScreen;
+

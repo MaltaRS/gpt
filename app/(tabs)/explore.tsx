@@ -514,9 +514,9 @@ const ExploreScreen = () => {
     };
 
     const EmptyListComponent = ({
-        message = "Nenhum usuÃ¡rio encontrado com esse filtro.",
-        title = "Nada por aqui...",
-        suggestion = "Tente alterar ou limpar seus filtros",
+        message = "Verifique sua conexão de internet!",
+        title = "Ops, algo deu errado ",
+        suggestion = "ou reinicie o aplicativo ou tente novamente mais tarde.",
         onPress,
     }: EmptyListComponentProps) => (
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
@@ -711,7 +711,7 @@ const ExploreScreen = () => {
                                             !isLoadingPopularUsers &&
                                             popularUsers.length === 0 ? (
                                                 <EmptyListComponent
-                                                    message="Nenhum usuÃ¡rio encontrado com esse filtro"
+                                                    message="Nenhum usuário encontrado com esse filtro"
                                                     onPress={() => {
                                                         /* lÃ³gica para buscar novamente ou abrir filtros */
                                                     }}
@@ -854,7 +854,7 @@ const ExploreScreen = () => {
                                             !isLoadingTrendingUsers &&
                                             trendingUsers.length === 0 ? (
                                                 <EmptyListComponent
-                                                    message="Nenhum usuÃ¡rio encontrado com esse filtro"
+                                                    message="Nenhum usuário encontrado com esse filtro"
                                                     onPress={() => {
                                                         /* lÃ³gica para buscar novamente ou abrir filtros */
                                                     }}

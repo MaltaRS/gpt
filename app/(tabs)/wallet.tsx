@@ -352,10 +352,10 @@ export default function WalletScreen() {
     const balanceByCategory = useMemo(
         () => ({
             all: balance || 0,
-            receipt: 15000,
-            refunds: 5000,
-            payments: 2500,
-            processing: 1200,
+            receipt: 0,
+            refunds: 0,
+            payments: 0,
+            processing: 0,
         }),
         [balance],
     );

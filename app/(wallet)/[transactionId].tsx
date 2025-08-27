@@ -121,7 +121,12 @@ export default function DetailInfoMsgScreen() {
         </Menu.Item>
 
         <Menu.Item
-          onPress={() => router.push("/(config)/(app)/help")}
+          onPress={() =>
+            router.push({
+              pathname: "/(config)/(app)/help",
+              params: { category: "Pagamento" },
+            })
+          }
           justifyContent="flex-start"
           alignItems="center"
           py="$3"

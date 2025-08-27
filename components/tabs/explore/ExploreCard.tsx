@@ -151,7 +151,7 @@ const PricePill = ({ price }: { price: number | string }) => (
         >
             <Image
                 source={DimberLogo}
-                style={{ width: 28, height: 18 }}
+                style={{ width: 30, height: 20 }}
                 alt="Dimber Logo"
             />
             <HStack>

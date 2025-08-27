@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, useLocalSearchParams } from "expo-router"; // 👈 add aqui
 import {
   VStack,
   HStack,
@@ -47,8 +47,15 @@ import {
 // Modal de novo chamado (conforme combinado)
 import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
 
+// helper p/ normalizar strings (remove acentos e ignora caixa)
+const normalize = (s: string) =>
+  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
 export default function HelpScreen() {
   const router = useRouter();
+  const { category: categoryParam } = useLocalSearchParams<{
+    category?: string; // aceita "Doação", "doacao", etc.
+  }>();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -59,6 +66,7 @@ export default function HelpScreen() {
   const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
   const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
   const [showNewTicket, setShowNewTicket] = useState(false);
+  const [initialCategoryApplied, setInitialCategoryApplied] = useState(false); // 👈 novo
 
   useEffect(() => {
     const loadData = async () => {
@@ -94,6 +102,22 @@ export default function HelpScreen() {
 
     loadData();
   }, []);
+
+  // 👇 aplica a categoria vinda por query param assim que categorias estiverem disponíveis
+  useEffect(() => {
+    if (loading || initialCategoryApplied) return;
+
+    if (categoryParam && categories.length > 0) {
+      const wanted = normalize(String(categoryParam));
+      const match = categories.find(
+        (c) =>
+          normalize(c.filterName) === wanted || normalize(c.name) === wanted
+      );
+      if (match) setCategory(match.filterName);
+    }
+
+    setInitialCategoryApplied(true);
+  }, [loading, categories, categoryParam, initialCategoryApplied]);
 
   useEffect(() => {
     const filterData = async () => {
@@ -268,7 +292,7 @@ export default function HelpScreen() {
           type="lightBlue"
         />
 
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} style={{ marginBottom: 160, marginTop: 16 }}>
           {loading ? (
             <Text textAlign="center" mt="$4" fontFamily="$Inter_400Regular">
               Carregando...
@@ -280,59 +304,64 @@ export default function HelpScreen() {
               className="w-full"
               onValueChange={handleAccordionValueChange}
             >
-              {filteredItems.map((item, index) => {
-                const isLast = index === filteredItems.length - 1;
-                return (
-                  <AccordionItem
+              <VStack gap="$3">
+                {filteredItems.map((item) => (
+                  <VStack
                     key={item.id.toString()}
-                    value={item.id.toString()}
-                    style={{ backgroundColor: "#fff" }}
+                    bgColor="$white"
+                    rounded="$xl"
+                    borderWidth={1}
+                    borderColor="$gray200"
+                    overflow="hidden"
                   >
-                    <AccordionHeader>
-                      <AccordionTrigger>
-                        {({ isExpanded }) => (
-                          <HStack
-                            justifyContent="space-between"
-                            alignItems="center"
-                            width="100%"
-                          >
-                            <AccordionTitleText>
-                              {item.title}
-                            </AccordionTitleText>
-                            {isExpanded ? (
-                              <ChevronUp size={18} color={Colors.gray400} />
-                            ) : (
-                              <ChevronDown size={18} color={Colors.gray400} />
-                            )}
-                          </HStack>
-                        )}
-                      </AccordionTrigger>
-                    </AccordionHeader>
+                    <AccordionItem
+                      value={item.id.toString()}
+                      style={{ backgroundColor: "#fff" }}
+                    >
+                      <AccordionHeader>
+                        <AccordionTrigger>
+                          {({ isExpanded }) => (
+                            <HStack
+                              px="$4"
+                              py="$3.5"
+                              alignItems="center"
+                              justifyContent="space-between"
+                              width="100%"
+                            >
+                              <AccordionTitleText>{item.title}</AccordionTitleText>
+                              {isExpanded ? (
+                                <ChevronUp size={18} color={Colors.gray400} />
+                              ) : (
+                                <ChevronDown size={18} color={Colors.gray400} />
+                              )}
+                            </HStack>
+                          )}
+                        </AccordionTrigger>
+                      </AccordionHeader>
 
-                    <AccordionContent>
-                      <VStack space="md">
-                        <AccordionContentText>{item.body}</AccordionContentText>
+                      <AccordionContent>
+                        <VStack space="md" px="$4" py="$3">
+                          <AccordionContentText>{item.body}</AccordionContentText>
 
-                        {item.image && (
-                          <Image
-                            source={{ uri: item.image }}
-                            alt="Imagem ilustrativa"
-                            style={{
-                              width: "100%",
-                              height: 200,
-                              borderRadius: 8,
-                              marginTop: 8,
-                            }}
-                            resizeMode="cover"
-                          />
-                        )}
-                      </VStack>
-                    </AccordionContent>
-
-                    {!isLast && <Divider />}
-                  </AccordionItem>
-                );
-              })}
+                          {item.image && (
+                            <Image
+                              source={{ uri: item.image }}
+                              alt="Imagem ilustrativa"
+                              style={{
+                                width: "100%",
+                                height: 200,
+                                borderRadius: 8,
+                                marginTop: 8,
+                              }}
+                              resizeMode="cover"
+                            />
+                          )}
+                        </VStack>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </VStack>
+                ))}
+              </VStack>
             </Accordion>
           )}
         </ScrollView>
