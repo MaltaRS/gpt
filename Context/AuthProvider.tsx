@@ -97,14 +97,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
             const { user, session } = data;
 
-            // if (
-            //     user &&
-            //     user.type === "PROFESSIONAL" &&
-            //     user.hasEnrollment === false
-            // ) {
-            //     setIsEnrollmentRequired(true);
-            //     return user;
-            // }
+            if (
+                user &&
+                user.type === "PROFESSIONAL" &&
+                user.hasEnrollment === false
+            ) {
+                setIsEnrollmentRequired(true);
+                return user;
+            }
 
             if (
                 session.isFacialVerificationNeeded &&

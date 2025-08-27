@@ -47,7 +47,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
     const data = isLoading ? Array.from({ length: 6 }) : users;
 
     return (
-        <VStack gap="$4" px="3">
+        <VStack gap="$4" px={3}>
             <FlatList
                 data={data}
                 showsVerticalScrollIndicator={false}
@@ -93,7 +93,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                                 price={userData.price.toString()}
                                 liked={userData.isFavorited}
                                 averageRating={
-                                    (userData.averageRating ?? 0) 
+                                    (userData.averageRating ?? 0) / 2
                                 }
                                 ratingCount={userData.ratingCount}
                                 createdAt={userData.createdAt}
