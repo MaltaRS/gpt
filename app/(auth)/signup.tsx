@@ -59,6 +59,7 @@ import { useExpoPushToken } from "@/utils/expoNotification";
 import { validateDocument } from "@/utils/documentValidation";
 import api from "@/utils/api";
 import { validateBirthDate } from "@/utils/dateValidation";
+import password from "./password";
 
 const createUserFormSchema = z
     .object({
@@ -280,12 +281,6 @@ const SignUp = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
-
-    useEffect(() => {
-        if (isAwaitingApproval) {
-            setValue("proceedWithoutInvite", true);
-        }
-    }, [isAwaitingApproval, setValue]);
 
     useEffect(() => {
         const sub = formProps.watch((vals) => {
@@ -531,12 +526,8 @@ const SignUp = () => {
 
             useSignupStore.getState().clearStorage();
 
-            if (proceedWithoutInviteRequested) {
-                setAwaitingApproval(true);
-                router.replace("/(auth)/awaiting-approval");
-            } else {
-                router.replace("/signup-welcome");
-            }
+            setAwaitingApproval(true);
+            router.replace("/(auth)/awaiting-approval");
         } catch (error: any) {
             Alert.alert(
                 "Erro",
