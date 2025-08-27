@@ -423,9 +423,6 @@ const SignUp = () => {
                     ...(data.categories ? { categories: data.categories } : {}),
                     ...(data.interests ? { interests: data.interests } : {}),
                     ...(data.document ? { document: data.document } : {}),
-                    ...(data.proceedWithoutInvite && {
-                        isAwaitingApproval: true,
-                    }),
                 };
 
                 if (Object.keys(updatePayload).length > 0) {
@@ -436,10 +433,7 @@ const SignUp = () => {
                     await api.post("/invite/use", { code: data.inviteCode });
                 }
 
-                if (
-                    data.type === "PROFESSIONAL" &&
-                    !data.proceedWithoutInvite
-                ) {
+                if (data.type === "PROFESSIONAL") {
                     await api.put("/user/account-type", {
                         type: "PROFESSIONAL",
                     });
