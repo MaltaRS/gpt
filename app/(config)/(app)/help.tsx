@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
-import { useRouter, useLocalSearchParams } from "expo-router"; // 👈 add aqui
+
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
+
+import { useRouter, useLocalSearchParams } from "expo-router";
 import {
   VStack,
   HStack,
@@ -44,29 +47,23 @@ import {
   IHelpScreen,
 } from "@/connection/help/HelpConnection";
 
-// Modal de novo chamado (conforme combinado)
+// Modal de novo chamado
 import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
-
-// helper p/ normalizar strings (remove acentos e ignora caixa)
-const normalize = (s: string) =>
-  s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 export default function HelpScreen() {
   const router = useRouter();
-  const { category: categoryParam } = useLocalSearchParams<{
-    category?: string; // aceita "Doação", "doacao", etc.
-  }>();
+  const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [filteredItems, setFilteredItems] = useState<IHelpScreen[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);            // categorias + carga inicial
+  const [itemsLoading, setItemsLoading] = useState(true);  // apenas lista (filtro/busca)
   const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
   const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
   const [showNewTicket, setShowNewTicket] = useState(false);
-  const [initialCategoryApplied, setInitialCategoryApplied] = useState(false); // 👈 novo
 
   useEffect(() => {
     const loadData = async () => {
@@ -87,10 +84,7 @@ export default function HelpScreen() {
 
         const categoryOptions: Category[] = [
           { name: "Todos", filterName: "All" },
-          ...categoriesData.map((cat) => ({
-            name: cat,
-            filterName: cat,
-          })),
+          ...categoriesData.map((cat) => ({ name: cat, filterName: cat })),
         ];
         setCategories(categoryOptions);
       } catch (error) {
@@ -103,25 +97,26 @@ export default function HelpScreen() {
     loadData();
   }, []);
 
-  // 👇 aplica a categoria vinda por query param assim que categorias estiverem disponíveis
+  // Seleciona a categoria vinda da URL, após carregar as categorias
   useEffect(() => {
-    if (loading || initialCategoryApplied) return;
-
-    if (categoryParam && categories.length > 0) {
-      const wanted = normalize(String(categoryParam));
-      const match = categories.find(
-        (c) =>
-          normalize(c.filterName) === wanted || normalize(c.name) === wanted
+    if (!loading && prefCategoryParam && categories.length > 0) {
+      const desired = String(prefCategoryParam);
+      const exact = categories.find((c) => c.filterName === desired);
+      const icase = categories.find(
+        (c) => c.filterName.toLowerCase() === desired.toLowerCase()
       );
-      if (match) setCategory(match.filterName);
+      if (exact) setCategory(exact.filterName);
+      else if (icase) setCategory(icase.filterName);
+      // se não encontrar, mantém "All"
     }
+  }, [loading, prefCategoryParam, categories]);
 
-    setInitialCategoryApplied(true);
-  }, [loading, categories, categoryParam, initialCategoryApplied]);
-
+  // Filtro/Busca com skeleton independente
   useEffect(() => {
     const filterData = async () => {
       try {
+        setItemsLoading(true);
+
         let filtered: IHelpScreen[] = [];
 
         if (search.trim() !== "") {
@@ -145,6 +140,8 @@ export default function HelpScreen() {
       } catch (error) {
         console.error("Error filtering help data:", error);
         setFilteredItems([]);
+      } finally {
+        setItemsLoading(false);
       }
     };
 
@@ -153,23 +150,15 @@ export default function HelpScreen() {
     }
   }, [search, category, clickCounts, helpData, loading]);
 
-  // Conta clique somente quando um item é ABERTO e evita duplicar por sessão
-  const handleAccordionValueChange = async (
-    value: string | string[] | undefined
-  ) => {
+  const handleAccordionValueChange = async (value: string | string[] | undefined) => {
     if (!value) return;
     const id = Array.isArray(value) ? value[0] : value;
     if (!id) return;
     if (countedIds.has(id)) return;
 
     try {
-      setClickCounts((prev) => ({
-        ...prev,
-        [id]: (prev[id] || 0) + 1,
-      }));
-
+      setClickCounts((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
       await IncrementHelpScreenClick(Number(id));
-
       setCountedIds((prev) => {
         const next = new Set(prev);
         next.add(id);
@@ -177,10 +166,7 @@ export default function HelpScreen() {
       });
     } catch (error) {
       console.error("Error incrementing click count:", error);
-      setClickCounts((prev) => ({
-        ...prev,
-        [id]: Math.max((prev[id] || 1) - 1, 0),
-      }));
+      setClickCounts((prev) => ({ ...prev, [id]: Math.max((prev[id] || 1) - 1, 0) }));
     }
   };
 
@@ -246,6 +232,64 @@ export default function HelpScreen() {
     </HStack>
   );
 
+  /**
+   * ---------------------------
+   * SKELETONS (com shimmer)
+   * ---------------------------
+   */
+
+  const shimmerProps = { animated: true, shimmer: true, duration: 1200 as const };
+
+  const PillSkeletonRow = () => (
+    <HStack gap="$2" flexWrap="wrap">
+      {[80, 80, 80, 80].map((w, idx) => (
+        <SkeletonBox
+          key={`pill-skel-${idx}`}
+          height={28}
+          width={w}
+          borderRadius={100}
+          {...shimmerProps}
+        />
+      ))}
+    </HStack>
+  );
+
+  const FAQSkeletonItem = () => (
+    <VStack
+      bgColor="$white"
+      rounded="$xl"
+      borderWidth={1}
+      borderColor="$gray200"
+      overflow="hidden"
+    >
+      <HStack
+        px="$4"
+        py="$3.5"
+        alignItems="center"
+        justifyContent="space-between"
+        width="100%"
+      >
+        <SkeletonBox height={16} width={"70%"} borderRadius={6} {...shimmerProps} />
+        <SkeletonBox height={16} width={16} borderRadius={999} {...shimmerProps} />
+      </HStack>
+
+
+      <VStack px="$4" py="$3" gap="$2">
+        <SkeletonBox height={12} width={"95%"} borderRadius={6} {...shimmerProps} />
+        <SkeletonBox height={12} width={"85%"} borderRadius={6} {...shimmerProps} />
+        <SkeletonBox height={12} width={"60%"} borderRadius={6} {...shimmerProps} />
+      </VStack>
+    </VStack>
+  );
+
+  const FAQSkeletonList = ({ count = 6 }: { count?: number }) => (
+    <VStack gap="$3">
+      {Array.from({ length: count }).map((_, i) => (
+        <FAQSkeletonItem key={`faq-skel-${i}`} />
+      ))}
+    </VStack>
+  );
+
   return (
     <BaseContainer>
       <LocalHeaderContainer />
@@ -285,18 +329,22 @@ export default function HelpScreen() {
           )}
         </Input>
 
-        <CategoryTabs
-          categories={categories}
-          selectedCategory={category}
-          onSelectCategory={setCategory}
-          type="lightBlue"
-        />
+        {/* Categorias: skeleton enquanto carrega as categorias iniciais */}
+        {loading ? (
+          <PillSkeletonRow />
+        ) : (
+          <CategoryTabs
+            categories={categories}
+            selectedCategory={category}
+            onSelectCategory={setCategory}
+            type="lightBlue"
+          />
+        )}
 
-        <ScrollView showsVerticalScrollIndicator={false} style={{ marginBottom: 160, marginTop: 16 }}>
-          {loading ? (
-            <Text textAlign="center" mt="$4" fontFamily="$Inter_400Regular">
-              Carregando...
-            </Text>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {/* Lista: skeleton independente do loading das categorias */}
+          {itemsLoading ? (
+            <FAQSkeletonList count={6} />
           ) : (
             <Accordion
               type="single"
@@ -314,10 +362,7 @@ export default function HelpScreen() {
                     borderColor="$gray200"
                     overflow="hidden"
                   >
-                    <AccordionItem
-                      value={item.id.toString()}
-                      style={{ backgroundColor: "#fff" }}
-                    >
+                    <AccordionItem value={item.id.toString()} style={{ backgroundColor: "#fff" }}>
                       <AccordionHeader>
                         <AccordionTrigger>
                           {({ isExpanded }) => (
@@ -338,6 +383,7 @@ export default function HelpScreen() {
                           )}
                         </AccordionTrigger>
                       </AccordionHeader>
+
 
                       <AccordionContent>
                         <VStack space="md" px="$4" py="$3">
@@ -367,11 +413,7 @@ export default function HelpScreen() {
         </ScrollView>
       </VStack>
 
-      {/* Modal: Abrir novo chamado */}
-      <HelpNewTicket
-        isOpen={showNewTicket}
-        onClose={() => setShowNewTicket(false)}
-      />
+      <HelpNewTicket isOpen={showNewTicket} onClose={() => setShowNewTicket(false)} />
     </BaseContainer>
   );
 }

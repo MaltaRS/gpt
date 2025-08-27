@@ -1,19 +1,15 @@
 import React, { useState } from "react";
 import {
-    Modal,
-    ModalBackdrop,
-    ModalContent,
-    ModalHeader,
-    ModalCloseButton,
-    ModalBody,
-    ModalFooter,
-    VStack,
-    HStack,
-    Text,
-    Spinner,
-    Icon,
-    CloseIcon,
-    ButtonText,
+  Modal,
+  ModalBackdrop,
+  ModalContent,
+  ModalBody,
+  ModalFooter,
+  VStack,
+  HStack,
+  Text,
+  Spinner,
+  ButtonText,
 } from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";
@@ -21,238 +17,192 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 
 interface FaceTecVerificationModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    onVerificationSuccess: (verificationData: any) => void;
-    onVerificationError: (error: string) => void;
-    title?: string;
-    description?: string;
+  isOpen: boolean;
+  onClose: () => void;
+  onVerificationSuccess: (verificationData: any) => void;
+  onVerificationError: (error: string) => void;
+  title?: string;
+  description?: string;
 }
 
-export const FaceTecVerificationModal: React.FC<
-    FaceTecVerificationModalProps
-> = ({
-    isOpen,
-    onClose,
-    onVerificationSuccess,
-    onVerificationError,
-    title = "Verificação de Identidade",
-    description = "Para garantir a segurança, precisamos verificar sua identidade antes de enviar esta resposta obrigatória.",
+export const FaceTecVerificationModal: React.FC<FaceTecVerificationModalProps> = ({
+  isOpen,
+  onClose,
+  onVerificationSuccess,
+  onVerificationError,
+  title = "Verificação de Identidade",
+  description = "Para garantir a segurança, precisamos verificar sua identidade antes de enviar esta resposta obrigatória.",
 }) => {
-    const {
-        isInitialized,
-        isLoading: faceTecLoading,
-        error: faceTecError,
-        startVerification,
-    } = useFaceTecActions();
+  const {
+    isInitialized,
+    isLoading: faceTecLoading,
+    error: faceTecError,
+    startVerification,
+  } = useFaceTecActions();
 
-    const [isVerifying, setIsVerifying] = useState(false);
-    const [verificationStep, setVerificationStep] = useState<
-        "ready" | "scanning" | "processing"
-    >("ready");
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [verificationStep, setVerificationStep] = useState<"ready" | "scanning" | "processing">("ready");
 
-    const handleStartVerification = async () => {
-        if (!isInitialized) {
-            onVerificationError("FaceTec não está inicializado");
-            return;
-        }
+  // Helpers
+  const toText = (val: unknown) =>
+    typeof val === "string" ? val : (val as any)?.message ?? String(val);
 
-        try {
-            setIsVerifying(true);
-            setVerificationStep("scanning");
+  const COLOR_READY = (Colors as any)?.error600 ?? "#DC2626";
+  const COLOR_SCANNING = (Colors as any)?.primaryDefault ?? "#1E90FF";
+  const COLOR_PROCESSING = (Colors as any)?.success600 ?? "#16A34A";
 
-            await startVerification(({ success, error, data }: any) => {
-                setVerificationStep("processing");
+  const handleStartVerification = async () => {
+    if (!isInitialized) {
+      onVerificationError("FaceTec não está inicializado");
+      return;
+    }
 
-                setTimeout(() => {
-                    if (success) {
-                        onVerificationSuccess(data);
-                        onClose();
-                    } else {
-                        onVerificationError(
-                            error || "Falha na verificação facial",
-                        );
-                    }
-                    setIsVerifying(false);
-                    setVerificationStep("ready");
-                }, 1000);
-            });
-        } catch (error) {
-            setIsVerifying(false);
-            setVerificationStep("ready");
-            onVerificationError("Erro ao iniciar verificação facial");
-        }
-    };
+    try {
+      setIsVerifying(true);
+      setVerificationStep("scanning");
 
-    const handleCancel = () => {
-        setIsVerifying(false);
-        setVerificationStep("ready");
-        onClose();
-    };
+      await startVerification(({ success, error, data }: any) => {
+        setVerificationStep("processing");
 
-    const getStepContent = () => {
-        switch (verificationStep) {
-            case "scanning":
-                return {
-                    icon: "face-retouching-natural",
-                    title: "Escaneando...",
-                    description: "Mantenha seu rosto centralizado na câmera",
-                    color: Colors.primaryDefault,
-                };
-            case "processing":
-                return {
-                    icon: "verified",
-                    title: "Processando...",
-                    description: "Verificando sua identidade",
-                    color: Colors.success600,
-                };
-            default:
-                return {
-                    icon: "security",
-                    title: title,
-                    description: description,
-                    color: Colors.negative,
-                };
-        }
-    };
+        setTimeout(() => {
+          if (success) {
+            onVerificationSuccess(data);
+            onClose();
+          } else {
+            onVerificationError(toText(error) || "Falha na verificação facial");
+          }
+          setIsVerifying(false);
+          setVerificationStep("ready");
+        }, 1000);
+      });
+    } catch (error) {
+      setIsVerifying(false);
+      setVerificationStep("ready");
+      onVerificationError("Erro ao iniciar verificação facial");
+    }
+  };
 
-    const stepContent = getStepContent();
+  const handleCancel = () => {
+    setIsVerifying(false);
+    setVerificationStep("ready");
+    onClose();
+  };
 
-    return (
-        <Modal isOpen={isOpen} onClose={handleCancel} size="md">
-            <ModalBackdrop bgColor="#00000030" />
-            <ModalContent>
-                <ModalHeader>
-                    <VStack space="xs" flex={1}>
-                        <HStack
-                            justifyContent="space-between"
-                            alignItems="center"
-                        >
-                            <Text fontSize="$lg" fontWeight="$bold">
-                                Verificação FaceTec
-                            </Text>
-                            <ModalCloseButton onPress={handleCancel}>
-                                <Icon as={CloseIcon} />
-                            </ModalCloseButton>
-                        </HStack>
-                    </VStack>
-                </ModalHeader>
+  const getStepContent = () => {
+    switch (verificationStep) {
+      case "scanning":
+        return {
+          icon: "face-retouching-natural",
+          title: "Escaneando...",
+          description: "Mantenha seu rosto centralizado na câmera",
+          color: COLOR_SCANNING,
+        };
+      case "processing":
+        return {
+          icon: "verified",
+          title: "Processando...",
+          description: "Verificando sua identidade",
+          color: COLOR_PROCESSING,
+        };
+      default:
+        return {
+          icon: "security",
+          title,
+          description,
+          color: COLOR_READY,
+        };
+    }
+  };
 
-                <ModalBody>
-                    <VStack space="lg" alignItems="center" py="$4">
-                        <VStack alignItems="center" space="md">
-                            {isVerifying ? (
-                                <Spinner
-                                    size="large"
-                                    color={stepContent.color}
-                                />
-                            ) : (
-                                <MaterialIcons
-                                    name={stepContent.icon as any}
-                                    size={64}
-                                    color={stepContent.color}
-                                />
-                            )}
-                        </VStack>
+  const stepContent = getStepContent();
 
-                        <VStack space="sm" alignItems="center">
-                            <Text
-                                fontSize="$xl"
-                                fontWeight="$semibold"
-                                textAlign="center"
-                            >
-                                {stepContent.title}
-                            </Text>
-                            <Text
-                                fontSize="$sm"
-                                color="$textLight600"
-                                textAlign="center"
-                                px="$4"
-                            >
-                                {stepContent.description}
-                            </Text>
-                        </VStack>
+  return (
+    <Modal isOpen={isOpen} onClose={handleCancel} size="md">
+      <ModalBackdrop bgColor="#000" />
+      <ModalContent bgColor="#fff">
+        <ModalBody>
+          <VStack space="lg" alignItems="center" py="$4">
+            <VStack alignItems="center" space="md">
+              {isVerifying ? (
+                <Spinner size="large" color={stepContent.color} />
+              ) : (
+                <MaterialIcons
+                  // @ts-ignore — nomes de ícones são verificados em runtime
+                  name={stepContent.icon}
+                  size={64}
+                  color={stepContent.color}
+                />
+              )}
+            </VStack>
 
-                        {faceTecError && (
-                            <VStack
-                                bg="$error50"
-                                p="$3"
-                                rounded="$md"
-                                borderWidth={1}
-                                borderColor="$error200"
-                            >
-                                <Text
-                                    fontSize="$sm"
-                                    color="$error600"
-                                    textAlign="center"
-                                >
-                                    {faceTecError}
-                                </Text>
-                            </VStack>
-                        )}
+            <VStack space="sm" alignItems="center">
+              <Text size="xl" textAlign="center">
+                {toText(stepContent.title)}
+              </Text>
+              <Text size="sm" color="$textLight600" textAlign="center" px="$4">
+                {toText(stepContent.description)}
+              </Text>
+            </VStack>
 
-                        {verificationStep === "ready" && (
-                            <VStack
-                                space="xs"
-                                bg="$blue50"
-                                p="$3"
-                                rounded="$md"
-                            >
-                                <Text
-                                    fontSize="$sm"
-                                    fontWeight="$medium"
-                                    color="$blue800"
-                                >
-                                    Instruções:
-                                </Text>
-                                <Text fontSize="$xs" color="$blue700">
-                                    • Posicione seu rosto no centro da câmera
-                                </Text>
-                                <Text fontSize="$xs" color="$blue700">
-                                    • Mantenha-se em local bem iluminado
-                                </Text>
-                                <Text fontSize="$xs" color="$blue700">
-                                    • Remova óculos escuros ou máscaras
-                                </Text>
-                            </VStack>
-                        )}
-                    </VStack>
-                </ModalBody>
+            {faceTecError && (
+              <VStack
+                bg="$error50"
+                p="$3"
+                rounded="$md"
+                borderWidth={1}
+                borderColor="$error200"
+              >
+                <Text size="sm" color="$error600" textAlign="center">
+                  {toText(faceTecError)}
+                </Text>
+              </VStack>
+            )}
 
-                <ModalFooter>
-                    <VStack space="sm" flex={1}>
-                        {verificationStep === "ready" && (
-                            <HStack space="sm" flex={1}>
-                                <Button
-                                    variant="outline"
-                                    flex={1}
-                                    onPress={handleCancel}
-                                    disabled={isVerifying}
-                                ></Button>
-                                <Button
-                                    flex={1}
-                                    onPress={handleStartVerification}
-                                    disabled={
-                                        !isInitialized ||
-                                        faceTecLoading ||
-                                        isVerifying
-                                    }
-                                ></Button>
-                            </HStack>
-                        )}
+            {verificationStep === "ready" && (
+              <VStack space="xs" bg="$blue50" p="$3" rounded="$md">
+                <Text size="sm" color="$blue800">
+                  Instruções:
+                </Text>
+                <Text size="xs" color="$blue700">
+                  • Posicione seu rosto no centro da câmera
+                </Text>
+                <Text size="xs" color="$blue700">
+                  • Mantenha-se em local bem iluminado
+                </Text>
+                <Text size="xs" color="$blue700">
+                  • Remova óculos escuros ou máscaras
+                </Text>
+              </VStack>
+            )}
+          </VStack>
+        </ModalBody>
 
-                        {verificationStep !== "ready" && (
-                            <Button
-                                variant="outline"
-                                onPress={handleCancel}
-                                disabled={verificationStep === "processing"}
-                            >
-                                <ButtonText>Cancelar Verificação</ButtonText>
-                            </Button>
-                        )}
-                    </VStack>
-                </ModalFooter>
-            </ModalContent>
-        </Modal>
-    );
+        <ModalFooter mb="$12">
+          <VStack space="sm" flex={1}>
+            {verificationStep === "ready" && (
+              <HStack space="sm" flex={1}>
+                <Button
+                  bg="$negative"
+                  flex={1}
+                  onPress={handleCancel}
+                  disabled={isVerifying}
+                >
+                  <ButtonText color="#fff">Cancelar</ButtonText>
+                </Button>
+                <Button
+                  flex={1}
+                  onPress={handleStartVerification}
+                  disabled={!isInitialized || faceTecLoading || isVerifying}
+                >
+                  <ButtonText color="#fff">Verificar</ButtonText>
+                </Button>
+              </HStack>
+            )}
+
+   
+          </VStack>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  );
 };

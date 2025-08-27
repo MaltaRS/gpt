@@ -35,8 +35,8 @@ const StyledRoot = styled(
         },
         lg: {
           _content: {
-            width: "90%",
-            maxWidth: 640,
+            width: "100%",
+            maxWidth: 800,
           },
         },
         full: {
