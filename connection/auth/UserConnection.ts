@@ -119,6 +119,39 @@ export const getUserStatistics = async (): Promise<any> => {
     return data;
 };
 
+// Adicionar esta função ao arquivo existente
+export const changePassword = async ({
+    currentPassword,
+    newPassword,
+}: {
+    currentPassword: string;
+    newPassword: string;
+}): Promise<{
+    success: boolean;
+    message: string;
+}> => {
+    try {
+        await setAuthorizationHeader();
+        
+        const response = await api.patch("/user/change-password", {
+            currentPassword,
+            newPassword,
+        });
+
+        return {
+            success: response.status === 200,
+            message: response.data.message,
+        };
+    } catch (error: any) {
+        console.error("Erro ao alterar senha:", error.response?.data);
+        
+        return {
+            success: false,
+            message: error.response?.data?.message || "Erro ao alterar senha. Tente novamente.",
+        };
+    }
+};
+
 export const isUserBlocked = async (blockedId: string): Promise<boolean> => {
     const { data } = await api.get(`/user/blocked/${blockedId}`);
     return data.isBlocked;
