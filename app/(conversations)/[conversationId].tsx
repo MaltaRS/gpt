@@ -308,6 +308,11 @@ const ChatsScreen = () => {
     const handleFaceTecError = (error: string) => {
         console.log("❌ FaceTec erro:", error);
 
+        toast({
+            title: "Erro ao validar sua identidade, tente novamente!",
+            preset: "error",
+        });
+
         setShowFaceTecModal(false);
         setPendingMessage("");
     };

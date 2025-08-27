@@ -65,7 +65,7 @@ export const FaceTecVerificationModal: React.FC<
                 setVerificationStep("processing");
 
                 setTimeout(() => {
-                    if (success && data) {
+                    if (success) {
                         onVerificationSuccess(data);
                         onClose();
                     } else {

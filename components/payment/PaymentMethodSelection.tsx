@@ -178,7 +178,7 @@ export const PaymentMethodSelection = ({
                     }}
                     bgColor="white"
                     p="$4"
-                    rounded="$xl"
+                    rounded={20}
                     borderWidth={1.5}
                     borderColor={
                         selectedMethods.useCard ? "$primaryDefault" : "$gray200"
