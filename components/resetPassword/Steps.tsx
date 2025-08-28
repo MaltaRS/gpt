@@ -85,8 +85,6 @@ export const StepEmailCode = memo(
         handleChangeStep?: () => void;
         userEmail?: string;
     }) => {
-        const { watch } = useFormContext();
-
         const [disabled, setDisabled] = useState(false);
         const [code, setCode] = useState("");
         const [error, setError] = useState("");
@@ -100,7 +98,7 @@ export const StepEmailCode = memo(
             if (setGlobalError) {
                 setGlobalError(true);
             }
-        }, []);
+        }, [setGlobalError]);
 
         const handleChangeCode = (code: string) => {
             setCode(code);

@@ -1,4 +1,4 @@
-import { HStack, VStack, Box, Text, Divider } from "@/gluestackComponents";
+import { HStack, VStack, Box, Divider } from "@/gluestackComponents";
 
 import Answer from "@/assets/icons/appIcons/answer.svg";
 import Config from "@/assets/icons/appIcons/config.svg";
@@ -8,10 +8,11 @@ import User from "@/assets/icons/appIcons/userAdd.svg";
 import NewFeat from "@/assets/icons/appIcons/newFeat.svg";
 import MessagePositive from "@/assets/icons/appIcons/messagePositive.svg";
 import MessageNegative from "@/assets/icons/appIcons/messageNegative.svg";
-import { Caption, Title, ProfileName, Paragraph, Price } from "@/components/typography";
+
+import { Title, Paragraph } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
 
-import { Hand } from "lucide-react-native";
+import { Hand, AlertCircle } from "lucide-react-native";
 
 type NotificationCardProps = {
     title: string;
@@ -30,6 +31,7 @@ export const NotificationCard = ({
         ANSWER: <Answer />,
         CONFIG: <Config />,
         REFUND: <Refund />,
+        SECURITY_ALERT: <AlertCircle />,
         MESSAGE_EXPIRED: <Schedule />,
         CONTACT: <User />,
         MESSAGE_POSITIVE: <MessagePositive />,
@@ -41,13 +43,7 @@ export const NotificationCard = ({
     };
 
     return (
-        <HStack 
-            gap="$4"
-            alignItems="center"
-            py="$1"
-            px="$4"
-
-        >
+        <HStack gap="$4" alignItems="center" py="$1" px="$4">
             <Box position="relative">
                 <Box ml="-$2">{typeIcons[type as keyof typeof typeIcons]}</Box>
                 {!read && (
@@ -65,16 +61,11 @@ export const NotificationCard = ({
                 )}
             </Box>
             <VStack flex={1} gap="$1" mt="$2">
-                <Title
-                    size="md"
-
-                >
-                    {title}
-                </Title>
-                <Paragraph size="sm"  color="$gray700">
+                <Title size="md">{title}</Title>
+                <Paragraph size="sm" color="$gray700">
                     {description}
                 </Paragraph>
-                <Divider mt="$3"/>
+                <Divider mt="$3" />
             </VStack>
         </HStack>
     );

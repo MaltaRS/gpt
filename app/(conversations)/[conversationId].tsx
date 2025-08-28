@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 
-import { ScrollView, Animated, Easing } from "react-native";
+import { ScrollView } from "react-native";
 
 import { ProfileName, Label } from "@/components/typography";
 
@@ -44,10 +44,13 @@ import { SendMessageForm } from "@/components/chats/SendMessageForm";
 import { Message } from "@/components/tabs/conversations/Message";
 import { Confirmation } from "@/components/payment/Confirmation";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { BackLeft } from "@/components/ui/BackArrow";
-import { ReviewStars } from "@/components/ui/ReviewStars";
+
 import { FakeTabs } from "@/components/chats/Faketabs";
 import { GoBack } from "@/components/ui/GoBack";
+import {
+    AllAnswersSentModal,
+    ReviewModal,
+} from "@/components/chats/ConversationModals";
 
 import { formatCentsToMoney } from "@/utils/money";
 
@@ -74,9 +77,11 @@ const ChatsScreen = () => {
 
     const [sendToPayment, setSendToPayment] = useState(false);
 
-    // ✅ ADICIONAR: States para FaceTec
     const [showFaceTecModal, setShowFaceTecModal] = useState(false);
     const [pendingMessage, setPendingMessage] = useState("");
+
+    const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
+    const [showReviewModal, setShowReviewModal] = useState(false);
 
     const { conversationId } = useLocalSearchParams<{
         conversationId: string;
@@ -166,8 +171,8 @@ const ChatsScreen = () => {
                 !isCreator &&
                 messages.length > 0,
 
-            // 5. Aguardando resposta como criador
-            () => answersCount <= 0 && isCreator,
+            // 5. precisa responder
+            () => answersCount > 0 && isCreator,
 
             // 6. Precisa conceder direitos de resposta
             () =>
@@ -181,41 +186,6 @@ const ChatsScreen = () => {
             // 8. Precisa definir prioridade
             () => !isCreator && priority === "LOW",
         ];
-
-        console.log("🔍 VERIFICANDO CONDIÇÕES DE BLOQUEIO PARA:", {
-            conversationId,
-            userType: user?.type,
-            isCreator,
-            isFinished,
-            messagesCount: messages?.length || 0,
-        });
-
-        const conditionDescriptions = [
-            "1. Precisa pagar para enviar mensagem",
-            "2. Aguardando apresentação",
-            "3. Resposta obrigatória pendente",
-            "4. Precisa responder mensagem opcional",
-            "5. Aguardando resposta como criador",
-            "6. Precisa conceder direitos de resposta",
-            "7. Já deu todos os direitos de resposta",
-            "8. Precisa definir prioridade",
-        ];
-
-        const triggeredCondition = blockingConditions.find((condition) =>
-            condition(),
-        );
-        if (triggeredCondition) {
-            const conditionIndex = blockingConditions.findIndex(
-                (condition) => condition === triggeredCondition,
-            );
-            console.log(
-                `🚫 CONDIÇÃO DE BLOQUEIO ATINGIDA: ${conditionDescriptions[conditionIndex]}`,
-            );
-        } else {
-            console.log(
-                "✅ NENHUMA CONDIÇÃO DE BLOQUEIO ATINGIDA - Chat liberado",
-            );
-        }
 
         return !blockingConditions.some((condition) => condition());
     };
@@ -239,10 +209,6 @@ const ChatsScreen = () => {
     );
 
     const scrollViewRef = useRef<ScrollView | null>(null);
-
-    const [showReviewScreen, setShowReviewScreen] = useState(false);
-    const [reviewAnimation] = useState(new Animated.Value(0));
-    const [showReviewButton, setShowReviewButton] = useState(false);
 
     const isObligatoryReply = () => {
         if (!contactConversation || !user) return false;
@@ -424,453 +390,364 @@ const ChatsScreen = () => {
         markMessagesAsRead,
     ]);
 
-    const contact = contactConversation?.contact;
-
-    const isReviewed = contactConversation?.isReviewed;
-    const isFinished = contactConversation?.isFinished;
-    const isCreator = contactConversation?.isCreator;
-
     useEffect(() => {
-        const shouldShowReview =
-            isCreator &&
-            !isReviewed &&
-            isFinished &&
+        if (
+            !isLoading &&
             contactConversation &&
-            !isLoading;
+            user &&
+            contactConversation.isCreator
+        ) {
+            const shouldShowModal =
+                (contactConversation.contactTotalAnswers === 4 &&
+                    !contactConversation.isFinished) ||
+                (contactConversation.isFinished &&
+                    !contactConversation.isReviewed);
 
-        if (shouldShowReview) {
-            setShowReviewButton(true);
-
-            const timer = setTimeout(() => {
-                setShowReviewScreen(true);
-                Animated.timing(reviewAnimation, {
-                    toValue: 1,
-                    duration: 800,
-                    easing: Easing.out(Easing.cubic),
-                    useNativeDriver: true,
-                }).start();
-            }, 3000);
-
-            return () => clearTimeout(timer);
-        } else {
-            setShowReviewScreen(false);
-            setShowReviewButton(false);
-            reviewAnimation.setValue(0);
+            if (shouldShowModal) {
+                setShowAllAnswersModal(true);
+            }
         }
-    }, [
-        isCreator,
-        isReviewed,
-        isFinished,
-        contactConversation,
-        isLoading,
-        reviewAnimation,
-    ]);
+    }, [contactConversation, isLoading, user]);
+
+    const contact = contactConversation?.contact;
 
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const isOnline = onlineUsers.includes(Number(contact?.id));
 
     return (
         <BaseContainer px="$0" pt={36}>
-            {showReviewButton && !showReviewScreen ? (
-                <VStack
-                    flex={1}
-                    justifyContent="center"
+            <>
+                <HStack
+                    gap="$3"
+                    px="$3"
+                    py="$2"
                     alignItems="center"
-                    px="$6"
+                    borderColor="$gray200"
+                    bgColor="$white"
+                    borderBottomWidth={1}
                 >
-                    <Box position="absolute" top="$6" left="$4" zIndex={1000}>
-                        <BackLeft />
-                    </Box>
-                    <VStack alignItems="center" gap="$4">
-                        <Text
-                            fontSize="$xl"
-                            fontWeight="$bold"
-                            color="$gray800"
-                            textAlign="center"
-                        >
-                            Conversa Finalizada
-                        </Text>
-                        <Text
-                            fontSize="$md"
-                            color="$gray600"
-                            textAlign="center"
-                            lineHeight="$lg"
-                        >
-                            Agora você pode avaliar o profissional pelo serviço
-                            prestado. Esta avaliação ajuda outros usuários a
-                            encontrarem os melhores profissionais.
-                        </Text>
-                        <Box mt="$4">
-                            <Text fontSize="$sm" color="$gray500">
-                                Carregando avaliação...
-                            </Text>
-                        </Box>
-                    </VStack>
-                </VStack>
-            ) : showReviewScreen ? (
-                <Animated.View
-                    style={{
-                        flex: 1,
-                        opacity: reviewAnimation,
-                        transform: [
-                            {
-                                scale: reviewAnimation.interpolate({
-                                    inputRange: [0, 1],
-                                    outputRange: [0.8, 1],
-                                }),
-                            },
-                        ],
-                    }}
-                >
-                    <VStack
-                        flex={1}
-                        justifyContent="center"
-                        alignItems="center"
-                    >
-                        <Box
-                            position="absolute"
-                            top="$6"
-                            left="$4"
-                            zIndex={1000}
-                        >
-                            <BackLeft />
-                        </Box>
-                        {user && contact && conversationId ? (
-                            <ReviewStars
-                                reviewerId={Number(user.id)}
-                                reviewedUserId={Number(contact.id)}
-                                conversationId={Number(conversationId)}
-                                onSuccess={() => {
-                                    toast({
-                                        title: t(
-                                            "review.success",
-                                            "Avaliação enviada com sucesso!",
-                                        ),
-                                        haptic: "success",
-                                        preset: "done",
-                                    });
-                                    router.back();
-                                }}
-                            />
-                        ) : (
-                            <Box>
-                                <Text>
-                                    Ocorreu um erro ao carregar a avaliação,
-                                    tente novamente mais tarde
-                                </Text>
-                            </Box>
-                        )}
-                    </VStack>
-                </Animated.View>
-            ) : (
-                <>
-                    <HStack
+                    <GoBack
+                        onPress={() => {
+                            if (
+                                formActive &&
+                                (contactConversation?.messages.length ?? 0) > 0
+                            ) {
+                                setFormActive(false);
+                                return;
+                            }
+                            router.back();
+                        }}
+                    />
+                    <Pressable
                         gap="$3"
-                        px="$3"
-                        py="$2"
                         alignItems="center"
-                        borderColor="$gray200"
-                        bgColor="$white"
-                        borderBottomWidth={1}
-                    >
-                        <GoBack
-                            onPress={() => {
-                                if (
-                                    formActive &&
-                                    (contactConversation?.messages.length ??
-                                        0) > 0
-                                ) {
-                                    setFormActive(false);
-                                    return;
-                                }
-                                router.back();
-                            }}
-                        />
-                        <Pressable
-                            gap="$3"
-                            alignItems="center"
-                            flexDirection="row"
-                            onPress={() => {
-                                if (!contact || isLoading) return;
+                        flexDirection="row"
+                        onPress={() => {
+                            if (!contact || isLoading) return;
 
-                                router.push(`/(profile)/${contact.uuid}`);
-                            }}
-                        >
-                            {isLoading ? (
-                                <ConversationHeaderSkeleton />
-                            ) : (
-                                contact && (
-                                    <Fragment>
-                                        <Avatar size="sm">
-                                            <AvatarFallbackText>
+                            router.push(`/(profile)/${contact.uuid}`);
+                        }}
+                    >
+                        {isLoading ? (
+                            <ConversationHeaderSkeleton />
+                        ) : (
+                            contact && (
+                                <Fragment>
+                                    <Avatar size="sm">
+                                        <AvatarFallbackText>
+                                            {contact.name}
+                                        </AvatarFallbackText>
+                                        {contact.icon && (
+                                            <AvatarImage
+                                                source={{
+                                                    uri: contact.icon,
+                                                }}
+                                                alt={`Foto de perfil de ${contact.name}`}
+                                            />
+                                        )}
+                                        {isOnline && <AvatarBadge />}
+                                    </Avatar>
+                                    <VStack gap={2}>
+                                        <HStack alignItems="center" gap="$1">
+                                            <ProfileName size="md">
                                                 {contact.name}
-                                            </AvatarFallbackText>
-                                            {contact.icon && (
-                                                <AvatarImage
-                                                    source={{
-                                                        uri: contact.icon,
-                                                    }}
-                                                    alt={`Foto de perfil de ${contact.name}`}
+                                            </ProfileName>
+
+                                            {contact.verifiedAt !== null && (
+                                                <MaterialIcons
+                                                    name="verified"
+                                                    size={12}
+                                                    color={
+                                                        Colors.primaryDefault
+                                                    }
+                                                    style={{ marginTop: 2 }}
                                                 />
                                             )}
-                                            {isOnline && <AvatarBadge />}
-                                        </Avatar>
-                                        <VStack gap={2}>
-                                            <HStack
-                                                alignItems="center"
-                                                gap="$1"
-                                            >
-                                                <ProfileName size="md">
-                                                    {contact.name}
-                                                </ProfileName>
-
-                                                {contact.verifiedAt !==
-                                                    null && (
-                                                    <MaterialIcons
-                                                        name="verified"
-                                                        size={12}
-                                                        color={
-                                                            Colors.primaryDefault
-                                                        }
-                                                        style={{ marginTop: 2 }}
-                                                    />
+                                        </HStack>
+                                        <HStack alignItems="center" gap="$1">
+                                            <Label size="sm">
+                                                {formatCentsToMoney(
+                                                    contact.price ?? 6000,
                                                 )}
-                                            </HStack>
-                                            <HStack
-                                                alignItems="center"
-                                                gap="$1"
-                                            >
-                                                <Label size="sm">
-                                                    {formatCentsToMoney(
-                                                        contact.price ?? 6000,
-                                                    )}
+                                            </Label>
+                                            {isOnline && (
+                                                <Label
+                                                    size="sm"
+                                                    color="$green600"
+                                                >
+                                                    • Online
                                                 </Label>
-                                                {isOnline && (
-                                                    <Label
-                                                        size="sm"
-                                                        color="$green600"
-                                                    >
-                                                        • Online
-                                                    </Label>
-                                                )}
-                                            </HStack>
-                                        </VStack>
-                                    </Fragment>
-                                )
-                            )}
-                        </Pressable>
-                    </HStack>
-                    <VStack flex={1}>
-                        {formActive ? (
-                            <SendMessageForm
-                                setPaymentItems={setPaymentItems}
-                                sendMessage={sendMessage}
-                                setFormActive={setFormActive}
-                                conversationId={conversationId}
-                                contactPrice={contact?.price ?? 10000}
-                                recipientSettings={
-                                    contactConversation?.contactSettings
-                                }
-                            />
-                        ) : (
-                            <VStack flex={1}>
-                                <ImageBackground
-                                    source={require("@/assets/images/chatBackground.png")}
-                                    w="$full"
-                                    h="$full"
-                                    resizeMode="cover"
-                                    zIndex={2}
-                                    position="relative"
-                                    alt="Imagem de fundo do chat"
-                                >
-                                    {!contactConversation && isLoading ? (
-                                        <ConversationSkeleton />
-                                    ) : !contactConversation ? (
-                                        <VStack
-                                            px="$3"
-                                            alignItems="center"
-                                            justifyContent="center"
-                                            flex={1}
-                                            mb="$4"
-                                        >
-                                            <Box>
-                                                <Text
-                                                    fontSize="$lg"
-                                                    color="#6B7280"
-                                                >
-                                                    Nenhuma mensagem encontrada
-                                                </Text>
-                                            </Box>
-                                        </VStack>
-                                    ) : (
-                                        <ScrollView
-                                            ref={scrollViewRef}
-                                            showsVerticalScrollIndicator={false}
-                                            contentContainerStyle={{
-                                                zIndex: 3,
-                                                paddingHorizontal: 12,
-                                                paddingBottom:
-                                                    contactConversation?.isFinished &&
-                                                    !contactConversation?.isCreator
-                                                        ? 96
-                                                        : 12,
-                                            }}
-                                        >
-                                            {contact &&
-                                                contactConversation.messages.map(
-                                                    (message, index) => (
-                                                        <Message
-                                                            key={index}
-                                                            message={message}
-                                                            contact={contact}
-                                                            isFirst={
-                                                                index === 0
-                                                            }
-                                                            user={user}
-                                                        />
-                                                    ),
-                                                )}
-                                            <InternalMessages
-                                                isLoading={isLoading}
-                                                handleSendToPayment={() => {
-                                                    setSendToPayment(true);
-                                                }}
-                                                sendToPayment={sendToPayment}
-                                                likeToAnswer={likeAnswer}
-                                                contactConversation={
-                                                    contactConversation
-                                                }
-                                                gaveRightAnswer={() =>
-                                                    gaveAnswerRight({
-                                                        conversationId,
-                                                    })
-                                                }
-                                                finishChat={() =>
-                                                    finishConversation({
-                                                        conversationId,
-                                                    })
-                                                }
-                                                changePriority={(
-                                                    priority: ConversationPriority,
-                                                ) =>
-                                                    changeConversationPriority({
-                                                        conversationId,
-                                                        priority,
-                                                    })
-                                                }
-                                                paymentItems={paymentItems}
-                                                contactName={contact?.name}
-                                                needAnswerOpen={needAnswerOpen}
-                                                setNeedAnswerOpen={
-                                                    setNeedAnswerOpen
-                                                }
-                                            />
-                                        </ScrollView>
-                                    )}
-                                    {shouldShowFakeTabs(
-                                        user,
-                                        contactConversation,
-                                        isLoading,
-                                    ) && <FakeTabs />}
-                                    {(contactConversation?.answersCount ?? 1) >
-                                        0 &&
-                                        (contactConversation?.messages.length ??
-                                            0) > 0 &&
-                                        !contactConversation?.isFinished && (
-                                            <HStack
-                                                bgColor="$gray100"
-                                                px="$2"
-                                                py="$3"
-                                                zIndex={4}
-                                                justifyContent="space-between"
-                                                alignItems="center"
-                                                borderTopWidth={0.5}
-                                                borderTopColor="$gray300"
-                                                gap="$2"
-                                            >
-                                                <AttachmentsMenu
-                                                    conversationId={
-                                                        conversationId
-                                                    }
-                                                    sendMessage={sendMessage}
-                                                />
-                                                <Input
-                                                    flex={1}
-                                                    variant="rounded"
-                                                    bgColor="$white"
-                                                    size="xl"
-                                                    borderWidth={0}
-                                                    alignItems="center"
-                                                >
-                                                    <InputField
-                                                        pl="$5"
-                                                        bgColor="$white"
-                                                        placeholder="Mensagem..."
-                                                        placeholderTextColor="#6B7280"
-                                                        size="lg"
-                                                        value={message}
-                                                        onChangeText={
-                                                            setMessage
-                                                        }
-                                                    />
-                                                    <InputSlot>
-                                                        <Pressable
-                                                            rounded="$full"
-                                                            px="$4"
-                                                            py="$2"
-                                                            mr="$1"
-                                                            bgColor="$primaryDefault"
-                                                            onPress={
-                                                                handleSendMessage
-                                                            }
-                                                        >
-                                                            <Text
-                                                                color="white"
-                                                                fontWeight="$bold"
-                                                            >
-                                                                Enviar
-                                                            </Text>
-                                                        </Pressable>
-                                                    </InputSlot>
-                                                </Input>
-                                                <Text
-                                                    fontSize={16}
-                                                    fontFamily="$arialHeading"
-                                                    color="$primaryDefault"
-                                                >
-                                                    {Math.abs(
-                                                        (contactConversation?.totalAnswers ??
-                                                            3) - 3,
-                                                    )}
-                                                    /3
-                                                </Text>
-                                            </HStack>
-                                        )}
-                                </ImageBackground>
-                            </VStack>
+                                            )}
+                                        </HStack>
+                                    </VStack>
+                                </Fragment>
+                            )
                         )}
-                    </VStack>
-                    {sendToPayment && (
-                        <Confirmation
-                            contact={contactConversation?.contact}
+                    </Pressable>
+                </HStack>
+                <VStack flex={1}>
+                    {formActive ? (
+                        <SendMessageForm
+                            setPaymentItems={setPaymentItems}
+                            sendMessage={sendMessage}
+                            setFormActive={setFormActive}
                             conversationId={conversationId}
-                            paymentItems={paymentItems}
-                            setSendToPayment={setSendToPayment}
+                            contactPrice={contact?.price ?? 10000}
+                            recipientSettings={
+                                contactConversation?.contactSettings
+                            }
                         />
+                    ) : (
+                        <VStack flex={1}>
+                            <ImageBackground
+                                source={require("@/assets/images/chatBackground.png")}
+                                w="$full"
+                                h="$full"
+                                resizeMode="cover"
+                                zIndex={2}
+                                position="relative"
+                                alt="Imagem de fundo do chat"
+                            >
+                                {!contactConversation && isLoading ? (
+                                    <ConversationSkeleton />
+                                ) : !contactConversation ? (
+                                    <VStack
+                                        px="$3"
+                                        alignItems="center"
+                                        justifyContent="center"
+                                        flex={1}
+                                        mb="$4"
+                                    >
+                                        <Box>
+                                            <Text
+                                                fontSize="$lg"
+                                                color="#6B7280"
+                                            >
+                                                Nenhuma mensagem encontrada
+                                            </Text>
+                                        </Box>
+                                    </VStack>
+                                ) : (
+                                    <ScrollView
+                                        ref={scrollViewRef}
+                                        showsVerticalScrollIndicator={false}
+                                        contentContainerStyle={{
+                                            zIndex: 3,
+                                            paddingHorizontal: 12,
+                                            paddingBottom:
+                                                contactConversation?.isFinished &&
+                                                !contactConversation?.isCreator
+                                                    ? 96
+                                                    : 12,
+                                        }}
+                                    >
+                                        {contact &&
+                                            contactConversation.messages.map(
+                                                (message, index) => (
+                                                    <Message
+                                                        key={index}
+                                                        message={message}
+                                                        contact={contact}
+                                                        isFirst={index === 0}
+                                                        user={user}
+                                                    />
+                                                ),
+                                            )}
+                                        <InternalMessages
+                                            isLoading={isLoading}
+                                            handleSendToPayment={() => {
+                                                setSendToPayment(true);
+                                            }}
+                                            sendToPayment={sendToPayment}
+                                            likeToAnswer={likeAnswer}
+                                            contactConversation={
+                                                contactConversation
+                                            }
+                                            gaveRightAnswer={() =>
+                                                gaveAnswerRight({
+                                                    conversationId,
+                                                })
+                                            }
+                                            finishChat={() =>
+                                                finishConversation({
+                                                    conversationId,
+                                                })
+                                            }
+                                            changePriority={(
+                                                priority: ConversationPriority,
+                                            ) =>
+                                                changeConversationPriority({
+                                                    conversationId,
+                                                    priority,
+                                                })
+                                            }
+                                            paymentItems={paymentItems}
+                                            contactName={contact?.name}
+                                            needAnswerOpen={needAnswerOpen}
+                                            setNeedAnswerOpen={
+                                                setNeedAnswerOpen
+                                            }
+                                            shouldNotShowAnything={
+                                                showAllAnswersModal ||
+                                                showReviewModal
+                                            }
+                                        />
+                                    </ScrollView>
+                                )}
+                                {shouldShowFakeTabs(
+                                    user,
+                                    contactConversation,
+                                    isLoading,
+                                ) && <FakeTabs />}
+                                {(contactConversation?.answersCount ?? 1) > 0 &&
+                                    (contactConversation?.messages.length ??
+                                        0) > 0 &&
+                                    !contactConversation?.isFinished && (
+                                        <HStack
+                                            bgColor="$gray100"
+                                            px="$2"
+                                            py="$3"
+                                            zIndex={4}
+                                            justifyContent="space-between"
+                                            alignItems="center"
+                                            borderTopWidth={0.5}
+                                            borderTopColor="$gray300"
+                                            gap="$2"
+                                        >
+                                            <AttachmentsMenu
+                                                conversationId={conversationId}
+                                                sendMessage={sendMessage}
+                                            />
+                                            <Input
+                                                flex={1}
+                                                variant="rounded"
+                                                bgColor="$white"
+                                                size="xl"
+                                                borderWidth={0}
+                                                alignItems="center"
+                                            >
+                                                <InputField
+                                                    pl="$5"
+                                                    bgColor="$white"
+                                                    placeholder="Mensagem..."
+                                                    placeholderTextColor="#6B7280"
+                                                    size="lg"
+                                                    value={message}
+                                                    onChangeText={setMessage}
+                                                />
+                                                <InputSlot>
+                                                    <Pressable
+                                                        rounded="$full"
+                                                        px="$4"
+                                                        py="$2"
+                                                        mr="$1"
+                                                        bgColor="$primaryDefault"
+                                                        onPress={
+                                                            handleSendMessage
+                                                        }
+                                                    >
+                                                        <Text
+                                                            color="white"
+                                                            fontWeight="$bold"
+                                                        >
+                                                            Enviar
+                                                        </Text>
+                                                    </Pressable>
+                                                </InputSlot>
+                                            </Input>
+                                            <Text
+                                                fontSize={16}
+                                                fontFamily="$arialHeading"
+                                                color="$primaryDefault"
+                                            >
+                                                {Math.abs(
+                                                    (contactConversation?.totalAnswers ??
+                                                        3) - 3,
+                                                )}
+                                                /3
+                                            </Text>
+                                        </HStack>
+                                    )}
+                            </ImageBackground>
+                        </VStack>
                     )}
-                    <FaceTecVerificationModal
-                        isOpen={showFaceTecModal}
-                        onClose={() => {
-                            setShowFaceTecModal(false);
-                            setPendingMessage("");
-                        }}
-                        onVerificationSuccess={handleFaceTecSuccess}
-                        onVerificationError={handleFaceTecError}
-                        title="Resposta Obrigatória"
-                        description="Esta é sua primeira resposta a uma mensagem paga. Para garantir a autenticidade, precisamos verificar sua identidade."
+                </VStack>
+                {sendToPayment && (
+                    <Confirmation
+                        contact={contactConversation?.contact}
+                        conversationId={conversationId}
+                        paymentItems={paymentItems}
+                        setSendToPayment={setSendToPayment}
                     />
-                </>
-            )}
+                )}
+                <FaceTecVerificationModal
+                    isOpen={showFaceTecModal}
+                    onClose={() => {
+                        setShowFaceTecModal(false);
+                        setPendingMessage("");
+                    }}
+                    onVerificationSuccess={handleFaceTecSuccess}
+                    onVerificationError={handleFaceTecError}
+                    title="Resposta Obrigatória"
+                    description="Esta é sua primeira resposta a uma mensagem paga. Para garantir a autenticidade, precisamos verificar sua identidade."
+                />
+
+                <AllAnswersSentModal
+                    isOpen={showAllAnswersModal}
+                    onClose={() => setShowAllAnswersModal(false)}
+                    onReview={() => {
+                        setShowAllAnswersModal(false);
+                        setShowReviewModal(true);
+                    }}
+                    variant={
+                        contactConversation?.isFinished &&
+                        !contactConversation?.isReviewed
+                            ? "conversation_finished"
+                            : "all_answers"
+                    }
+                />
+
+                {user && contact && conversationId && (
+                    <ReviewModal
+                        isOpen={showReviewModal}
+                        onClose={() => setShowReviewModal(false)}
+                        reviewerId={Number(user.id)}
+                        reviewedUserId={Number(contact.id)}
+                        conversationId={Number(conversationId)}
+                        onSuccess={() => {
+                            toast({
+                                title: t(
+                                    "review.success",
+                                    "Avaliação enviada com sucesso!",
+                                ),
+                                haptic: "success",
+                                preset: "done",
+                            });
+                            router.back();
+                        }}
+                    />
+                )}
+            </>
         </BaseContainer>
     );
 };

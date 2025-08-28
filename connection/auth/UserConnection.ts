@@ -132,7 +132,7 @@ export const changePassword = async ({
 }> => {
     try {
         await setAuthorizationHeader();
-        
+
         const response = await api.patch("/user/change-password", {
             currentPassword,
             newPassword,
@@ -144,10 +144,12 @@ export const changePassword = async ({
         };
     } catch (error: any) {
         console.error("Erro ao alterar senha:", error.response?.data);
-        
+
         return {
             success: false,
-            message: error.response?.data?.message || "Erro ao alterar senha. Tente novamente.",
+            message:
+                error.response?.data?.message ||
+                "Erro ao alterar senha. Tente novamente.",
         };
     }
 };

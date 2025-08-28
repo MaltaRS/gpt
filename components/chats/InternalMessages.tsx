@@ -29,6 +29,7 @@ type InternalMessagesProps = {
     paymentItems: PaymentItems;
     contactName: string | undefined;
     needAnswerOpen?: boolean | undefined;
+    shouldNotShowAnything?: boolean;
     changePriority: (priority: ConversationPriority) => void;
     handleSendToPayment: () => void;
     gaveRightAnswer: () => void;
@@ -66,6 +67,7 @@ export const InternalMessages = ({
     paymentItems,
     needAnswerOpen,
     contactConversation,
+    shouldNotShowAnything,
     changePriority,
     finishChat,
     likeToAnswer,
@@ -418,6 +420,7 @@ export const InternalMessages = ({
         isFinished,
         contactAnswersCount,
         contactTotalAnswers,
+        shouldNotShowAnything,
         router,
         changePriority,
         gaveRightAnswer,
@@ -437,6 +440,7 @@ export const InternalMessages = ({
     return (
         <Fragment>
             {isReady &&
+                !shouldNotShowAnything &&
                 internalMessages
                     .filter((msg) => msg.active && msg.type === "floating")
                     .map((msg, index) => (
@@ -575,6 +579,7 @@ export const InternalMessages = ({
                         </HStack>
                     ))}
             {isReady &&
+                !shouldNotShowAnything &&
                 internalMessages
                     .filter((msg) => msg.active && msg.type === "actionSheet")
                     .map((msg, index) => (
