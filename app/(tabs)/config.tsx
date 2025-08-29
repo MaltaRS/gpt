@@ -154,15 +154,7 @@ const ConfigScreen = () => {
                                         )
                                     }
                                 />
-                                <ConfigItem
-                                    title={t("config.items.permissions")}
-                                    icon={Shield}
-                                    onPress={() =>
-                                        router.push(
-                                            "/(config)/(message)/permissions",
-                                        )
-                                    }
-                                />
+
                                 <ConfigItem
                                     title={t("config.items.conversations")}
                                     icon={MessageCircle}

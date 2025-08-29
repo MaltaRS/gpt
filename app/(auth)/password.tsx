@@ -131,11 +131,7 @@ const PasswordScreen = () => {
                             }) => (
                                 <Input
                                     variant="outline"
-                                    size="lg"
-                                    borderRadius={8}
-                                    borderColor="$gray400"
                                     isInvalid={!!errors.password}
-                                    $invalid-borderColor="$negative"
                                 >
                                     <InputField
                                         type={

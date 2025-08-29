@@ -167,14 +167,9 @@ const WelcomeScreen = () => {
                                 render={({ field: { onChange, value } }) => (
                                     <Input
                                         variant="outline"
-                                        size="lg"
-                                        borderRadius={8}
-                                        borderColor="$gray300"
                                         isInvalid={!!errors.emailOrUsername}
-                                        $invalid-borderColor="$negative"
                                     >
                                         <InputField
-                                            fontWeight="$normal"
                                             placeholder={t(
                                                 "welcome.emailOrUsernamePlaceholder",
                                             )}
@@ -186,9 +181,9 @@ const WelcomeScreen = () => {
                                 )}
                             />
                             {errors.emailOrUsername && (
-                                <Text color="$negative">
+                                <Paragraph size="sm" color="$negative">
                                     {errors.emailOrUsername.message}
-                                </Text>
+                                </Paragraph>
                             )}
                         </VStack>
                     </VStack>
@@ -200,7 +195,7 @@ const WelcomeScreen = () => {
                         <ButtonText>{t("welcome.continueButton")}</ButtonText>
                     </Button>
                     <Link href="/(auth)/signup" asChild>
-                        <Text
+                        <Paragraph size="sm"
                             textAlign="center"
                             mt="$2"
                             textDecorationColor="$primaryDefault"
@@ -208,7 +203,7 @@ const WelcomeScreen = () => {
                             color="$primaryDefault"
                         >
                             {t("welcome.signupLink")}
-                        </Text>
+                        </Paragraph>
                     </Link>
                 </VStack>
             </ScrollView>

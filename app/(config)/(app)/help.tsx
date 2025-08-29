@@ -261,28 +261,25 @@ export default function HelpScreen() {
       borderWidth={1}
       borderColor="$gray200"
       overflow="hidden"
+      gap="$4"
     >
       <HStack
-        px="$4"
-        py="$3.5"
+        px="$6"
+        py="$10"
         alignItems="center"
         justifyContent="space-between"
         width="100%"
       >
-        <SkeletonBox height={16} width={"70%"} borderRadius={6} {...shimmerProps} />
+        <SkeletonBox height={16} width={"90%"} borderRadius={6} {...shimmerProps} />
         <SkeletonBox height={16} width={16} borderRadius={999} {...shimmerProps} />
       </HStack>
 
 
-      <VStack px="$4" py="$3" gap="$2">
-        <SkeletonBox height={12} width={"95%"} borderRadius={6} {...shimmerProps} />
-        <SkeletonBox height={12} width={"85%"} borderRadius={6} {...shimmerProps} />
-        <SkeletonBox height={12} width={"60%"} borderRadius={6} {...shimmerProps} />
-      </VStack>
+   
     </VStack>
   );
 
-  const FAQSkeletonList = ({ count = 6 }: { count?: number }) => (
+  const FAQSkeletonList = ({ count = 4 }: { count?: number }) => (
     <VStack gap="$3">
       {Array.from({ length: count }).map((_, i) => (
         <FAQSkeletonItem key={`faq-skel-${i}`} />

@@ -41,9 +41,7 @@ export const StepPassword = memo(() => {
                     render={({ field: { onBlur, onChange, ref, value } }) => (
                         <Input
                             variant="underlined"
-                            size="lg"
                             isInvalid={!!errors.password}
-                            $invalid-borderColor="$negative"
                         >
                             <InputField
                                 type={showPassword ? "text" : "password"}
@@ -77,7 +75,6 @@ export const StepPassword = memo(() => {
                     render={({ field: { onBlur, onChange, ref, value } }) => (
                         <Input
                             variant="underlined"
-                            size="lg"
                             isInvalid={!!errors.confirm_password}
                             $invalid-borderColor="$negative"
                         >

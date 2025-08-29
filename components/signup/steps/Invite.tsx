@@ -109,10 +109,8 @@ export const StepInvite = memo(
                         }) => (
                             <Input
                                 variant="underlined"
-                                size="lg"
                                 isDisabled={disabled}
                                 isInvalid={!!errors.inviteCode}
-                                $invalid-borderColor="$negative"
                             >
                                 <InputField
                                     placeholder="Digite o código de convite"

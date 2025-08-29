@@ -571,6 +571,7 @@ export const gluestackUIConfig = createConfig({
             body: "Inter_400Regular",
             novaBody: "Inter_400Regular",
             arialBody: "Arial",
+            light: "Inter_300Light"
         },
         fontSizes: {
             "2xs": 10,

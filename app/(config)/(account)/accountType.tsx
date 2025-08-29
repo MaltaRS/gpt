@@ -9,6 +9,7 @@ import {
     HStack,
     Spinner,
     InputField,
+    Input,
     InputIcon,
     InputSlot,
     Pressable,
@@ -30,7 +31,6 @@ import { UseInvitation } from "@/connection/invite/InviteConnection";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import MaskInput from "react-native-mask-input";
 import { validateDocument } from "@/utils/documentValidation";
-import { Input } from "@/components/ui/Input";
 import { Colors } from "@/constants/Colors";
 
 const AccountType = () => {
@@ -334,7 +334,7 @@ const AccountType = () => {
                                                             color={
                                                                 hasInvite
                                                                     ? "$gray800"
-                                                                    : "$gray400"
+                                                                    : "$primaryDefault"
                                                             }
                                                             fontFamily={
                                                                 hasInvite
@@ -356,7 +356,7 @@ const AccountType = () => {
                                                             color={
                                                                 !hasInvite
                                                                     ? "$gray800"
-                                                                    : "$gray400"
+                                                                    : "$primaryDefault"
                                                             }
                                                             fontFamily={
                                                                 !hasInvite
@@ -373,7 +373,6 @@ const AccountType = () => {
                                                     <Fragment>
                                                         <Input
                                                             variant="outline"
-                                                            size="md"
                                                             isDisabled={
                                                                 isValidatingCode ||
                                                                 codeSuccess
@@ -385,6 +384,7 @@ const AccountType = () => {
                                                             mt="$1"
                                                             mb="$2"
                                                         >
+                                                        
                                                             <InputField
                                                                 placeholder="Digite o código de convite"
                                                                 value={
@@ -395,6 +395,8 @@ const AccountType = () => {
                                                                 }
                                                                 fontFamily="$Inter_400Regular"
                                                                 maxLength={8}
+                                                                
+                                                                autoCapitalize="characters"
                                                             />
                                                             <InputSlot pr="$3">
                                                                 {codeSuccess && (
@@ -490,14 +492,13 @@ const AccountType = () => {
                                                         </Paragraph>
                                                         <Input
                                                             variant="outline"
-                                                            size="md"
                                                             isInvalid={
                                                                 !!cpfError
                                                             }
                                                             mb="$4"
                                                             height={48}
                                                         >
-                                                            <MaskInput
+                                                            <MaskInput 
                                                                 value={cpf}
                                                                 onChangeText={(
                                                                     text,
@@ -546,11 +547,7 @@ const AccountType = () => {
                                                                 keyboardType="numeric"
                                                                 autoCapitalize="characters"
                                                                 maxLength={14}
-                                                                style={{
-                                                                    fontSize: 16,
-                                                                    flex: 1,
-                                                                    paddingHorizontal: 12,
-                                                                }}
+                                                                style={{marginLeft: 12}}
                                                             />
                                                         </Input>
                                                         {cpfError && (

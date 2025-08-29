@@ -1,12 +1,14 @@
 import { createInput } from "@gluestack-ui/input";
 import { styled, AsForwarder } from "@gluestack-style/react";
 import { View, Pressable, TextInput } from "react-native";
+import { Colors } from "@/constants/Colors";
+
 const StyledRoot = styled(
   View,
   {
     borderWidth: 1,
-    borderColor: "$background300",
-    borderRadius: "$sm",
+    borderColor: "$gray300",
+    borderRadius: "$lg",
     flexDirection: "row",
     overflow: "hidden",
     alignContent: "center",
@@ -100,14 +102,14 @@ const StyledRoot = styled(
           borderRadius: 0,
           borderBottomWidth: "$1",
           ":focus": {
-            borderColor: "$primary700",
+            borderColor: "$primaryDefault",
             _web: {
               boxShadow: "inset 0 -1px 0 0 $primary700",
             },
           },
           ":invalid": {
-            borderBottomWidth: 2,
-            borderBottomColor: "$error700",
+            borderBottomWidth: 1.5,
+            borderBottomColor: "$negative",
             _web: {
               boxShadow: "inset 0 -1px 0 0 $error700",
             },
@@ -141,13 +143,14 @@ const StyledRoot = styled(
             },
           },
           ":focus": {
-            borderColor: "$primary700",
+            borderColor: "$primaryDefault",
+            borderWidth: 1.3,
             _web: {
               boxShadow: "inset 0 0 0 1px $primary700",
             },
           },
           ":invalid": {
-            borderColor: "$error700",
+            borderColor: "$negative",
             _web: {
               boxShadow: "inset 0 0 0 1px $error700",
             },
@@ -189,7 +192,7 @@ const StyledRoot = styled(
             },
           },
           ":invalid": {
-            borderColor: "$error700",
+            borderColor: "#fff",
             _web: {
               boxShadow: "inset 0 0 0 1px $error700",
             },
@@ -218,7 +221,7 @@ const StyledRoot = styled(
       },
     },
     defaultProps: {
-      size: "md",
+      size: "xl",
       variant: "outline",
     },
   },
@@ -320,7 +323,7 @@ const StyledInputField = styled(
     flex: 1,
     color: "$gray800",
     props: {
-      placeholderTextColor: "$text400",
+      placeholderTextColor: "$gray400",
       fontFamily: "$Inter_400Regular",
     },
     _web: {
@@ -347,7 +350,7 @@ const StyledInputField = styled(
           fontSize: "$lg",
         },
         xl: {
-          fontSize: "$xl",
+          fontSize: "$md",
         },
         "2xl": {
           fontSize: "$2xl",

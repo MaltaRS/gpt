@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Colors } from "@/constants/Colors";
 
 import {
     VStack,
@@ -13,6 +14,7 @@ import {
     Spinner,
     Input,
     InputField,
+    ScrollView,
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -22,6 +24,8 @@ import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { changePassword } from "@/connection/auth/UserConnection";
 import { toast } from "burnt";
 import { useAuth } from "@/Context/AuthProvider";
+import { Title } from "@/components/typography";
+import { Notice } from "@/components/ui/Notice";
 
 const changePasswordSchema = z
     .object({
@@ -33,9 +37,7 @@ const changePasswordSchema = z
                 /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
                 "Nova senha deve conter pelo menos uma letra minúscula, uma maiúscula e um número",
             ),
-        confirmPassword: z
-            .string()
-            .min(1, "Confirmação de senha é obrigatória"),
+        confirmPassword: z.string().min(1, "Confirmação de senha é obrigatória"),
     })
     .refine((data) => data.newPassword === data.confirmPassword, {
         message: "As senhas não coincidem",
@@ -99,162 +101,121 @@ export default function ChangePasswordScreen() {
 
     return (
         <BaseContainer>
-            <VStack flex={1} gap="$4">
-                <HeaderContainer title="Alterar Senha" />
+            <HeaderContainer title="Alterar Senha" />
 
-                <VStack gap="$4" mt="$6" px="$4">
+            <VStack flex={1} position="relative">
+                <VStack gap="$4" mt="$6">
                     <VStack gap="$2">
-                        <Text
-                            size="sm"
-                            fontWeight="$medium"
-                            color="$textLight700"
-                        >
-                            Senha Atual
-                        </Text>
+                        <Title size="sm">Senha Atual</Title>
                         <Controller
                             control={control}
                             name="currentPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input
-                                    variant="rounded"
-                                    bgColor="$gray100"
-                                    size="md"
-                                    borderWidth={errors.currentPassword ? 1 : 0}
-                                    borderColor={
-                                        errors.currentPassword
-                                            ? "$red500"
-                                            : "transparent"
-                                    }
+                                <Input   variant="outline" isInvalid={!!errors.currentPassword}
+                                  
+                          
                                 >
-                                    <InputField
+                                    <InputField 
                                         placeholder="Digite sua senha atual"
                                         value={value || ""}
                                         onChangeText={onChange}
                                         secureTextEntry
-                                        bgColor="$gray100"
+                                        autoCapitalize="none"
                                     />
                                 </Input>
                             )}
                         />
                         {errors.currentPassword && (
-                            <Text size="xs" color="$red500">
+                            <Text size="xs" color="$negative">
                                 {errors.currentPassword.message}
                             </Text>
                         )}
                     </VStack>
 
                     <VStack gap="$2">
-                        <Text
-                            size="sm"
-                            fontWeight="$medium"
-                            color="$textLight700"
-                        >
-                            Nova Senha
-                        </Text>
+                        <Title size="sm">Nova senha</Title>
                         <Controller
                             control={control}
                             name="newPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input
-                                    variant="rounded"
-                                    bgColor="$gray100"
-                                    size="md"
-                                    borderWidth={errors.newPassword ? 1 : 0}
-                                    borderColor={
-                                        errors.newPassword
-                                            ? "$red500"
-                                            : "transparent"
-                                    }
+                                <Input isInvalid={!!errors.currentPassword}
+                                    variant="outline"
+
                                 >
                                     <InputField
                                         placeholder="Digite sua nova senha"
                                         value={value || ""}
                                         onChangeText={onChange}
                                         secureTextEntry
-                                        bgColor="$gray100"
+                                        autoCapitalize="none"
                                     />
                                 </Input>
                             )}
                         />
                         {errors.newPassword && (
-                            <Text size="xs" color="$red500">
+                            <Text size="xs" color="$negative">
                                 {errors.newPassword.message}
                             </Text>
                         )}
                     </VStack>
 
                     <VStack gap="$2">
-                        <Text
-                            size="sm"
-                            fontWeight="$medium"
-                            color="$textLight700"
-                        >
-                            Confirmar Nova Senha
-                        </Text>
+                        <Title size="sm">Confirmar nova senha</Title>
                         <Controller
                             control={control}
                             name="confirmPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input
-                                    variant="rounded"
-                                    bgColor="$gray100"
-                                    size="md"
-                                    borderWidth={errors.confirmPassword ? 1 : 0}
-                                    borderColor={
-                                        errors.confirmPassword
-                                            ? "$red500"
-                                            : "transparent"
-                                    }
+                                <Input isInvalid={!!errors.currentPassword}
+                                    variant="outline"
+
                                 >
                                     <InputField
                                         placeholder="Confirme sua nova senha"
                                         value={value || ""}
                                         onChangeText={onChange}
                                         secureTextEntry
-                                        bgColor="$gray100"
+                                        autoCapitalize="none"
                                     />
                                 </Input>
                             )}
                         />
                         {errors.confirmPassword && (
-                            <Text size="xs" color="$red500">
+                            <Text size="xs" color="$negative">
                                 {errors.confirmPassword.message}
                             </Text>
                         )}
                     </VStack>
 
-                    <VStack
-                        gap="$2"
-                        mt="$4"
-                        p="$3"
-                        bg="$backgroundLight100"
-                        borderRadius="$md"
-                    >
-                        <Text
-                            size="xs"
-                            fontWeight="$medium"
-                            color="$textLight600"
-                        >
-                            Dicas de Segurança:
-                        </Text>
-                        <Text size="xs" color="$textLight500">
-                            • Use pelo menos 6 caracteres
-                        </Text>
-                        <Text size="xs" color="$textLight500">
-                            • Inclua letras maiúsculas, minúsculas e números
-                        </Text>
-                        <Text size="xs" color="$textLight500">
-                            • Evite senhas óbvias ou informações pessoais
-                        </Text>
-                    </VStack>
+               
+                </VStack>
+                
 
+                <VStack marginTop={40} >
+                    <Notice
+                        title="Dicas de Segurança:"
+                        description={"• Use pelo menos 6 caracteres\n• Inclua letras maiúsculas, minúsculas e números\n• Evite senhas óbvias ou informações pessoais"}
+                        iconName="alert-circle"
+                        iconColor={Colors.primaryDefault}   // cor do ícone (e da borda esquerda)
+                        textColor={Colors.gray600} 
+                        backgroundColor="$primaryLight"    // cor do texto (opcional; se omitir, usa iconColor)
+                        />
+
+                </VStack>
+
+                  <VStack
+                    position="absolute"
+                    bottom={0}
+                    left={0}
+                    right={0}
+                    backgroundColor="$white"
+                    pb="$6"
+                  >
                     <Button
                         size="lg"
                         variant="solid"
                         action="primary"
                         onPress={handleSubmit(onSubmit)}
                         isDisabled={isLoading}
-                        mt="$6"
                     >
                         {isLoading ? (
                             <HStack gap="$2" alignItems="center">

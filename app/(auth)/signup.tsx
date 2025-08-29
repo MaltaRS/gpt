@@ -998,7 +998,7 @@ const SignUp = () => {
                                 )}
 
                                 {!isGlobalLoading && (
-                                    <ButtonText textAlign="center" size="md">
+                                    <ButtonText>
                                         Continuar
                                     </ButtonText>
                                 )}

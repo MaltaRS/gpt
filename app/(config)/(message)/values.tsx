@@ -175,7 +175,10 @@ export default function ConfigDefinedValueMsgScreen() {
             <Notice
                   title="Preço Dinâmico!"
                   description="O preço é calculado dinamicamente conforme a oferta e a procura, com base no volume de mensagens lidas e recebidas."
-                  iconName="alert-circle"
+                 iconName="alert-circle"
+                 iconColor={Colors.primaryDefault}   // cor do ícone (e da borda esquerda)
+                 textColor={Colors.gray600} 
+                 backgroundColor="$primaryLight" 
               />
               </VStack>
             </>

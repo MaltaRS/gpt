@@ -42,10 +42,8 @@ export const StepName = memo(() => {
                     }) => (
                         <Input
                             variant="underlined"
-                            size="lg"
                             isDisabled={disabled}
                             isInvalid={!!errors.name}
-                            $invalid-borderColor="$negative"
                         >
                             <InputField
                                 placeholder="Seu nome"

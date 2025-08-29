@@ -110,7 +110,6 @@ export const StepEmail = memo(
                     }) => (
                         <Input
                             variant="underlined"
-                            size="lg"
                             isDisabled={disabled}
                             isInvalid={
                                 !!errors.email ||

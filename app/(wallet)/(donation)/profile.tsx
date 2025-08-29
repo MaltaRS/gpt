@@ -34,7 +34,8 @@ export default function ProfileInstitution() {
   const institutionId =
     Array.isArray(id) ? id[0] : typeof id === "string" ? id : undefined;
 
-  const [activeTab, setActiveTab] = useState<"sobre" | "doadores">("sobre");
+  // 🔧 FIX: usar "informacoes" ao invés de "doadores"
+  const [activeTab, setActiveTab] = useState<"sobre" | "informacoes">("sobre");
 
   const {
     data: institutionData,
@@ -100,14 +101,14 @@ export default function ProfileInstitution() {
       >
         <VStack gap="$2">
           <Title>Sobre Nós</Title>
-          <Paragraph>
+          <Paragraph textAlign= "justify" >
             {institutionData.description || "Nenhuma descrição disponível."}
           </Paragraph>
         </VStack>
       </ScrollView>
     </View>
   );
-
+  
   const DonationsSection = () => (
     <VStack mt="$4" gap="$4">
       <VStack gap="$2">
@@ -181,8 +182,8 @@ export default function ProfileInstitution() {
             />
             <TabButton
               title="Informações"
-              isActive={activeTab === "Informações"}
-              onPress={() => setActiveTab("doadores")}
+              isActive={activeTab === "informacoes"}        // 🔧 FIX
+              onPress={() => setActiveTab("informacoes")}   // 🔧 FIX
             />
           </HStack>
 

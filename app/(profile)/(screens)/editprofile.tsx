@@ -31,6 +31,7 @@ import {
     TextareaInput,
     Box,
     Text,
+    Input
 } from "@/gluestackComponents";
 
 import { Controller, useForm } from "react-hook-form";
@@ -42,7 +43,6 @@ import { ProfilePhotoSheet } from "@/components/ui/ProfilePhotoSheet";
 import { ConfigItem } from "@/components/tabs/config/ConfigItem";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import TitleInfo from "@/components/ui/TitleInfo";
-import { Input } from "@/components/ui/Input";
 
 import { useAuth } from "@/Context/AuthProvider";
 
@@ -366,20 +366,12 @@ const EditProfileScreen = () => {
                                         field: { onChange, value },
                                     }) => (
                                         <Input
-                                            size="xl"
                                             mt="$2"
-                                            h={55}
-                                            borderColor="$gray200"
-                                            borderWidth={1}
-                                            borderRadius={10}
                                             isInvalid={!!errors.name}
-                                            $invalid-borderColor="$negative"
                                         >
                                             <InputField
                                                 placeholder="Nome..."
                                                 size="md"
-                                                fontFamily="$Inter_400Regular"
-                                                color="$gray600"
                                                 maxLength={50}
                                                 value={value}
                                                 onChangeText={onChange}
@@ -405,11 +397,6 @@ const EditProfileScreen = () => {
                                         field: { onChange, value },
                                     }) => (
                                         <Input
-                                            size="xl"
-                                            h={55}
-                                            borderColor="$gray200"
-                                            borderWidth={1}
-                                            borderRadius={10}
                                             isInvalid={!!errors.username}
                                             $invalid-borderColor="$negative"
                                         >
@@ -461,16 +448,15 @@ const EditProfileScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Textarea
+                                        <Input
                                             size="md"
                                             minHeight={60}
-                                            borderColor="$gray200"
                                             borderWidth={1}
                                             borderRadius={10}
                                             isInvalid={!!errors.bio}
                                             style={{ height: "auto" }}
                                         >
-                                            <TextareaInput
+                                            <InputField
                                                 placeholder="Bio..."
                                                 size="md"
                                                 fontFamily="$Inter_400Regular"
@@ -481,7 +467,7 @@ const EditProfileScreen = () => {
                                                 multiline
                                                 style={{ height: "auto" }}
                                             />
-                                        </Textarea>
+                                        </Input>
                                     )}
                                 />
                             </FormControl>
@@ -496,19 +482,13 @@ const EditProfileScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Textarea
-                                            size="xl"
+                                        <Input
                                             minHeight={100}
-                                            borderColor="$gray200"
-                                            borderWidth={1}
-                                            borderRadius={10}
                                             isInvalid={!!errors.about}
                                             style={{ height: "auto" }}
                                         >
-                                            <TextareaInput
+                                            <InputField
                                                 placeholder="Sobre..."
-                                                fontSize="$md"
-                                                fontFamily="$Inter_400Regular"
                                                 color="$gray800"
                                                 value={value}
                                                 onChangeText={onChange}
@@ -516,7 +496,7 @@ const EditProfileScreen = () => {
                                                 multiline
                                                 style={{ height: "auto" }}
                                             />
-                                        </Textarea>
+                                        </Input>
                                     )}
                                 />
                             </FormControl>
