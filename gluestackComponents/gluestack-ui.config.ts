@@ -96,6 +96,7 @@ export const gluestackUIConfig = createConfig({
             blue700: "#1d4ed8",
             blue800: "#1e40af",
             blue900: "#1e3a8a",
+            blueText: "#0097E6",
             lightBlue50: "#f0f9ff",
             lightBlue100: "#e0f2fe",
             lightBlue200: "#bae6fd",

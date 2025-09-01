@@ -21,10 +21,10 @@ export const Notice: React.FC<NoticeProps> = ({
   description,
   Icon = Ionicons,
   iconName,
-  iconColor = Colors.orange500,
-  textColor,                                   // <- usa se fornecida
+  iconColor = Colors.primaryDefault,
+  textColor = Colors.blueText,                             // <- usa se fornecida
   borderLeftColor,
-  backgroundColor = Colors.orange100,
+  backgroundColor = Colors.primaryLight,
   ...boxProps                                  // <- props extras vão pro Box
 }) => {
   const resolvedTextColor = textColor ?? iconColor;

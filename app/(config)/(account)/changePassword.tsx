@@ -4,6 +4,8 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Colors } from "@/constants/Colors";
+import { TouchableOpacity } from "react-native";
+import { Eye, EyeOff } from "lucide-react-native";
 
 import {
     VStack,
@@ -14,6 +16,7 @@ import {
     Spinner,
     Input,
     InputField,
+    InputSlot,
     ScrollView,
 } from "@/gluestackComponents";
 
@@ -51,6 +54,11 @@ export default function ChangePasswordScreen() {
     const { user } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
     const [showConfirmationModal, setShowConfirmationModal] = useState(false);
+    
+    // Estados para controlar a visibilidade das senhas
+    const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const {
         control,
@@ -99,6 +107,23 @@ export default function ChangePasswordScreen() {
         router.back();
     };
 
+    // Componente para o ícone de toggle de visibilidade
+    const PasswordToggleIcon = ({ 
+        isVisible, 
+        onToggle 
+    }: { 
+        isVisible: boolean; 
+        onToggle: () => void; 
+    }) => (
+        <TouchableOpacity onPress={onToggle} style={{ padding: 8 }}>
+            {isVisible ? (
+                <EyeOff size={20} color={Colors.gray500} />
+            ) : (
+                <Eye size={20} color={Colors.gray500} />
+            )}
+        </TouchableOpacity>
+    );
+
     return (
         <BaseContainer>
             <HeaderContainer title="Alterar Senha" />
@@ -111,22 +136,28 @@ export default function ChangePasswordScreen() {
                             control={control}
                             name="currentPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input   variant="outline" isInvalid={!!errors.currentPassword}
-                                  
-                          
+                                <Input 
+                                    variant="outline" 
+                                    isInvalid={!!errors.currentPassword}
                                 >
                                     <InputField 
                                         placeholder="Digite sua senha atual"
                                         value={value || ""}
                                         onChangeText={onChange}
-                                        secureTextEntry
+                                        secureTextEntry={!showCurrentPassword}
                                         autoCapitalize="none"
                                     />
+                                    <InputSlot pr="$3">
+                                        <PasswordToggleIcon
+                                            isVisible={showCurrentPassword}
+                                            onToggle={() => setShowCurrentPassword(!showCurrentPassword)}
+                                        />
+                                    </InputSlot>
                                 </Input>
                             )}
                         />
                         {errors.currentPassword && (
-                            <Text size="xs" color="$negative">
+                            <Text size="xs" color="$red500">
                                 {errors.currentPassword.message}
                             </Text>
                         )}
@@ -138,22 +169,28 @@ export default function ChangePasswordScreen() {
                             control={control}
                             name="newPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input isInvalid={!!errors.currentPassword}
+                                <Input 
+                                    isInvalid={!!errors.newPassword}
                                     variant="outline"
-
                                 >
                                     <InputField
                                         placeholder="Digite sua nova senha"
                                         value={value || ""}
                                         onChangeText={onChange}
-                                        secureTextEntry
+                                        secureTextEntry={!showNewPassword}
                                         autoCapitalize="none"
                                     />
+                                    <InputSlot pr="$3">
+                                        <PasswordToggleIcon
+                                            isVisible={showNewPassword}
+                                            onToggle={() => setShowNewPassword(!showNewPassword)}
+                                        />
+                                    </InputSlot>
                                 </Input>
                             )}
                         />
                         {errors.newPassword && (
-                            <Text size="xs" color="$negative">
+                            <Text size="xs" color="$red500">
                                 {errors.newPassword.message}
                             </Text>
                         )}
@@ -165,51 +202,50 @@ export default function ChangePasswordScreen() {
                             control={control}
                             name="confirmPassword"
                             render={({ field: { onChange, value } }) => (
-                                <Input isInvalid={!!errors.currentPassword}
+                                <Input 
+                                    isInvalid={!!errors.confirmPassword}
                                     variant="outline"
-
                                 >
                                     <InputField
                                         placeholder="Confirme sua nova senha"
                                         value={value || ""}
                                         onChangeText={onChange}
-                                        secureTextEntry
+                                        secureTextEntry={!showConfirmPassword}
                                         autoCapitalize="none"
                                     />
+                                    <InputSlot pr="$3">
+                                        <PasswordToggleIcon
+                                            isVisible={showConfirmPassword}
+                                            onToggle={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        />
+                                    </InputSlot>
                                 </Input>
                             )}
                         />
                         {errors.confirmPassword && (
-                            <Text size="xs" color="$negative">
+                            <Text size="xs" color="$red500">
                                 {errors.confirmPassword.message}
                             </Text>
                         )}
                     </VStack>
-
-               
                 </VStack>
                 
-
-                <VStack marginTop={40} >
+                <VStack marginTop={40}>
                     <Notice
                         title="Dicas de Segurança:"
                         description={"• Use pelo menos 6 caracteres\n• Inclua letras maiúsculas, minúsculas e números\n• Evite senhas óbvias ou informações pessoais"}
                         iconName="alert-circle"
-                        iconColor={Colors.primaryDefault}   // cor do ícone (e da borda esquerda)
-                        textColor={Colors.gray600} 
-                        backgroundColor="$primaryLight"    // cor do texto (opcional; se omitir, usa iconColor)
-                        />
-
+                    />
                 </VStack>
 
-                  <VStack
+                <VStack
                     position="absolute"
                     bottom={0}
                     left={0}
                     right={0}
                     backgroundColor="$white"
                     pb="$6"
-                  >
+                >
                     <Button
                         size="lg"
                         variant="solid"
@@ -241,3 +277,4 @@ export default function ChangePasswordScreen() {
         </BaseContainer>
     );
 }
+

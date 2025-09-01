@@ -195,7 +195,7 @@ const WelcomeScreen = () => {
                         <ButtonText>{t("welcome.continueButton")}</ButtonText>
                     </Button>
                     <Link href="/(auth)/signup" asChild>
-                        <Paragraph size="sm"
+                        <Text size="sm"
                             textAlign="center"
                             mt="$2"
                             textDecorationColor="$primaryDefault"
@@ -203,7 +203,7 @@ const WelcomeScreen = () => {
                             color="$primaryDefault"
                         >
                             {t("welcome.signupLink")}
-                        </Paragraph>
+                        </Text>
                     </Link>
                 </VStack>
             </ScrollView>

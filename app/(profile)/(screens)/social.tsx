@@ -170,11 +170,7 @@ const SocialScreen = () => {
                                         {social.name}
                                     </Label>
                                     <Input
-                                        size="xl"
-                                        borderWidth={0.7}
-                                        height="$12"
-                                        borderColor="$gray300"
-                                        borderRadius={8}
+                      
                                     >
                                         <InputSlot
                                             alignItems="center"

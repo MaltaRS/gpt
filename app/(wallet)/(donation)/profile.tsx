@@ -101,7 +101,7 @@ export default function ProfileInstitution() {
       >
         <VStack gap="$2">
           <Title>Sobre Nós</Title>
-          <Paragraph textAlign= "justify" >
+          <Paragraph textAlign= "justify"  size="sm">
             {institutionData.description || "Nenhuma descrição disponível."}
           </Paragraph>
         </VStack>
@@ -113,33 +113,33 @@ export default function ProfileInstitution() {
     <VStack mt="$4" gap="$4">
       <VStack gap="$2">
         <Title>Razão Social</Title>
-        <Paragraph>
+        <Paragraph size="sm">
           {institutionData.socialReason || "Razão Social não informada."}
         </Paragraph>
       </VStack>
 
       <VStack gap="$2">
         <Title>CNPJ</Title>
-        <Paragraph>{institutionData.document || "CNPJ não informado."}</Paragraph>
+        <Paragraph size="sm">{institutionData.document || "CNPJ não informado."}</Paragraph>
       </VStack>
 
       <VStack gap="$2">
         <Title>Endereço</Title>
-        <Paragraph>
+        <Paragraph size="sm">
           {institutionData.address || "Endereço não informado."}
         </Paragraph>
       </VStack>
 
       <VStack gap="$2">
         <Title>Contatos</Title>
-        <Paragraph>{institutionData.email || "Email não informado."}</Paragraph>
-        <Paragraph>{institutionData.phone || "Telefone não informado"}</Paragraph>
+        <Paragraph size="sm">{institutionData.email || "Email não informado."}</Paragraph>
+        <Paragraph size="sm">{institutionData.phone || "Telefone não informado"}</Paragraph>
       </VStack>
 
       <VStack gap="$2">
         <Title>Site</Title>
         <Pressable onPress={() => handleOpenLink(institutionData.link)}>
-          <Paragraph color="#0097E6">
+          <Paragraph color="#0097E6" size="sm">
             {institutionData.link || "Nenhum link informado."}
           </Paragraph>
         </Pressable>
