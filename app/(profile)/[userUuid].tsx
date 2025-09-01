@@ -67,32 +67,31 @@ export default function ProfileScreen() {
     const { block, unblock } = useBlockUser();
     const { socket } = useSocket();
 
-    // ---- STATES ----
     const [creatingConversation, setCreatingConversation] = useState(false);
     const [showBlockModal, setShowBlockModal] = useState(false);
     const [showReportModal, setShowReportModal] = useState(false);
     const [activeTab, setActiveTab] = useState("tab1");
 
-    // ---- FETCHED DATA ----
-    const shouldGetUserData = userUuid && user?.uuid !== userUuid;
+    const IsNotLoggedUser = userUuid && user?.uuid !== userUuid;
+
     const { data: userData, isLoading } = useQuery({
         queryKey: ["user", userUuid],
         queryFn: () => GetUserProfile(userUuid, search ?? undefined),
-        enabled: !!shouldGetUserData,
+        enabled: !!IsNotLoggedUser,
     });
+
     const { data: isBlocked } = useQuery({
         queryKey: ["isBlocked", userUuid],
         queryFn: () => isUserBlocked(userUuid),
-        enabled: !!shouldGetUserData,
+        enabled: !!IsNotLoggedUser,
     });
+
     const { data: statistics } = useQuery({
         queryKey: ["statistics"],
         queryFn: () => getUserStatistics(),
-        enabled: !shouldGetUserData,
     });
 
-    // ---- USER OBJECT ----
-    const validatedUser: ExtendedUser = shouldGetUserData
+    const validatedUser: ExtendedUser = IsNotLoggedUser
         ? ({
               ...userData?.user,
               isFavorited: userData?.isFavorited,
@@ -109,7 +108,6 @@ export default function ProfileScreen() {
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
 
-    // ---- HANDLERS ----
     function handleCreateConversation() {
         if (!socket || !validatedUser || creatingConversation) return;
         setCreatingConversation(true);
@@ -165,7 +163,6 @@ export default function ProfileScreen() {
         }, 1000);
     }
 
-    // ---- HEADER ----
     function Header() {
         return (
             <Box bg="$white" style={styles.header}>
@@ -180,7 +177,7 @@ export default function ProfileScreen() {
                     >
                         {t("profile.title")}
                     </Text>
-                    {validatedUser.id && shouldGetUserData ? (
+                    {validatedUser.id && IsNotLoggedUser ? (
                         <ProfileMenu
                             userId={validatedUser.id.toString()}
                             isBlocked={validatedUser.isBlocked}
@@ -196,8 +193,7 @@ export default function ProfileScreen() {
         );
     }
 
-    // ---- RENDER ----
-    if (shouldGetUserData && userData == null && !isLoading) {
+    if (IsNotLoggedUser && userData == null && !isLoading) {
         return (
             <BaseContainer>
                 <Header />
@@ -243,7 +239,7 @@ export default function ProfileScreen() {
                             lastAccessAt={validatedUser.lastAccessAt}
                             verifiedAt={validatedUser.verifiedAt}
                             createdAt={validatedUser.createdAt}
-                            shouldGetUserData={shouldGetUserData || false}
+                            shouldGetUserData={IsNotLoggedUser || false}
                             isFavorited={validatedUser.isFavorited}
                             onFavorite={() =>
                                 handleFavorite({
@@ -283,11 +279,14 @@ export default function ProfileScreen() {
                                     isActive={activeTab === "tab1"}
                                     onPress={() => setActiveTab("tab1")}
                                 />
-                                <TabButton
-                                    title={t("profile.statistics")}
-                                    isActive={activeTab === "tab2"}
-                                    onPress={() => setActiveTab("tab2")}
-                                />
+                                {(validatedUser.type === "PROFESSIONAL" ||
+                                    !IsNotLoggedUser) && (
+                                    <TabButton
+                                        title={t("profile.statistics")}
+                                        isActive={activeTab === "tab2"}
+                                        onPress={() => setActiveTab("tab2")}
+                                    />
+                                )}
                             </HStack>
                         </HStack>
 
@@ -345,7 +344,7 @@ export default function ProfileScreen() {
                     </VStack>
                 </ScrollView>
 
-                {shouldGetUserData && (
+                {IsNotLoggedUser && (
                     <Box
                         position="absolute"
                         bottom={0}
@@ -396,7 +395,7 @@ export default function ProfileScreen() {
                                         paddingRight={10}
                                     >
                                         {validatedUser.price === null
-                                            ? "R$ 100,00"
+                                            ? "R$ 60,00"
                                             : formatCentsToMoney(
                                                   validatedUser.price,
                                               )}
