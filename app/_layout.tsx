@@ -41,6 +41,7 @@ import { LanguageProvider } from "@/providers/LanguageProvider";
 
 import { ExploreSkeleton } from "@/components/skeletons/ExploreSkeleton";
 import { LoginSkeleton } from "@/components/skeletons/LoginSkeleton";
+import { PriceUpdateListener } from "@/components/ui/PriceUpdateListener";
 
 import "react-native-reanimated";
 import "react-native-gesture-handler";
@@ -196,6 +197,7 @@ export default function App() {
                                     <BalanceProvider>
                                         <FaceTecProvider>
                                             <RootLayout />
+                                            <PriceUpdateListener />
                                         </FaceTecProvider>
                                     </BalanceProvider>
                                 </ChatProvider>

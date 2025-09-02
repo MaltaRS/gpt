@@ -1,8 +1,19 @@
 import React, { useState } from "react";
-import { Pressable, HStack, VStack, Text, Input, InputField, InputSlot } from "@/gluestackComponents";
+import {
+    Pressable,
+    HStack,
+    VStack,
+    Text,
+    Input,
+    InputField,
+    InputSlot,
+} from "@/gluestackComponents";
 import { SendMessageFormWithFaceTec } from "./SendMessageFormWithFaceTec";
 import { AttachmentsMenu } from "./attachmentsMenu";
-import { useObligatoryReplyDetection, useCanSendMessage } from "@/hooks/useObligatoryReplyDetection";
+import {
+    useObligatoryReplyDetection,
+    useCanSendMessage,
+} from "@/hooks/useObligatoryReplyDetection";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 
@@ -27,13 +38,16 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
     const [message, setMessage] = useState("");
 
     // Análise de resposta obrigatória
-    const obligatoryAnalysis = useObligatoryReplyDetection(contactConversation, user);
+    const obligatoryAnalysis = useObligatoryReplyDetection(
+        contactConversation,
+        user,
+    );
     const canSendAnalysis = useCanSendMessage(contactConversation, user);
 
     // Função para envio rápido de mensagem
     const handleQuickSend = () => {
         if (!message.trim()) return;
-        
+
         if (!canSendAnalysis.canSend) {
             // Toast ou alerta sobre não poder enviar
             return;
@@ -58,15 +72,15 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
             return {
                 icon: "security",
                 color: Colors.warning,
-                text: "Verificação Necessária"
+                text: "Verificação Necessária",
             };
         }
-        
-        if (obligatoryAnalysis.replyType === 'free_reply') {
+
+        if (obligatoryAnalysis.replyType === "free_reply") {
             return {
                 icon: "chat",
-                color: Colors.success,
-                text: "Réplica Gratuita"
+                color: Colors.success0,
+                text: "Réplica Gratuita",
             };
         }
 
@@ -79,21 +93,25 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
         <VStack space="sm">
             {/* Indicador de status */}
             {tabIndicator && (
-                <HStack 
-                    bg={`${tabIndicator.color}50`} 
-                    p="$2" 
-                    rounded="$md" 
-                    alignItems="center" 
+                <HStack
+                    bg={`${tabIndicator.color}50`}
+                    p="$2"
+                    rounded="$md"
+                    alignItems="center"
                     space="sm"
                     borderWidth={1}
                     borderColor={`${tabIndicator.color}200`}
                 >
-                    <MaterialIcons 
-                        name={tabIndicator.icon as any} 
-                        size={16} 
-                        color={tabIndicator.color} 
+                    <MaterialIcons
+                        name={tabIndicator.icon as any}
+                        size={16}
+                        color={tabIndicator.color}
                     />
-                    <Text fontSize="$xs" color={`${tabIndicator.color}800`} flex={1}>
+                    <Text
+                        fontSize="$xs"
+                        color={`${tabIndicator.color}800`}
+                        flex={1}
+                    >
                         {tabIndicator.text}
                     </Text>
                     <Text fontSize="$xs" color="$gray600">
@@ -112,16 +130,20 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                     bg={activeTab === "quick" ? "$white" : "transparent"}
                     onPress={() => setActiveTab("quick")}
                 >
-                    <Text 
-                        textAlign="center" 
-                        fontSize="$sm" 
-                        fontWeight={activeTab === "quick" ? "$semibold" : "$normal"}
-                        color={activeTab === "quick" ? "$primary600" : "$gray600"}
+                    <Text
+                        textAlign="center"
+                        fontSize="$sm"
+                        fontWeight={
+                            activeTab === "quick" ? "$semibold" : "$normal"
+                        }
+                        color={
+                            activeTab === "quick" ? "$primary600" : "$gray600"
+                        }
                     >
                         Resposta Rápida
                     </Text>
                 </Pressable>
-                
+
                 <Pressable
                     flex={1}
                     py="$2"
@@ -130,11 +152,17 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                     bg={activeTab === "detailed" ? "$white" : "transparent"}
                     onPress={() => setActiveTab("detailed")}
                 >
-                    <Text 
-                        textAlign="center" 
-                        fontSize="$sm" 
-                        fontWeight={activeTab === "detailed" ? "$semibold" : "$normal"}
-                        color={activeTab === "detailed" ? "$primary600" : "$gray600"}
+                    <Text
+                        textAlign="center"
+                        fontSize="$sm"
+                        fontWeight={
+                            activeTab === "detailed" ? "$semibold" : "$normal"
+                        }
+                        color={
+                            activeTab === "detailed"
+                                ? "$primary600"
+                                : "$gray600"
+                        }
                     >
                         Resposta Detalhada
                     </Text>
@@ -146,25 +174,31 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                 <VStack space="sm">
                     {/* Aviso para resposta obrigatória */}
                     {obligatoryAnalysis.requiresFaceTec && (
-                        <VStack 
-                            bg="$warning50" 
-                            p="$3" 
-                            rounded="$md" 
-                            borderWidth={1} 
+                        <VStack
+                            bg="$warning50"
+                            p="$3"
+                            rounded="$md"
+                            borderWidth={1}
                             borderColor="$warning200"
                         >
-                            <Text fontSize="$sm" fontWeight="$medium" color="$warning800">
+                            <Text
+                                fontSize="$sm"
+                                fontWeight="$medium"
+                                color="$warning800"
+                            >
                                 ⚠️ Resposta Obrigatória Detectada
                             </Text>
                             <Text fontSize="$xs" color="$warning700">
-                                Para esta resposta, você precisa usar a "Resposta Detalhada" com verificação de identidade.
+                                Para esta resposta, você precisa usar a
+                                "Resposta Detalhada" com verificação de
+                                identidade.
                             </Text>
                         </VStack>
                     )}
 
                     {/* Input de resposta rápida */}
-                    <HStack 
-                        space="sm" 
+                    <HStack
+                        space="sm"
                         alignItems="center"
                         px="$2"
                         py="$3"
@@ -175,7 +209,7 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                             conversationId={conversationId}
                             sendMessage={sendMessage}
                         />
-                        
+
                         <Input
                             flex={1}
                             variant="rounded"
@@ -187,7 +221,7 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                                 pl="$5"
                                 bgColor="$white"
                                 placeholder={
-                                    obligatoryAnalysis.requiresFaceTec 
+                                    obligatoryAnalysis.requiresFaceTec
                                         ? "Use a resposta detalhada para esta mensagem"
                                         : "Mensagem rápida..."
                                 }
@@ -204,29 +238,35 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
                                     py="$2"
                                     mr="$1"
                                     bgColor={
-                                        obligatoryAnalysis.requiresFaceTec || !canSendAnalysis.canSend
-                                            ? "$gray400" 
+                                        obligatoryAnalysis.requiresFaceTec ||
+                                        !canSendAnalysis.canSend
+                                            ? "$gray400"
                                             : "$primaryDefault"
                                     }
                                     onPress={handleQuickSend}
-                                    disabled={obligatoryAnalysis.requiresFaceTec || !canSendAnalysis.canSend}
+                                    disabled={
+                                        obligatoryAnalysis.requiresFaceTec ||
+                                        !canSendAnalysis.canSend
+                                    }
                                 >
-                                    <Text
-                                        color="white"
-                                        fontWeight="$bold"
-                                    >
-                                        {obligatoryAnalysis.requiresFaceTec ? "Bloqueado" : "Enviar"}
+                                    <Text color="white" fontWeight="$bold">
+                                        {obligatoryAnalysis.requiresFaceTec
+                                            ? "Bloqueado"
+                                            : "Enviar"}
                                     </Text>
                                 </Pressable>
                             </InputSlot>
                         </Input>
-                        
+
                         <Text
                             fontSize={16}
                             fontFamily="$arialHeading"
                             color="$primaryDefault"
                         >
-                            {Math.abs((contactConversation?.totalAnswers ?? 3) - 3)}/3
+                            {Math.abs(
+                                (contactConversation?.totalAnswers ?? 3) - 3,
+                            )}
+                            /3
                         </Text>
                     </HStack>
                 </VStack>
@@ -245,4 +285,3 @@ export const FakeTabsWithFaceTec: React.FC<FakeTabsWithFaceTecProps> = ({
         </VStack>
     );
 };
-

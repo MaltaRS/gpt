@@ -1,26 +1,26 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
 interface ConversationData {
     needReply: boolean;
     isCreator: boolean;
     totalAnswers: number;
     answersCount: number;
-    messages: Array<{
+    messages: {
         id: string;
         senderId: number;
         deliveredAt: string | null;
         createdAt: string;
-    }>;
+    }[];
 }
 
 interface User {
     id: number;
-    type: 'REGULAR' | 'PROFESSIONAL';
+    type: "REGULAR" | "PROFESSIONAL";
 }
 
 /**
  * Hook para detectar se uma resposta é obrigatória e requer verificação FaceTec
- * 
+ *
  * Regras de negócio:
  * 1. Resposta obrigatória: Primeira resposta a uma mensagem paga (needReply = true)
  * 2. Réplicas: As 3 próximas respostas são gratuitas e NÃO obrigatórias
@@ -29,33 +29,27 @@ interface User {
  */
 export const useObligatoryReplyDetection = (
     conversationData: ConversationData | null,
-    user: User | null
+    user: User | null,
 ) => {
     const analysis = useMemo(() => {
         if (!conversationData || !user) {
             return {
                 isObligatoryReply: false,
                 requiresFaceTec: false,
-                replyType: 'none' as const,
-                reason: 'Dados insuficientes'
+                replyType: "none" as const,
+                reason: "Dados insuficientes",
             };
         }
 
-        const {
-            needReply,
-            isCreator,
-            totalAnswers,
-            answersCount,
-            messages
-        } = conversationData;
+        const { needReply, isCreator, totalAnswers } = conversationData;
 
         // Se o usuário é o criador da conversa (quem enviou a mensagem paga)
         if (isCreator) {
             return {
                 isObligatoryReply: false,
                 requiresFaceTec: false,
-                replyType: 'creator_message' as const,
-                reason: 'Usuário é o criador da conversa'
+                replyType: "creator_message" as const,
+                reason: "Usuário é o criador da conversa",
             };
         }
 
@@ -66,16 +60,16 @@ export const useObligatoryReplyDetection = (
                 return {
                     isObligatoryReply: false,
                     requiresFaceTec: false,
-                    replyType: 'free_reply' as const,
-                    reason: `Réplica gratuita ${totalAnswers}/3`
+                    replyType: "free_reply" as const,
+                    reason: `Réplica gratuita ${totalAnswers}/3`,
                 };
             }
 
             return {
                 isObligatoryReply: false,
                 requiresFaceTec: false,
-                replyType: 'regular_message' as const,
-                reason: 'Não há necessidade de resposta obrigatória'
+                replyType: "regular_message" as const,
+                reason: "Não há necessidade de resposta obrigatória",
             };
         }
 
@@ -84,8 +78,8 @@ export const useObligatoryReplyDetection = (
             return {
                 isObligatoryReply: true,
                 requiresFaceTec: true,
-                replyType: 'obligatory_first_reply' as const,
-                reason: 'Primeira resposta obrigatória a mensagem paga'
+                replyType: "obligatory_first_reply" as const,
+                reason: "Primeira resposta obrigatória a mensagem paga",
             };
         }
 
@@ -94,16 +88,16 @@ export const useObligatoryReplyDetection = (
             return {
                 isObligatoryReply: false,
                 requiresFaceTec: false,
-                replyType: 'inconsistent_state' as const,
-                reason: 'Estado inconsistente: needReply=true mas já respondeu'
+                replyType: "inconsistent_state" as const,
+                reason: "Estado inconsistente: needReply=true mas já respondeu",
             };
         }
 
         return {
             isObligatoryReply: false,
             requiresFaceTec: false,
-            replyType: 'unknown' as const,
-            reason: 'Estado não identificado'
+            replyType: "unknown" as const,
+            reason: "Estado não identificado",
         };
     }, [conversationData, user]);
 
@@ -115,13 +109,13 @@ export const useObligatoryReplyDetection = (
  */
 export const useCanSendMessage = (
     conversationData: ConversationData | null,
-    user: User | null
+    user: User | null,
 ) => {
     return useMemo(() => {
         if (!conversationData || !user) {
             return {
                 canSend: false,
-                reason: 'Dados insuficientes'
+                reason: "Dados insuficientes",
             };
         }
 
@@ -131,7 +125,7 @@ export const useCanSendMessage = (
         if (isCreator) {
             return {
                 canSend: true,
-                reason: 'Usuário é o criador'
+                reason: "Usuário é o criador",
             };
         }
 
@@ -139,13 +133,13 @@ export const useCanSendMessage = (
         if (answersCount > 0) {
             return {
                 canSend: true,
-                reason: `${answersCount} resposta(s) disponível(is)`
+                reason: `${answersCount} resposta(s) disponível(is)`,
             };
         }
 
         return {
             canSend: false,
-            reason: 'Sem respostas disponíveis'
+            reason: "Sem respostas disponíveis",
         };
     }, [conversationData, user]);
 };
@@ -153,14 +147,14 @@ export const useCanSendMessage = (
 /**
  * Tipos para facilitar o uso
  */
-export type ReplyType = 
-    | 'none'
-    | 'creator_message'
-    | 'free_reply'
-    | 'regular_message'
-    | 'obligatory_first_reply'
-    | 'inconsistent_state'
-    | 'unknown';
+export type ReplyType =
+    | "none"
+    | "creator_message"
+    | "free_reply"
+    | "regular_message"
+    | "obligatory_first_reply"
+    | "inconsistent_state"
+    | "unknown";
 
 export type ObligatoryReplyAnalysis = {
     isObligatoryReply: boolean;
@@ -168,4 +162,3 @@ export type ObligatoryReplyAnalysis = {
     replyType: ReplyType;
     reason: string;
 };
-
