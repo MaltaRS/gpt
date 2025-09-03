@@ -127,7 +127,7 @@ const CardAvatar = ({
                 alt={`Foto de perfil de ${name}`}
             />
         ) : null}
-       {isOnline && <AvatarBadge mr="4" mb="8"/>} 
+        {isOnline && <AvatarBadge mr="$4" mb="$8" />}
     </Avatar>
 );
 
@@ -161,7 +161,6 @@ const PricePill = ({ price }: { price: number | string }) => (
     </Box>
 );
 
-// ------------------ ExploreCard (grid) ------------------
 export const ExploreCard = ({
     id,
     icon,

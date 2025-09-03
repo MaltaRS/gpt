@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Dispatch, SetStateAction } from 'react';
+import React, { useState, useEffect } from "react";
+import { Dispatch, SetStateAction } from "react";
 import { Paperclip } from "lucide-react-native";
 
 import {
@@ -37,7 +37,10 @@ import { DocumentPreviewForm } from "./DocumentPreviewForm";
 
 import { SendMessageParams } from "@/Context/ChatProvider";
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
-import { useObligatoryReplyDetection, useCanSendMessage } from "@/hooks/useObligatoryReplyDetection";
+import {
+    useObligatoryReplyDetection,
+    useCanSendMessage,
+} from "@/hooks/useObligatoryReplyDetection";
 
 import { uploadImageToFirebase } from "@/utils/firebaseFunctions";
 import {
@@ -104,7 +107,9 @@ export type VideoProps = {
 
 type AvailableFeature = "camera" | "image" | "document";
 
-export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProps> = ({
+export const SendMessageFormWithFaceTec: React.FC<
+    SendMessageFormWithFaceTecProps
+> = ({
     setPaymentItems,
     sendMessage,
     setFormActive,
@@ -115,21 +120,26 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
     recipientSettings,
 }) => {
     const { t } = useTranslation();
-    
+
     // Análise de resposta obrigatória
-    const obligatoryAnalysis = useObligatoryReplyDetection(conversationData, user);
+    const obligatoryAnalysis = useObligatoryReplyDetection(
+        conversationData,
+        user,
+    );
     const canSendAnalysis = useCanSendMessage(conversationData, user);
-    
+
     // Estados do formulário
     const [showActionsheet, setShowActionsheet] = useState(false);
     const [selectedImage, setSelectedImage] = useState<ImageProps | null>(null);
     const [selectedVideo, setSelectedVideo] = useState<VideoProps | null>(null);
-    const [selectedDocument, setSelectedDocument] = useState<DocumentProps | null>(null);
-    
+    const [selectedDocument, setSelectedDocument] =
+        useState<DocumentProps | null>(null);
+
     // Estados do FaceTec
     const [showFaceTecModal, setShowFaceTecModal] = useState(false);
     const [faceTecVerification, setFaceTecVerification] = useState<any>(null);
-    const [pendingMessageData, setPendingMessageData] = useState<SendMessageData | null>(null);
+    const [pendingMessageData, setPendingMessageData] =
+        useState<SendMessageData | null>(null);
 
     const {
         control,
@@ -142,13 +152,18 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
     });
 
     // Verificar se pode enviar anexos
-    const canSendAttachments = recipientSettings?.chatSettings?.allowAttachments ?? true;
+    const canSendAttachments =
+        recipientSettings?.chatSettings?.allowAttachments ?? true;
     const canSendImages = canSendAttachments;
     const canSendVideos = canSendAttachments;
     const canSendDocuments = canSendAttachments;
 
     // Função para validar recursos
-    const ValidateFeature = ({ featureName }: { featureName: AvailableFeature }) => {
+    const ValidateFeature = ({
+        featureName,
+    }: {
+        featureName: AvailableFeature;
+    }) => {
         if (!canSendAnalysis.canSend) {
             toast({
                 title: "Não é possível enviar",
@@ -222,8 +237,14 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
             ];
 
             // Adicionar custos de anexos
-            if (selectedImage && recipientSettings?.priceSettings?.imagePercentage) {
-                const imagePrice = Math.round(basePrice * (recipientSettings.priceSettings.imagePercentage / 100));
+            if (
+                selectedImage &&
+                recipientSettings?.priceSettings?.imagePercentage
+            ) {
+                const imagePrice = Math.round(
+                    basePrice *
+                        (recipientSettings.priceSettings.imagePercentage / 100),
+                );
                 totalPrice += imagePrice;
                 items.push({
                     name: "Imagem",
@@ -232,8 +253,14 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
                 });
             }
 
-            if (selectedVideo && recipientSettings?.priceSettings?.videoPercentage) {
-                const videoPrice = Math.round(basePrice * (recipientSettings.priceSettings.videoPercentage / 100));
+            if (
+                selectedVideo &&
+                recipientSettings?.priceSettings?.videoPercentage
+            ) {
+                const videoPrice = Math.round(
+                    basePrice *
+                        (recipientSettings.priceSettings.videoPercentage / 100),
+                );
                 totalPrice += videoPrice;
                 items.push({
                     name: "Vídeo",
@@ -242,8 +269,15 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
                 });
             }
 
-            if (selectedDocument && recipientSettings?.priceSettings?.attachmentPercentage) {
-                const docPrice = Math.round(basePrice * (recipientSettings.priceSettings.attachmentPercentage / 100));
+            if (
+                selectedDocument &&
+                recipientSettings?.priceSettings?.attachmentPercentage
+            ) {
+                const docPrice = Math.round(
+                    basePrice *
+                        (recipientSettings.priceSettings.attachmentPercentage /
+                            100),
+                );
                 totalPrice += docPrice;
                 items.push({
                     name: "Documento",
@@ -261,7 +295,9 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
                 document: documentUrl,
                 conversationId,
                 shouldDeliver: false,
-                faceTecVerification: obligatoryAnalysis.requiresFaceTec ? faceTecVerification : undefined,
+                faceTecVerification: obligatoryAnalysis.requiresFaceTec
+                    ? faceTecVerification
+                    : undefined,
             });
 
             // Limpar formulário
@@ -272,7 +308,6 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
             setFaceTecVerification(null);
             setPendingMessageData(null);
             setFormActive(false);
-
         } catch (error) {
             toast({
                 title: "Erro",
@@ -286,7 +321,7 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
     const handleFaceTecSuccess = (verificationData: any) => {
         setFaceTecVerification(verificationData);
         setShowFaceTecModal(false);
-        
+
         if (pendingMessageData) {
             sendMessageWithData(pendingMessageData);
         }
@@ -334,31 +369,40 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
         <VStack space="md" p="$4">
             {/* Indicador de tipo de resposta */}
             {obligatoryAnalysis.isObligatoryReply && (
-                <VStack 
-                    bg="$warning50" 
-                    p="$3" 
-                    rounded="$md" 
-                    borderWidth={1} 
+                <VStack
+                    bg="$warning50"
+                    p="$3"
+                    rounded="$md"
+                    borderWidth={1}
                     borderColor="$warning200"
                 >
-                    <Text fontSize="$sm" fontWeight="$medium" color="$warning800">
+                    <Text
+                        fontSize="$sm"
+                        fontWeight="$medium"
+                        color="$warning800"
+                    >
                         🔒 Resposta Obrigatória
                     </Text>
                     <Text fontSize="$xs" color="$warning700">
-                        Esta é sua primeira resposta a uma mensagem paga. Verificação de identidade será necessária.
+                        Esta é sua primeira resposta a uma mensagem paga.
+                        Verificação de identidade será necessária.
                     </Text>
                 </VStack>
             )}
 
-            {obligatoryAnalysis.replyType === 'free_reply' && (
-                <VStack 
-                    bg="$success50" 
-                    p="$3" 
-                    rounded="$md" 
-                    borderWidth={1} 
+            {obligatoryAnalysis.replyType === "free_reply" && (
+                <VStack
+                    bg="$success50"
+                    p="$3"
+                    rounded="$md"
+                    borderWidth={1}
                     borderColor="$success200"
                 >
-                    <Text fontSize="$sm" fontWeight="$medium" color="$success800">
+                    <Text
+                        fontSize="$sm"
+                        fontWeight="$medium"
+                        color="$success800"
+                    >
                         💬 Réplica Gratuita
                     </Text>
                     <Text fontSize="$xs" color="$success700">
@@ -423,15 +467,15 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack space="md">
                     {canSendDocuments && (
-                        <Pressable
-                            onPress={() => setShowActionsheet(true)}
-                        >
+                        <Pressable onPress={() => setShowActionsheet(true)}>
                             <Paperclip size={20} color="#374151" />
                         </Pressable>
                     )}
                     {canSendImages && (
                         <Pressable
-                            onPress={() => ValidateFeature({ featureName: "image" })}
+                            onPress={() =>
+                                ValidateFeature({ featureName: "image" })
+                            }
                         >
                             <ImageSquare
                                 width={20}
@@ -442,19 +486,23 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
                     )}
                     {canSendVideos && (
                         <Pressable
-                            onPress={() => ValidateFeature({ featureName: "camera" })}
+                            onPress={() =>
+                                ValidateFeature({ featureName: "camera" })
+                            }
                         >
                             <Camera width={22} height={22} />
                         </Pressable>
                     )}
                 </HStack>
-                
+
                 <Button
                     onPress={handleSubmit(HandleSendMessage)}
                     disabled={!canSendAnalysis.canSend}
                 >
                     <ButtonText>
-                        {obligatoryAnalysis.requiresFaceTec ? "Verificar e Enviar" : "Enviar"}
+                        {obligatoryAnalysis.requiresFaceTec
+                            ? "Verificar e Enviar"
+                            : "Enviar"}
                     </ButtonText>
                 </Button>
             </HStack>
@@ -473,14 +521,21 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
             />
 
             {/* Actionsheet para anexos */}
-            <Actionsheet isOpen={showActionsheet} onClose={() => setShowActionsheet(false)}>
+            <Actionsheet
+                isOpen={showActionsheet}
+                onClose={() => setShowActionsheet(false)}
+            >
                 <ActionsheetBackdrop />
                 <ActionsheetContent>
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
                     <VStack space="md" p="$4" w="$full">
-                        <ActionsheetItem onPress={() => ValidateFeature({ featureName: "document" })}>
+                        <ActionsheetItem
+                            onPress={() =>
+                                ValidateFeature({ featureName: "document" })
+                            }
+                        >
                             <Text>Documento</Text>
                         </ActionsheetItem>
                     </VStack>
@@ -489,4 +544,3 @@ export const SendMessageFormWithFaceTec: React.FC<SendMessageFormWithFaceTecProp
         </VStack>
     );
 };
-
