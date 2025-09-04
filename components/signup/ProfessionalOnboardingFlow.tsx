@@ -64,7 +64,16 @@ export const ProfessionalOnboardingFlow = ({
     const { user } = useAuth();
     const queryClient = useQueryClient();
 
-    const [currentStep, setCurrentStep] = useState(0);
+    // Determinar a primeira etapa baseada nos dados existentes do usuário
+    const getInitialStep = (): number => {
+        if (!user?.username) return 0; // Precisa definir username
+        if (!user?.subcategories || user.subcategories.length === 0) return 1; // Precisa definir categorias
+        if (!user?.interests || user.interests.length === 0) return 2; // Precisa definir interesses
+        if (!(user as any)?.document) return 3; // Precisa definir documento
+        return 4; // Já tem tudo preenchido, vai direto para face validation
+    };
+
+    const [currentStep, setCurrentStep] = useState(getInitialStep());
     const [isGlobalLoading, setIsGlobalLoading] = useState(false);
     const [globalError, setGlobalError] = useState(false);
 
@@ -105,8 +114,6 @@ export const ProfessionalOnboardingFlow = ({
 
     const handleFaceValidationSuccess = useCallback(async () => {
         try {
-            console.log("handleFaceValidationSuccess");
-
             await updateAccountType("PROFESSIONAL");
 
             const formData = getValues();
@@ -147,7 +154,6 @@ export const ProfessionalOnboardingFlow = ({
                 formData.document !== (user as any)?.document
             ) {
                 updatePayload.document = formData.document;
-                updatePayload.documentType = "CPF";
             }
 
             if (Object.keys(updatePayload).length > 0) {
@@ -199,13 +205,46 @@ export const ProfessionalOnboardingFlow = ({
                 if (!isValid) return;
             }
 
-            setCurrentStep(currentStep + 1);
+            // Pular para a próxima etapa que precisa ser preenchida
+            let nextStep = currentStep + 1;
+
+            // Pular etapas já preenchidas
+            while (nextStep < TOTAL_STEPS - 1) {
+                // Não pular a última etapa (face validation)
+                if (nextStep === 0 && user?.username) {
+                    nextStep++; // Username já preenchido, pular
+                } else if (
+                    nextStep === 1 &&
+                    user?.subcategories &&
+                    user.subcategories.length > 0
+                ) {
+                    nextStep++; // Categorias já preenchidas, pular
+                } else if (
+                    nextStep === 2 &&
+                    user?.interests &&
+                    user.interests.length > 0
+                ) {
+                    nextStep++; // Interesses já preenchidos, pular
+                } else if (nextStep === 3 && (user as any)?.document) {
+                    nextStep++; // Documento já preenchido, pular
+                } else {
+                    break; // Esta etapa precisa ser preenchida
+                }
+            }
+
+            if (nextStep < TOTAL_STEPS) {
+                setCurrentStep(nextStep);
+            }
         }
-    }, [currentStep, trigger]);
+    }, [currentStep, trigger, user]);
 
     const handlePrevious = useCallback(() => {
         if (currentStep > 0) {
-            setCurrentStep(currentStep - 1);
+            let prevStep = currentStep - 1;
+
+            // Permitir navegação para etapas anteriores, mesmo que fossem puladas
+            // Isso permite que o usuário possa voltar e editar dados já preenchidos
+            setCurrentStep(prevStep);
         } else {
             onCancel();
         }
