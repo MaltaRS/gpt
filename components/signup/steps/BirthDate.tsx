@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import React, { memo, useState, useRef, useEffect } from "react";
 import { Platform } from "react-native";
 import {
     VStack,
@@ -68,6 +68,19 @@ export const StepBirthAndGender = memo(() => {
     const selectedGender = watch("gender");
     const [showDatePicker, setShowDatePicker] = useState(false);
 
+    // Cria uma referência para o ScrollView
+    const scrollViewRef = useRef<ScrollView>(null);
+
+    // Efeito para rolar a tela para baixo quando a seção de pronomes aparece
+    useEffect(() => {
+        if (selectedGender === "NON_BINARY") {
+            // Um pequeno timeout garante que a UI tenha tempo de renderizar antes de rolar
+            setTimeout(() => {
+                scrollViewRef.current?.scrollToEnd({ animated: true });
+            }, 100);
+        }
+    }, [selectedGender]); // Dependência: o efeito roda quando 'selectedGender' muda
+
     const genderOptions = [
         { value: "MALE", label: "Masculino" },
         { value: "FEMALE", label: "Feminino" },
@@ -115,8 +128,10 @@ export const StepBirthAndGender = memo(() => {
             </Paragraph>
 
             <ScrollView
+                ref={scrollViewRef} // Atribui a referência ao componente
                 showsVerticalScrollIndicator={false}
                 style={{ maxHeight: 500 }}
+                contentContainerStyle={{ paddingBottom: 20 }} // Espaço extra no final
             >
                 <VStack gap="$4">
                     <VStack gap="$2">
@@ -128,16 +143,7 @@ export const StepBirthAndGender = memo(() => {
                                 <VStack gap="$2">
                                     <MaskedInput
                                         mask={[
-                                            /\d/,
-                                            /\d/,
-                                            "/",
-                                            /\d/,
-                                            /\d/,
-                                            "/",
-                                            /\d/,
-                                            /\d/,
-                                            /\d/,
-                                            /\d/,
+                                            /\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/,
                                         ]}
                                         placeholder="DD/MM/AAAA"
                                         name="birthDate"
@@ -213,38 +219,22 @@ export const StepBirthAndGender = memo(() => {
                                                         alignItems="center"
                                                         justifyContent="center"
                                                         backgroundColor={
-                                                            option.value ===
-                                                            "MALE"
+                                                            option.value === "MALE" || option.value === "TRANS_MALE"
                                                                 ? "$primaryLight"
-                                                                : option.value ===
-                                                                    "TRANS_MALE"
-                                                                  ? "$primaryLight"
-                                                                  : option.value ===
-                                                                      "FEMALE"
+                                                                : option.value === "FEMALE" || option.value === "TRANS_FEMALE"
                                                                     ? "$pink100"
-                                                                    : option.value ===
-                                                                        "TRANS_FEMALE"
-                                                                      ? "$pink100"
-                                                                      : "$gray100"
+                                                                    : "$gray100"
                                                         }
                                                     >
                                                         <IconComponent
                                                             type="gender"
                                                             value={option.value}
                                                             color={
-                                                                option.value ===
-                                                                "MALE"
+                                                                option.value === "MALE" || option.value === "TRANS_MALE"
                                                                     ? Colors.primaryDefault
-                                                                    : option.value ===
-                                                                        "TRANS_MALE"
-                                                                      ? Colors.primaryDefault
-                                                                      : option.value ===
-                                                                          "FEMALE"
+                                                                    : option.value === "FEMALE" || option.value === "TRANS_FEMALE"
                                                                         ? Colors.pink400
-                                                                        : option.value ===
-                                                                            "TRANS_FEMALE"
-                                                                          ? Colors.pink400
-                                                                          : Colors.gray700
+                                                                        : Colors.gray700
                                                             }
                                                         />
                                                     </Box>
@@ -301,7 +291,6 @@ export const StepBirthAndGender = memo(() => {
                             )}
                     </VStack>
 
-                    {/* SEÇÃO PRONOMES (ALTERADA) */}
                     {selectedGender === "NON_BINARY" && (
                         <VStack gap="$2">
                             <Heading size="md">
@@ -343,13 +332,11 @@ export const StepBirthAndGender = memo(() => {
                                                             alignItems="center"
                                                             justifyContent="center"
                                                             backgroundColor={
-                                                                option.value ===
-                                                                "HE"
+                                                                option.value === "HE"
                                                                     ? "$primaryLight"
-                                                                    : option.value ===
-                                                                        "SHE"
-                                                                      ? "$pink100"
-                                                                      : "$gray100"
+                                                                    : option.value === "SHE"
+                                                                        ? "$pink100"
+                                                                        : "$gray100"
                                                             }
                                                         >
                                                             <IconComponent
@@ -358,13 +345,11 @@ export const StepBirthAndGender = memo(() => {
                                                                     option.value
                                                                 }
                                                                 color={
-                                                                    option.value ===
-                                                                    "HE"
+                                                                    option.value === "HE"
                                                                         ? Colors.primaryDefault
-                                                                        : option.value ===
-                                                                            "SHE"
-                                                                          ? Colors.pink400
-                                                                          : Colors.gray700
+                                                                        : option.value === "SHE"
+                                                                            ? Colors.pink400
+                                                                            : Colors.gray700
                                                                 }
                                                             />
                                                         </Box>

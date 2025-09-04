@@ -347,7 +347,7 @@ const StyledRoot = styled(
           },
           _text: {
             props: {
-              size: "md",
+               size: "md",
             },
           },
         },
