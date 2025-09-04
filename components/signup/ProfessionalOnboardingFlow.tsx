@@ -70,10 +70,10 @@ export const ProfessionalOnboardingFlow = ({
     const getInitialStep = (): number => {
         if (!user?.username) return 0;
         if (
-            !user?.subcategories ||
-            user.subcategories.length === 0 ||
-            !user?.categories ||
-            user.categories.length === 0
+            (!user?.subcategories &&
+            user?.subcategories?.length === 0) &&
+            (!user?.categories &&
+            user?.categories?.length === 0)
         )
             return 1;
         if (!user?.interests || user.interests.length === 0) return 2;
