@@ -52,20 +52,13 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
 
             {shouldShowCategories && (
                 <VStack gap="$4">
-                    <Title>Interesses</Title>
+                    <Title>Categorias</Title>
 
                     <VStack>
                         <HStack flexWrap="wrap">
                             {subcategories.map((subcategory, index) => (
                                 <CategoryTag key={index} name={subcategory} />
                             ))}
-                            {subcategories.length === 0 &&
-                                interests.map((interest, index) => (
-                                    <CategoryTag
-                                        key={`i-${index}`}
-                                        name={interest}
-                                    />
-                                ))}
                         </HStack>
                     </VStack>
 
