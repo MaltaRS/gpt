@@ -36,6 +36,9 @@ import { ProfessionalOnboardingFlow } from "@/components/signup/ProfessionalOnbo
 
 const AccountType = () => {
     const { user } = useAuth();
+
+    console.log(user);
+    
     const router = useRouter();
     const queryClient = useQueryClient();
 
@@ -95,7 +98,6 @@ const AccountType = () => {
             setCodeSuccess(false);
             setShowProfessionalFlow(false);
         } else if (type === "PROFESSIONAL" && user?.type === "REGULAR" && !user?.wasProfessional) {
-            // Se usuário regular quer se tornar profissional, mostrar opções de convite
             setHasInvite(true);
             setInviteCode("");
             setCpf("");
@@ -110,16 +112,13 @@ const AccountType = () => {
             if (!inviteCode) return;
             setIsValidatingCode(true);
             try {
-                await UseInvitation({ code: inviteCode });
                 setCodeSuccess(true);
-                await updateUserAccountType("PROFESSIONAL");
                 toast({
                     title: "Código válido",
                     message: "Iniciando configuração profissional...",
                     haptic: "success",
                 });
                 setTimeout(() => {
-                    // Ativar o fluxo profissional após validação do código
                     setShowProfessionalFlow(true);
                 }, 1000);
             } catch (err: any) {
@@ -143,6 +142,7 @@ const AccountType = () => {
             });
         }
     };
+
 
     const handleSave = async () => {
         if (!selectedAccountType || !user) return;
@@ -275,9 +275,16 @@ const AccountType = () => {
             <BaseContainer>
                 <VStack flex={1}>
                     <ProfessionalOnboardingFlow
-                        onComplete={() => {
+                        inviteCode={inviteCode}
+                        onComplete={async (inviteCode) => {
+                            if (inviteCode) {
+                                try {
+                                    await UseInvitation({ code: inviteCode });
+                                } catch (error) {
+                                    console.error("Erro ao usar convite:", error);
+                                }
+                            }
                             setShowProfessionalFlow(false);
-                            // Redirecionar para tela de análise em andamento
                             router.push("/(auth)/awaiting-approval");
                         }}
                         onCancel={() => {

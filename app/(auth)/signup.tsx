@@ -10,16 +10,15 @@ import {
     ButtonText,
     HStack,
     Spinner,
-    Text,
     VStack,
     Pressable,
 } from "@/gluestackComponents";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { set, z } from "zod";
+import { z } from "zod";
 
 import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
@@ -28,7 +27,7 @@ import { CreatePendingUser } from "@/connection/auth/PendingUserConnection";
 
 import { toast } from "burnt";
 
-import { Heading, Paragraph } from "@/components/typography";
+import { Paragraph } from "@/components/typography";
 
 import { StepBasicFlowComplete } from "@/components/signup/steps/BasicComplete";
 import { StepFaceValidation } from "@/components/signup/steps/FaceValidation";
@@ -50,16 +49,13 @@ import { BackLeft } from "@/components/ui/BackArrow";
 import { Button } from "@/components/ui/Button";
 import { Terms } from "@/components/ui/Terms";
 
-import {
-    SecureStoreUnencrypted,
-    SecureStoreEncrypted,
-} from "@/utils/SecureStorage";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 import { useSignupStore } from "@/stores/signupStore";
 import { useExpoPushToken } from "@/utils/expoNotification";
 import { validateDocument } from "@/utils/documentValidation";
-import api from "@/utils/api";
 import { validateBirthDate } from "@/utils/dateValidation";
-import password from "./password";
+
+import api from "@/utils/api";
 
 const createUserFormSchema = z
     .object({
@@ -216,14 +212,13 @@ export type Step = {
 
 const SignUp = () => {
     const router = useRouter();
+    const queryClient = useQueryClient();
 
     const { user } = useGoogleAuth();
 
     const expoPushToken = useExpoPushToken();
 
     const [revalidateEmail, setRevalidateEmail] = useState(false);
-
-    const [faceValidated, setFaceValidated] = useState(false);
 
     let verifiedEmail = useMemo(() => {
         const manualEmailVerified =
@@ -254,14 +249,11 @@ const SignUp = () => {
         },
     });
 
-    const { handleSubmit, getValues, reset, setValue } = formProps;
-
-    const { isAwaitingApproval } = useAuth();
+    const { handleSubmit, getValues, reset } = formProps;
 
     const {
         values: savedValues,
         needsAdvancedSetup: storeNeedsAdvancedSetup,
-        proceedWithoutInviteRequested,
         setValues: setStoreValues,
         setValue: setStoreValue,
         setNeedsAdvancedSetup,
@@ -422,6 +414,13 @@ const SignUp = () => {
 
                 if (Object.keys(updatePayload).length > 0) {
                     await api.put("/user", updatePayload);
+                    await queryClient.setQueryData(
+                        ["authenticatedUser"],
+                        (old: any) => ({
+                            ...old,
+                            ...updatePayload,
+                        }),
+                    );
                 }
 
                 if (data.inviteCode) {
@@ -493,13 +492,9 @@ const SignUp = () => {
                 isBasicFlow &&
                 steps.activeStep === getBasicFlowSteps().length - 1
             ) {
-                console.log("basic flow complete");
-
                 setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
             } else {
-                console.log("basic flow not complete");
-
                 setNeedsAdvancedSetup(false);
                 setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
@@ -519,8 +514,6 @@ const SignUp = () => {
         setIsGlobalLoading(true);
 
         try {
-            setFaceValidated(true);
-
             SecureStoreUnencrypted.deleteItem("needsFaceValidation");
             SecureStoreUnencrypted.deleteItem("needsAdvancedSetup");
 
@@ -536,7 +529,7 @@ const SignUp = () => {
         } finally {
             setIsGlobalLoading(false);
         }
-    }, [router, setIsGlobalLoading, setFaceValidated]);
+    }, [router, setIsGlobalLoading]);
 
     const resendCodeTiming = useMemo(
         () => (120 + (timeLeft - 300) <= 0 ? 0 : 120 + (timeLeft - 300)),

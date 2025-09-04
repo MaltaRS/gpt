@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import React, { useState, useCallback } from "react";
 import {
     VStack,
@@ -51,26 +52,33 @@ const professionalOnboardingSchema = z.object({
 type ProfessionalOnboardingForm = z.infer<typeof professionalOnboardingSchema>;
 
 type ProfessionalOnboardingFlowProps = {
-    onComplete: () => void;
+    inviteCode?: string;
+    onComplete: (inviteCode?: string) => void;
     onCancel: () => void;
 };
 
 const TOTAL_STEPS = 5;
 
 export const ProfessionalOnboardingFlow = ({
+    inviteCode,
     onComplete,
     onCancel,
 }: ProfessionalOnboardingFlowProps) => {
     const { user } = useAuth();
     const queryClient = useQueryClient();
 
-    // Determinar a primeira etapa baseada nos dados existentes do usuário
     const getInitialStep = (): number => {
-        if (!user?.username) return 0; // Precisa definir username
-        if (!user?.subcategories || user.subcategories.length === 0) return 1; // Precisa definir categorias
-        if (!user?.interests || user.interests.length === 0) return 2; // Precisa definir interesses
-        if (!(user as any)?.document) return 3; // Precisa definir documento
-        return 4; // Já tem tudo preenchido, vai direto para face validation
+        if (!user?.username) return 0;
+        if (
+            !user?.subcategories ||
+            user.subcategories.length === 0 ||
+            !user?.categories ||
+            user.categories.length === 0
+        )
+            return 1;
+        if (!user?.interests || user.interests.length === 0) return 2;
+        if (!(user as any)?.document) return 3;
+        return 4;
     };
 
     const [currentStep, setCurrentStep] = useState(getInitialStep());
@@ -86,6 +94,12 @@ export const ProfessionalOnboardingFlow = ({
 
         if (user?.subcategories && user.subcategories.length > 0) {
             initialValues.categories = user.subcategories.map((cat) => cat.id);
+        }
+
+        if (user?.categories && user.categories.length > 0) {
+            initialValues.categories = user.categories.map((cat) =>
+                Number(cat),
+            );
         }
 
         if (user?.interests && user.interests.length > 0) {
@@ -125,7 +139,9 @@ export const ProfessionalOnboardingFlow = ({
 
             if (formData.categories && formData.categories.length > 0) {
                 const currentCategoryIds =
-                    user?.subcategories?.map((cat) => cat.id) || [];
+                    user?.subcategories?.map((cat) => cat.id) ||
+                    user?.categories.map((cat) => Number(cat)) ||
+                    [];
                 const categoriesChanged =
                     formData.categories.length !== currentCategoryIds.length ||
                     !formData.categories.every((id) =>
@@ -170,7 +186,7 @@ export const ProfessionalOnboardingFlow = ({
                 haptic: "success",
             });
 
-            onComplete();
+            onComplete(inviteCode);
         } catch (error: any) {
             console.error(error);
             toast({
@@ -215,8 +231,9 @@ export const ProfessionalOnboardingFlow = ({
                     nextStep++; // Username já preenchido, pular
                 } else if (
                     nextStep === 1 &&
-                    user?.subcategories &&
-                    user.subcategories.length > 0
+                        (user?.subcategories &&
+                        user.subcategories.length > 0) ||
+                    (user?.categories && user.categories.length > 0)
                 ) {
                     nextStep++; // Categorias já preenchidas, pular
                 } else if (

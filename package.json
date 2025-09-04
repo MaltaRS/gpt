@@ -9,7 +9,8 @@
         "web": "expo start --web",
         "test": "jest --watchAll",
         "lint": "expo lint",
-        "postinstall": "patch-package"
+        "postinstall": "patch-package",
+        "build:android": "eas build --profile preview-android --platform android"
     },
     "jest": {
         "preset": "jest-expo"

@@ -49,6 +49,7 @@ export type User = {
         id: number;
         name: string;
     }[];
+    categories: string[];
     nickname?: string;
     invite?: boolean;
     isAwaitingApproval?: boolean;
