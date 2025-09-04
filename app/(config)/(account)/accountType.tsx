@@ -32,6 +32,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import MaskInput from "react-native-mask-input";
 import { validateDocument } from "@/utils/documentValidation";
 import { Colors } from "@/constants/Colors";
+import { ProfessionalOnboardingFlow } from "@/components/signup/ProfessionalOnboardingFlow";
 
 const AccountType = () => {
     const { user } = useAuth();
@@ -49,6 +50,7 @@ const AccountType = () => {
     const [codeError, setCodeError] = useState<string | null>(null);
     const [codeSuccess, setCodeSuccess] = useState(false);
     const [cpfError, setCpfError] = useState<string | null>(null);
+    const [showProfessionalFlow, setShowProfessionalFlow] = useState(false);
 
     const { mutate: updateUserProfile, isPending: isUpdatingProfile } =
         useMutation({
@@ -91,6 +93,15 @@ const AccountType = () => {
             setCpf("");
             setCodeError(null);
             setCodeSuccess(false);
+            setShowProfessionalFlow(false);
+        } else if (type === "PROFESSIONAL" && user?.type === "REGULAR" && !user?.wasProfessional) {
+            // Se usuário regular quer se tornar profissional, mostrar opções de convite
+            setHasInvite(true);
+            setInviteCode("");
+            setCpf("");
+            setCodeError(null);
+            setCodeSuccess(false);
+            setShowProfessionalFlow(false);
         }
     };
 
@@ -104,15 +115,12 @@ const AccountType = () => {
                 await updateUserAccountType("PROFESSIONAL");
                 toast({
                     title: "Código válido",
-                    message: "Redirecionando...",
+                    message: "Iniciando configuração profissional...",
                     haptic: "success",
                 });
                 setTimeout(() => {
-                    if (!user?.gender) {
-                        router.push("/(config)/(account)/gender");
-                    } else if (user?.subcategories) {
-                        router.push("/(profile)/(screens)/categories");
-                    }
+                    // Ativar o fluxo profissional após validação do código
+                    setShowProfessionalFlow(true);
                 }, 1000);
             } catch (err: any) {
                 setCodeError(
@@ -168,9 +176,9 @@ const AccountType = () => {
             {[1, 2].map((i) => (
                 <SkeletonBox
                     key={i}
-                    width="100%"
+                    width={350}
                     height={100}
-                    borderRadius="$lg"
+                    borderRadius={12}
                 />
             ))}
         </VStack>
@@ -256,6 +264,27 @@ const AccountType = () => {
                             </Paragraph>
                         </Box>
                     </VStack>
+                </VStack>
+            </BaseContainer>
+        );
+    }
+
+    // Se o fluxo profissional estiver ativo, mostrar apenas ele ocupando toda a tela
+    if (showProfessionalFlow && user?.type === "REGULAR" && !user?.wasProfessional) {
+        return (
+            <BaseContainer>
+                <VStack flex={1}>
+                    <ProfessionalOnboardingFlow
+                        onComplete={() => {
+                            setShowProfessionalFlow(false);
+                            // Redirecionar para tela de análise em andamento
+                            router.push("/(auth)/awaiting-approval");
+                        }}
+                        onCancel={() => {
+                            setShowProfessionalFlow(false);
+                            setSelectedAccountType(user.type as "REGULAR" | "PROFESSIONAL");
+                        }}
+                    />
                 </VStack>
             </BaseContainer>
         );
@@ -384,7 +413,7 @@ const AccountType = () => {
                                                             mt="$1"
                                                             mb="$2"
                                                         >
-                                                        
+
                                                             <InputField
                                                                 placeholder="Digite o código de convite"
                                                                 value={
@@ -395,7 +424,7 @@ const AccountType = () => {
                                                                 }
                                                                 fontFamily="$Inter_400Regular"
                                                                 maxLength={8}
-                                                                
+
                                                                 autoCapitalize="characters"
                                                             />
                                                             <InputSlot pr="$3">
@@ -445,7 +474,7 @@ const AccountType = () => {
                                                                 >
                                                                     Código
                                                                     válido!
-                                                                    Redirecionando...
+                                                                    Iniciando configuração...
                                                                 </Text>
                                                             </HStack>
                                                         )}
@@ -498,7 +527,7 @@ const AccountType = () => {
                                                             mb="$4"
                                                             height={48}
                                                         >
-                                                            <MaskInput 
+                                                            <MaskInput
                                                                 value={cpf}
                                                                 onChangeText={(
                                                                     text,

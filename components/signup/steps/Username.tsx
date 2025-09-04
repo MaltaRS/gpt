@@ -15,7 +15,7 @@ import {
     InputField,
 } from "@/gluestackComponents";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import { Text, Heading, Paragraph } from "@/components/typography";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
 
@@ -135,7 +135,7 @@ export const StepUsername = memo(
         return (
             <>
                 <Heading size="2xl">Escolha um nome de usuário</Heading>
-                <Paragraph  mb="$4">
+                <Paragraph mb="$4">
                     Escolha um nome de usuário que será usado para te
                     identificar.
                 </Paragraph>
@@ -176,13 +176,13 @@ export const StepUsername = memo(
                     )}
                 />
                 {isAvailable && (
-                    <Text color="$positive" fontSize="$md" mt="-$2">
+                    <Text color="$positive" fontSize="$md">
                         Nome de usuário disponível
                     </Text>
                 )}
                 {errors.username?.message &&
                     typeof errors.username.message === "string" && (
-                        <Text color="$negative" fontSize="$md" mt="-$2">
+                        <Text color="$negative" fontSize="$md">
                             {errors.username.message}
                         </Text>
                     )}

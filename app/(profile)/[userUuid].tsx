@@ -397,7 +397,7 @@ export default function ProfileScreen() {
                                         {validatedUser.price === null
                                             ? "R$ 60,00"
                                             : formatCentsToMoney(
-                                                  validatedUser.price,
+                                                  Number(validatedUser.price),
                                               )}
                                     </Text>
                                 </Fragment>
