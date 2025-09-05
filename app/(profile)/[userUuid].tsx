@@ -345,56 +345,65 @@ export default function ProfileScreen() {
                 </ScrollView>
 
                 {IsNotLoggedUser && validatedUser?.type === "PROFESSIONAL" && (
-                <Box
-                    position="absolute"
-                    bottom={0}
-                    left={0}
-                    right={0}
-                    bg="$white"
-                    width="100%"
-                    borderTopColor="$gray200"
-                    pb="$6"
-                >
-                    <Pressable
-                    onPress={handleCreateConversation}
-                    bg="$primaryDefault"
-                    width="100%"
-                    borderRadius="$full"
-                    flexDirection="row"
-                    alignItems="center"
-                    p="$3"
-                    justifyContent={creatingConversation ? "center" : "space-between"}
+                    <Box
+                        position="absolute"
+                        bottom={0}
+                        left={0}
+                        right={0}
+                        bg="$white"
+                        width="100%"
+                        borderTopColor="$gray200"
+                        pb="$6"
                     >
-                    {creatingConversation ? (
-                        <VStack alignItems="center" justifyContent="center">
-                        <Spinner size="small" color="$white" />
-                        </VStack>
-                    ) : (
-                        <Fragment>
-                        <Text
-                            color="$white"
-                            fontSize={16}
-                            fontFamily="$Inter_600SemiBold"
-                            fontWeight="$medium"
-                            paddingLeft={10}
+                        <Pressable
+                            onPress={handleCreateConversation}
+                            bg="$primaryDefault"
+                            width="100%"
+                            borderRadius="$full"
+                            flexDirection="row"
+                            alignItems="center"
+                            p="$3"
+                            justifyContent={
+                                creatingConversation
+                                    ? "center"
+                                    : "space-between"
+                            }
                         >
-                            {t("profile.sendMessage")}
-                        </Text>
-                        <Text
-                            color="$white"
-                            fontSize={16}
-                            fontFamily="$Inter_600SemiBold"
-                            fontWeight="$medium"
-                            paddingRight={10}
-                        >
-                            {validatedUser?.price == null
-                            ? "R$ 60,00"
-                            : formatCentsToMoney(Number(validatedUser.price))}
-                        </Text>
-                        </Fragment>
-                    )}
-                    </Pressable>
-                </Box>
+                            {creatingConversation ? (
+                                <VStack
+                                    alignItems="center"
+                                    justifyContent="center"
+                                >
+                                    <Spinner size="small" color="$white" />
+                                </VStack>
+                            ) : (
+                                <Fragment>
+                                    <Text
+                                        color="$white"
+                                        fontSize={16}
+                                        fontFamily="$Inter_600SemiBold"
+                                        fontWeight="$medium"
+                                        paddingLeft={10}
+                                    >
+                                        {t("profile.sendMessage")}
+                                    </Text>
+                                    <Text
+                                        color="$white"
+                                        fontSize={16}
+                                        fontFamily="$Inter_600SemiBold"
+                                        fontWeight="$medium"
+                                        paddingRight={10}
+                                    >
+                                        {validatedUser?.price == null
+                                            ? "R$ 60,00"
+                                            : formatCentsToMoney(
+                                                  Number(validatedUser.price),
+                                              )}
+                                    </Text>
+                                </Fragment>
+                            )}
+                        </Pressable>
+                    </Box>
                 )}
             </VStack>
 

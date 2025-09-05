@@ -401,7 +401,10 @@ const ChatsScreen = () => {
             contactConversation.isCreator
         ) {
             const shouldShowModal =
-                (contactConversation.contactTotalAnswers === 4 &&
+                // eslint-disable-next-line prettier/prettier
+                !contactConversation.isReviewed &&
+                    // eslint-disable-next-line prettier/prettier
+                    (contactConversation.contactTotalAnswers === 4 &&
                     !contactConversation.isFinished) ||
                 (contactConversation.isFinished &&
                     !contactConversation.isReviewed);
