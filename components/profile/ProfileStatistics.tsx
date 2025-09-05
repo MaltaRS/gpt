@@ -206,12 +206,11 @@ export const ProfileStatistics = ({
                         isPositive={true}
                     />
                 </HStack>
- 
+
                 <HStack space="sm" justifyContent="space-between">
                     <MetricCard
                         title="Visualizações"
                         number={Math.round(last7Days?.views ?? 0).toString()}
-
                         change={(last7Days?.viewsVariation ?? 0).toFixed(0)}
                         icon={Eye}
                         color="#00C853"
@@ -239,4 +238,3 @@ export const ProfileStatistics = ({
         </VStack>
     );
 };
-

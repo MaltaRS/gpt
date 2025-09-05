@@ -213,10 +213,13 @@ const ChatsScreen = () => {
     const isObligatoryReply = () => {
         if (!contactConversation || !user) return false;
 
-        if (user.type === "PROFESSIONAL" && !contactConversation.isCreator) {
-            if (contactConversation.totalAnswers === 0) {
-                return true;
-            }
+        if (
+            user.type === "PROFESSIONAL" &&
+            !contactConversation.isCreator &&
+            contactConversation.needReply &&
+            contactConversation.totalAnswers === 0
+        ) {
+            return true;
         }
 
         return false;
