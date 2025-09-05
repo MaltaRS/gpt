@@ -6,7 +6,7 @@ import { z } from "zod";
 import { Colors } from "@/constants/Colors";
 import { TouchableOpacity } from "react-native";
 import { Eye, EyeOff } from "lucide-react-native";
-
+import { useTranslation } from "react-i18next";
 import {
     VStack,
     HStack,
@@ -50,6 +50,7 @@ const changePasswordSchema = z
 type ChangePasswordForm = z.infer<typeof changePasswordSchema>;
 
 export default function ChangePasswordScreen() {
+    const { t } = useTranslation();
     const router = useRouter();
     const { user } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
@@ -126,7 +127,8 @@ export default function ChangePasswordScreen() {
 
     return (
         <BaseContainer>
-            <HeaderContainer title="Alterar Senha" />
+            <HeaderContainer title={t("changePassword.title", "Change Password")} />
+
 
             <VStack flex={1} position="relative">
                 <VStack gap="$4" mt="$6">

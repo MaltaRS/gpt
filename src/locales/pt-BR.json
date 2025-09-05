@@ -35,7 +35,7 @@
         "errorMessage": "Não foi possível desbloquear o usuário. Tente novamente."
     },
     "changePassword": {
-        "title": "Alterar Senha"
+    
     },
     "chatOptions": {
         "title": "Conversas",

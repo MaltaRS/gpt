@@ -70,7 +70,6 @@
         "errorMessage": "Could not unblock user. Please try again."
     },
     "changePassword": {
-        "title": "Change Password"
     },
     "chatOptions": {
         "title": "Chats",

@@ -6,7 +6,7 @@ export default function ConfigSecurity2fa() {
     const { t } = useTranslation();
 
     return (
-        <BaseContainer backgroundColor="$gray50">
+        <BaseContainer>
             <HeaderContainer title={t("security2fa.activate2fa")} />
         </BaseContainer>
     );

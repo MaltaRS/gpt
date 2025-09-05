@@ -6,6 +6,8 @@ import { Box as GlueBox, HStack, Text, Pressable } from "@/gluestackComponents";
 
 import { GoBack } from "./GoBack";
 
+import { Paragraph, Title, Heading } from "@/components/typography";
+
 type HeaderContainerProps = {
     title: string;
     showTitle?: boolean;
@@ -31,16 +33,14 @@ const HeaderContainer = ({
                 <GoBack onPress={onBackPress ?? (() => router.back())} />
 
                 {showTitle && (
-                    <Text
+                    <Title
+                        size="md"
                         flex={1}
                         textAlign="center"
-                        fontFamily="$Inter_600SemiBold"
-                        fontSize={16}
-                        color="$gray800"
-                        lineHeight={24}
+
                     >
                         {title}
-                    </Text>
+                    </Title>
                 )}
 
                 {RightIcon && onRightPress ? (
