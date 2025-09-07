@@ -1,4 +1,6 @@
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useState, useEffect } from "react";
+
+import { Heading, Paragraph } from "@/components/typography";
 
 import { Paperclip } from "lucide-react-native";
 
@@ -47,6 +49,11 @@ import {
     OpenImageSelectorAttachment,
 } from "@/utils/expoAttachments";
 
+// Importações da funcionalidade de IA simplificada
+import { useSimpleTextReviewAI } from "./useTextReviewAI";
+import { SimpleAITextReview } from "./AITextSuggestions";
+import { AIIcon } from "./AIIcon";
+
 type SendMessageFormProps = {
     setPaymentItems: Dispatch<SetStateAction<PaymentItems>>;
     sendMessage: ({
@@ -63,6 +70,9 @@ type SendMessageFormProps = {
         chatSettings: Record<string, any>;
         priceSettings: Record<string, any>;
     };
+    // Configurações da IA
+    openAIApiKey?: string;
+    maxAIRevisions?: number; // Limite de revisões (padrão: 2)
 };
 
 const SendMessageSchema = z.object({
@@ -106,12 +116,15 @@ export const SendMessageForm = ({
     conversationId,
     recipientSettings,
     contactPrice,
+    openAIApiKey,
+    maxAIRevisions = 2,
 }: SendMessageFormProps) => {
     const {
         control,
         handleSubmit,
         formState: { errors },
         watch,
+        setValue,
     } = useForm<SendMessageData>({
         resolver: zodResolver(SendMessageSchema),
     });
@@ -132,6 +145,32 @@ export const SendMessageForm = ({
     const [permissionFor, setPermissionFor] = useState<
         AvailableFeature[] | null
     >(null);
+
+    // Estados para a funcionalidade de IA simplificada
+    const [isAIEnabled, setIsAIEnabled] = useState(false);
+
+    // Hook da IA simplificada para análise do conteúdo
+    const currentContent = watch("content") || "";
+    const {
+        isLoading: aiIsLoading,
+        error: aiError,
+        overallScore,
+        summary,
+        revisedText,
+        revisionsUsed,
+        maxRevisions,
+        canRevise,
+        applyRevisedText,
+        forceRevision,
+        resetRevisionCount,
+        clearState,
+    } = useSimpleTextReviewAI(currentContent, {
+        enabled: isAIEnabled,
+        apiKey: openAIApiKey,
+        maxRevisions: maxAIRevisions,
+        minTextLength: 10,
+        maxTextLength: 999,
+    });
 
     const allowAttachments = recipientSettings?.chatSettings;
 
@@ -239,6 +278,44 @@ export const SendMessageForm = ({
 
         setPermissionFor([featureName]);
         setNeedConfirmation(true);
+    };
+
+    // Função para aplicar o texto revisado completo
+    const handleApplyRevisedText = () => {
+        const newContent = applyRevisedText();
+        setValue("content", newContent);
+        
+        // Desativar a IA após aplicar o texto
+        setIsAIEnabled(false);
+    };
+
+    // Effect para desativar IA quando limite é atingido
+    useEffect(() => {
+        if (revisionsUsed >= maxRevisions && isAIEnabled) {
+            setIsAIEnabled(false);
+            clearState();
+        }
+    }, [revisionsUsed, maxRevisions, isAIEnabled, clearState]);
+
+    // Função para forçar nova revisão
+    const handleForceRevision = () => {
+        forceRevision();
+    };
+
+    // Função para resetar contador de revisões
+    const handleResetRevisions = () => {
+        resetRevisionCount();
+    };
+
+    // Função para alternar IA
+    const toggleAI = () => {
+        const newState = !isAIEnabled;
+        setIsAIEnabled(newState);
+        
+        // Se desativando a IA, limpar o estado
+        if (!newState) {
+            clearState();
+        }
     };
 
     const HandleSendMessage = async (data: SendMessageData) => {
@@ -459,9 +536,10 @@ export const SendMessageForm = ({
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>
-            <ScrollView
+            <ScrollView 
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1 }}
+
             >
                 <VStack gap="$4" px="$3" flex={1}>
                     <HStack gap="$2" alignItems="center">
@@ -480,22 +558,13 @@ export const SendMessageForm = ({
                                     <InputField
                                         placeholder="Assunto:"
                                         placeholderTextColor="#9CA3AF"
-                                        size="lg"
-                                        maxLength={50}
+                                        size="md"
                                         value={value}
                                         onChangeText={onChange}
                                     />
                                 </Input>
                             )}
                         />
-                        <Text
-                            textAlign="right"
-                            size="md"
-                            fontWeight="$bold"
-                            color="#9CA3AF"
-                        >
-                            {(watch("title") ?? "").length}/50
-                        </Text>
                     </HStack>
                     <Controller
                         control={control}
@@ -512,8 +581,8 @@ export const SendMessageForm = ({
                                     placeholder="Mensagem:"
                                     py="$2"
                                     px="$0"
-                                    maxLength={840}
-                                    fontSize="$lg"
+                                    maxLength={999}
+                                    size="md"
                                     value={value}
                                     onChangeText={onChange}
                                     placeholderTextColor="#9CA3AF"
@@ -522,14 +591,66 @@ export const SendMessageForm = ({
                             </Textarea>
                         )}
                     />
-                    <Text
-                        textAlign="right"
-                        size="md"
-                        fontWeight="$bold"
-                        color="#9CA3AF"
-                    >
-                        {(watch("content") ?? "").length}/840
-                    </Text>
+                    <HStack justifyContent="space-between" alignItems="center" >
+                        <Paragraph
+                            size="sm"
+                            fontWeight="$bold"
+                            color="$gray400"
+                        >
+                            {(watch("content") ?? "").length}/999
+                        </Paragraph>
+                        
+                        {/* Botão para ativar/desativar IA - só aparece se ainda não aplicou todas as revisões */}
+                        {revisionsUsed < maxRevisions ? (
+                            <Pressable
+                                onPress={toggleAI}
+                                p="$2"
+                                borderRadius="$full"
+                                bg={isAIEnabled ? "$purple50" : "transparent"}
+                            >
+                                <HStack alignItems="center" gap="$2">
+                                    <AIIcon 
+                                        width={20} 
+                                        height={20} 
+                                        isActive={isAIEnabled}
+                                    />
+                                    <Text
+                                        fontSize="$sm"
+                                        color={isAIEnabled ? "$purple600" : "$gray600"}
+                                    >
+                                        Revise com Dimber IA 
+                                    </Text>
+                                </HStack>
+                            </Pressable>
+                        ) : (
+                            <Text
+                                fontSize="$xs"
+                                color="$textLight500"
+                                fontStyle="italic"
+                            >
+                                Revisões IA esgotadas ({revisionsUsed}/{maxRevisions})
+                            </Text>
+                        )}
+                    </HStack>
+
+                    {/* Componente de revisão da IA simplificado */}
+                    {isAIEnabled && (
+                        <SimpleAITextReview
+                            contentContainerStyle={{ paddingBottom: 120}}
+                            isLoading={aiIsLoading}
+                            error={aiError}
+                            overallScore={overallScore}
+                            summary={summary}
+                            revisedText={revisedText}
+                            revisionsUsed={revisionsUsed}
+                            maxRevisions={maxRevisions}
+                            canRevise={canRevise}
+                            onApplyRevisedText={handleApplyRevisedText}
+                            onForceRevision={handleForceRevision}
+                            onResetRevisions={handleResetRevisions}
+                        />
+                    )}
+
                     {previewImagesToSend.map((image, index) => (
                         <ImagePreviewForm
                             key={image.name}
@@ -556,11 +677,11 @@ export const SendMessageForm = ({
                     ))}
                 </VStack>
             </ScrollView>
-            <HStack
+            <HStack 
                 mt="$4"
                 py="$4"
                 px="$2"
-                borderTopColor="#e1e2e6"
+                borderTopColor="$gray200"
                 borderTopWidth={1}
                 justifyContent="space-between"
                 alignItems="center"
@@ -620,3 +741,4 @@ export const SendMessageForm = ({
         </VStack>
     );
 };
+

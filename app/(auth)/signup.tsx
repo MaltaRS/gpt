@@ -23,6 +23,8 @@ import { z } from "zod";
 import { useAuth } from "@/Context/AuthProvider";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 
+import { useTranslation } from "react-i18next";
+
 import { CreatePendingUser } from "@/connection/auth/PendingUserConnection";
 
 import { toast } from "burnt";
@@ -57,127 +59,6 @@ import { validateBirthDate } from "@/utils/dateValidation";
 
 import api from "@/utils/api";
 
-const createUserFormSchema = z
-    .object({
-        email: z
-            .string({ required_error: "O email é obrigatório." })
-            .email("O email é inválido."),
-        password: z
-            .string({ required_error: "O senha é obrigatória." })
-            .min(6, "A senha deve ter no mínimo 6 caracteres."),
-        confirm_password: z.string({
-            required_error: "A confirmação de senha é obrigatória.",
-        }),
-        name: z
-            .string({ required_error: "O nome é obrigatório." })
-            .refine((name) => name.trim().includes(" "), {
-                message: "É obrigatório incluir pelo menos o nome e sobrenome.",
-            }),
-        nickname: z.string().optional(),
-        useNickname: z.boolean().optional(),
-        country: z.string({ required_error: "O país é obrigatório." }),
-        birthDate: z
-            .string({ required_error: "A data de nascimento é obrigatória." })
-            .superRefine((value, ctx) => {
-                const result = validateBirthDate(value);
-
-                if (!result.valid) {
-                    ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        message: result.error || "Data de nascimento inválida.",
-                    });
-                }
-            }),
-        gender: z.enum(
-            ["MALE", "FEMALE", "TRANS_MALE", "TRANS_FEMALE", "NON_BINARY"],
-            {
-                required_error: "O sexo é obrigatório.",
-            },
-        ),
-        pronouns: z.enum(["HE", "SHE"]).optional(),
-        username: z
-            .string()
-            .min(3, "O nome de usuário deve ter no mínimo 3 caracteres.")
-            .regex(
-                /^[a-z-]+$/,
-
-                "O nome de usuário deve conter apenas letras minusculas e hífens.",
-            )
-            .refine((username) => !username.includes(" "), {
-                message: "O nome de usuário não deve conter espaços.",
-            })
-            .optional(),
-        type: z.enum(["REGULAR", "PROFESSIONAL"]).default("REGULAR"),
-        faceValidation: z.boolean().optional(),
-        document: z
-            .string({ required_error: "O CPF é obrigatório." })
-            .refine((cpf) => validateDocument(cpf), "CPF inválido")
-            .optional(),
-        inviteCode: z.string().optional(),
-        inviterId: z.number().optional(),
-        proceedWithoutInvite: z.boolean().optional(),
-        categories: z
-            .array(z.number())
-            .min(1, "Selecione pelo menos uma categoria.")
-            .optional(),
-        interests: z
-            .array(z.string())
-            .min(3, "Selecione pelo menos 3 interesses.")
-            .optional(),
-    })
-    .refine(
-        (data) => {
-            // Se for profissional, convite é obrigatório a menos que opte por prosseguir sem convite
-            if (data.type === "PROFESSIONAL" && !data.proceedWithoutInvite) {
-                return Boolean(data.inviteCode) && Boolean(data.inviterId);
-            }
-            return true;
-        },
-        {
-            message:
-                "O código de convite é obrigatório para contas profissionais.",
-            path: ["inviteCode"],
-        },
-    )
-    .refine(
-        (data) => {
-            if (data.gender === "NON_BINARY" && !data.pronouns) {
-                return false;
-            }
-            return true;
-        },
-        {
-            message: "Selecione como gostaria de ser tratado(a).",
-            path: ["pronouns"],
-        },
-    )
-    .transform((data) => {
-        return {
-            email: data.email.trim().toLowerCase(),
-            password: data.password,
-            name: data.name.trim(),
-            country: data.country,
-            birthDate: data.birthDate,
-            gender: data.gender,
-            pronouns: data.pronouns,
-            nickname: data.nickname?.trim(),
-            username: data.username?.trim().toLowerCase(),
-            type: data.type,
-            faceValidation: data.faceValidation ?? false,
-            useNickname: data.useNickname ?? false,
-            document: data.document,
-            inviteCode: data.inviteCode,
-            inviterId: data.inviterId,
-            categories: data.categories,
-            interests: data.interests,
-            proceedWithoutInvite: data.proceedWithoutInvite ?? false,
-        };
-    });
-
-type CreateUserForm = z.infer<typeof createUserFormSchema> & {
-    confirm_password: string;
-};
-
 type CreateUserApiData = {
     email: string;
     name: string;
@@ -211,6 +92,130 @@ export type Step = {
 };
 
 const SignUp = () => {
+    const { t } = useTranslation(); // Hook movido para dentro do componente
+    
+    // Schema criado dentro do componente para ter acesso ao t
+    const createUserFormSchema = z
+        .object({
+            email: z
+                .string({ message: t("signup.validation.emailRequired") })
+                .email(t("signup.validation.emailInvalid")),
+            password: z
+                .string({ message: t("signup.validation.passwordRequired") })
+                .min(6, t("signup.validation.passwordMinLength")),
+            confirm_password: z.string({
+                required_error: "A confirmação de senha é obrigatória.",
+            }),
+            name: z
+                .string({ required_error:  t("signup.validation.nameRequired")  })
+                .refine((name) => name.trim().includes(" "), {
+                    message: "É obrigatório incluir pelo menos o nome e sobrenome.",
+                }),
+            nickname: z.string().optional(),
+            useNickname: z.boolean().optional(),
+            country: z.string({ required_error:  t("signup.validation.countryRequired") }),
+            birthDate: z
+                .string({ required_error:  t("signup.validation.birthDateRequired")  })
+                .superRefine((value, ctx) => {
+                    const result = validateBirthDate(value);
+
+                    if (!result.valid) {
+                        ctx.addIssue({
+                            code: z.ZodIssueCode.custom,
+                            message: result.error || t("signup.validation.birthDateInvalid") ,
+                        });
+                    }
+                }),
+            gender: z.enum(
+                ["MALE", "FEMALE", "TRANS_MALE", "TRANS_FEMALE", "NON_BINARY"],
+                {
+                    required_error:  t("signup.validation.genderRequired") ,
+                },
+            ),
+            pronouns: z.enum(["HE", "SHE"]).optional(),
+            username: z
+                .string()
+                .min(3, "O nome de usuário deve ter no mínimo 3 caracteres.")
+                .regex(
+                    /^[a-z-]+$/,
+
+                    "O nome de usuário deve conter apenas letras minusculas e hífens.",
+                )
+                .refine((username) => !username.includes(" "), {
+                    message: "O nome de usuário não deve conter espaços.",
+                })
+                .optional(),
+            type: z.enum(["REGULAR", "PROFESSIONAL"]).default("REGULAR"),
+            faceValidation: z.boolean().optional(),
+            document: z
+                .string({ required_error: "O CPF é obrigatório." })
+                .refine((cpf) => validateDocument(cpf), "CPF inválido")
+                .optional(),
+            inviteCode: z.string().optional(),
+            inviterId: z.number().optional(),
+            proceedWithoutInvite: z.boolean().optional(),
+            categories: z
+                .array(z.number())
+                .min(1, "Selecione pelo menos uma categoria.")
+                .optional(),
+            interests: z
+                .array(z.string())
+                .min(3, "Selecione pelo menos 3 interesses.")
+                .optional(),
+        })
+        .refine(
+            (data) => {
+                // Se for profissional, convite é obrigatório a menos que opte por prosseguir sem convite
+                if (data.type === "PROFESSIONAL" && !data.proceedWithoutInvite) {
+                    return Boolean(data.inviteCode) && Boolean(data.inviterId);
+                }
+                return true;
+            },
+            {
+                message:
+                    "O código de convite é obrigatório para contas profissionais.",
+                path: ["inviteCode"],
+            },
+        )
+        .refine(
+            (data) => {
+                if (data.gender === "NON_BINARY" && !data.pronouns) {
+                    return false;
+                }
+                return true;
+            },
+            {
+                message: "Selecione como gostaria de ser tratado(a).",
+                path: ["pronouns"],
+            },
+        )
+        .transform((data) => {
+            return {
+                email: data.email.trim().toLowerCase(),
+                password: data.password,
+                name: data.name.trim(),
+                country: data.country,
+                birthDate: data.birthDate,
+                gender: data.gender,
+                pronouns: data.pronouns,
+                nickname: data.nickname?.trim(),
+                username: data.username?.trim().toLowerCase(),
+                type: data.type,
+                faceValidation: data.faceValidation ?? false,
+                useNickname: data.useNickname ?? false,
+                document: data.document,
+                inviteCode: data.inviteCode,
+                inviterId: data.inviterId,
+                categories: data.categories,
+                interests: data.interests,
+                proceedWithoutInvite: data.proceedWithoutInvite ?? false,
+            };
+        });
+
+    type CreateUserForm = z.infer<typeof createUserFormSchema> & {
+        confirm_password: string;
+    };
+    
     const router = useRouter();
     const queryClient = useQueryClient();
 
@@ -489,12 +494,9 @@ const SignUp = () => {
 
                 setNeedsAdvancedSetup(false);
             } else if (
-                isBasicFlow &&
-                steps.activeStep === getBasicFlowSteps().length - 1
+                !useSignupStore.getState().basicUserCreated &&
+                data.type === "REGULAR"
             ) {
-                setSignupBasicComplete(true);
-                router.replace("/signup-welcome");
-            } else {
                 setNeedsAdvancedSetup(false);
                 setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
@@ -982,7 +984,7 @@ const SignUp = () => {
                             <Button
                                 onPress={switchToAdvancedFlow}
                                 isDisabled={isGlobalLoading || globalError}
-                                mb="$2"
+                                mb="$0"
                             >
                                 {isGlobalLoading && (
                                     <ButtonIcon>
@@ -991,7 +993,9 @@ const SignUp = () => {
                                 )}
 
                                 {!isGlobalLoading && (
-                                    <ButtonText>Continuar</ButtonText>
+                                    <ButtonText>
+                                        Personalizar meu perfil
+                                    </ButtonText>
                                 )}
                             </Button>
 
@@ -1156,3 +1160,4 @@ const SignUp = () => {
 };
 
 export default SignUp;
+

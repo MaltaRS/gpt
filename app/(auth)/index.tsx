@@ -56,7 +56,7 @@ const WelcomeScreen = () => {
 
     const loginSchema = z.object({
         emailOrUsername: z
-            .string({ message: t("welcome.requiredField") })
+            .string({ message: t("welcome.requiredField")})
             .min(1, t("welcome.requiredField"))
             .refine(
                 (value) =>

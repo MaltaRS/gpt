@@ -36,17 +36,18 @@ import { Colors } from "@/constants/Colors";
 
 import { useTranslation } from "react-i18next";
 
-const passwordSchema = z.object({
-    password: z
-        .string({ message: "A senha é obrigatória." })
-        .min(6, "A senha deve ter pelo menos 6 caracteres."),
-});
-
-type PasswordSchema = z.infer<typeof passwordSchema>;
-
 const PasswordScreen = () => {
+    const { t } = useTranslation(); // Hook movido para dentro do componente
     const router = useRouter();
-    const { t } = useTranslation();
+    
+    // Schema criado dentro do componente para ter acesso ao t
+    const passwordSchema = z.object({
+        password: z
+            .string({ message: t("password.required") })
+            .min(6, t("password.minLength")),
+    });
+
+    type PasswordSchema = z.infer<typeof passwordSchema>;
 
     const { emailOrUsername } = useLocalSearchParams<{
         emailOrUsername?: string;
@@ -122,7 +123,7 @@ const PasswordScreen = () => {
                     <Heading size="2xl">{t("password.title")}</Heading>
                     <Paragraph mb="$4">{t("password.description")}</Paragraph>
                     <VStack gap="$4">
-                        <Paragraph weight="bold">Senha</Paragraph>
+                        <Paragraph weight="bold">{t("password.password")}</Paragraph>
                         <Controller
                             control={control}
                             name="password"
@@ -205,3 +206,4 @@ const PasswordScreen = () => {
 };
 
 export default PasswordScreen;
+

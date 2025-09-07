@@ -127,7 +127,7 @@ const CardAvatar = ({
                 alt={`Foto de perfil de ${name}`}
             />
         ) : null}
-        {isOnline && <AvatarBadge mr="$4" mb="$8" />}
+        {isOnline && <AvatarBadge/>}
     </Avatar>
 );
 
