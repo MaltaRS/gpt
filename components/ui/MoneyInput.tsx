@@ -1,64 +1,54 @@
 import { TouchableOpacity } from "react-native";
-
 import { Controller, useFormContext } from "react-hook-form";
-
-import { Colors } from "@/constants/Colors";
- 
 import { Input, InputField, InputSlot, Text } from "@/gluestackComponents";
 
 interface MoneyInputProps {
-    name: string;
-    onMaxPress?: () => void;
+  name: string;
+  onMaxPress?: () => void;
+  placeholder?: string;
 }
 
-export function MoneyInput({ name, onMaxPress }: MoneyInputProps) {
-    const { control, setValue } = useFormContext();
+export function MoneyInput({ name, onMaxPress, placeholder = "0,00" }: MoneyInputProps) {
+  const { control, setValue, formState: { errors } } = useFormContext();
 
-    const handleChange = (text: string) => {
-        const numbers = text.replace(/\D/g, "");
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { value } }) => (
+        <Input
+          variant="outline"
+          isInvalid={!!errors?.[name]}
+          // sem estilos manuais para herdar o mesmo visual do input da tela de login
+        >
+          <InputField
+            placeholder={placeholder}
+            value={value ?? ""}
+            keyboardType="numeric"
+            maxLength={12}
+            onChangeText={(t) => {
+              const numbers = t.replace(/\D/g, "");
+              const amount = Number(numbers) / 100;
+              const formatted = amount.toFixed(2).replace(".", ",");
+              setValue(name, formatted, {
+                shouldDirty: true,
+                shouldTouch: true,
+                shouldValidate: false,
+              });
+            }}
+            // mantém o comportamento igual ao login (sem autoCapitalize)
+            autoCapitalize="none"
+          />
 
-        const amount = Number(numbers) / 100;
-
-        const formattedValue = amount.toFixed(2).replace(".", ",");
-
-        setValue(name, formattedValue);
-    };
-
-    return (
-        <Controller
-            control={control}
-            name={name}
-            render={({ field: { onChange, value } }) => (
-                <Input
-                    size="lg"
-                    borderWidth={1}
-                    borderColor={Colors.gray300}
-                    paddingVertical={10}
-                    borderRadius={10}
-                    alignItems="center"
-                    height={68}
-                    justifyContent="space-between"
-                    marginTop={10}
-                >
-                    <InputField
-                        fontSize={19}
-                        placeholder="0,00"
-                        value={value}
-                        onChangeText={handleChange}
-                        keyboardType="numeric"
-                        maxLength={10}
-                    />
-                    {onMaxPress && (
-                        <InputSlot mr="$4">
-                            <TouchableOpacity onPress={onMaxPress}>
-                                <Text fontSize={17} color="$primaryDefault">
-                                    máx
-                                </Text>
-                            </TouchableOpacity>
-                        </InputSlot>
-                    )}
-                </Input>
-            )}
-        />
-    );
+          {onMaxPress && (
+            <InputSlot mr="$3">
+              <TouchableOpacity onPress={onMaxPress}>
+                <Text size="sm" color="$primaryDefault">máx</Text>
+              </TouchableOpacity>
+            </InputSlot>
+          )}
+        </Input>
+      )}
+    />
+  );
 }

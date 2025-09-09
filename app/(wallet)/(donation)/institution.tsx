@@ -9,7 +9,9 @@ import {
   Box,
   Divider,
   Pressable,
+  
 } from "@/gluestackComponents";
+
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
@@ -39,7 +41,7 @@ import {
   TouchableWithoutFeedback,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Paragraph, Title, Label, ProfileName, Tag } from "@/components/typography";
+import { Paragraph, Title, Label, ProfileName, Tag, TabText } from "@/components/typography";
 import { Notice } from "@/components/ui/Notice";
 
 interface DonationFormData {
@@ -50,6 +52,8 @@ export default function DonationInstituitionValuescreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [showModal, setShowModal] = useState(false);
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
+  const pillType: "darkBlue" | "lightBlue" = "darkBlue";
+
 
   // Valores predefinidos para as pílulas
   const predefinedAmounts = [100, 250, 500, 1000];
@@ -148,45 +152,48 @@ export default function DonationInstituitionValuescreen() {
     );
   };
 
+const PredefinedAmountPills = () => (
+  <VStack gap="$4">
+    <Paragraph size="sm">
+       
+      Valores sugeridos:
+    </Paragraph>
 
-  const PredefinedAmountPills = () => (
-    <VStack gap="$4">
-      <Paragraph >
-        Valores sugeridos:
-      </Paragraph>
-      <HStack space="sm" flexWrap="wrap" justifyContent="space-between">
-        {predefinedAmounts.map(amount => (
+    <HStack gap="$3" flexWrap="wrap" justifyContent="space-between">
+      {predefinedAmounts.map((amount) => {
+        const isSelected = selectedAmount === amount;
+
+        return (
           <Pressable
             key={amount}
             onPress={() => handlePredefinedAmountPress(amount)}
-            flex={1}
+            bgColor={isSelected ? "$primaryLight" : "$gray100"}
+            px="$4"
+            py="$2"
+            rounded="$full"
+            alignItems="center"
+            justifyContent="center"
+            shadowColor="#000"
+            shadowOffset={{ width: 0, height: 1 }}
+            shadowOpacity={0.05}
+            shadowRadius={1.5}
             minWidth="$20"
           >
-            <Box
-              backgroundColor={selectedAmount === amount ? "#00a8ff25" : "$gray100"}
-              borderRadius="$full"
-              paddingHorizontal="$3"
-              paddingVertical="$2"
-              alignItems="center"
-              borderWidth={selectedAmount === amount ? 0 : 1}
-              borderColor="$gray100"
-            >
-              <Paragraph size="sm" weight="medium"
-                color={selectedAmount === amount ? "#00a8ff" : "$gray700"}
-              >
-                R$ {amount}
-              </Paragraph>
-            </Box>
+            <TabText color={isSelected ? "$primaryDefault" : ""}>
+              R$ {amount.toFixed(2).replace(".", ",")}
+            </TabText>
           </Pressable>
-        ))}
-      </HStack>
-    </VStack>
-  );
+        );
+      })}
+    </HStack>
+  </VStack>
+);
+
 
   const AmountSection = () => (
     <VStack width="100%" space="md">
       <Title  size="md" >
-        Escolha o valor que deseja doar para a instituição.
+        Escolha o valor que deseja doar.
       </Title>
 
       <PredefinedAmountPills />
@@ -206,10 +213,10 @@ export default function DonationInstituitionValuescreen() {
       />
 
       <HStack alignItems="center">
-        <Paragraph >
+        <Paragraph size="sm" >
           Saldo disponível:&nbsp;
         </Paragraph>
-        <Paragraph fontSize="$md" weight="semibold" >
+        <Paragraph fontSize="$sm" weight="semibold" >
           {isBalanceLoading ? "Carregando..." : formattedBalance}
         </Paragraph>
       </HStack>
@@ -218,13 +225,7 @@ export default function DonationInstituitionValuescreen() {
             title="Doe e ajude a transformar o nosso mundo."
             description={"A sua doação será creditada 100% na conta da instituição. Todo o processo é feito através do nosso parceiros de pagamento Stripe."}
             iconName="heart"
-            iconColor={Colors.primaryDefault}   // cor do ícone (e da borda esquerda)
-            textColor={Colors.gray600} 
-            backgroundColor="$primaryLight"    // cor do texto (opcional; se omitir, usa iconColor)
-            />
-     
-
-      
+            />  
     </VStack>
   );
 

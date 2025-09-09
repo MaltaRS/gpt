@@ -23,7 +23,10 @@ import {
     VStack,
     Text,
     ButtonText,
-    Box
+    Box,
+    Input,
+    InputField,
+    Divider
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -214,11 +217,11 @@ const WithdrawScreen = () => {
 
     return (
         <BaseContainer>
-            <VStack gap="$4">
+            <VStack gap="$4" >
                 <HeaderContainer title="Saque" />
-                <Box style={styles.card}>
-                    <VStack alignItems="center" py="$2">
-                        <Paragraph size="sm">Saldo Disponível</Paragraph>
+                <Box style={styles.card} >
+                    <VStack alignItems="center" >
+                        <Paragraph size="xs">Saldo Disponível</Paragraph>
                         <Text style={styles.balanceAmount}>
                             {isBalanceLoading ? "Carregando..." : formattedBalance}
                         </Text>
@@ -228,55 +231,84 @@ const WithdrawScreen = () => {
                                 style={styles.balanceAction}
                             >
                                 <MaterialIcons name="history" size={18} color={Colors.gray500} />
-                                <Text style={styles.balanceActionText}>Histórico</Text>
+                                <Text size="xs">Histórico</Text>
                             </TouchableOpacity>
+                            
                             <TouchableOpacity style={styles.balanceAction}>
                                 <Icon name="refresh" size={18} color={Colors.gray500} />
-                                <Text style={styles.balanceActionText}>Atualizar</Text>
+                                <Text size="xs">Atualizar</Text>
                             </TouchableOpacity>
                         </HStack>
                     </VStack>
                 </Box>
 
-                <Animated.View style={[{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
-                    <Label >Valor do Saque</Label>
-                    <Box style={styles.amountInputContainer}>
-                        <TextInput
-                            style={styles.amountInput}
-                            placeholder="R$"
-                            keyboardType="numeric"
-                            value={amount}
-                            onChangeText={handleAmountChange}
-                        />
-                    </Box>
-                    <HStack gap="$4" flexDirection="row" justifyContent="space-between">
-                        {[0.10, 0.20, 0.50, 1.00].map(percentage => (
-                            <TouchableOpacity
-                                key={percentage}
-                                style={styles.suggestionButton}
-                                onPress={() => {
-                                    if (balance !== null) {
-                                        setAmount(formatCurrency((balance / 100) * percentage));
-                                    }
-                                }}
-                            >
-                                <Text style={styles.suggestionText}>{percentage * 100}%</Text>
-                            </TouchableOpacity>
-                        ))}
-                    </HStack>
-                </Animated.View>
+              <Animated.View style={[{ marginTop: -2, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]} >
+                <VStack gap="$4">
+                <Label >Valor do Saque</Label>
+                <Box style={styles.amountInputContainer}>
+                    <TextInput
+                    style={styles.amountInput}
+                    placeholder="R$"
+                    keyboardType="numeric"
+                    value={amount}
+                    onChangeText={handleAmountChange}
+                    />
+                </Box>
 
-                <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
-                    <VStack gap="$2">
-                        <Label >Método de Saque</Label>
-                        <HStack gap="$4" mb="$3" mt="$1">
+            <HStack gap="$2" flexDirection="row" justifyContent="space-between">
+                {([0.10, 0.25, 0.50, 0.75, 1.00] as const).map((pct) => {
+                const label = `${Math.round(pct * 100)}%`;
+
+                // calcula se esta pílula deve aparecer selecionada
+                const numericAmount =
+                    Number(
+                    String(amount)
+                        .replace(/[^\d.,-]/g, "")
+                        .replace(/\./g, "")
+                        .replace(",", ".")
+                    ) || 0;
+
+                const currentPct =
+                    balance != null && balance > 0 ? numericAmount / (balance / 100) : null;
+
+                const selected =
+                    currentPct != null ? Math.abs(currentPct - pct) < 0.001 : false;
+
+                return (
+                    <TouchableOpacity
+                    key={pct}
+                    activeOpacity={0.9}
+                    style={[styles.pill, selected && styles.pillSelected]}
+                    onPress={() => {
+                        if (balance !== null) {
+                        const value = (balance / 100) * pct;
+                        setAmount(formatCurrency(value));
+                        }
+                    }}
+                    >
+                    <Text style={[styles.pillText, selected && styles.pillTextSelected]}>
+                        {label}
+                    </Text>
+                    </TouchableOpacity>
+                );
+                })}
+            </HStack>
+            </VStack>
+            </Animated.View>
+
+                        <Divider />
+
+                <Animated.View style={{ marginTop: -2, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+                    <VStack gap="$4">
+                        <Label>Método de Saque</Label>
+                        <HStack gap="$4" >
                             <CheckboxOption
                                 method="pix"
                                 title="Pix"
                                 subtitle="Instantâneo"
                                 fee="Grátis"
                                 time="Já"
-                                icon={<MaterialIcons name="pix" size={18} color={selectedMethod === 'pix' ? '#fff' : Colors.gray700} />}
+                                icon={<MaterialIcons name="pix" size={18} color={selectedMethod === 'pix' ? '#fff' : Colors.gray500} />}
                             />
                             <CheckboxOption
                                 method="bank"
@@ -288,54 +320,60 @@ const WithdrawScreen = () => {
                             />
                         </HStack>
                         {selectedMethod === "pix" ? (
-                            <>
-                                <TextInput
-                                    style={styles.textInput}
-                                    placeholder="Digite a sua chave PIX"
-                                    value={pixKey}
-                                    onChangeText={setPixKey}
-                                />
+                            <VStack gap="$4">
+                              <Input variant="outline">
+                                    <InputField
+                                        placeholder="Digite sua chave PIX"
+                                        value={pixKey}
+                                        onChangeText={setPixKey}
+                                     />
+                                </Input>
                                 <Notice
                                     title="Atenção!"
+                                      iconName="alert-circle"
                                     description="Utilize somente chaves vinculadas ao seu CPF."
-                                    iconName="alert-circle"
-                                    iconColor={Colors.orange400}
-                                    borderLeftColor={Colors.orange400}
-                                    backgroundColor={Colors.orange50}
+                                  
                                 />
-                            </>
+                            </VStack>
                         ) : (
                             <>
                                 <VStack gap="$4">
-                                    <TextInput
-                                        style={styles.textInput}
+
+                                <Input variant="outline">
+                                    <InputField
                                         placeholder="Banco"
                                         value={bankData.bank}
-                                        onChangeText={(t) => setBankData((bd) => ({ ...bd, bank: t }))}
-                                    />
-                                    <HStack gap="$4">
-                                        <TextInput
-                                            style={[styles.textInput, { flex: 1 }]}
+                                        onChangeText={(t) => setBankData((bd) => ({ ...bd, bank: t }))}>
+                                    </InputField>
+                                </Input>
+                                    
+                                <HStack gap="$2" justifyContent="space-between">
+                                    <Input variant="outline" width={"47%"} >
+                                        <InputField
                                             placeholder="Agência"
-                                            value={bankData.agency}
-                                            onChangeText={(t) => setBankData((bd) => ({ ...bd, agency: t }))}
-                                        />
-                                        <TextInput
-                                            style={[styles.textInput, { flex: 1 }]}
+                                                value={bankData.agency}
+                                                onChangeText={(t) => setBankData((bd) => ({ ...bd, agency: t }))}>
+                                        </InputField>
+                                    </Input>
+
+                                     <Input variant="outline" width={"50%"} >
+                                        <InputField
                                             placeholder="Conta"
                                             value={bankData.account}
-                                            onChangeText={(t) => setBankData((bd) => ({ ...bd, account: t }))}
-                                        />
+                                            onChangeText={(t) => setBankData((bd) => ({ ...bd, account: t }))}>
+                                        </InputField>
+                                    </Input>
+                                        
+                                     
+                                       
                                     </HStack>
+                                                                    <Notice
+                                                                     title="Atenção!"
+                                                                     iconName="alert-circle"
+                                                                     description="Utilize somente contas vinculadas ao seu CPF."                                 
+                                                                    />
                                 </VStack>
-                                <Notice
-                                    title="Atenção!"
-                                    description="Utilize somente contas vinculadas ao seu CPF."
-                                    iconName="alert-circle"
-                                    iconColor={Colors.orange400}
-                                    borderLeftColor={Colors.orange400}
-                                    backgroundColor={Colors.orange50}
-                                />
+
                             </>
                         )}
                     </VStack>
@@ -405,7 +443,6 @@ const styles = StyleSheet.create({
     },
     balanceActions: {
         flexDirection: "row",
-        marginTop: 12,
     },
     balanceAction: {
         flexDirection: "row",
@@ -432,7 +469,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: Colors.gray200,
         paddingVertical: 12,
-        marginVertical: 12,
         paddingHorizontal: 14,
     },
     currencySymbol: {
@@ -458,7 +494,7 @@ const styles = StyleSheet.create({
         minWidth: 82,
     },
     suggestionText: {
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Inter_600SemiBold",
         color: Colors.gray700,
     },
@@ -477,19 +513,19 @@ const styles = StyleSheet.create({
     checkboxTitle: {
         fontSize: 16,
         fontFamily: "Inter_600SemiBold",
-        color: Colors.gray700,
+        color: Colors.gray500,
         marginBottom: 1,
     },
     checkboxSubtitle: {
         fontSize: 13,
         fontFamily: "Inter_400Regular",
-        color: Colors.gray700,
+        color: Colors.gray400,
         marginBottom: 2,
     },
     checkboxTag: {
         fontSize: 12,
         fontFamily: "Inter_500Medium",
-        color: Colors.gray700,
+        color: Colors.gray400,
         marginRight: 6,
     },
     selectedText: {
@@ -630,8 +666,39 @@ const styles = StyleSheet.create({
     actionSection: {
         width: "100%",
         alignItems: "center",
-        marginTop: 10,
     },
-});
+
+    pillShadow: {
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.05,
+  shadowRadius: 1.5,
+  elevation: 1, // Android
+},
+
+    pill: {
+    backgroundColor: Colors.gray100,
+    borderRadius: 999,
+    paddingVertical: 8,         // py="$2"
+    paddingHorizontal: 16,      // px="$4"  <-- aqui 
+    alignItems: "center",
+    minWidth: 66,
+    borderWidth: 1,
+    borderColor: Colors.gray100,
+    },
+    pillSelected: {
+    backgroundColor: Colors.primaryLight ?? "#00A8FF25",
+    borderColor: "transparent",
+    },
+    pillText: {
+    fontSize: 12,
+    fontFamily: "Inter_500Medium",
+    color: Colors.gray700,
+    },
+    pillTextSelected: {
+    color: Colors.primaryDefault,
+    fontFamily: "Inter_600SemiBold",
+    },
+    });
 
 export default WithdrawScreen;
