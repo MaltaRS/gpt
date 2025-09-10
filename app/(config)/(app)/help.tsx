@@ -365,7 +365,7 @@ export default function HelpScreen() {
                           {({ isExpanded }) => (
                             <HStack
                               px="$4"
-                              py="$3.5"
+                              py="$0"
                               alignItems="center"
                               justifyContent="space-between"
                               width="100%"

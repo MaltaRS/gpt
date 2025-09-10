@@ -16,7 +16,7 @@ import { Notice } from "@/components/ui/Notice";
 import { Caption, 
     Title, 
     Paragraph,
-    Label, } from "@/components/typography";
+    Label, TabText   } from "@/components/typography";
 
 import {
     HStack,
@@ -28,6 +28,7 @@ import {
     InputField,
     Divider
 } from "@/gluestackComponents";
+
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Colors } from "@/constants/Colors";
@@ -245,7 +246,7 @@ const WithdrawScreen = () => {
               <Animated.View style={[{ marginTop: -2, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]} >
                 <VStack gap="$4">
                 <Label >Valor do Saque</Label>
-                <Box style={styles.amountInputContainer}>
+                 <Input variant="outline">
                     <TextInput
                     style={styles.amountInput}
                     placeholder="R$"
@@ -253,7 +254,7 @@ const WithdrawScreen = () => {
                     value={amount}
                     onChangeText={handleAmountChange}
                     />
-                </Box>
+                 </Input>
 
             <HStack gap="$2" flexDirection="row" justifyContent="space-between">
                 {([0.10, 0.25, 0.50, 0.75, 1.00] as const).map((pct) => {
@@ -286,9 +287,9 @@ const WithdrawScreen = () => {
                         }
                     }}
                     >
-                    <Text style={[styles.pillText, selected && styles.pillTextSelected]}>
+                    <TabText style={[styles.pillText, selected && styles.pillTextSelected]}>
                         {label}
-                    </Text>
+                    </TabText>
                     </TouchableOpacity>
                 );
                 })}
@@ -307,7 +308,6 @@ const WithdrawScreen = () => {
                                 title="Pix"
                                 subtitle="Instantâneo"
                                 fee="Grátis"
-                                time="Já"
                                 icon={<MaterialIcons name="pix" size={18} color={selectedMethod === 'pix' ? '#fff' : Colors.gray500} />}
                             />
                             <CheckboxOption
@@ -315,7 +315,7 @@ const WithdrawScreen = () => {
                                 title="Bancário"
                                 subtitle="TED"
                                 fee="R$ 3,50"
-                                time="1 dia"
+                                time=" 1 dia"
                                 icon={<Icon name="bank" size={18} color={selectedMethod === 'bank' ? '#fff' : Colors.gray700} />}
                             />
                         </HStack>
@@ -690,11 +690,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryLight ?? "#00A8FF25",
     borderColor: "transparent",
     },
-    pillText: {
-    fontSize: 12,
-    fontFamily: "Inter_500Medium",
-    color: Colors.gray700,
-    },
+
     pillTextSelected: {
     color: Colors.primaryDefault,
     fontFamily: "Inter_600SemiBold",

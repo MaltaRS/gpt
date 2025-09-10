@@ -9,8 +9,8 @@ export const FavoriteCardSkeleton = () => {
         <VStack width={76} height={100} alignItems="center">
             <SkeletonBox width={70} height={70} borderRadius={100} />
             <SkeletonBox
-                width={65}
-                height={20}
+                width={55}
+                height={12}
                 borderRadius={4}
                 marginTop={4}
             />

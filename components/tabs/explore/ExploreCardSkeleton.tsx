@@ -1,55 +1,75 @@
 import React from "react";
-import { ViewStyle } from "react-native";
-
-import { VStack, HStack, Card, Pressable } from "@/gluestackComponents";
+import type { ViewStyle } from "react-native";
+import { VStack, HStack, Pressable, Card, Box } from "@/gluestackComponents";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
-    return (
-        <Pressable mb="$3" ml="$2" style={style}>
-            <Card
-                variant="ghost"
-                p="$3"
-                bgColor="#FFF"
-                borderColor="$gray100"
-                borderWidth={0.5}
-                rounded={16}
-                elevation={0}
-                overflow="hidden"
-                position="relative"
-            >
-                <SkeletonBox
-                    width={24}
-                    height={24}
-                    borderRadius={100}
-                    style={{
-                        position: "absolute",
-                        top: 12,
-                        right: 12,
-                        zIndex: 10,
-                    }}
-                />
+  return (
+    <Pressable style={style}>
+      <Card
+        variant="ghost"
+        p="$2"
+        bgColor="$white"
+        borderColor="$gray200"
+        borderWidth={0.8}
+        rounded={14}
+        elevation={0}
+        overflow="hidden"
+        position="relative"
+      >
+        <VStack alignItems="center" mt="$1" gap="$1">
+          {/* Wrapper da área do avatar */}
+          <Box px="$2" position="relative" alignItems="center">
+            {/* Avatar circular maior + margem embaixo */}
+            <SkeletonBox
+              width={130}
+              height={130}
+              borderRadius={999}
+              marginBottom={8}
+            />
 
-                <VStack alignItems="center" gap="$3">
-                    <SkeletonBox
-                        width="100%"
-                        height={120}
-                        borderRadius={100}
-                        style={{ aspectRatio: 1 }}
-                    />
+            {/* Like flutuante mais distante do avatar */}
+            <SkeletonBox
+              width={23}
+              height={23}
+              borderRadius={999}
+              style={{
+                position: "absolute",
+                top: -6, // desloca mais pra cima
+                right: -6, // desloca mais pra direita
+              }}
+            />
+          </Box>
 
-                    <SkeletonBox width="60%" height={20} borderRadius={6} />
+          {/* Bloco central: título, tags, rating */}
+          <VStack alignItems="center" w="$full" gap="$1.5">
+            {/* Título (nome do perfil) */}
+            <HStack alignItems="center" justifyContent="center" gap="$1">
+              <SkeletonBox width={120} height={14} borderRadius={4} />
+            </HStack>
 
-                    <SkeletonBox width="40%" height={14} borderRadius={4} />
+            {/* Tag (categoria) */}
+            <SkeletonBox width={100} height={10} borderRadius={4} />
 
-                    <SkeletonBox
-                        width="80%"
-                        height={36}
-                        borderRadius={12}
-                        style={{ marginTop: 4 }}
-                    />
-                </VStack>
-            </Card>
-        </Pressable>
-    );
+            {/* RatingStars empilhado */}
+            <HStack alignItems="center" justifyContent="center" gap="$1">
+              <SkeletonBox width={10} height={10} borderRadius={2} />
+              <SkeletonBox width={10} height={10} borderRadius={2} />
+              <SkeletonBox width={10} height={10} borderRadius={2} />
+              <SkeletonBox width={10} height={10} borderRadius={2} />
+              <SkeletonBox width={10} height={10} borderRadius={2} />
+            </HStack>
+          </VStack>
+
+          {/* Price Pill */}
+          <SkeletonBox
+            width="100%"
+            height={36}
+            borderRadius={999}
+            style={{ marginTop: 8, marginBottom: 8 }}
+          />
+        </VStack>
+      </Card>
+    </Pressable>
+  );
 };

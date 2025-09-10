@@ -40,7 +40,7 @@ import {
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import DateTimePicker from "@react-native-community/datetimepicker";
-
+import EmptyList from "@/components/ui/EmptyList.tsx";
 export default function ExtractsPay() {
     const [modalVisible, setModalVisible] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");

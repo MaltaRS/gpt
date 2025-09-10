@@ -12,7 +12,7 @@ interface EmptyTransactionsProps {
 }
 
 export const EmptyTransactions = ({
-    title = "Nenhuma transação encontrada",
+    title = "Nenhuma transação encontrada.",
     description = "Não encontramos transações com os filtros selecionados",
     showClearFilters = false,
     onClearFilters,
@@ -26,12 +26,13 @@ export const EmptyTransactions = ({
             gap="$4"
         >
             <Box
-                width={56}
-                height={56}
-                borderRadius={40}
-                backgroundColor="$gray100"
-                alignItems="center"
-                justifyContent="center"
+            bg="$gray100"
+            borderRadius="$full"
+            p="$4"
+            mb="$2"
+            alignItems="center"
+            justifyContent="center"
+            elevation={0}
             >
                 <Feather name="inbox" size={28} color={Colors.gray400} />
             </Box>

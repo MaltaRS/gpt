@@ -1,10 +1,12 @@
 import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
-import { Keyboard, useWindowDimensions } from "react-native";
+import { Keyboard, useWindowDimensions, TouchableOpacity , StyleSheet} from "react-native";
 import { Colors } from "@/constants/Colors";
 import { Title, TabText, Tag } from "@/components/typography";
 import { useRouter } from "expo-router";
-import { Trophy, Compass, Megaphone, Heart } from "lucide-react-native";
+import { Trophy, Compass, Megaphone, Heart, WifiOff,  } from "lucide-react-native";
+import EmptyList from "../../components/ui/EmptyList.tsx";
+
 
 import {
     HStack,
@@ -515,8 +517,8 @@ const ExploreScreen = () => {
 
     const EmptyListComponent = ({
         message = "Verifique sua conexão de internet!",
-        title = "Ops, algo deu errado ",
-        suggestion = "ou reinicie o aplicativo ou tente novamente mais tarde.",
+        title = "Usuário não encontrado.",
+        suggestion = "Favorite usuários para que possam ser encontrados ness",
         onPress,
     }: EmptyListComponentProps) => (
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
@@ -664,17 +666,7 @@ const ExploreScreen = () => {
                                 </VStack>
 
                                 <VStack gap="$4" mt="$3">
-                                    <Pressable
-                                        w="$full"
-                                        onPress={() => {
-                                            setActiveNavTab("explore");
-                                            setIsSearching(false);
-                                            setIsSearchIconActive(false);
-                                        }}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={t("wallet.viewAll")}
-                                        hitSlop={8}
-                                    >
+                                
                                         <HStack
                                             w="$full"
                                             alignItems="center"
@@ -683,16 +675,22 @@ const ExploreScreen = () => {
                                             <Title>
                                                 {t("Mais pesquisados")}
                                             </Title>
+                                            <TouchableOpacity 
+                                                   onPress={() => {
+                                                    setActiveNavTab("explore");
+                                                    setIsSearching(false);
+                                                    setIsSearchIconActive(false);
+                                                    }}
+                                                    accessibilityRole="button"
+                                                    style={styles.pillButton}>
+                                                    <TabText
+                                                        px="$1"
 
-                                            <Tag
-                                                size="xs"
-                                                letterSpacing={-0.3}
-                                                color="$primaryDefault"
-                                            >
-                                                {t("wallet.viewAll")}
-                                            </Tag>
+                                                    >
+                                                        {t("wallet.viewAll")}
+                                                    </TabText>
+                                            </TouchableOpacity>
                                         </HStack>
-                                    </Pressable>
 
                                     <FlatList
                                         key={"mostPopularUsers"}
@@ -710,12 +708,10 @@ const ExploreScreen = () => {
                                         ListEmptyComponent={
                                             !isLoadingPopularUsers &&
                                             popularUsers.length === 0 ? (
-                                                <EmptyListComponent
+                                                  <EmptyList
                                                     message="Nenhum usuário encontrado com esse filtro"
-                                                    onPress={() => {
-                                                        /* lÃ³gica para buscar novamente ou abrir filtros */
-                                                    }}
-                                                />
+                                                    // onPress={() => { /* abrir filtros ou refazer busca */ }}
+                                                    />
                                             ) : null
                                         }
                                         refreshing={
@@ -806,17 +802,6 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                    <Pressable
-                                        w="$full"
-                                        onPress={() => {
-                                            setActiveNavTab("explore");
-                                            setIsSearching(false);
-                                            setIsSearchIconActive(false);
-                                        }}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={t("wallet.viewAll")}
-                                        hitSlop={8}
-                                    >
                                         <HStack
                                             w="$full"
                                             alignItems="center"
@@ -825,16 +810,22 @@ const ExploreScreen = () => {
                                             <Title>
                                                 {t("Em alta no Dimber")}
                                             </Title>
+                                            <TouchableOpacity 
+                                                   onPress={() => {
+                                                    setActiveNavTab("explore");
+                                                    setIsSearching(false);
+                                                    setIsSearchIconActive(false);
+                                                    }}
+                                                    accessibilityRole="button"
+                                                    style={styles.pillButton}>
+                                                    <TabText
+                                                        px="$1"
 
-                                            <Tag
-                                                size="xs"
-                                                letterSpacing={-0.3}
-                                                color="$primaryDefault"
-                                            >
-                                                {t("wallet.viewAll")}
-                                            </Tag>
+                                                    >
+                                                        {t("wallet.viewAll")}
+                                                    </TabText>
+                                            </TouchableOpacity>
                                         </HStack>
-                                    </Pressable>
 
                                     <FlatList
                                         key={"trendingUsers"}
@@ -957,12 +948,10 @@ const ExploreScreen = () => {
                                 <ViewModeSelector />
                                 {!isLoadingPopularUsers &&
                                 popularUsers.length === 0 ? (
-                                    <EmptyListComponent
+                                     <EmptyList
                                         message="Nenhum usuário encontrado com esse filtro"
-                                        onPress={() => {
-                                            /* logica para buscar novamente ou abrir filtros */
-                                        }}
-                                    />
+                                        // onPress={() => { /* abrir filtros ou refazer busca */ }}
+                                        />
                                 ) : viewMode === "grid" ? (
                                     <ExploreGrid
                                         users={popularUsers.map((user) => ({
@@ -1029,12 +1018,12 @@ const ExploreScreen = () => {
                                     ListEmptyComponent={
                                         !isLoadingRecentUsers &&
                                         recentUsers.length === 0 ? (
-                                            <EmptyListComponent
-                                                message="Nenhum usuÃ¡rio encontrado com esse filtro"
-                                                onPress={() => {
-                                                    /* lÃ³gica para buscar novamente ou abrir filtros */
-                                                }}
-                                            />
+                                          <EmptyList
+                                            title="Novidades do Dimber"
+                                            message="Ainda não há novidades."
+                                            suggestion="Volte em breve para conferir atualizações."
+                                            iconComponent={Megaphone}
+                                        />
                                         ) : null
                                     }
                                     refreshing={
@@ -1136,12 +1125,11 @@ const ExploreScreen = () => {
                                     ListEmptyComponent={
                                         !isLoadingFavorites &&
                                         favoriteUsers.length === 0 ? (
-                                            <EmptyListComponent
-                                                message="Nenhum usuÃ¡rio encontrado com esse filtro"
-                                                onPress={() => {
-                                                    /* lÃ³gica para buscar novamente ou abrir filtros */
-                                                }}
-                                            />
+                                          <EmptyList
+                                            title="Usuário não encontrado."
+                                            suggestion="Favorite usuários para que eles possam aparecer nessa sessão."
+                                            iconComponent={AlertCircle}
+                                        />
                                         ) : null
                                     }
                                     refreshing={
@@ -1259,3 +1247,13 @@ const ExploreScreen = () => {
 };
 
 export default ExploreScreen;
+
+const styles = StyleSheet.create({
+    pillButton: {
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 6,
+        borderRadius: 16,
+        backgroundColor: Colors.gray100,
+    },
+});
