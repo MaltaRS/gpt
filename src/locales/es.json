@@ -215,7 +215,38 @@
     "security": {
         "title": "Seguridad",
         "changePassword": "Cambiar Contraseña",
-        "activate2fa": "Activar seguridad 2FA"
+        "activate2fa": "Activar seguridad 2FA",
+        "accountDeleted": "Eliminar cuenta"
+    },
+    "deleteAccount": {
+        "title": "Eliminar Cuenta",
+        "warningTitle": "Acción Irreversible",
+        "warningMessage": "Eliminar tu cuenta no se puede deshacer. Lee todas las advertencias a continuación antes de continuar.",
+        "whatWillBeLost": "Qué Perderás",
+        "connectionsTitle": "Todas las Conexiones",
+        "connectionsDesc": "Todos tus matches, conversaciones y conexiones serán eliminados permanentemente",
+        "messagesTitle": "Todos los Mensajes",
+        "messagesDesc": "Tu historial completo de chat y datos de conversación se perderán para siempre",
+        "paymentsTitle": "Información de Pago",
+        "paymentsDesc": "Tus métodos de pago e historial de transacciones serán removidos",
+        "reviewsTitle": "Reseñas y Reputación",
+        "reviewsDesc": "Todas las reseñas, calificaciones y reputación de tu perfil serán eliminadas",
+        "historyTitle": "Historial de Cuenta",
+        "historyDesc": "Tu actividad de cuenta, preferencias y configuraciones serán borradas permanentemente",
+        "importantNotes": "Notas Importantes",
+        "backupTitle": "Haz Backup de Tus Datos",
+        "backupDesc": "Si tienes conversaciones importantes o datos que quieres mantener, descarga o haz backup antes de eliminar tu cuenta.",
+        "rejoinTitle": "Reunirse Después de Eliminación",
+        "rejoinDesc": "Después de la eliminación, puedes crear una nueva cuenta con el mismo email, pero todos los datos anteriores se perderán.",
+        "gdprTitle": "Derechos de Protección de Datos",
+        "gdprDesc": "Bajo GDPR y leyes de protección de datos, tienes el derecho de solicitar la eliminación de tus datos personales. Esta acción remueve permanentemente toda tu información de nuestros sistemas.",
+        "finalWarning": "Al eliminar tu cuenta, reconoces que esta acción no puede ser revertida y todos tus datos serán permanentemente perdidos.",
+        "deleteButton": "Eliminar Mi Cuenta",
+        "deleting": "Eliminando...",
+        "confirmTitle": "Confirmar Eliminación de Cuenta",
+        "confirmMessage": "¿Estás absolutamente seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer y todos tus datos serán permanentemente perdidos.",
+        "confirmDelete": "Sí, Eliminar Mi Cuenta",
+        "cancel": "Cancelar"
     },
     "security2fa": {
         "activate2fa": "Activar seguridad 2FA"
