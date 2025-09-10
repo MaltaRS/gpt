@@ -29,7 +29,9 @@ const ConfigSecurity = () => {
                     <ConfigItem
                         title={t("security.accountDeleted")}
                         icon={UserRoundX}
-                    />                    
+                        category="deleteAccount"
+                        onPress={() => router.push("/deleteAccount")}
+                    />
                 </VStack>
             </VStack>
         </BaseContainer>

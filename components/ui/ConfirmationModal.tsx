@@ -25,6 +25,7 @@ type ConfirmationModalProps = {
     title: string;
     onConfirm: () => void;
     onClose: () => void;
+    titleSize?: number;
     showCloseButton?: boolean;
     confirmText?: string;
     confirmTextSize?: number;
@@ -37,6 +38,7 @@ export const ConfirmationModal = ({
     isOpen,
     title,
     message,
+    titleSize = 20,
     confirmTextSize = 16,
     cancelTextSize = 16,
     invert,
@@ -65,7 +67,7 @@ export const ConfirmationModal = ({
                         width="100%"
                     >
                         <Text
-                            fontSize="$lg"
+                            fontSize={titleSize}
                             fontFamily="$Inter_600SemiBold"
                             color="$gray800"
                         >

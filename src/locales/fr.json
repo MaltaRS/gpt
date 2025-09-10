@@ -215,7 +215,38 @@
     "security": {
         "title": "Sécurité",
         "changePassword": "Changer le mot de passe",
-        "activate2fa": "Activer la sécurité 2FA"
+        "activate2fa": "Activer la sécurité 2FA",
+        "accountDeleted": "Supprimer le compte"
+    },
+    "deleteAccount": {
+        "title": "Supprimer le Compte",
+        "warningTitle": "Action Irréversible",
+        "warningMessage": "Supprimer votre compte ne peut pas être annulé. Veuillez lire tous les avertissements ci-dessous avant de continuer.",
+        "whatWillBeLost": "Ce Que Vous Perdrez",
+        "connectionsTitle": "Toutes les Connexions",
+        "connectionsDesc": "Tous vos matches, conversations et connexions seront supprimés définitivement",
+        "messagesTitle": "Tous les Messages",
+        "messagesDesc": "Votre historique complet de chat et données de conversation seront perdus à jamais",
+        "paymentsTitle": "Informations de Paiement",
+        "paymentsDesc": "Vos méthodes de paiement et historique de transactions seront supprimés",
+        "reviewsTitle": "Avis et Réputation",
+        "reviewsDesc": "Tous les avis, évaluations et réputation de votre profil seront supprimés",
+        "historyTitle": "Historique du Compte",
+        "historyDesc": "Votre activité de compte, préférences et paramètres seront effacés définitivement",
+        "importantNotes": "Notes Importantes",
+        "backupTitle": "Sauvegardez Vos Données",
+        "backupDesc": "Si vous avez des conversations importantes ou des données que vous souhaitez conserver, téléchargez ou sauvegardez avant de supprimer votre compte.",
+        "rejoinTitle": "Rejoindre Après Suppression",
+        "rejoinDesc": "Après la suppression, vous pouvez créer un nouveau compte avec le même email, mais toutes les données précédentes seront perdues.",
+        "gdprTitle": "Droits de Protection des Données",
+        "gdprDesc": "Sous GDPR et lois de protection des données, vous avez le droit de demander la suppression de vos données personnelles. Cette action supprime définitivement toutes vos informations de nos systèmes.",
+        "finalWarning": "En supprimant votre compte, vous reconnaissez que cette action ne peut pas être annulée et toutes vos données seront perdues définitivement.",
+        "deleteButton": "Supprimer Mon Compte",
+        "deleting": "Suppression...",
+        "confirmTitle": "Confirmer la Suppression du Compte",
+        "confirmMessage": "Êtes-vous absolument sûr de vouloir supprimer votre compte ? Cette action ne peut pas être annulée et toutes vos données seront perdues définitivement.",
+        "confirmDelete": "Oui, Supprimer Mon Compte",
+        "cancel": "Annuler"
     },
     "security2fa": {
         "activate2fa": "Activer la sécurité 2FA"

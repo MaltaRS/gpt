@@ -2,7 +2,7 @@ import React from "react";
 
 import { Pressable, HStack, Text, Box, VStack } from "@/gluestackComponents";
 
-import { ChevronRight, LucideIcon } from "lucide-react-native";
+import { ChevronRight, LucideIcon, UserRoundX } from "lucide-react-native";
 
 import { Colors } from "@/constants/Colors";
 
@@ -30,6 +30,7 @@ export type Category = {
     iconComponent:
         | LucideIcon
         | React.ComponentType<{ size: number; color: string }>;
+    textColor?: string;
     label?: string;
 };
 
@@ -100,6 +101,12 @@ const categoryStyles: Record<string, Category> = {
         backgroundColor: "#FFF1F0",
         iconComponent: LogOut,
     },
+    deleteAccount: {
+        iconColor: "#FF3B30", // Vermelho padrão para sair
+        backgroundColor: "#FFF1F0",
+        iconComponent: UserRoundX,
+        textColor: "#FF3B30",
+    },
 };
 
 export const ConfigItem = ({
@@ -148,9 +155,8 @@ export const ConfigItem = ({
                 </Box>
                 <VStack flex={1}>
                     <HStack alignItems="center" space="xs">
-                        <Paragraph
-                           size="md" >
-                           {title}
+                        <Paragraph size="md" color={itemStyle?.textColor}>
+                            {title}
                         </Paragraph>
                         {itemStyle?.label && (
                             <Box

@@ -249,7 +249,38 @@
     "security": {
         "title": "Security",
         "changePassword": "Change Password",
-        "activate2fa": "Enable 2FA Security"
+        "activate2fa": "Enable 2FA Security",
+        "accountDeleted": "Delete Account"
+    },
+    "deleteAccount": {
+        "title": "Delete Account",
+        "warningTitle": "Irreversible Action",
+        "warningMessage": "Deleting your account cannot be undone. Please read all warnings below before proceeding.",
+        "whatWillBeLost": "What You Will Lose",
+        "connectionsTitle": "All Connections",
+        "connectionsDesc": "All your matches, conversations, and connections will be permanently deleted",
+        "messagesTitle": "All Messages",
+        "messagesDesc": "Your entire chat history and conversation data will be lost forever",
+        "paymentsTitle": "Payment Information",
+        "paymentsDesc": "Your payment methods and transaction history will be removed",
+        "reviewsTitle": "Reviews & Reputation",
+        "reviewsDesc": "All reviews, ratings, and your profile reputation will be deleted",
+        "historyTitle": "Account History",
+        "historyDesc": "Your account activity, preferences, and settings will be permanently erased",
+        "importantNotes": "Important Notes",
+        "backupTitle": "Backup Your Data",
+        "backupDesc": "If you have important conversations or data you want to keep, please download or backup before deleting your account.",
+        "rejoinTitle": "Rejoining After Deletion",
+        "rejoinDesc": "After deletion, you can create a new account with the same email, but all previous data will be lost.",
+        "gdprTitle": "Data Protection Rights",
+        "gdprDesc": "Under GDPR and data protection laws, you have the right to request deletion of your personal data. This action permanently removes all your information from our systems.",
+        "finalWarning": "By deleting your account, you acknowledge that this action cannot be reversed and all your data will be permanently lost.",
+        "deleteButton": "Delete My Account",
+        "deleting": "Deleting...",
+        "confirmTitle": "Confirm Account Deletion",
+        "confirmMessage": "Are you absolutely sure you want to delete your account? This action cannot be undone and all your data will be permanently lost.",
+        "confirmDelete": "Yes, Delete My Account",
+        "cancel": "Cancel"
     },
     "security2fa": {
         "activate2fa": "Enable 2FA Security"

@@ -243,11 +243,6 @@ const ChatsScreen = () => {
 
     const handleFaceTecSuccess = (verificationData: any) => {
         try {
-            console.log(
-                "🎉 FaceTec verificação bem-sucedida:",
-                verificationData,
-            );
-
             sendMessage({
                 conversationId,
                 content: pendingMessage,

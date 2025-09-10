@@ -135,10 +135,11 @@ const RootLayout = () => {
                 <Stack.Screen name="(config)/(account)/accountType" />
                 <Stack.Screen name="(config)/(account)/privacy" />
                 <Stack.Screen name="(config)/(account)/security" />
+                <Stack.Screen name="(config)/(account)/securitytwofa" />
                 <Stack.Screen name="(config)/(account)/listblockusers" />
                 <Stack.Screen name="(config)/(account)/gender" />
                 <Stack.Screen name="(config)/(account)/changePassword" />
-
+                <Stack.Screen name="(config)/(account)/deleteAccount" />
                 {/* Message */}
                 <Stack.Screen name="(config)/(message)/notifications" />
                 <Stack.Screen name="(config)/(message)/values" />
