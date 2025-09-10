@@ -793,7 +793,7 @@ const ExploreScreen = () => {
                                                                 );
                                                             }}
                                                             style={{
-                                                                width: CARD_WIDTH,
+                                                                width: CARD_WIDTH, marginLeft : 4
                                                             }}
                                                         />
                                                     )}
@@ -881,7 +881,7 @@ const ExploreScreen = () => {
                                                         0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
-                                                                width: CARD_WIDTH,
+                                                                width: CARD_WIDTH, marginLeft : 4
                                                             }}
                                                         />
                                                     ) : (
@@ -928,7 +928,7 @@ const ExploreScreen = () => {
                                                                 )
                                                             }
                                                             style={{
-                                                                width: CARD_WIDTH,
+                                                                width: CARD_WIDTH, marginLeft : 4,
                                                             }}
                                                         />
                                                     )}
@@ -1096,7 +1096,7 @@ const ExploreScreen = () => {
                                                             )
                                                         }
                                                         style={{
-                                                            width: CARD_WIDTH,
+                                                            width: CARD_WIDTH, 
                                                         }}
                                                     />
                                                 )}
@@ -1208,7 +1208,7 @@ const ExploreScreen = () => {
                                                             )
                                                         }
                                                         style={{
-                                                            width: CARD_WIDTH,
+                                                            width: CARD_WIDTH, 
                                                         }}
                                                     />
                                                 )}

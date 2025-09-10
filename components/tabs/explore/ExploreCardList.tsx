@@ -263,7 +263,7 @@ export const ExploreCardList = ({
                                 alignItems="center"
                                 justifyContent="center"
                                 width={82}
-                                height={32}
+                                py="$2"
                                 bgColor={Colors.primaryDefault}
                                 borderRadius="$full"
                             >

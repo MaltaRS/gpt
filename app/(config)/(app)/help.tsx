@@ -265,7 +265,7 @@ export default function HelpScreen() {
     >
       <HStack
         px="$6"
-        py="$10"
+        py="$7"
         alignItems="center"
         justifyContent="space-between"
         width="100%"

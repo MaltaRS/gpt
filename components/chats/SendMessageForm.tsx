@@ -594,8 +594,7 @@ export const SendMessageForm = ({
                     <HStack justifyContent="space-between" alignItems="center" >
                         <Paragraph
                             size="sm"
-                            fontWeight="$bold"
-                            color="$gray400"
+                            color="$gray500"
                         >
                             {(watch("content") ?? "").length}/999
                         </Paragraph>
@@ -604,9 +603,11 @@ export const SendMessageForm = ({
                         {revisionsUsed < maxRevisions ? (
                             <Pressable
                                 onPress={toggleAI}
-                                p="$2"
+                                py="$2"
+                                px="$4"
                                 borderRadius="$full"
-                                bg={isAIEnabled ? "$purple50" : "transparent"}
+                                borderWidth={isAIEnabled ? 0.7 : 0.7}
+                                borderColor={isAIEnabled ? "$primaryDefault" : "$gray200"}
                             >
                                 <HStack alignItems="center" gap="$2">
                                     <AIIcon 
@@ -615,8 +616,8 @@ export const SendMessageForm = ({
                                         isActive={isAIEnabled}
                                     />
                                     <Text
-                                        fontSize="$sm"
-                                        color={isAIEnabled ? "$purple600" : "$gray600"}
+                                        fontSize="$xs"
+                                        color={isAIEnabled ? "$gray9§00" : "$gray400"}
                                     >
                                         Revise com Dimber IA 
                                     </Text>

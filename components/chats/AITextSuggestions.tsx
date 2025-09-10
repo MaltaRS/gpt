@@ -121,12 +121,12 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
         <HStack alignItems="center" justifyContent="space-between">
           <VStack flex={1}>
             <HStack alignItems="center" gap="$2">
-              <Text fontSize="$sm" fontWeight="$bold" color="$textLight700">
+              <Text fontSize="$sm" fontFamily="$Inter_600SemiBold" color="$gray800">
                 Revisão Dimber IA
               </Text>
             </HStack>
             {summary && (
-              <Text fontSize="$xs" color="$textLight600" mt="$1">
+              <Text fontSize="$xs" color="$gray700" mt="$1">
                 {summary}
               </Text>
             )}
@@ -149,7 +149,7 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
           <HStack alignItems="center" justifyContent="space-between">
             <HStack alignItems="center" gap="$2">
               <CheckCircle size={16} color="#10B981" />
-              <Text fontSize="$sm" fontWeight="$bold" color="$success700">
+              <Text fontSize="$sm" fontFamily="$Inter_600SemiBold" color="$success700">
                 Texto Revisado
               </Text>
             </HStack>
@@ -162,8 +162,8 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
             >
               <Text
                 color="white"
-                fontSize="$sm"
-                fontWeight="$medium"
+                fontSize="$xs"
+                fontFamily="$Inter_600SemiBold"
               >
                 Aplicar
               </Text>
@@ -188,7 +188,7 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
           <HStack alignItems="center" gap="$2">
             <AlertTriangle size={16} color="#F59E0B" />
             <VStack flex={1}>
-              <Text fontSize="$sm" fontWeight="$bold" color="$warning700">
+              <Text fontSize="$sm" fontFamily="$Inter_600SemiBold" color="$warning700">
                 Limite de revisões atingido
               </Text>
               <Text fontSize="$xs" color="$warning600">

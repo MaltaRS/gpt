@@ -136,7 +136,7 @@ const PricePill = ({ price }: { price: number | string }) => (
     <Box
         bgColor={Colors.primaryDefault}
         borderRadius="$full"
-        py={6}
+        py="$2"
         px="$1"
         mt="$1"
         mb={4}

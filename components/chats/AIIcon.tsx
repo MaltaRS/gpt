@@ -11,10 +11,10 @@ interface AIIconProps {
 export const AIIcon: React.FC<AIIconProps> = ({
   width = 24,
   height = 24,
-  color = '#374151',
+  color = '#c3c6c6',
   isActive = false,
 }) => {
-  const fillColor = isActive ? '#8B5CF6' : (color === '#374151' ? '#00A8FF' : color);
+  const fillColor = isActive ? '#00A8FF' : (color === '#00A8FF' ? '#00A8FF' : color);
 
   return (
     <Svg width={width} height={height} viewBox="0 0 82 58" fill="none">
@@ -32,10 +32,10 @@ export const AIIcon: React.FC<AIIconProps> = ({
 export const AIIconSimple: React.FC<AIIconProps> = ({
   width = 24,
   height = 24,
-  color = '#374151',
+  color = '#00a8ff',
   isActive = false,
 }) => {
-  const fillColor = isActive ? '#8B5CF6' : color;
+  const fillColor = isActive ? '#00a8ff' : color;
 
   return (
     <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
