@@ -19,6 +19,14 @@ import {
 
 import { Button } from "@/components/ui/Button";
 
+import  { 
+    Caption, 
+    Heading, 
+    Label, 
+    ProfileName, 
+    Paragraph, 
+    Title  } from "@/components/typography";
+
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -70,9 +78,10 @@ export const DeleteConversation = ({
             <Pressable onPress={() => setIsOpen(true)}>
                 <HStack py="$3" px="$3" alignItems="center" gap="$3">
                     <Ionicons name="trash-outline" size={20} color="#D32F2F" />
-                    <Text fontFamily="$arialBody" color="$negative" size="lg">
-                        Excluir conversa
-                    </Text>
+                        <Paragraph color="$negative"
+                        >
+                            Excluir conversa
+                        </Paragraph>
                 </HStack>
             </Pressable>
 
@@ -84,16 +93,12 @@ export const DeleteConversation = ({
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">
-                        <Text
-                            size="2xl"
-                            fontWeight="bold"
-                            color="$black"
-                            fontFamily="$heading"
-                            lineHeight={30}
+                        <Title
+                            size="lg"
                             mb="$2"
                         >
                             Deseja excluir a conversa com {conversationName}?
-                        </Text>
+                        </Title>
                         <VStack mt="$5">
                             <Button
                                 onPress={handleDelete}
@@ -107,9 +112,6 @@ export const DeleteConversation = ({
                                 ) : (
                                     <ButtonText
                                         textAlign="center"
-                                        fontFamily="$heading"
-                                        size="lg"
-                                        fontWeight="$bold"
                                     >
                                         Apagar conversa
                                     </ButtonText>
@@ -121,14 +123,11 @@ export const DeleteConversation = ({
                                 p="$2"
                                 onPress={() => setIsOpen(false)}
                             >
-                                <Text
-                                    color="$black"
+                                <Title size="md"
                                     textAlign="center"
-                                    fontFamily="$heading"
-                                    fontSize={17}
                                 >
                                     Cancelar
-                                </Text>
+                                </Title>
                             </Pressable>
                         </VStack>
                     </VStack>

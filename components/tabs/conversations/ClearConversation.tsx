@@ -1,5 +1,13 @@
 import { Fragment, useState } from "react";
 
+import  { 
+    Caption, 
+    Heading, 
+    Label, 
+    ProfileName, 
+    Paragraph, 
+    Title  } from "@/components/typography";
+
 import {
     Actionsheet,
     ActionsheetBackdrop,
@@ -66,9 +74,10 @@ export const ClearConversation = ({
             <Pressable onPress={() => setIsOpen(true)}>
                 <HStack py="$3" px="$3" alignItems="center" gap="$3">
                     <XCircle size={20} color="#000" />
-                    <Text fontFamily="$arialBody" color="$black" size="lg">
-                        Limpar conversa
-                    </Text>
+                        <Paragraph
+                        >
+                           Limpar conversa
+                        </Paragraph>
                 </HStack>
             </Pressable>
 
@@ -80,17 +89,13 @@ export const ClearConversation = ({
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">
-                        <Text
-                            size="2xl"
-                            fontWeight="bold"
-                            color="$black"
-                            fontFamily="$heading"
-                            lineHeight={30}
+                        <Title
+
                             mb="$2"
                         >
-                            Deseja limpar todas as mensagens da conversa com{" "}
+                            Deseja limpar a conversa com{" "}
                             {conversationName}?
-                        </Text>
+                        </Title>
                         <VStack mt="$5">
                             <Button
                                 onPress={handleClear}
@@ -103,10 +108,6 @@ export const ClearConversation = ({
                                     </ButtonIcon>
                                 ) : (
                                     <ButtonText
-                                        textAlign="center"
-                                        fontFamily="$heading"
-                                        size="lg"
-                                        fontWeight="$bold"
                                     >
                                         Limpar conversa
                                     </ButtonText>
@@ -118,14 +119,11 @@ export const ClearConversation = ({
                                 p="$2"
                                 onPress={() => setIsOpen(false)}
                             >
-                                <Text
-                                    color="$black"
+                                <Title size="md"
                                     textAlign="center"
-                                    fontFamily="$heading"
-                                    fontSize={17}
                                 >
                                     Cancelar
-                                </Text>
+                                </Title>
                             </Pressable>
                         </VStack>
                     </VStack>

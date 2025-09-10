@@ -237,7 +237,7 @@ const ChatsScreen = () => {
             >
                 <ActionsheetBackdrop backgroundColor="#000" />
                 <ActionsheetContent bgColor="$gray200">
-                    <ActionsheetDragIndicatorWrapper>
+                    <ActionsheetDragIndicatorWrapper bgColor="$gray200">
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
                     <ActionsheetItem>
@@ -248,11 +248,11 @@ const ChatsScreen = () => {
                             w="$full"
                         >
                             <HStack
-                                gap="$2"
+                                gap="$4"
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar width={80} height={40} ml="$2">
+                                <Avatar size="md" ml="$2">
                                     <AvatarFallbackText rounded="$lg">
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>
@@ -267,15 +267,12 @@ const ChatsScreen = () => {
                                         />
                                     )}
                                 </Avatar>
-                                <Text
-                                    size="lg"
-                                    fontFamily="$heading"
-                                    color="$black"
+                                <ProfileName size="md"
                                 >
                                     {selectedChat?.participant.name}
-                                </Text>
+                                </ProfileName>
                             </HStack>
-                            <Pressable onPress={() => setIdSelectedChat(null)}>
+                            <Pressable bg="$white" rounded="$full" p="$2"  onPress={() => setIdSelectedChat(null)}>
                                 <X size={20} color="#000" />
                             </Pressable>
                         </HStack>
@@ -294,15 +291,12 @@ const ChatsScreen = () => {
                                 gap="$3"
                             >
                                 <CircleUserRound size={20} color="#000" />
-                                <Text
-                                    fontFamily="$arialBody"
-                                    color="$black"
-                                    size="lg"
+                                <Paragraph
                                 >
                                     Ver Perfil
-                                </Text>
+                                </Paragraph>
                             </HStack>
-                            <Divider bgColor="$gray300" />
+                            <Divider />
                             <ClearConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -310,7 +304,7 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
-                            <Divider bgColor="$gray300" />
+                            <Divider />
                             <DeleteConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -318,7 +312,7 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
-                            <Divider bgColor="$gray300" />
+                            <Divider />
                             <BlockUser
                                 blockedId={selectedChat?.participant.id ?? ""}
                                 blockedName={

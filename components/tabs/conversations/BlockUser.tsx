@@ -18,6 +18,15 @@ import {
 
 import { Button } from "@/components/ui/Button";
 
+import  { 
+    Caption, 
+    Heading, 
+    Label, 
+    SubTitle,
+    ProfileName, 
+    Paragraph, 
+    Title  } from "@/components/typography";
+
 import Octicons from "@expo/vector-icons/Octicons";
 
 import { useBlockUser } from "@/hooks/BlockUser";
@@ -111,13 +120,10 @@ export const BlockUser = ({
                                 color={isBlocked ? "#007BFF" : "#D32F2F"}
                             />
                         </Box>
-                        <Text
-                            fontFamily="$arialBody"
-                            color={isBlocked ? "$blue500" : "$negative"}
-                            size="lg"
+                        <Paragraph color={isBlocked ? "#007BFF" : "$negative"  }
                         >
                             {isBlocked ? "Desbloquear" : "Bloquear"}
-                        </Text>
+                        </Paragraph>
                     </HStack>
                 </Pressable>
             )}
@@ -138,19 +144,19 @@ export const BlockUser = ({
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">
-                        <Text
-                          fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800"
+                        <Title
+                            size="lg"
                             mb="$2"
                         >
                             {isBlocked
                                 ? `Deseja desbloquear ${blockedName}?`
                                 : `Deseja bloquear ${blockedName}?`}
-                        </Text>
-                        <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
+                        </Title>
+                        <Paragraph size="sm">
                             {isBlocked
                                 ? "Você e este usuário podem voltar a trocar mensagens."
                                 : "Você e este usuário não poderão mais se comunicar por mensagens."}
-                        </Text>
+                        </Paragraph>
                         <VStack mt="$5">
                             <Button
                                 onPress={handleAction}

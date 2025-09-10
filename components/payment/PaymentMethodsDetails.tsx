@@ -2,6 +2,8 @@ import { Fragment } from "react";
 
 import { Text, HStack, VStack } from "@/gluestackComponents";
 
+import { Paragraph, ProfileName, Tag, Title } from "@/components/typography";
+
 import { PaymentMethods } from "./PaymentMethodSelection";
 
 import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
@@ -28,49 +30,44 @@ export const PaymentMethodsDetails = ({
     return (
         <Fragment>
             {showTitle && (
-                <Text
-                    fontFamily="$heading"
-                    color="$black"
+                <Title
                     size="lg"
-                    lineHeight={20}
                 >
                     Forma de pagamento
-                </Text>
+                </Title>
             )}
             <VStack>
                 {selectedPaymentMethods.balance && (
                     <HStack justifyContent="space-between">
-                        <Text
-                            fontFamily="$Inter_600SemiBold"
-                            lineHeight={22}
-                            size="lg"
+                        <Paragraph
+                            size="md"
                         >
-                            Saldo da carteira
-                        </Text>
-                        <Text
-                            fontFamily="$Inter_600SemiBold"
-                            color="#000"
-                            size="lg"
+                            Saldo da carteira:
+                        </Paragraph>
+                        <Paragraph 
+                            weight="semibold"
+                            size="md"
                         >
                             R${" "}
                             {formattedBalance > totalAmount
                                 ? formattedBalance
                                 : totalAmount}
-                        </Text>
+                        </Paragraph>
                     </HStack>
                 )}
                 {selectedPaymentMethods.useCard && (
                     <HStack justifyContent="space-between">
-                        <Text color="$gray800" fontSize={17}>
-                            Cartão de crédito
-                        </Text>
-                        <Text
-                            fontFamily="$Inter_600SemiBold"
-                            color="#000"
-                            size="lg"
+                        <Paragraph
+                            size="md"
+                        >
+                            Cartão de crédito:
+                        </Paragraph>
+                        <Paragraph 
+                            weight="semibold"
+                            size="md"
                         >
                             R$ {totalAmount}
-                        </Text>
+                        </Paragraph>
                     </HStack>
                 )}
                 {selectedPaymentMethods.cardId && (

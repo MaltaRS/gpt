@@ -34,6 +34,7 @@ import { PaymentMediation } from "@/components/payment/PaymentMediation";
 
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatDate } from "@/utils/formatters";
+import { Paragraph, ProfileName, Tag, Title } from "@/components/typography";
 
 export default function DetailInfoMsgScreen() {
   const router = useRouter();
@@ -63,16 +64,13 @@ export default function DetailInfoMsgScreen() {
   const LocalHeaderContainer = () => (
     <HStack justifyContent="space-between" alignItems="center">
       <GoBack onPress={() => router.back()} />
-      <Text
+      <Title
         flex={1}
         textAlign="center"
-        fontFamily="$Inter_500Medium"
-        fontSize={16}
-        color={Colors.gray800}
-        lineHeight={24}
+        size="md"
       >
         Detalhes da transação
-      </Text>
+      </Title>
       <Menu
         placement="bottom right"
         bgColor="$white"
@@ -100,10 +98,10 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue="Comprovante"
         >
-          <Download size={16} color={Colors.gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+          <Download size={16} color={Colors.gray800} style={{marginRight: 12}} />
+          <Paragraph size="sm" >
             Comprovante
-          </Text>
+          </Paragraph>
         </Menu.Item>
 
         <Menu.Item
@@ -114,10 +112,11 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue="Mediação"
         >
-          <Shield size={16} color={Colors.gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+          <Shield size={16} color={Colors.gray800} style={{marginRight: 12}} />
+           <Paragraph size="sm" >
             Mediação
-          </Text>
+          </Paragraph>
+         
         </Menu.Item>
 
         <Menu.Item
@@ -133,10 +132,10 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue="Ajuda"
         >
-          <Info size={16} color={Colors.gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+          <Info size={16} color={Colors.gray800} style={{marginRight: 12}} />
+          <Paragraph size="sm" >
             Ajuda
-          </Text>
+          </Paragraph>
         </Menu.Item>
       </Menu>
     </HStack>
@@ -156,29 +155,24 @@ export default function DetailInfoMsgScreen() {
 
       <HStack alignItems="center" px="$2" gap="$4">
         <Avatar
-          width={60}
-          height={60}
-          mt="$1"
-          mb="$2"
-          bg="#00a8ff25"
-          position="relative"
+          size="md"
         >
           <AvatarFallbackText size="2xl">{name}</AvatarFallbackText>
           <AvatarImage
-            width={60}
-            height={60}
             source={logo ? { uri: logo } : undefined}
             alt={`Foto de perfil de ${name}`}
           />
         </Avatar>
+
         <VStack flex={1}>
-          <Text size="md" fontFamily="Inter_500Medium" color="$gray600">
+          <ProfileName>
             {name}
-          </Text>
-          <Text size="xs" fontFamily="Inter_400Regular" color="$gray500">
+          </ProfileName>
+          <Tag size="xs" color="$gray500" >
             {description}
-          </Text>
+          </Tag>
         </VStack>
+
         {conversationId && (
           <Pressable
             onPress={() => router.push(`/(conversations)/${conversationId}`)}
@@ -192,6 +186,7 @@ export default function DetailInfoMsgScreen() {
           </Pressable>
         )}
       </HStack>
+
       <Divider />
     </VStack>
   );
@@ -204,13 +199,13 @@ export default function DetailInfoMsgScreen() {
     description?: string;
   }) => (
     <HStack gap="$4" alignItems="center" justifyContent="space-between">
-      <Text size="md" fontFamily="Inter_400Regular" color="$gray600">
+      <Paragraph size="md" >
         {title}
-      </Text>
+      </Paragraph>
       {description && (
-        <Text size="md" fontFamily="Inter_400Regular" color="$gray800" flex={1}>
+        <Paragraph size="md"  >
           {description}
-        </Text>
+        </Paragraph>
       )}
     </HStack>
   );
@@ -224,31 +219,31 @@ export default function DetailInfoMsgScreen() {
   }) => (
     <HStack gap="$4" mt="$2" alignItems="center" justifyContent="space-between">
       <TitleInfo title="Valor total:" />
-      <Text size="md" fontFamily="Inter_700Bold" color="$gray700">
+      <Paragraph size="md" weight="semibold">
         {description}
-      </Text>
+      </Paragraph>
     </HStack>
   );
 
   const TitleTypeMensage = () => (
     <VStack>
       <VStack gap="$2">
-        <TitleInfo title="Detalhes da transação" />
+        <Title size="lg">Detalhes da transação</Title>
         <HStack justifyContent="space-between">
-          <Text size="md" fontFamily="Inter_400Regular" color="$gray600">
+          <Paragraph size="md" >
             Tipo:
-          </Text>
-          <Text size="sm" fontFamily="Inter_700Bold" color="$gray700">
+          </Paragraph>
+          <Paragraph size="sm" weight="semibold">
             {getTransactionTypeDescription()}
-          </Text>
+          </Paragraph>
         </HStack>
         <HStack justifyContent="space-between">
-          <Text size="md" fontFamily="Inter_400Regular" color="$gray600">
+          <Paragraph size="md" >
             Assunto:
-          </Text>
-          <Text size="sm" fontFamily="Inter_700Bold" color="$gray700">
+          </Paragraph>
+          <Paragraph size="sm" weight="semibold">
             {getTitleTypeMensage()}
-          </Text>
+          </Paragraph>
         </HStack>
       </VStack>
       <Row />
@@ -361,7 +356,7 @@ export default function DetailInfoMsgScreen() {
 
           <VStack width="$full" gap="$2">
             <HStack alignItems="center" justifyContent="space-between">
-              <TitleInfo title="Detalhes do pagamento" />
+              <Title>Detalhes do pagamento</Title>
               <VStack
                 alignItems="center"
                 justifyContent="center"
@@ -402,7 +397,7 @@ export default function DetailInfoMsgScreen() {
           {transaction.paymentMethods && (
             <Fragment>
               <VStack width="$full" gap="$2">
-                <TitleInfo title="Forma do pagamento" />
+                <Title>Forma do pagamento</Title>
                 <PaymentMethodsDetails
                   showTitle={false}
                   formattedBalance={formattedBalance}
@@ -417,7 +412,7 @@ export default function DetailInfoMsgScreen() {
           )}
 
           <VStack width="$full" gap="$2">
-            <TitleInfo title="Id da transação" />
+            <Title>Id da transação</Title>
             <BodyDetails title={transaction.id} />
           </VStack>
 
@@ -426,9 +421,6 @@ export default function DetailInfoMsgScreen() {
               title="Doe para uma causa"
               description="Você pode escolher em doar o valor da mensagem"
               iconName="heart"
-              iconColor={Colors.blue500}
-              borderLeftColor={Colors.blue400}
-              backgroundColor={Colors.blue50}
             />
           </Pressable>
         </VStack>
