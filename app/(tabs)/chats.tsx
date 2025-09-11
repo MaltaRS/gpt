@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-import  { 
-    Caption, 
-    Heading, 
-    Label, 
-    ProfileName, 
-    Paragraph, 
-    Title  } from "@/components/typography";
+import { Paragraph } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -28,7 +22,6 @@ import {
     InputIcon,
     InputSlot,
     Pressable,
-    Spinner,
     Text,
     VStack,
 } from "@/gluestackComponents";
@@ -70,11 +63,10 @@ const ChatsScreen = () => {
     category = category ?? "";
 
     const categories: Category[] = [
-        { name: "Novas", filterName: "priority" },
-        { name: "Todas", filterName: "" },
+        { name: "Novas", filterName: "new" },
+        { name: "Lidas", filterName: "read" },
         { name: "Não lidas", filterName: "unread" },
         { name: "Expiradas", filterName: "expired" },
-        { name: "Finalizadas", filterName: "finished" },
         { name: "Arquivadas", filterName: "archived" },
     ];
 
@@ -143,7 +135,6 @@ const ChatsScreen = () => {
                 onPressNotifications={() => router.push("/notifications")}
                 notificationsCount={notificationsCount}
                 hide={true}
-
             />
             <Input
                 mt="$2"
@@ -183,7 +174,6 @@ const ChatsScreen = () => {
                                     size="md"
                                     textAlign="center"
                                     weight="bold"
-
                                 >
                                     Envie uma mensagem e aguarde o início de uma
                                     nova conexão.
@@ -210,15 +200,24 @@ const ChatsScreen = () => {
                                 return (
                                     <ChatCard
                                         chat={item}
-                                        name={item.participant.name}
+                                        name={
+                                            item.participant.name ||
+                                            "Unknown User"
+                                        }
                                         icon={item.participant.icon}
-                                        isOnline={isOnline}
+                                        isOnline={
+                                            item.participant.id
+                                                ? isOnline
+                                                : false
+                                        }
                                         isCreator={item.participant.isCreator}
                                         isProfessional={
                                             user?.type === "PROFESSIONAL"
                                         }
                                         onLongPress={() =>
-                                            setIdSelectedChat(item.id)
+                                            item.participant.id
+                                                ? setIdSelectedChat(item.id)
+                                                : undefined
                                         }
                                     />
                                 );
@@ -281,12 +280,7 @@ const ChatsScreen = () => {
                         </HStack>
                     </ActionsheetItem>
                     <ActionsheetItem px="$3" mt="-$2" mb="$2">
-                        <VStack
-                            p="$2"
-                            w="$full"
-                            rounded={20}
-                            bgColor="$gray50"
-                        >
+                        <VStack p="$2" w="$full" rounded={20} bgColor="$gray50">
                             <HStack
                                 py="$3"
                                 px="$3"

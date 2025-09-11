@@ -18,7 +18,8 @@ import {
     Conversation,
     findConversationById,
 } from "@/connection/conversations/ConversationConnection";
-import { Caption, ProfileName, Paragraph, Title} from "@/components/typography";
+
+import { ProfileName } from "@/components/typography";
 
 import { useQueryClient } from "@tanstack/react-query";
 import { formatMessageTime } from "@/utils/dateFormat";
@@ -57,6 +58,11 @@ export const ChatCard = ({
     const queryClient = useQueryClient();
 
     const HandleOpenConversation = async () => {
+        // Check if the conversation can be clicked
+        if (chat.canClick === false) {
+            return; // Do nothing if it can't be clicked
+        }
+
         await queryClient.prefetchQuery({
             queryKey: ["conversationMessage", chat.id],
             queryFn: () => findConversationById(chat.id),
@@ -78,31 +84,43 @@ export const ChatCard = ({
             onPress={HandleOpenConversation}
             onLongPress={onLongPress}
         >
-            <HStack gap="$4" alignItems="center" >
-                <Avatar
-                    size="lg"
-                >
-                    <AvatarFallbackText >
-                        {name}
-                    </AvatarFallbackText>
+            <HStack gap="$4" alignItems="center">
+                <Avatar size="lg">
+                    <AvatarFallbackText>{name}</AvatarFallbackText>
                     {icon && (
-                        <AvatarImage
-                            source={{
-                                uri: icon,
-                            }}
-                            alt={`Foto de perfil de ${name}`}
-                        />
+                        <>
+                            <AvatarImage
+                                source={{
+                                    uri: icon,
+                                }}
+                                alt={`Profile photo of ${name}`}
+                            />
+                            {chat.showBlurredPhoto && (
+                                <Box
+                                    position="absolute"
+                                    top={0}
+                                    left={0}
+                                    right={0}
+                                    bottom={0}
+                                    bgColor="$gray200"
+                                    opacity={0.6}
+                                    borderRadius="$full"
+                                />
+                            )}
+                        </>
                     )}
 
                     {isOnline && <AvatarBadge />}
                 </Avatar>
                 <VStack flex={1}>
                     <ProfileName size="md">
-                        {!isProfessional || isCreator
-                            ? name
-                            : chat.paidPrice > 0
-                              ? formatCentsToMoney(chat.paidPrice)
-                              : "Não pago"}
+                        {chat.displayPrice
+                            ? formatCentsToMoney(chat.paidPrice)
+                            : !isProfessional || isCreator
+                              ? name || "Unknown User"
+                              : chat.paidPrice > 0
+                                ? formatCentsToMoney(chat.paidPrice)
+                                : "Not paid"}
                     </ProfileName>
                     <HStack alignItems="center">
                         {newMessages.length > 1 ? (

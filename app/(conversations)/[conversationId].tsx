@@ -87,11 +87,23 @@ const ChatsScreen = () => {
         conversationId: string;
     }>();
 
-    const { data: contactConversation, isLoading } = useQuery({
+    const {
+        data: contactConversation,
+        isLoading,
+        error,
+    } = useQuery({
         queryKey: ["conversationMessage", conversationId],
         queryFn: () => findConversationById(conversationId),
         staleTime: 20000,
     });
+
+    // Se houver erro (conversa bloqueada), voltar
+    useEffect(() => {
+        if (error && !isLoading) {
+            console.warn("Acesso negado à conversa, voltando...");
+            router.back();
+        }
+    }, [error, isLoading, router]);
 
     const shouldShowFakeTabs = (
         user: User | null | undefined,
@@ -414,6 +426,32 @@ const ChatsScreen = () => {
 
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const isOnline = onlineUsers.includes(Number(contact?.id));
+
+    if (error && !isLoading) {
+        return (
+            <BaseContainer px="$0" pt={36}>
+                <GoBack onPress={() => router.back()} />
+                <VStack
+                    mt="$4"
+                    alignItems="center"
+                    justifyContent="center"
+                    flex={1}
+                >
+                    <Text fontSize="$lg" color="#6B7280" textAlign="center">
+                        Acesso negado à conversa
+                    </Text>
+                    <Text
+                        fontSize="$sm"
+                        color="#9CA3AF"
+                        textAlign="center"
+                        mt="$2"
+                    >
+                        Esta conversa não está disponível no momento.
+                    </Text>
+                </VStack>
+            </BaseContainer>
+        );
+    }
 
     return (
         <BaseContainer px="$0" pt={36}>
