@@ -79,7 +79,7 @@ export const ChatCard = ({
             return {
                 type: "initial",
                 content: name.charAt(0).toUpperCase(),
-                bgColor: "$gray400",
+                bgColor: "$gray300",
             };
         }
 
@@ -92,7 +92,7 @@ export const ChatCard = ({
             }
         }
 
-        return { type: "initial", content: "?", bgColor: "$gray400" };
+        return { type: "initial", content: "?", bgColor: "$gray300" };
     };
 
     const avatarContent = getAvatarContent();
@@ -119,7 +119,14 @@ export const ChatCard = ({
             onLongPress={onLongPress}
         >
             <HStack gap="$4" alignItems="center">
-                <Avatar size="lg">
+                <Avatar
+                    size="lg"
+                    bgColor={
+                        avatarContent.type === "icon"
+                            ? "transparent"
+                            : avatarContent.bgColor
+                    }
+                >
                     {avatarContent.type === "icon" ? (
                         <>
                             <AvatarImage
@@ -142,9 +149,7 @@ export const ChatCard = ({
                             )}
                         </>
                     ) : (
-                        <AvatarFallbackText
-                            bgColor={avatarContent.bgColor || "$gray400"}
-                        >
+                        <AvatarFallbackText color="$white">
                             {avatarContent.content}
                         </AvatarFallbackText>
                     )}
