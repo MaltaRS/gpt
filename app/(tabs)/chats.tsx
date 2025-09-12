@@ -60,18 +60,19 @@ const ChatsScreen = () => {
         category: string;
     }>();
 
-    category = category ?? "";
-
     const categories: Category[] = [
         { name: "Novas", filterName: "new" },
         { name: "Lidas", filterName: "read" },
         { name: "Não lidas", filterName: "unread" },
         { name: "Expiradas", filterName: "expired" },
+        { name: "Finalizadas", filterName: "finished" },
         { name: "Arquivadas", filterName: "archived" },
     ];
 
+    const fallbackCategory = categories[0].filterName;
+
     const [selectedCategory, setSelectedCategory] = useState<string>(
-        category ?? categories[1].filterName,
+        category ?? fallbackCategory,
     );
 
     const {
@@ -125,7 +126,7 @@ const ChatsScreen = () => {
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
 
     useEffect(() => {
-        setSelectedCategory(category ?? categories[1].filterName);
+        setSelectedCategory(category ?? fallbackCategory);
     }, [category]);
 
     return (
