@@ -37,7 +37,7 @@ import { Paperclip } from "lucide-react-native";
 
 export type ChatCardProps = {
     icon: string | null;
-    name: string;
+    name: string | null;
     chat: Conversation;
     isOnline: boolean;
     isProfessional: boolean;
@@ -58,9 +58,8 @@ export const ChatCard = ({
     const queryClient = useQueryClient();
 
     const HandleOpenConversation = async () => {
-        // Check if the conversation can be clicked
         if (chat.canClick === false) {
-            return; // Do nothing if it can't be clicked
+            return;
         }
 
         await queryClient.prefetchQuery({
@@ -69,6 +68,41 @@ export const ChatCard = ({
         });
 
         router.push(`/(conversations)/${chat.id}`);
+    };
+
+    const getAvatarContent = () => {
+        if (icon) {
+            return { type: "icon", content: icon };
+        }
+
+        if (name && name.trim() !== "") {
+            return {
+                type: "initial",
+                content: name.charAt(0).toUpperCase(),
+                bgColor: "$gray400",
+            };
+        }
+
+        if (chat.participant?.gender) {
+            const gender = chat.participant.gender;
+            if (gender === "male") {
+                return { type: "gender", content: "H", bgColor: "$pink500" };
+            } else if (gender === "female") {
+                return { type: "gender", content: "M", bgColor: "$blue500" };
+            }
+        }
+
+        return { type: "initial", content: "?", bgColor: "$gray400" };
+    };
+
+    const avatarContent = getAvatarContent();
+
+    const generateRandomAsterisks = (conversationId: string) => {
+        const seed = conversationId
+            .split("")
+            .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+        const length = (seed % 15) + 10;
+        return "*".repeat(length);
     };
 
     const newMessages = chat.messages;
@@ -86,14 +120,13 @@ export const ChatCard = ({
         >
             <HStack gap="$4" alignItems="center">
                 <Avatar size="lg">
-                    <AvatarFallbackText>{name}</AvatarFallbackText>
-                    {icon && (
+                    {avatarContent.type === "icon" ? (
                         <>
                             <AvatarImage
                                 source={{
-                                    uri: icon,
+                                    uri: avatarContent.content,
                                 }}
-                                alt={`Profile photo of ${name}`}
+                                alt={`Profile photo of ${name || "User"}`}
                             />
                             {chat.showBlurredPhoto && (
                                 <Box
@@ -108,6 +141,12 @@ export const ChatCard = ({
                                 />
                             )}
                         </>
+                    ) : (
+                        <AvatarFallbackText
+                            bgColor={avatarContent.bgColor || "$gray400"}
+                        >
+                            {avatarContent.content}
+                        </AvatarFallbackText>
                     )}
 
                     {isOnline && <AvatarBadge />}
@@ -117,7 +156,9 @@ export const ChatCard = ({
                         {chat.displayPrice
                             ? formatCentsToMoney(chat.paidPrice)
                             : !isProfessional || isCreator
-                              ? name || "Unknown User"
+                              ? name ||
+                                chat.participant?.gender ||
+                                "Unknown User"
                               : chat.paidPrice > 0
                                 ? formatCentsToMoney(chat.paidPrice)
                                 : "Not paid"}
@@ -137,7 +178,9 @@ export const ChatCard = ({
                                     size="sm"
                                     color="$primaryDefault"
                                 >
-                                    {newMessages.length} novas mensagens
+                                    {chat.showBlurredPhoto || chat.displayPrice
+                                        ? generateRandomAsterisks(chat.id)
+                                        : `${newMessages.length} novas mensagens`}
                                 </Text>
                             </Fragment>
                         ) : lastMessage.image ? (
@@ -200,7 +243,12 @@ export const ChatCard = ({
                                 <MessageText
                                     content={
                                         newMessages.length > 0
-                                            ? lastMessage.content
+                                            ? chat.showBlurredPhoto ||
+                                              chat.displayPrice
+                                                ? generateRandomAsterisks(
+                                                      chat.id,
+                                                  )
+                                                : lastMessage.content
                                             : "Envie a primeira mensagem"
                                     }
                                     preview

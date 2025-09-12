@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Paragraph } from "@/components/typography";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
 
 import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
@@ -94,6 +96,8 @@ const ChatsScreen = () => {
     const [searchTerm, setSearchTerm] = useState("");
 
     const [idSelectedChat, setIdSelectedChat] = useState<string | null>(null);
+    const [showNewConversationsModal, setShowNewConversationsModal] =
+        useState(false);
 
     const selectedChat = chats?.find((chat) => chat.id === idSelectedChat);
 
@@ -105,6 +109,16 @@ const ChatsScreen = () => {
     };
 
     const handleCategorySelect = (filterName: string) => {
+        // Check if professional user clicked on "new" filter
+        if (filterName === "new" && user?.type === "PROFESSIONAL") {
+            const dontShowAgain = SecureStoreUnencrypted.getItem(
+                "dontShowNewConversationsModal",
+            );
+            if (dontShowAgain !== "true") {
+                setShowNewConversationsModal(true);
+            }
+        }
+
         setSelectedCategory(
             categories.find((category) => category.filterName === filterName)
                 ?.filterName ?? "",
@@ -115,6 +129,18 @@ const ChatsScreen = () => {
         if (!hasMore) return;
 
         fetchNextChats();
+    };
+
+    const handleCloseNewConversationsModal = () => {
+        setShowNewConversationsModal(false);
+    };
+
+    const handleDontShowNewConversationsModalAgain = () => {
+        SecureStoreUnencrypted.saveItem(
+            "dontShowNewConversationsModal",
+            "true",
+        );
+        setShowNewConversationsModal(false);
     };
 
     const filteredChats =
@@ -210,10 +236,7 @@ const ChatsScreen = () => {
                                 return (
                                     <ChatCard
                                         chat={item}
-                                        name={
-                                            item.participant.name ||
-                                            "Unknown User"
-                                        }
+                                        name={item.participant.name}
                                         icon={item.participant.icon}
                                         isOnline={
                                             item.participant.id
@@ -334,6 +357,12 @@ const ChatsScreen = () => {
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>
+
+            <NewConversationsModal
+                isVisible={showNewConversationsModal}
+                onClose={handleCloseNewConversationsModal}
+                onDontShowAgain={handleDontShowNewConversationsModalAgain}
+            />
         </BaseContainer>
     );
 };
