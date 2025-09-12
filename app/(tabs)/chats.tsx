@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Paragraph } from "@/components/typography";
 
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
 import {
     Actionsheet,
@@ -34,7 +34,7 @@ import { Colors } from "@/constants/Colors";
 
 import EmptyChats from "@/assets/icons/appIcons/emptyChat.svg";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
@@ -55,6 +55,7 @@ const ChatsScreen = () => {
     const router = useRouter();
     const { notificationsCount } = useNotifications();
     const { user } = useAuth();
+    const queryClient = useQueryClient();
 
     let { category } = useLocalSearchParams<{
         category: string;
@@ -127,7 +128,15 @@ const ChatsScreen = () => {
 
     useEffect(() => {
         setSelectedCategory(category ?? fallbackCategory);
-    }, [category]);
+    }, [category, fallbackCategory]);
+
+    useFocusEffect(
+        useCallback(() => {
+            queryClient.invalidateQueries({
+                queryKey: ["conversations"],
+            });
+        }, [queryClient]),
+    );
 
     return (
         <BaseContainer gap="$2">

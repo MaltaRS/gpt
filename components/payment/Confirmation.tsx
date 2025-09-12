@@ -816,7 +816,7 @@ export const Confirmation = ({
                                     }
                                 >
                                     {isCreatingPaymentIntent ? (
-                                        <Spinner size="small" />
+                                        <Spinner size="small" color="white" />
                                     ) : (
                                         <ButtonText
                                             textAlign="center"
