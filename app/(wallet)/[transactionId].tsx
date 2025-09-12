@@ -1,6 +1,7 @@
 import React, { Fragment, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 import {
   Text,
@@ -34,9 +35,10 @@ import { PaymentMediation } from "@/components/payment/PaymentMediation";
 
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatDate } from "@/utils/formatters";
-import { Paragraph, ProfileName, Tag, Title } from "@/components/typography";
+import { Paragraph, ProfileName, Tag, Title,Label } from "@/components/typography";
 
 export default function DetailInfoMsgScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { transactionId } = useLocalSearchParams();
 
@@ -69,7 +71,7 @@ export default function DetailInfoMsgScreen() {
         textAlign="center"
         size="md"
       >
-        Detalhes da transação
+        {t("transactionDetails.title")}
       </Title>
       <Menu
         placement="bottom right"
@@ -96,11 +98,11 @@ export default function DetailInfoMsgScreen() {
           alignItems="center"
           py="$3"
           pl="$4"
-          textValue="Comprovante"
+          textValue={t("transactionDetails.menu.receipt")}
         >
           <Download size={16} color={Colors.gray800} style={{marginRight: 12}} />
           <Paragraph size="sm" >
-            Comprovante
+            {t("transactionDetails.menu.receipt")}
           </Paragraph>
         </Menu.Item>
 
@@ -110,11 +112,11 @@ export default function DetailInfoMsgScreen() {
           alignItems="center"
           py="$3"
           pl="$4"
-          textValue="Mediação"
+          textValue={t("transactionDetails.menu.mediation")}
         >
           <Shield size={16} color={Colors.gray800} style={{marginRight: 12}} />
            <Paragraph size="sm" >
-            Mediação
+            {t("transactionDetails.menu.mediation")}
           </Paragraph>
          
         </Menu.Item>
@@ -130,11 +132,11 @@ export default function DetailInfoMsgScreen() {
           alignItems="center"
           py="$3"
           pl="$4"
-          textValue="Ajuda"
+          textValue={t("transactionDetails.menu.help")}
         >
           <Info size={16} color={Colors.gray800} style={{marginRight: 12}} />
           <Paragraph size="sm" >
-            Ajuda
+            {t("transactionDetails.menu.help")}
           </Paragraph>
         </Menu.Item>
       </Menu>
@@ -151,7 +153,7 @@ export default function DetailInfoMsgScreen() {
     description: string;
   }) => (
     <VStack gap="$4" mt="$2">
-      <TitleInfo title="Informações do remetente" />
+      <TitleInfo title={t("transactionDetails.senderInfo")} />
 
       <HStack alignItems="center" px="$2" gap="$4">
         <Avatar
@@ -199,11 +201,11 @@ export default function DetailInfoMsgScreen() {
     description?: string;
   }) => (
     <HStack gap="$4" alignItems="center" justifyContent="space-between">
-      <Paragraph size="md" >
+      <Paragraph size="sm" >
         {title}
       </Paragraph>
       {description && (
-        <Paragraph size="md"  >
+        <Paragraph size="sm"  >
           {description}
         </Paragraph>
       )}
@@ -217,8 +219,8 @@ export default function DetailInfoMsgScreen() {
     title: string;
     description: string;
   }) => (
-    <HStack gap="$4" mt="$2" alignItems="center" justifyContent="space-between">
-      <TitleInfo title="Valor total:" />
+    <HStack gap="$4" alignItems="center" justifyContent="space-between">
+      <TitleInfo title={t("transactionDetails.totalAmount")} />
       <Paragraph size="md" weight="semibold">
         {description}
       </Paragraph>
@@ -228,18 +230,18 @@ export default function DetailInfoMsgScreen() {
   const TitleTypeMensage = () => (
     <VStack>
       <VStack gap="$2">
-        <Title size="lg">Detalhes da transação</Title>
+        <Label >{t("transactionDetails.transactionDetails")}</Label>
         <HStack justifyContent="space-between">
-          <Paragraph size="md" >
-            Tipo:
+          <Paragraph size="sm" >
+            {t("transactionDetails.type")}
           </Paragraph>
           <Paragraph size="sm" weight="semibold">
             {getTransactionTypeDescription()}
           </Paragraph>
         </HStack>
         <HStack justifyContent="space-between">
-          <Paragraph size="md" >
-            Assunto:
+          <Paragraph size="sm" >
+            {t("transactionDetails.subject")}
           </Paragraph>
           <Paragraph size="sm" weight="semibold">
             {getTitleTypeMensage()}
@@ -251,48 +253,48 @@ export default function DetailInfoMsgScreen() {
   );
 
   const getTransactionTypeDescription = () => {
-    if (!transaction) return "Não informado";
+    if (!transaction) return t("transactionDetails.notInformed");
 
     switch (transaction.type) {
       case "PAYMENT":
-        return "Pagamento";
+        return t("transactionDetails.types.payment");
       case "DEPOSIT":
-        return "Recebimento";
+        return t("transactionDetails.types.deposit");
       case "WITHDRAWAL":
-        return "Saque";
+        return t("transactionDetails.types.withdrawal");
       case "REFUND":
-        return "Reembolso";
+        return t("transactionDetails.types.refund");
       default:
-        return "Não informado";
+        return t("transactionDetails.notInformed");
     }
   };
 
   const getTitleTypeMensage = () => {
     if (transaction?.intention === "CHAT_APRESENTATION") {
-      return "Apresentação paga";
+      return t("transactionDetails.intentions.paidPresentation");
     } else if (transaction?.intention === "AUTOMATIC_DEPOSIT") {
-      return "Depósito automático";
+      return t("transactionDetails.intentions.automaticDeposit");
     } else if (transaction?.intention === "DEPOSIT") {
-      return "Depósito";
+      return t("transactionDetails.intentions.deposit");
     } else {
-      return "Não informado";
+      return t("transactionDetails.notInformed");
     }
   };
 
   const getStatusColor = (availability: string) => {
     switch (availability) {
       case "AVAILABLE":
-        return { bg: "#E4FAE6", text: "green", label: "Disponível" };
+        return { bg: "#E4FAE6", text: "green", label: t("transactionDetails.status.available") };
       case "WAITING":
-        return { bg: "#FEF3C7", text: "#D97706", label: "Pendente" };
+        return { bg: "#FEF3C7", text: "#D97706", label: t("transactionDetails.status.pending") };
       case "PENDING":
-        return { bg: "#F3F4F6", text: "#6B7280", label: "Aguardando" };
+        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.waiting") };
       case "ANALYSIS":
-        return { bg: "#F3F4F6", text: "#6B7280", label: "Em análise" };
+        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.underAnalysis") };
       case "CANCELLED":
-        return { bg: "#F3F4F6", text: "#6B7280", label: "Cancelado" };
+        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.cancelled") };
       default:
-        return { bg: "#F3F4F6", text: "#6B7280", label: "Não informado" };
+        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.notInformed") };
     }
   };
 
@@ -317,7 +319,7 @@ export default function DetailInfoMsgScreen() {
         <LocalHeaderContainer />
         <Box flex={1} justifyContent="center" alignItems="center">
           <Text size="lg" color="$gray600">
-            Transação não encontrada
+            {t("transactionDetails.transactionNotFound")}
           </Text>
         </Box>
       </BaseContainer>
@@ -347,8 +349,8 @@ export default function DetailInfoMsgScreen() {
               logo={transaction.destination.icon || ""}
               name={transaction.destination.name}
               description={`${
-                transaction.type === "PAYMENT" ? "Enviado" : "Recebido"
-              } dia ${formatDate(transaction.createdAt)}`}
+                transaction.type === "PAYMENT" ? t("transactionDetails.sent") : t("transactionDetails.received")
+              } ${t("transactionDetails.day")} ${formatDate(transaction.createdAt)}`}
             />
           )}
 
@@ -356,7 +358,7 @@ export default function DetailInfoMsgScreen() {
 
           <VStack width="$full" gap="$2">
             <HStack alignItems="center" justifyContent="space-between">
-              <Title>Detalhes do pagamento</Title>
+              <Label>{t("transactionDetails.paymentDetails")}</Label>
               <VStack
                 alignItems="center"
                 justifyContent="center"
@@ -380,15 +382,10 @@ export default function DetailInfoMsgScreen() {
                 ))
               ) : (
                 <BodyDetails
-                  title="Descrição:"
-                  description={transaction.description || "Sem descrição"}
+                  title={t("transactionDetails.description")}
+                  description={transaction.description || t("transactionDetails.noDescription")}
                 />
               )}
-
-              <ValorDetails
-                title="Valor total:"
-                description={formatAmount(transaction.amount)}
-              />
             </VStack>
           </VStack>
 
@@ -397,7 +394,7 @@ export default function DetailInfoMsgScreen() {
           {transaction.paymentMethods && (
             <Fragment>
               <VStack width="$full" gap="$2">
-                <Title>Forma do pagamento</Title>
+                <Label>{t("transactionDetails.paymentMethod")}</Label>
                 <PaymentMethodsDetails
                   showTitle={false}
                   formattedBalance={formattedBalance}
@@ -408,18 +405,24 @@ export default function DetailInfoMsgScreen() {
                 />
               </VStack>
               <Divider />
+              
+                            <ValorDetails
+                              title={t("transactionDetails.totalAmount")}
+                              description={formatAmount(transaction.amount)}
+                            />
+                            <Divider />
             </Fragment>
           )}
 
           <VStack width="$full" gap="$2">
-            <Title>Id da transação</Title>
+            <Label>{t("transactionDetails.transactionId")}</Label>
             <BodyDetails title={transaction.id} />
           </VStack>
 
           <Pressable mt="$4" onPress={() => router.push("/(wallet)/(donation)/list")}>
             <Notice
-              title="Doe para uma causa"
-              description="Você pode escolher em doar o valor da mensagem"
+              title={t("transactionDetails.donateTitle")}
+              description={t("transactionDetails.donateDescription")}
               iconName="heart"
             />
           </Pressable>
@@ -437,3 +440,4 @@ export default function DetailInfoMsgScreen() {
     </Fragment>
   );
 }
+

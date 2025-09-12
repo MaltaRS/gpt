@@ -2,7 +2,7 @@ import { Fragment } from "react";
 
 import { Text, HStack, VStack } from "@/gluestackComponents";
 
-import { Paragraph, ProfileName, Tag, Title } from "@/components/typography";
+import { Paragraph, ProfileName, Tag, Title, Label } from "@/components/typography";
 
 import { PaymentMethods } from "./PaymentMethodSelection";
 
@@ -30,23 +30,23 @@ export const PaymentMethodsDetails = ({
     return (
         <Fragment>
             {showTitle && (
-                <Title
-                    size="lg"
+                <Label
+                    size="sm"
                 >
                     Forma de pagamento
-                </Title>
+                </Label>
             )}
             <VStack>
                 {selectedPaymentMethods.balance && (
                     <HStack justifyContent="space-between">
                         <Paragraph
-                            size="md"
+                            size="sm"
                         >
                             Saldo da carteira:
                         </Paragraph>
                         <Paragraph 
                             weight="semibold"
-                            size="md"
+                            size="sm"
                         >
                             R${" "}
                             {formattedBalance > totalAmount
@@ -58,13 +58,13 @@ export const PaymentMethodsDetails = ({
                 {selectedPaymentMethods.useCard && (
                     <HStack justifyContent="space-between">
                         <Paragraph
-                            size="md"
+                            size="sm"
                         >
                             Cartão de crédito:
                         </Paragraph>
                         <Paragraph 
                             weight="semibold"
-                            size="md"
+                            size="sm"
                         >
                             R$ {totalAmount}
                         </Paragraph>
@@ -100,16 +100,17 @@ export const PaymentMethodsDetails = ({
                 )}
                 {selectedPaymentMethods.pix && (
                     <HStack justifyContent="space-between">
-                        <Text color="$gray800" fontSize={17}>
-                            Pix
-                        </Text>
-                        <Text
-                            fontFamily="$jakartHeading"
-                            color="#000"
-                            fontSize={18}
+                        <Paragraph
+                            size="sm"
+                        >
+                            Pix:
+                        </Paragraph>
+                        <Paragraph
+                            size="sm"
+                            weight="semibold"
                         >
                             R$ {totalAmount}
-                        </Text>
+                        </Paragraph>
                     </HStack>
                 )}
             </VStack>

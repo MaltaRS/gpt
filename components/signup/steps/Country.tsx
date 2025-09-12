@@ -13,17 +13,16 @@ import {
 import { useFormContext, Controller } from "react-hook-form";
 import { Heading, Paragraph } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
+import { useTranslation } from "react-i18next";
 
-// === MESMO PADRÃO DE IMPORTS DO SEU PROJETO ===
 import FrancaLogo from "@/assets/icons/franca.svg";
 import BrasilLogo from "@/assets/icons/brasil.svg";
 import ItaliaLogo from "@/assets/icons/italia.svg";
 import EuaLogo from "@/assets/icons/eua.svg";
 import PortugalLogo from "@/assets/icons/portugal.svg";
 import SpanhaLogo from "@/assets/icons/spanha.svg";
-import WorldLogo from "@/assets/icons/world.svg"; // placeholder para AR
+import WorldLogo from "@/assets/icons/world.svg";
 
-// Mapeamento país -> componente de bandeira (20x20)
 const FLAG_BY_CODE: Record<
   string,
   React.ComponentType<{ width?: number; height?: number }>
@@ -34,7 +33,7 @@ const FLAG_BY_CODE: Record<
   US: EuaLogo,
   FR: FrancaLogo,
   IT: ItaliaLogo,
-  AR: WorldLogo,  // <-- substituído: antes era ArgentinaLogo
+  AR: WorldLogo,  // 
 
 };
 
@@ -50,23 +49,24 @@ export const StepCountry = memo(() => {
     formState: { errors },
   } = useFormContext();
 
+  const { t } = useTranslation();
+
   const countries = [
-    { value: "BR", label: "Brasil" },
-    { value: "US", label: "Estados Unidos da América" },
-    { value: "PT", label: "Portugal" },
-    { value: "ES", label: "Espanha" },
-    { value: "FR", label: "França" },
-    { value: "IT", label: "Itália" },
-    { value: "AR", label: "Argentina" },
+    { value: "BR", label: t("stepCountry.countries.brazil") },
+    { value: "US", label: t("stepCountry.countries.usa") },
+    { value: "PT", label: t("stepCountry.countries.portugal") },
+    { value: "ES", label: t("stepCountry.countries.spain") },
+    { value: "FR", label: t("stepCountry.countries.france") },
+    { value: "IT", label: t("stepCountry.countries.italy") },
+    { value: "AR", label: t("stepCountry.countries.argentina") },
 
   ];
 
   return (
     <>
-      <Heading size="2xl">Qual é o seu país de residência?</Heading>
+      <Heading size="2xl">{t("stepCountry.title")}</Heading>
       <Paragraph mb="$4">
-        Selecione o país onde você mora, ele é essencial para facilitar
-        pagamentos, recebimentos e verificação do seu cadastro.
+        {t("stepCountry.description")}
       </Paragraph>
 
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -75,7 +75,7 @@ export const StepCountry = memo(() => {
           name="country"
           defaultValue="BR"
           render={({ field: { onChange, value } }) => (
-            <VStack gap="$3" mt="$4">
+            <VStack mt="$4">
               {countries.map((country) => (
                 <Pressable
                   key={country.value}
@@ -86,7 +86,6 @@ export const StepCountry = memo(() => {
                     justifyContent="space-between"
                     py="$3"
                   >
-                    {/* Esquerda: container 36 com fundo gray100 + bandeira 20 */}
                     <HStack alignItems="center" gap="$3">
                       <Box style={styles.iconContainer}>
                         <FlagIcon code={country.value} />
@@ -100,7 +99,6 @@ export const StepCountry = memo(() => {
                       </Paragraph>
                     </HStack>
 
-                    {/* Direita: rádio customizado (inalterado) */}
                     <Box
                       w="$5"
                       h="$5"
@@ -151,3 +149,4 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gray100,
   },
 });
+

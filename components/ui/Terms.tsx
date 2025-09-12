@@ -1,17 +1,19 @@
 import { Text } from "@/gluestackComponents";
 
 import { ExternalLink } from "./ExternalLink";
-
+import { useTranslation } from "react-i18next";
+ 
 export const Terms = () => {
+    const { t } = useTranslation();
     return (
         <Text textAlign="center" fontSize="$sm" fontFamily="$arialBody">
-            Ao registrar-se, você aceita nossos{" "}
+            {t("signup.termsText")} {" "}
             <ExternalLink href="https://www.google.com">
-                Termos de Uso
+                 {t("signup.termsOfUse")} 
             </ExternalLink>{" "}
             {" "}
             <ExternalLink href="https://www.google.com">
-                Política de Privacidade
+               {t("signup.privacyPolicy")} 
             </ExternalLink>
         </Text>
     );

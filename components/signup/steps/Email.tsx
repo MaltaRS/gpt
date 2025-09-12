@@ -7,6 +7,8 @@ import {
     useEffect,
 } from "react";
 
+import { useTranslation } from "react-i18next";
+
 import { useFormContext, Controller } from "react-hook-form";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
@@ -44,7 +46,7 @@ export const StepEmail = memo(
         const [lastValueChecked, setLastValueChecked] = useState<string | null>(
             null,
         );
-
+        const { t } = useTranslation();
         const email = watch("email");
 
         const emailRegex = useMemo(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/, []);
@@ -62,7 +64,7 @@ export const StepEmail = memo(
                     if (!isEmailAvailable) {
                         setError("email", {
                             type: "custom",
-                            message: "Esse email já está em uso",
+                            message: t("stepEmail.validation.emailInUse"),
                         });
                         if (setGlobalError) setGlobalError(true);
                     } else {
@@ -97,11 +99,10 @@ export const StepEmail = memo(
 
         return (
             <>
-                <Heading size="2xl">Qual o seu email?</Heading>
-                <Paragraph>
-                    Insira seu email para contato. Ninguém terá acesso a essa
-                    informação.
-                </Paragraph>
+                <Heading size="2xl">{t("stepEmail.title")}</Heading>
+                 <Paragraph>
+                     {t("stepEmail.description")}
+                 </Paragraph>
                 <Controller
                     control={control}
                     name="email"
@@ -118,7 +119,7 @@ export const StepEmail = memo(
                             $invalid-borderColor="$negative"
                         >
                             <InputField
-                                placeholder="Seu email"
+                                placeholder={t("stepEmail.placeholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 value={value}

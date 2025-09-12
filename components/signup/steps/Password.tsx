@@ -15,11 +15,15 @@ import { EyeOff, Eye } from "lucide-react-native";
 
 import { useFormContext, Controller } from "react-hook-form";
 
+import { useTranslation } from "react-i18next";
+
 export const StepPassword = memo(() => {
     const {
         control,
         formState: { errors },
     } = useFormContext();
+
+    const { t } = useTranslation();
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -29,10 +33,9 @@ export const StepPassword = memo(() => {
 
     return (
         <>
-            <Heading size="2xl">Crie uma senha</Heading>
+            <Heading size="2xl">{t("stepPassword.title")}</Heading>
             <Paragraph size="md" mb="$4">
-                Escolha uma senha forte com pelo menos 6 caracteres, incluindo
-                números e letras.
+                {t("stepPassword.description")}
             </Paragraph>
             <VStack gap="$4">
                 <Controller
@@ -45,7 +48,7 @@ export const StepPassword = memo(() => {
                         >
                             <InputField
                                 type={showPassword ? "text" : "password"}
-                                placeholder="Sua senha"
+                                placeholder={t("stepPassword.passwordPlaceholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 value={value}
@@ -80,7 +83,7 @@ export const StepPassword = memo(() => {
                         >
                             <InputField
                                 type={showConfirmPassword ? "text" : "password"}
-                                placeholder="Digite novamente sua senha"
+                                placeholder={t("stepPassword.confirmPasswordPlaceholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 value={value}
@@ -115,3 +118,4 @@ export const StepPassword = memo(() => {
 });
 
 StepPassword.displayName = "StepPassword";
+

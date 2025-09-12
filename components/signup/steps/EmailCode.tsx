@@ -6,6 +6,7 @@ import React, {
     useEffect,
 } from "react";
 
+import { useTranslation } from "react-i18next"; 
 
 import { useMutation } from "@tanstack/react-query";
 
@@ -31,6 +32,8 @@ export const StepEmailCode = memo(
         revalidateEmail?: Dispatch<SetStateAction<boolean>>;
     }) => {
         const { watch } = useFormContext();
+        const email = watch("email");
+        const { t } = useTranslation();
 
         const [disabled, setDisabled] = useState(false);
         const [code, setCode] = useState("");
@@ -78,27 +81,24 @@ export const StepEmailCode = memo(
                         handleChangeStep();
                     }
                 } else {
-                    setError(
-                        response.message ??
-                            "Erro ao verificar, tente novamente!",
-                    );
+                    setError(response.message ?? t("stepEmailCode.defaultError"));
                     setDisabled(false);
                 }
             } catch (error: any) {
                 console.error(error.request?._response);
-                console.error("Erro ao verificar código: ", error);
-                setError("Erro ao verificar código, tente novamente!");
+                console.error(t("stepEmailCode.console.errorVerifyingCode"), error);
+                setError(t("stepEmailCode.codeError"));
                 setDisabled(false);
             }
-        };
+        };  
 
         return (
             <>
-                <Heading size="2xl">Confirme sua conta</Heading>
+                <Heading size="2xl">{t("stepEmailCode.title")}</Heading>
                 <Paragraph mb="$4">
-                    Enviamos um código de 6 digitos para o email{" "}
-                    {watch("email")}. Verifique sua caixa de entrada.
+                    {t("stepEmailCode.descriptionPrefix")} {email}. {t("stepEmailCode.descriptionSuffix")}
                 </Paragraph>
+
                 <OTPCodeInput
                     code={code}
                     setCode={handleChangeCode}
@@ -107,7 +107,7 @@ export const StepEmailCode = memo(
                 />
                 {success && (
                     <Text color="$positive" fontSize="$md" mt="$2">
-                        Código verificado com sucesso!
+                       {t("stepEmailCode.successMessage")}
                     </Text>
                 )}
                 {error && (
@@ -121,3 +121,4 @@ export const StepEmailCode = memo(
 );
 
 StepEmailCode.displayName = "StepEmailCode";
+

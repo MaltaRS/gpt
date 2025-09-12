@@ -18,7 +18,7 @@ i18n.use(initReactI18next).init({
         it: { translation: it },
         fr: { translation: fr },
     },
-    fallbackLng: "ptBR", // idioma padrão
+    fallbackLng: "en", // idioma padrão
     interpolation: {
         escapeValue: false, // react já faz isso
     },

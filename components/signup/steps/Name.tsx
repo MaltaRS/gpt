@@ -12,6 +12,7 @@ import Checkbox from "expo-checkbox";
 
 import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
 
+import { useTranslation } from "react-i18next";
 
 import { useFormContext, Controller } from "react-hook-form";
 
@@ -24,14 +25,15 @@ export const StepName = memo(() => {
         watch,
     } = useFormContext();
 
+    const { t } = useTranslation();
+
     const useNickname = watch("useNickname");
 
     return (
         <>
-            <Heading size="2xl">Qual o seu nome?</Heading>
+            <Heading size="2xl">{t("stepName.title")}</Heading>
             <Paragraph mb="$4">
-                Ele ficará visível para que outras pessoas possam encontrar
-                você.
+                {t("stepName.description")}
             </Paragraph>
             <VStack gap="$4">
                 <Controller
@@ -46,7 +48,7 @@ export const StepName = memo(() => {
                             isInvalid={!!errors.name}
                         >
                             <InputField
-                                placeholder="Seu nome"
+                                placeholder={t("stepName.namePlaceholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 value={value}
@@ -74,7 +76,7 @@ export const StepName = memo(() => {
                             />
                             <Pressable onPress={() => onChange(!value)}>
                                 <Paragraph >
-                                    Usar apelido?
+                                    {t("stepName.useNickname")}
                                 </Paragraph>
                             </Pressable>
                         </HStack>
@@ -90,14 +92,14 @@ export const StepName = memo(() => {
                         }) => (
                             <Input
                                 variant="underlined"
-                                size="lg"
+                                size="md"
                                 mt="-$1"
                                 isDisabled={disabled}
                                 isInvalid={!!errors.nickname}
                                 $invalid-borderColor="$negative"
                             >
                                 <InputField
-                                    placeholder="Seu apelido"
+                                    placeholder={t("stepName.nicknamePlaceholder")}
                                     onChangeText={onChange}
                                     onBlur={onBlur}
                                     value={value}

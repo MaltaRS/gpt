@@ -3,7 +3,7 @@ import { Alert, StyleSheet } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
-import { Text, Paragraph } from "@/components/typography";
+import { Text, Paragraph, Title } from "@/components/typography";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -168,15 +168,14 @@ export default function ProfileScreen() {
             <Box bg="$white" style={styles.header}>
                 <HStack alignItems="center" justifyContent="space-between">
                     <GoBack onPress={() => router.back()} />
-                    <Text
+                    <Title
+                        size="md"
                         flex={1}
                         textAlign="center"
-                        fontSize={16}
-                        fontWeight="$medium"
-                        color="$gray800"
+
                     >
                         {t("profile.title")}
-                    </Text>
+                    </Title>
                     {validatedUser.id && IsNotLoggedUser ? (
                         <ProfileMenu
                             userId={validatedUser.id.toString()}

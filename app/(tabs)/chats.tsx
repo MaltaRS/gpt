@@ -252,12 +252,12 @@ const ChatsScreen = () => {
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar size="md" ml="$2">
-                                    <AvatarFallbackText rounded="$lg">
+                                <Avatar size="md" ml="$2"  bg="$gray100">
+                                    <AvatarFallbackText rounded="$lg" color="$gray300">
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>
                                     {selectedChat?.participant.icon && (
-                                        <AvatarImage
+                                        <AvatarImage  
                                             rounded="$full"
                                             source={{
                                                 uri: selectedChat?.participant

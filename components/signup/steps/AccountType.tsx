@@ -8,6 +8,7 @@ import {
     Text,
 } from "@/gluestackComponents";
 import { useFormContext, Controller } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Heading, Paragraph } from "@/components/typography";
 import { User, Briefcase } from "lucide-react-native"; // Ícones para diferenciar os tipos de conta
 import { Colors } from "@/constants/Colors";
@@ -18,6 +19,7 @@ export const StepAccountType = memo(
     }: {
         onAccountTypeSelect?: (accountType: "REGULAR" | "PROFESSIONAL") => void;
     }) => {
+        const { t } = useTranslation();
         const {
             control,
             formState: { errors },
@@ -26,24 +28,24 @@ export const StepAccountType = memo(
         const accountOptions = [
             {
                 type: "REGULAR",
-                title: "Conta Pessoal",
+                title: t("stepAccountType.personal.title"),
                 icon: User,
-                description: "Ideal para se conectar e enviar mensagens. Seu perfil não aparecerá em buscas públicas.",
+                description: t("stepAccountType.personal.description"),
             },
             {
                 type: "PROFESSIONAL",
-                title: "Conta Profissional",
+                title: t("stepAccountType.professional.title"),
                 icon: Briefcase,
-                description: "Ideal para personalidades ou para quem presta serviços. Permite receber mensagens pagas e seu perfil aparecerá nas buscas.",
+                description: t("stepAccountType.professional.description"),
             },
         ];
 
         return (
             <VStack flex={1} gap="$4">
                 <VStack gap="$4">
-                    <Heading size="2xl">Qual tipo de conta deseja?</Heading>
+                    <Heading size="2xl">{t("stepAccountType.title")}</Heading>
                     <Paragraph>
-                        Escolha o tipo de conta que melhor se adapta ao seu uso na plataforma.
+                        {t("stepAccountType.subtitle")}
                     </Paragraph>
                 </VStack>
 
@@ -65,7 +67,6 @@ export const StepAccountType = memo(
                                                 onChange(option.type);
                                                 onAccountTypeSelect?.(option.type as "REGULAR" | "PROFESSIONAL");
                                             }}
-                                            // Estilo de card padronizado
                                             borderWidth={2}
                                             borderColor={isSelected ? "$primaryDefault" : "$gray200"}
                                             borderRadius="$2xl"
@@ -78,7 +79,6 @@ export const StepAccountType = memo(
                                                     p="$3" 
                                                     borderRadius="$full"
                                                 >
-                                                    {/* CORREÇÃO: Usar a nova variável para renderizar o componente */}
                                                     <IconComponent 
                                                         size={24} 
                                                         color={isSelected ? Colors.white : Colors.gray500} 
@@ -128,3 +128,4 @@ export const StepAccountType = memo(
 );
 
 StepAccountType.displayName = "StepAccountType";
+

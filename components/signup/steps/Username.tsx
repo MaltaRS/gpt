@@ -19,6 +19,8 @@ import { Text, Heading, Paragraph } from "@/components/typography";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
 
+import { useTranslation } from "react-i18next";
+
 import { useFormContext, Controller } from "react-hook-form";
 
 import api from "@/utils/api";
@@ -38,7 +40,7 @@ export const StepUsername = memo(
             setError,
             clearErrors,
         } = useFormContext();
-
+        const { t } = useTranslation();
         const [isAvailable, setIsAvailable] = useState<null | boolean>(null);
         const [isLoading, setIsLoading] = useState(false);
         const [lastValueChecked, setLastValueChecked] = useState<string | null>(
@@ -62,7 +64,7 @@ export const StepUsername = memo(
                     if (!isUsernameAvailable) {
                         setError("username", {
                             type: "custom",
-                            message: "Nome de usuário já está em uso",
+                            message: t("stepUsername.validation.inUse"),
                         });
                         if (setGlobalError) setGlobalError(true);
                     } else {
@@ -73,14 +75,14 @@ export const StepUsername = memo(
                     setIsAvailable(isUsernameAvailable);
                 } catch (error: any) {
                     console.error(error.request?._response);
-                    console.error("Erro ao verificar nome de usuário", error);
+                    console.error(t("stepUsername.console.checkError"), error);
                     setIsAvailable(false);
                 } finally {
                     setIsLoading(false);
                     if (setGlobalLoading) setGlobalLoading(false);
                 }
             };
-        }, [setGlobalLoading, setError, clearErrors, setGlobalError]);
+        }, [setGlobalLoading, setError, clearErrors, setGlobalError, t]);
 
         useEffect(() => {
             if (!username) return;
@@ -88,7 +90,7 @@ export const StepUsername = memo(
             if (username.length < 3) {
                 setError("username", {
                     type: "manual",
-                    message: "Nome de usuário deve ter no mínimo 3 caracteres",
+                    message: t("stepUsername.validation.minLength"),
                 });
                 setIsAvailable(false);
                 if (setGlobalError) setGlobalError(true);
@@ -98,8 +100,7 @@ export const StepUsername = memo(
             if (!/^[a-z-]+$/.test(username)) {
                 setError("username", {
                     type: "manual",
-                    message:
-                        "O nome de usuário deve conter apenas letras minusculas e hífens",
+                    message: t("stepUsername.validation.format"),
                 });
                 setIsAvailable(false);
                 if (setGlobalError) setGlobalError(true);
@@ -109,7 +110,7 @@ export const StepUsername = memo(
             if (username.includes(" ")) {
                 setError("username", {
                     type: "manual",
-                    message: "O nome de usuário não deve conter espaços",
+                    message: t("stepUsername.validation.noSpaces"),
                 });
                 setIsAvailable(false);
                 if (setGlobalError) setGlobalError(true);
@@ -130,14 +131,13 @@ export const StepUsername = memo(
             setError,
             lastValueChecked,
             setGlobalError,
+            t,
         ]);
 
         return (
             <>
-                <Heading size="2xl">Escolha um nome de usuário</Heading>
-                <Paragraph mb="$4">
-                    Escolha um nome de usuário que será usado para te
-                    identificar.
+                <Heading size="2xl">{t("stepUsername.title")}</Heading>
+                <Paragraph mb="$4">{t("stepUsername.description")}
                 </Paragraph>
                 <Controller
                     control={control}
@@ -153,7 +153,7 @@ export const StepUsername = memo(
                             $invalid-borderColor="$negative"
                         >
                             <InputField
-                                placeholder="Nome de usuário"
+                                placeholder={t("stepUsername.placeholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}
                                 value={value}
@@ -177,7 +177,7 @@ export const StepUsername = memo(
                 />
                 {isAvailable && (
                     <Text color="$positive" fontSize="$md">
-                        Nome de usuário disponível
+                       {t("stepUsername.available")}
                     </Text>
                 )}
                 {errors.username?.message &&
@@ -192,3 +192,4 @@ export const StepUsername = memo(
 );
 
 StepUsername.displayName = "StepUsername";
+

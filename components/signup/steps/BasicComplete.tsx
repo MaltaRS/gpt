@@ -1,10 +1,13 @@
 import { memo } from "react";
 
 import { VStack, Heading, Text, Box } from "@/gluestackComponents";
+import { useTranslation } from "react-i18next";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 
 export const StepBasicFlowComplete = memo(() => {
+    const { t } = useTranslation();
+
     return (
         <VStack gap="$6" alignItems="center" justifyContent="center" flex={1}>
             <VStack gap="$4" alignItems="center">
@@ -12,16 +15,16 @@ export const StepBasicFlowComplete = memo(() => {
                     <LogoDimber height={40} width={160} />
                 </Box>
                 <Heading size="2xl" textAlign="center" color="$black">
-                    Tudo pronto!
+                    {t("stepBasicFlowComplete.title")}
                 </Heading>
 
                 <VStack gap="$3" alignItems="center">
                     <Text textAlign="center" size="md" lineHeight="$md">
-                        Você completou seu{" "}
+                        {t("stepBasicFlowComplete.successMessage.part1")}{" "}
                         <Text fontWeight="$bold" color="$textDark900">
-                            cadastro básico
+                            {t("stepBasicFlowComplete.successMessage.basicRegistration")}
                         </Text>{" "}
-                        com sucesso e está pronto(a) para usar o{" "}
+                        {t("stepBasicFlowComplete.successMessage.part2")}{" "}
                         <Text color="$primaryDefault" fontWeight="$bold">
                             Dimber
                         </Text>
@@ -29,9 +32,9 @@ export const StepBasicFlowComplete = memo(() => {
                     </Text>
 
                     <Text textAlign="center" size="md" lineHeight="$md">
-                        Gostaria de continuar e completar o{" "}
+                        {t("stepBasicFlowComplete.advancedQuestion.part1")}{" "}
                         <Text fontWeight="$bold" color="$textDark900">
-                            cadastro avançado
+                            {t("stepBasicFlowComplete.advancedQuestion.advancedRegistration")}
                         </Text>
                         ?
                     </Text>
@@ -42,8 +45,7 @@ export const StepBasicFlowComplete = memo(() => {
                         size="sm"
                         lineHeight="$sm"
                     >
-                        Cadastros completos facilitam na hora de se conectar.
-                        Ideal na hora de receber e enviar mensagens.
+                        {t("stepBasicFlowComplete.description")}
                     </Text>
                 </VStack>
             </VStack>
@@ -52,3 +54,4 @@ export const StepBasicFlowComplete = memo(() => {
 });
 
 StepBasicFlowComplete.displayName = "StepBasicFlowComplete";
+

@@ -1,334 +1,682 @@
 {
-    "about": {
-        "title": "About",
-        "terms": "Terms of Use",
-        "privacy": "Privacy Policy"
-    },
-    "accountType": {
-        "title": "Account Type",
-        "subtitle": "Choose the best profile for your experience on Dimber",
-        "save": "Save",
-        "saving": "Saving...",
-        "successTitle": "Account type updated",
-        "successMessage": "Your account type was updated successfully.",
-        "errorTitle": "Error",
-        "errorMessage": "Could not update your account type. Please try again.",
-        "professional": {
-            "title": "Professional Account",
-            "description": "Your profile will be shown on the explore page and can receive paid messages."
-        },
-        "regular": {
-            "title": "Regular Account",
-            "description": "Your profile will be private and hidden from receiving paid messages."
-        },
-        "description": "Choose the ideal account type for your Dimber experience.",
-        "cards": {
-            "personal": {
-                "title": "Personal account",
-                "description": "Perfect for connecting and sending messages. Your profile will not appear in public searches."
-            },
-            "professional": {
-                "title": "Professional account",
-                "description": "For personalities or service providers. Allows receiving paid messages and your profile can appear in searches."
-            }
-        },
-        "validation": {
-            "title": "Validate account",
-            "haveInvite": "I have an invite",
-            "noInvite": "I don't have an invite",
-            "cpfInfo": "Enter your CPF to request an invite. It’s essential for future bank withdrawals."
-        },
-        "placeholders": {
-            "inviteCode": "Enter invite code",
-            "cpf": "000.000.000-00"
-        },
-        "messages": {
-            "inviteValid": "Valid code! Redirecting..."
-        },
-        "errors": {
-            "invalidInvite": "Invalid invite code.",
-            "invalidCPF": "Invalid CPF"
-        },
-        "toasts": {
-            "inviteValidTitle": "Valid code",
-            "redirectMsg": "Redirecting...",
-            "documentSavedTitle": "Saved",
-            "documentSavedMsg": "Document updated successfully.",
-            "documentErrorMsg": "Failed to update document."
-        }
-    },
-    "blocked": {
-        "title": "Blocked Users",
-        "searchPlaceholder": "Search blocked user",
-        "noSearchResults": "No blocked user found for this search.",
-        "noBlockedUsers": "You have no blocked users.",
-        "unblock": "Unblock",
-        "unblocking": "Unblocking...",
-        "successTitle": "User unblocked",
-        "successMessage": "The user has been successfully unblocked.",
-        "errorTitle": "Error",
-        "errorMessage": "Could not unblock user. Please try again."
-    },
-    "changePassword": {
-    },
-    "chatOptions": {
-        "title": "Chats",
-        "export": "Export chats",
-        "archiveAll": "Archive all chats",
-        "deleteAll": "Delete all chats"
-    },
-    "chats": {
-        "title": "Chats",
-        "search": "Search",
-        "emptyMessage": "Send a message and wait for a new connection.",
-        "viewProfile": "View Profile"
-    },
-    "config": {
-        "title": "Settings",
-        "viewProfile": "View profile",
-        "sections": {
-            "messages": "Messages",
-            "account": "Account",
-            "app": "App"
-        },
-        "items": {
-            "notifications": "Notifications",
-            "setValues": "Set values",
-            "permissions": "Permissions",
-            "conversations": "Conversations",
-            "accountType": "Account type",
-            "privacy": "Privacy",
-            "security": "Security",
-            "help": "Help",
-            "devicePermissions": "Device permissions",
-            "language": "Language",
-            "inviteFriends": "Invite friends",
-            "about": "About",
-            "signOut": "Sign out"
-        },
-        "modal": {
-            "title": "Do you really want to sign out?",
-            "message": "Are you sure you want to sign out of your account?"
-        }
-    },
-    "editProfile": {
-        "title": "Edit Profile",
-        "save": "Save",
-        "successTitle": "Success",
-        "imageSuccess": "Profile image updated successfully!",
-        "imageErrorPrefix": "Could not update the profile image due to:",
-        "updateSuccess": "Profile updated successfully!",
-        "usernameInUse": "Username is already in use",
-        "updateError": "Could not update the profile. Error:",
-        "permissionTitle": "Permission required",
-        "cameraPermission": "We need permission to access your camera.",
-        "galleryPermission": "We need permission to access your photos.",
-        "imageTooLarge": "Image too large. Please choose an image up to 5MB.",
-        "imageCheckError": "Error checking image size.",
-        "imageUploadError": "Could not upload the image.",
-        "confirmSaveTitle": "Save changes",
-        "confirmSaveMessage": "Do you want to save the changes made to the profile?",
-        "confirmBackTitle": "Discard changes",
-        "confirmBackMessage": "Are you sure you want to leave? All unsaved changes will be lost."
-    },
-    "error": {
-        "createConversation": "Failed to start conversation, try again later!",
-        "title": "Error"
-    },
-    "explore": {
-        "title": "Explore",
-        "favorites": "Favorites",
-        "mostPopular": "Most Popular",
-        "noUsersFound": "No users found"
-    },
-    "help": {
-        "title": "Help"
-    },
-    "interests": {
-        "title": "Interests",
-        "save": "Save",
-        "instruction": "Select at least 3 categories so we can personalize your experience.",
-        "toastSuccess": "Interests updated successfully",
-        "errorTitle": "Select more interests",
-        "errorMessage": "You need to select at least 3 interests to continue."
-    },
-    "invite": {
-        "header": "Invite friends",
-        "title": "Share Dimber and earn benefits!",
-        "description": "Invite your friends and enjoy exclusive advantages (list them here)",
-        "codeLabel": "Your referral code:",
-        "copiedTitle": "Copied!",
-        "copiedMessage": "Your referral code has been copied.",
-        "qrTitle": "Share with QR Code",
-        "saveQR": "Save QR Code",
-        "haveQuestions": "Have any questions?",
-        "clickToRead": "Click here and read the",
-        "termsLink": "terms and conditions",
-        "shareButton": "Share code"
-    },
-    "language": {
-        "title": "Languages",
-        "autoTranslate": "Translate automatically",
-        "interfaceLanguage": "Interface Language",
-        "autoActivatedTitle": "Automatic language activated",
-        "autoActivatedDescription": "The app now follows the system language.",
-        "changedTitle": "Language changed",
-        "changedDescription": "Interface language updated.",
-        "ptBR": "Portuguese BR",
-        "ptPT": "Portuguese PT",
-        "en": "English",
-        "es": "Spanish",
-        "it": "Italian",
-        "fr": "French"
-    },
-    "notifications": {
-        "title": "Notifications",
-        "sectionMessages": "Message notifications",
-        "sectionEmail": "Email notifications",
-        "showNotifications": "Show notifications",
-        "solicitation": "Message request",
-        "payments": "Payments",
-        "support": "Support"
-    },
-    "password": {
-        "title": "Welcome back.",
-        "description": "Enter your password to continue.",
-        "label": "Password",
-        "placeholder": "Enter your password",
-        "forgotPassword": "Forgot my password",
-        "loginButton": "Log in",
-        "invalidCredentials": "Invalid credentials. Please try again.",
-        "required": "Password is required.",
-        "minLength": "Password must be at least 6 characters."
-    },
-    "permissions": {
-        "title": "Permissions",
-        "responseTitle": "Right to reply",
-        "allowResponse": "Allow response",
-        "attachmentsTitle": "Attachments",
-        "allowFiles": "Allow file",
-        "allowImages": "Allow photo",
-        "allowVideos": "Allow video"
-    },
-    "policyPrivacy": {
-        "title": "Privacy Policy"
-    },
-    "price": {
-        "title": "Set Prices",
-        "description": "Define the price you want to charge for each interaction.",
-        "basePriceTitle": "Base price",
-        "basePriceSubtitle": "Minimum price per message",
-        "attachmentTitle": "Attachment",
-        "attachmentDescription": "Extra percentage charged for attachment",
-        "videoTitle": "Video",
-        "videoDescription": "Extra percentage charged for video",
-        "imageTitle": "Image",
-        "imageDescription": "Extra percentage charged for image",
-        "saveButton": "Save",
-        "errorTitle": "Error",
-        "errorMin": "The minimum base price is R$ 0.50",
-        "errorGeneric": "Unable to save the values. Please try again."
-    },
-    "privacySettings": {
-        "title": "Privacy",
-        "blocked": "Blocked",
-        "showOnline": "Show Online",
-        "showLastUpdate": "Show Last Seen",
-        "showStatistics": "Show Statistics",
-        "vacationMode": "Vacation Mode"
-    },
-    "profile": {
-        "title": "Profile",
-        "about": "About",
-        "statistics": "Statistics",
-        "notFound": "Profile not found or disabled for messaging.",
-        "sendMessage": "Send Message",
-        "blockedSuccess": "User successfully blocked",
-        "unblockedSuccess": "User successfully unblocked"
-    },
-    "security": {
-        "title": "Security",
-        "changePassword": "Change Password",
-        "activate2fa": "Enable 2FA Security",
-        "accountDeleted": "Delete Account"
-    },
-    "deleteAccount": {
-        "title": "Delete Account",
-        "warningTitle": "Irreversible Action",
-        "warningMessage": "Deleting your account cannot be undone. Please read all warnings below before proceeding.",
-        "whatWillBeLost": "What You Will Lose",
-        "connectionsTitle": "All Connections",
-        "connectionsDesc": "All your matches, conversations, and connections will be permanently deleted",
-        "messagesTitle": "All Messages",
-        "messagesDesc": "Your entire chat history and conversation data will be lost forever",
-        "paymentsTitle": "Payment Information",
-        "paymentsDesc": "Your payment methods and transaction history will be removed",
-        "reviewsTitle": "Reviews & Reputation",
-        "reviewsDesc": "All reviews, ratings, and your profile reputation will be deleted",
-        "historyTitle": "Account History",
-        "historyDesc": "Your account activity, preferences, and settings will be permanently erased",
-        "importantNotes": "Important Notes",
-        "backupTitle": "Backup Your Data",
-        "backupDesc": "If you have important conversations or data you want to keep, please download or backup before deleting your account.",
-        "rejoinTitle": "Rejoining After Deletion",
-        "rejoinDesc": "After deletion, you can create a new account with the same email, but all previous data will be lost.",
-        "gdprTitle": "Data Protection Rights",
-        "gdprDesc": "Under GDPR and data protection laws, you have the right to request deletion of your personal data. This action permanently removes all your information from our systems.",
-        "finalWarning": "By deleting your account, you acknowledge that this action cannot be reversed and all your data will be permanently lost.",
-        "deleteButton": "Delete My Account",
-        "deleting": "Deleting...",
-        "confirmTitle": "Confirm Account Deletion",
-        "confirmMessage": "Are you absolutely sure you want to delete your account? This action cannot be undone and all your data will be permanently lost.",
-        "confirmDelete": "Yes, Delete My Account",
-        "cancel": "Cancel"
-    },
-    "security2fa": {
-        "activate2fa": "Enable 2FA Security"
-    },
-    "tags": {
-        "title": "Categories",
-        "save": "Save",
-        "description": "These categories help users discover profiles similar to yours. You can modify them as needed.",
-        "toastSuccess": "Categories updated successfully"
-    },
-    "terms": {
-        "title": "Terms of Use"
-    },
-    "wallet": {
-        "title": "Wallet",
-        "totalBalance": "Total Balance",
-        "available": "Available to use",
-        "withdraw": "Withdraw",
-        "cards": "Cards",
-        "donate": "Donate",
-        "statement": "Statement",
-        "viewStatement": "View statement",
-        "noTransactions": "No transactions found",
-        "paidValue": "Paid value",
-        "sendTo": "Send to {{name}}",
-        "paymentTo": "Payment to {{name}}",
-        "transaction": "Transaction"
-    },
-    "welcome": {
-        "title": "Let's get started!",
-        "emailOrUsernameLabel": "Email or username",
-        "emailOrUsernamePlaceholder": "Your email or username",
-        "continueButton": "Continue",
-        "signupLink": "Don't have an account yet? Create one",
-        "or": "or",
-        "continueWithGoogle": "Continue with Google",
-        "userNotFound": "We couldn't find a user with those credentials.",
-        "invalidEmailOrUsername": "Enter a valid email or username.",
-        "requiredField": "Email or username is required."
-    },
-    "common": {
-        "save": "Save",
-        "saving": "Saving...",
-        "verify": "Verify",
-        "verifying": "Verifying...",
-        "updated": "Updated",
-        "success": "Success.",
-        "error": "Error",
-        "updateFailed": "Failed to update."
-    }
+"about": {
+"title": "About",
+"terms": "Terms of Use",
+"privacy": "Privacy Policy"
+},
+"accountType": {
+"title": "Account Type",
+"subtitle": "Choose the best profile for your Dimber experience",
+"save": "Save",
+"saving": "Saving...",
+"successTitle": "Account type updated",
+"successMessage": "Your account type was updated successfully.",
+"errorTitle": "Error",
+"errorMessage": "We couldn't update your account type. Please try again.",
+"professional": {
+"title": "Professional Account",
+"description": "Your profile will be displayed on the Explore page and can receive paid messages."
+},
+"regular": {
+"title": "Regular Account",
+"description": "Your profile will be private and hidden from paid messages."
+},
+"placeholder": {
+"inviteCode": "Enter the invite code"
+},
+"error": {
+"title": "Error"
+},
+"validCode": {
+"title": "Valid code"
+},
+"updated": {
+"title": "Updated"
 }
+},
+"blocked": {
+"title": "Blocked Users",
+"searchPlaceholder": "Search blocked user",
+"noSearchResults": "No blocked users found for this search.",
+"noBlockedUsers": "You don't have any blocked users.",
+"unblock": "Unblock",
+"unblocking": "Unblocking...",
+"successTitle": "User unblocked",
+"successMessage": "The user was successfully unblocked.",
+"errorTitle": "Error",
+"errorMessage": "Couldn't unblock the user. Please try again."
+},
+"changePassword": {
+"title": "Change Password"
+},
+"chatOptions": {
+"title": "Chats",
+"export": "Export chats",
+"archiveAll": "Archive all chats",
+"deleteAll": "Delete all chats"
+},
+"chats": {
+"title": "Chats",
+"search": "Search",
+"emptyMessage": "Send a message and wait for a new connection.",
+"viewProfile": "View Profile",
+"filter": {
+"new": "New",
+"all": "All",
+"unread": "Unread",
+"expired": "Expired",
+"finished": "Finished"
+}
+},
+"config": {
+"title": "Settings",
+"viewProfile": "View profile",
+"sections": {
+"messages": "Messages",
+"account": "Account",
+"app": "App"
+},
+"items": {
+"notifications": "Notifications",
+"setValues": "Set values",
+"permissions": "Permissions",
+"conversations": "Chats",
+"accountType": "Account type",
+"privacy": "Privacy",
+"security": "Security",
+"help": "Help",
+"devicePermissions": "Device permissions",
+"language": "Language",
+"invitePersonalities": "Invite Personalities",
+"inviteFriends": "Invite friends",
+"about": "About",
+"signOut": "Sign out"
+},
+"modal": {
+"title": "Do you really want to sign out?",
+"message": "Are you sure you want to sign out of your account?"
+}
+},
+"deleteAccount": {
+"title": "Delete Account",
+"warningTitle": "Irreversible Action",
+"warningMessage": "Deleting your account cannot be undone. Read all warnings below before proceeding.",
+"whatWillBeLost": "What You Will Lose",
+"connectionsTitle": "All Connections",
+"connectionsDesc": "All of your matches, chats, and connections will be permanently deleted",
+"messagesTitle": "All Messages",
+"messagesDesc": "Your full chat history and conversation data will be gone forever",
+"paymentsTitle": "Payment Information",
+"paymentsDesc": "Your payment methods and transaction history will be removed",
+"reviewsTitle": "Reviews and Reputation",
+"reviewsDesc": "All reviews, ratings, and your profile reputation will be deleted",
+"historyTitle": "Account History",
+"historyDesc": "Your account activity, preferences, and settings will be permanently erased",
+"importantNotes": "Important Notes",
+"backupTitle": "Back Up Your Data",
+"backupDesc": "If you have important chats or data you want to keep, download or back them up before deleting your account.",
+"rejoinTitle": "Rejoining After Deletion",
+"rejoinDesc": "After deletion, you can create a new account with the same email, but all previous data will be lost.",
+"gdprTitle": "Data Protection Rights",
+"gdprDesc": "Under GDPR and data protection laws, you have the right to request deletion of your personal data. This action permanently removes all your information from our systems.",
+"finalWarning": "By deleting your account, you acknowledge this action cannot be reversed and all your data will be permanently lost.",
+"deleteButton": "Delete My Account",
+"deleting": "Deleting...",
+"confirmTitle": "Confirm Account Deletion",
+"confirmMessage": "Are you absolutely sure you want to delete your account? This action cannot be undone and all your data will be permanently lost.",
+"confirmDelete": "Yes, Delete My Account",
+"cancel": "Cancel"
+},
+"editProfile": {
+"title": "Edit Profile",
+"save": "Save",
+"successTitle": "Success",
+"imageSuccess": "Profile image updated successfully!",
+"imageErrorPrefix": "Couldn't update profile image due to:",
+"updateSuccess": "Profile updated successfully!",
+"usernameInUse": "Username is already in use",
+"updateError": "Couldn't update the profile. Error:",
+"permissionTitle": "Permission required",
+"cameraPermission": "We need permission to access your camera.",
+"galleryPermission": "We need permission to access your photos.",
+"imageTooLarge": "Image too large. Choose an image up to 5MB.",
+"imageCheckError": "Error checking image size.",
+"imageUploadError": "Couldn't upload the image.",
+"confirmSaveTitle": "Save changes",
+"confirmSaveMessage": "Do you want to save the changes made to your profile?",
+"confirmBackTitle": "Discard changes",
+"confirmBackMessage": "Are you sure you want to leave? All unsaved changes will be lost.",
+"validation": {
+"nameRequired": "Name is required",
+"usernameRequired": "Username is required",
+"bioMaxLength": "Bio must be at most 90 characters"
+}
+},
+"error": {
+"title": "Error",
+"createConversation": "Failed to start the conversation. Please try again later!"
+},
+"explore": {
+"title": "Explore",
+"highlights": "Highlights",
+"favorites": "Favorites",
+"mostPopular": "Most Popular",
+"noUsersFound": "No users found",
+"exploreDimber": "Explore Dimber",
+"topsWeek": "Top of the Week",
+"mostSearched": "Most Searched",
+"trending": "Trending on Dimber"
+},
+"help": {
+"title": "Help"
+},
+"interests": {
+"title": "Interests",
+"save": "Save",
+"instruction": "Select at least 3 categories so we can personalize your experience.",
+"toastSuccess": "Interests updated successfully",
+"errorTitle": "Select more interests",
+"errorMessage": "You need to select at least 3 interests to continue.",
+"finance": "Finance and Economics",
+"sports": "Sports",
+"artCulture": "Art and Culture",
+"travel": "Travel",
+"beauty": "Beauty"
+},
+"invite": {
+"header": "Invite friends",
+"title": "Share Dimber and earn benefits!",
+"description": "Invite your friends and enjoy exclusive perks (list them here)",
+"codeLabel": "Your invite code:",
+"copiedTitle": "Copied!",
+"copiedMessage": "Your invite code has been copied.",
+"qrTitle": "Share with QR Code",
+"saveQR": "Save QR Code",
+"haveQuestions": "Have any questions?",
+"clickToRead": "Click here and read the",
+"termsLink": "terms and conditions",
+"shareButton": "Share code"
+},
+"language": {
+"title": "Languages",
+"settings": "Language settings",
+"autoTranslate": "Auto-translate",
+"interfaceLanguage": "Interface language",
+"autoActivatedTitle": "Automatic language enabled",
+"autoActivatedDescription": "The app now follows the system language.",
+"changedTitle": "Language changed",
+"changedDescription": "Interface language updated.",
+"ptBR": "Portuguese (BR)",
+"ptPT": "Portuguese (PT)",
+"en": "English",
+"es": "Spanish",
+"it": "Italian",
+"fr": "French"
+},
+"notifications": {
+"title": "Notifications",
+"sectionMessages": "Message notifications",
+"sectionEmail": "Email notifications",
+"showNotifications": "Show notifications",
+"solicitation": "Message request",
+"payments": "Payments",
+"support": "Support"
+},
+"password": {
+"title": "Welcome back.",
+"description": "Enter your password to continue.",
+"label": "Password",
+"placeholder": "Enter your password",
+"forgotPassword": "I forgot my password",
+"loginButton": "Sign in",
+"invalidCredentials": "Invalid credentials. Please try again.",
+"required": "Password is required.",
+"minLength": "Password must be at least 6 characters."
+},
+"permissions": {
+"title": "Permissions",
+"responseTitle": "Right to reply",
+"allowResponse": "Allow response",
+"attachmentsTitle": "Attachments",
+"allowFiles": "Allow file",
+"allowImages": "Allow photo",
+"allowVideos": "Allow video"
+},
+"policyPrivacy": {
+"title": "Privacy Policy"
+},
+"price": {
+"title": "Set Prices",
+"description": "Set the amount you want to charge for each interaction.",
+"basePriceTitle": "Base price",
+"basePriceSubtitle": "Minimum price per message",
+"attachmentTitle": "Attachment",
+"attachmentDescription": "Extra percentage charged for attachment",
+"videoTitle": "Video",
+"videoDescription": "Extra percentage charged for video",
+"imageTitle": "Image",
+"imageDescription": "Extra percentage charged for image",
+"saveButton": "Save",
+"errorTitle": "Error",
+"errorMin": "The minimum base price is R$ 0.50",
+"errorGeneric": "Couldn't save the values. Please try again."
+},
+"privacySettings": {
+"title": "Privacy",
+"sectionsBlocked": "Users",
+"sectionsVisibility": "Visibility",
+"blocked": "Blocked",
+"showOnline": "Show online status",
+"showLastUpdate": "Show last seen",
+"showStatistics": "Show statistics",
+"vacationMode": "Vacation mode",
+"vacationPeriod": "Set vacation period",
+"from": "From",
+"to": "To",
+"startTime": "Start time",
+"endTime": "End time",
+"vacationWarning": "During the vacation period, your profile will not be displayed in the Explorer tabs"
+},
+"profile": {
+"title": "Profile",
+"about": "About",
+"statistics": "Statistics",
+"notFound": "Profile not found or disabled for messages.",
+"sendMessage": "Send message",
+"blockedSuccess": "User blocked successfully",
+"unblockedSuccess": "User unblocked successfully"
+},
+"security": {
+"title": "Security",
+"changePassword": "Change Password",
+"activate2fa": "Enable 2FA security",
+"accountDeleted": "Delete account"
+},
+"security2fa": {
+"activate2fa": "Enable 2FA security"
+},
+"signup": {
+"welcome": {
+"title": "Welcome to Dimber",
+"cta": "Get started"
+},
+"validation": {
+"emailRequired": "Email is required",
+"emailInvalid": "Email is invalid",
+"passwordRequired": "Password is required",
+"passwordMinLength": "Password must be at least 6 characters",
+"confirmPasswordRequired": "Password confirmation is required",
+"nameRequired": "Name is required",
+"fullNameRequired": "You must include at least first and last name",
+"countryRequired": "Country is required",
+"birthDateRequired": "Date of birth is required",
+"birthDateInvalid": "Invalid date of birth",
+"genderRequired": "Sex is required",
+"usernameMinLength": "Username must be at least 3 characters",
+"usernameFormat": "Username must contain only lowercase letters and hyphens",
+"usernameNoSpaces": "Username must not contain spaces",
+"cpfRequired": "CPF is required",
+"cpfInvalid": "Invalid CPF",
+"categoryRequired": "Select at least one category",
+"interestsRequired": "Select at least 3 interests",
+"inviteRequired": "Invite code is required for professional accounts",
+"treatmentRequired": "Select how you would like to be addressed"
+},
+"errors": {
+"verificationCode": "An error occurred while sending the verification code",
+"passwordMismatch": "Passwords do not match"
+},
+"termsText": "By registering, you accept our",
+"termsOfUse": "Terms of Use",
+"privacyPolicy": "Privacy Policy"
+},
+"stepEmail": {
+"title": "What's your email?",
+"description": "Enter your contact email. No one will have access to this information.",
+"placeholder": "Your email",
+"validation": {
+"emailInUse": "This email is already in use"
+},
+"console": {
+"errorCheckingEmail": "Error while checking user email"
+}
+},
+"stepEmailCode": {
+"title": "Confirm your account",
+"descriptionPrefix": "We sent a 6-digit code to the email",
+"descriptionSuffix": "Check your inbox",
+"description": "We sent a 6-digit code to the email {email}. Check your inbox.",
+"successMessage": "Code verified successfully!",
+"defaultError": "Error verifying. Please try again!",
+"codeError": "Error verifying code. Please try again!",
+"console": {
+"errorVerifyingCode": "Error verifying code:"
+}
+},
+"stepPassword": {
+"title": "Create a password",
+"description": "Choose a strong password with at least 6 characters, including numbers and letters.",
+"passwordPlaceholder": "Your password",
+"confirmPasswordPlaceholder": "Re-enter your password"
+},
+"stepName": {
+"title": "What's your name?",
+"description": "It will be visible so other people can find you.",
+"namePlaceholder": "Your name",
+"useNickname": "Use nickname?",
+"nicknamePlaceholder": "Your nickname"
+},
+"stepCountry": {
+"title": "What is your country of residence?",
+"description": "Select the country where you live. It is essential to facilitate payments, payouts, and verification.",
+"countries": {
+"brazil": "Brazil",
+"usa": "United States of America",
+"portugal": "Portugal",
+"spain": "Spain",
+"france": "France",
+"italy": "Italy",
+"argentina": "Argentina"
+}
+},
+"stepBirthAndGender": {
+"title": "Personal information",
+"description": "We need some information to complete your profile.",
+"birthDateTitle": "Date of birth",
+"birthDatePlaceholder": "DD/MM/YYYY",
+"calendarText": "Or tap here to select on the calendar",
+"genderTitle": "Sex",
+"pronounTitle": "How would you like to be addressed?",
+"genders": {
+"male": "Male",
+"female": "Female",
+"transMale": "Trans Male",
+"transFemale": "Trans Female",
+"nonBinary": "Non-binary"
+},
+"pronouns": {
+"he": "He",
+"she": "She"
+},
+"validation": {
+"required": "Date of birth is required.",
+"invalid": "Invalid date of birth.",
+"future": "Future date of birth is not valid.",
+"minAge": "You must be at least 16 years old.",
+"maxAge": "You must be under 102 years old."
+}
+},
+"stepBasicFlowComplete": {
+"title": "All set!",
+"successMessage": {
+"part1": "You completed your",
+"basicRegistration": "basic registration",
+"part2": "successfully and you're ready to use"
+},
+"advancedQuestion": {
+"part1": "Would you like to continue and complete the",
+"advancedRegistration": "advanced registration"
+},
+"description": "Complete registrations make it easier to connect. Ideal when sending and receiving messages."
+},
+"signupFlow": {
+"continueAdvanced": "Yes, I want to complete my registration",
+"skipAdvanced": "No, thanks! I'll do it later.",
+"finalize": "Finish",
+"continue": "Continue",
+"resendCode": "Resend code",
+"createUserError": "An error occurred while creating the user. error:",
+"faceValidationError": "An error occurred after face validation. error:"
+},
+"stepAccountType": {
+"title": "Which account type do you want?",
+"subtitle": "Choose the account type that best suits your usage on the platform.",
+"personal": {
+"title": "Personal Account",
+"description": "Ideal for connecting and sending messages. Your profile will not appear in public searches."
+},
+"professional": {
+"title": "Professional Account",
+"description": "Ideal for personalities or service providers. Allows receiving paid messages and your profile will appear in searches."
+}
+},
+"stepUsername": {
+"title": "Choose a username",
+"description": "Choose a username that will be used to identify you.",
+"placeholder": "Username",
+"available": "Username available",
+"validation": {
+"inUse": "Username is already in use",
+"minLength": "Username must be at least 3 characters",
+"format": "Username must contain only lowercase letters and hyphens",
+"noSpaces": "Username must not contain spaces"
+},
+"console": {
+"checkError": "Error checking username"
+}
+},
+"stepCategories": {
+"title": "Categories and Subcategories",
+"description": "Select at least one subcategory that best represents you",
+"filter": {
+"all": "All"
+},
+"searchPlaceholder": "Search subcategory...",
+"loading": "Loading...",
+"selectedSubcategories": "Selected subcategories",
+"remove": "Remove",
+"limitAlert": {
+"title": "Limit reached",
+"message": "You can select a maximum of 4 subcategories. Remove one to add a new one.",
+"ok": "OK"
+}
+},
+"tags": {
+"title": "Categories",
+"save": "Save",
+"description": "These categories help users discover profiles similar to yours. You can change them whenever you want.",
+"toastSuccess": "Categories updated successfully"
+},
+"terms": {
+"title": "Terms of Use"
+},
+"values": {
+"error": {
+"title": "Error",
+"minPrice": "The minimum base price is R$ 0.50",
+"saveValues": "Failed to save values. Please try again."
+}
+},
+"wallet": {
+"title": "Wallet",
+"totalBalance": "Balance details",
+"available": "Available to use",
+"withdraw": "Withdraw",
+"cards": "Cards",
+"donate": "Donate",
+"lastTransactions": "Latest transactions",
+"viewAll": "View all",
+"noTransactions": "No transactions found",
+"paidValue": "Amount paid",
+"sendTo": "Send to {{name}}",
+"paymentTo": "Payment to {{name}}",
+"transaction": "Transaction"
+},
+"welcome": {
+"title": "Let's get started!",
+"emailOrUsernameLabel": "Email or username",
+"emailOrUsernamePlaceholder": "Your email or username",
+"continueButton": "Continue",
+"signupLink": "Don't have an account yet? Sign up",
+"or": "or",
+"continueWithGoogle": "Continue with Google",
+"userNotFound": "We couldn't find a user with these credentials.",
+"invalidEmailOrUsername": "Enter a valid email or username.",
+"requiredField": "Email or username is required."
+},
+"extract": {
+"title": "Statement",
+"general": "General",
+"received": "Received",
+"sent": "Sent",
+"cancelled": "Cancelled",
+"withdrawals": "Withdrawals",
+"mediations": "Mediations",
+"searchPlaceholder": "Search",
+"search": "Search",
+"from": "From",
+"to": "To",
+"applyFilter": "Apply Manual Filter"
+},
+"totalbalance": {
+"title": "Balances",
+"status": {
+"available": "available"
+},
+"available": {
+"status": "Available",
+"description": "The total amount has been released and is ready to use.",
+"amount": "R$ 1,400.00"
+},
+"linked": {
+"status": "Linked",
+"description": "Awaiting release. This amount will be available soon.",
+"amount": "R$ 800.00"
+},
+"blocked": {
+"status": "Blocked",
+"description": "Amount held due to review or pending issues.",
+"amount": "R$ 300.00"
+},
+"pending": {
+"status": "Pending",
+"description": "Payment is being processed. Please wait for confirmation.",
+"amount": "R$ 500.00"
+},
+"retained": {
+"description": "Amount held due to review or pending issues."
+},
+"processing": {
+"description": "Payment is being processed. Please wait for confirmation."
+}
+},
+"cards": {
+"title": "My Cards",
+"cardType": {
+"credit": "Credit",
+"debit": "Debit"
+}
+},
+"transaction": {
+"id": "Transaction ID",
+"type": {
+"paidPresentation": "Paid presentation",
+"autoDeposit": "Automatic deposit",
+"deposit": "Deposit"
+},
+"status": {
+"available": "Available",
+"underAnalysis": "Under review"
+},
+"description": {
+"title": "Description:",
+"empty": "No description"
+},
+"donation": {
+"description": "You can choose to donate the message amount"
+}
+},
+"transactionDetails": {
+"title": "Transaction details",
+"menu": {
+"receipt": "Receipt",
+"mediation": "Mediation",
+"help": "Help"
+},
+"senderInfo": "Sender information",
+"transactionDetails": "Transaction details",
+"type": "Type:",
+"subject": "Subject:",
+"types": {
+"payment": "Payment",
+"deposit": "Deposit",
+"withdrawal": "Withdrawal",
+"refund": "Refund"
+},
+"intentions": {
+"paidPresentation": "Paid presentation",
+"automaticDeposit": "Automatic deposit",
+"deposit": "Deposit"
+},
+"status": {
+"available": "Available",
+"pending": "Pending",
+"waiting": "Waiting",
+"underAnalysis": "Under review",
+"cancelled": "Cancelled"
+},
+"sent": "Sent",
+"received": "Received",
+"day": "day",
+"paymentDetails": "Payment details",
+"description": "Description:",
+"noDescription": "No description",
+"paymentMethod": "Payment method",
+"totalAmount": "Total amount:",
+"transactionId": "Transaction ID",
+"transactionNotFound": "Transaction not found",
+"donateTitle": "Donate to a cause",
+"donateDescription": "You can choose to donate the message amount",
+"notInformed": "Not informed"
+},
+"common": {
+"cancel": "Cancel",
+"warning": "Warning",
+"success": "Success",
+"copied": "Copied!",
+"select": "Select",
+"age": "Age",
+"category": "Category",
+"backToTop": "Back to Top",
+"clearFilters": "Clear Filters",
+"shareCode": "Share Code",
+"index": "Index",
+"video": "Video",
+"save": "Save",
+"saving": "Saving...",
+"verify": "Verify",
+"verifying": "Verifying...",
+"updated": "Updated",
+"error": "Error",
+"updateFailed": "Update failed."
+},
+"searchInput": {
+"placeholder": "Search",
+"clearHistory": "Clear History"
+},
+"modal": {
+"cancelMessageTitle": "Cancel Message?",
+"deleteConversationsButton": "Delete Chats",
+"cancelPaidMessageConfirmation": "You are about to cancel sending the paid message to Virginia Fonseca."
+},
+"report": {
+"title": "Report User",
+"description": "If this user behaved inappropriately, select the reason for the report. Your identity will not be revealed.",
+"reason": {
+"improperBehavior": "Improper behavior",
+"verbalAbuse": "Harassment or verbal abuse",
+"offensiveContent": "Offensive or inappropriate content",
+"identityTheft": "Identity theft",
+"scamOrFraud": "Scam or fraud"
+}
+},
+"social": {
+"facebook": "Facebook",
+"instagram": "Instagram",
+"tiktok": "TikTok",
+"youtube": "YouTube",
+"linkedin": "LinkedIn"
+}
+}
+
+

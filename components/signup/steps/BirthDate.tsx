@@ -14,6 +14,7 @@ import { useFormContext, Controller } from "react-hook-form";
 import { Heading, Paragraph } from "@/components/typography";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Colors } from "@/constants/Colors";
+import { useTranslation } from "react-i18next";
 
 // Placeholder icons - replace with actual icon imports from your project
 import MaleIcon from "@/assets/icons/male.svg";
@@ -65,6 +66,8 @@ export const StepBirthAndGender = memo(() => {
         trigger,
     } = useFormContext();
 
+    const { t } = useTranslation();
+
     const selectedGender = watch("gender");
     const [showDatePicker, setShowDatePicker] = useState(false);
 
@@ -82,16 +85,16 @@ export const StepBirthAndGender = memo(() => {
     }, [selectedGender]); // Dependência: o efeito roda quando 'selectedGender' muda
 
     const genderOptions = [
-        { value: "MALE", label: "Masculino" },
-        { value: "FEMALE", label: "Feminino" },
-        { value: "TRANS_MALE", label: "Trans Masculino" },
-        { value: "TRANS_FEMALE", label: "Trans Feminino" },
-        { value: "NON_BINARY", label: "Não Binário" },
+        { value: "MALE", label: t("stepBirthAndGender.genders.male") },
+        { value: "FEMALE", label: t("stepBirthAndGender.genders.female") },
+        { value: "TRANS_MALE", label: t("stepBirthAndGender.genders.transMale") },
+        { value: "TRANS_FEMALE", label: t("stepBirthAndGender.genders.transFemale") },
+        { value: "NON_BINARY", label: t("stepBirthAndGender.genders.nonBinary") },
     ];
 
     const pronounOptions = [
-        { value: "HE", label: "Ele" },
-        { value: "SHE", label: "Ela" },
+        { value: "HE", label: t("stepBirthAndGender.pronouns.he") },
+        { value: "SHE", label: t("stepBirthAndGender.pronouns.she") },
     ];
 
     const openCalendar = () => {
@@ -122,9 +125,9 @@ export const StepBirthAndGender = memo(() => {
 
     return (
         <>
-            <Heading size="2xl">Informações pessoais</Heading>
+            <Heading size="2xl">{t("stepBirthAndGender.title")}</Heading>
             <Paragraph mb="$4">
-                Precisamos de algumas informações para completar seu perfil.
+                {t("stepBirthAndGender.description")}
             </Paragraph>
 
             <ScrollView
@@ -135,7 +138,7 @@ export const StepBirthAndGender = memo(() => {
             >
                 <VStack gap="$4">
                     <VStack gap="$2">
-                        <Heading size="md">Data de nascimento</Heading>
+                        <Heading size="md">{t("stepBirthAndGender.birthDateTitle")}</Heading>
                         <Controller
                             control={control}
                             name="birthDate"
@@ -145,7 +148,7 @@ export const StepBirthAndGender = memo(() => {
                                         mask={[
                                             /\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/,
                                         ]}
-                                        placeholder="DD/MM/AAAA"
+                                        placeholder={t("stepBirthAndGender.birthDatePlaceholder")}
                                         name="birthDate"
                                         keyboardType="numeric"
                                         rightElement={
@@ -166,8 +169,7 @@ export const StepBirthAndGender = memo(() => {
                                             fontSize="$sm"
                                             textAlign="center"
                                         >
-                                            Ou toque aqui para selecionar no
-                                            calendário
+                                            {t("stepBirthAndGender.calendarText")}
                                         </Text>
                                     </Pressable>
                                 </VStack>
@@ -182,7 +184,7 @@ export const StepBirthAndGender = memo(() => {
                     </VStack>
 
                     <VStack gap="$2">
-                        <Heading size="md">Sexo</Heading>
+                        <Heading size="md">{t("stepBirthAndGender.genderTitle")}</Heading>
                         <Controller
                             control={control}
                             name="gender"
@@ -294,7 +296,7 @@ export const StepBirthAndGender = memo(() => {
                     {selectedGender === "NON_BINARY" && (
                         <VStack gap="$2">
                             <Heading size="md">
-                                Como gostaria de ser tratado(a)?
+                                {t("stepBirthAndGender.pronounTitle")}
                             </Heading>
                             <Controller
                                 control={control}
@@ -331,26 +333,12 @@ export const StepBirthAndGender = memo(() => {
                                                             borderRadius={18}
                                                             alignItems="center"
                                                             justifyContent="center"
-                                                            backgroundColor={
-                                                                option.value === "HE"
-                                                                    ? "$primaryLight"
-                                                                    : option.value === "SHE"
-                                                                        ? "$pink100"
-                                                                        : "$gray100"
-                                                            }
+                                                            backgroundColor="$gray100"
                                                         >
                                                             <IconComponent
                                                                 type="pronoun"
-                                                                value={
-                                                                    option.value
-                                                                }
-                                                                color={
-                                                                    option.value === "HE"
-                                                                        ? Colors.primaryDefault
-                                                                        : option.value === "SHE"
-                                                                            ? Colors.pink400
-                                                                            : Colors.gray700
-                                                                }
+                                                                value={option.value}
+                                                                color={Colors.gray700}
                                                             />
                                                         </Box>
                                                         <Paragraph
@@ -371,22 +359,19 @@ export const StepBirthAndGender = memo(() => {
                                                         borderRadius="$full"
                                                         borderWidth={2}
                                                         borderColor={
-                                                            value ===
-                                                            option.value
+                                                            value === option.value
                                                                 ? "$primaryDefault"
                                                                 : "$gray300"
                                                         }
                                                         bg={
-                                                            value ===
-                                                            option.value
+                                                            value === option.value
                                                                 ? "$primaryDefault"
                                                                 : "transparent"
                                                         }
                                                         alignItems="center"
                                                         justifyContent="center"
                                                     >
-                                                        {value ===
-                                                            option.value && (
+                                                        {value === option.value && (
                                                             <Text
                                                                 color="white"
                                                                 size="xs"
@@ -403,11 +388,7 @@ export const StepBirthAndGender = memo(() => {
                             />
                             {errors.pronouns?.message &&
                                 typeof errors.pronouns.message === "string" && (
-                                    <Text
-                                        color="$negative"
-                                        fontSize="$md"
-                                        mt="$2"
-                                    >
+                                    <Text color="$negative" fontSize="$md" mt="$2">
                                         {errors.pronouns.message}
                                     </Text>
                                 )}
@@ -420,14 +401,9 @@ export const StepBirthAndGender = memo(() => {
                 <DateTimePicker
                     value={parseDate(watch("birthDate"))}
                     mode="date"
-                    display={Platform.OS === "ios" ? "spinner" : "default"}
+                    display="default"
                     onChange={onDateChange}
-                    maximumDate={
-                        new Date(Date.now() - 16 * 365 * 24 * 60 * 60 * 1000)
-                    }
-                    minimumDate={
-                        new Date(Date.now() - 120 * 365 * 24 * 60 * 60 * 1000)
-                    }
+                    maximumDate={new Date()}
                 />
             )}
         </>
@@ -435,3 +411,4 @@ export const StepBirthAndGender = memo(() => {
 });
 
 StepBirthAndGender.displayName = "StepBirthAndGender";
+
