@@ -133,6 +133,10 @@ const ChatsScreen = () => {
 
     const handleCloseNewConversationsModal = () => {
         setShowNewConversationsModal(false);
+        // Remove o modal da pilha de navegação se estiver aberto
+        if (showNewConversationsModal) {
+            setShowNewConversationsModal(false);
+        }
     };
 
     const handleDontShowNewConversationsModalAgain = () => {
@@ -155,6 +159,21 @@ const ChatsScreen = () => {
     useEffect(() => {
         setSelectedCategory(category ?? fallbackCategory);
     }, [category, fallbackCategory]);
+
+    // Show modal when screen loads with "new" filter for professionals
+    useEffect(() => {
+        if (selectedCategory === "new" && user?.type === "PROFESSIONAL") {
+            const dontShowAgain = SecureStoreUnencrypted.getItem(
+                "dontShowNewConversationsModal",
+            );
+            if (dontShowAgain !== "true") {
+                // Add small delay to ensure component is mounted
+                setTimeout(() => {
+                    setShowNewConversationsModal(true);
+                }, 100);
+            }
+        }
+    }, [selectedCategory, user?.type]);
 
     useFocusEffect(
         useCallback(() => {

@@ -12,6 +12,7 @@ import {
 } from "@/gluestackComponents";
 
 import { MessageCircle } from "lucide-react-native";
+import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { Button } from "@/components/ui/Button";
 import { ButtonText } from "@/components/typography";
@@ -28,7 +29,12 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
     onDontShowAgain,
 }) => {
     return (
-        <AlertDialog isOpen={isVisible} onClose={onClose}>
+        <AlertDialog
+            isOpen={isVisible}
+            onClose={() => {
+                onClose();
+            }}
+        >
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
                 bgColor="$white"
@@ -70,9 +76,48 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                 lineHeight={20}
                             >
                                 Para visualizar e responder às novas conversas,
-                                clique no botão azul localizado no centro das
-                                abas de filtro.
+                                clique no botão azul localizado na parte
+                                inferior da tela.
                             </Text>
+
+                            {/* Visual representation of the blue button */}
+                            <Box
+                                mt="$4"
+                                p="$3"
+                                bg="$gray50"
+                                borderRadius="$lg"
+                                alignItems="center"
+                            >
+                                <Text
+                                    fontSize="$sm"
+                                    fontFamily="$Inter_500Medium"
+                                    color="$gray700"
+                                    mb="$2"
+                                >
+                                    Botão azul nas abas:
+                                </Text>
+                                <Box
+                                    bg="$primaryDefault"
+                                    rounded="$full"
+                                    w={56}
+                                    h={56}
+                                    alignItems="center"
+                                    justifyContent="center"
+                                    elevation={4}
+                                >
+                                    <DimberLogoWhite width={32} height={32} />
+                                </Box>
+                                <Text
+                                    fontSize="$xs"
+                                    fontFamily="$Inter_400Regular"
+                                    color="$gray500"
+                                    mt="$2"
+                                    textAlign="center"
+                                >
+                                    Clique neste botão para acessar suas
+                                    conversas
+                                </Text>
+                            </Box>
                         </VStack>
 
                         <VStack gap="$1" w="$full" mt="$2">
@@ -82,13 +127,15 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                 py="$3"
                                 px="$5"
                                 mb="$2"
-                                onPress={onClose}
+                                onPress={() => {
+                                    console.log("Modal close button pressed");
+                                    onClose();
+                                }}
                                 $pressed={{ bg: "$primary600" }}
                             >
                                 <ButtonText
                                     color="white"
                                     fontSize="$md"
-                                    fontFamily="$Inter_600SemiBold"
                                     textAlign="center"
                                 >
                                     Entendi
