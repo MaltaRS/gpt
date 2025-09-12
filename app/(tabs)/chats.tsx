@@ -1,13 +1,7 @@
-import { useEffect, useState } from "react";
-import  { 
-    Caption, 
-    Heading, 
-    Label, 
-    ProfileName, 
-    Paragraph, 
-    Title  } from "@/components/typography";
+import { useCallback, useEffect, useState } from "react";
+import { Paragraph } from "@/components/typography";
 
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
 import {
     Actionsheet,
@@ -28,7 +22,6 @@ import {
     InputIcon,
     InputSlot,
     Pressable,
-    Spinner,
     Text,
     VStack,
 } from "@/gluestackComponents";
@@ -41,7 +34,7 @@ import { Colors } from "@/constants/Colors";
 
 import EmptyChats from "@/assets/icons/appIcons/emptyChat.svg";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
@@ -62,24 +55,25 @@ const ChatsScreen = () => {
     const router = useRouter();
     const { notificationsCount } = useNotifications();
     const { user } = useAuth();
+    const queryClient = useQueryClient();
 
     let { category } = useLocalSearchParams<{
         category: string;
     }>();
 
-    category = category ?? "";
-
     const categories: Category[] = [
-        { name: "Novas", filterName: "priority" },
-        { name: "Todas", filterName: "" },
+        { name: "Novas", filterName: "new" },
+        { name: "Lidas", filterName: "read" },
         { name: "Não lidas", filterName: "unread" },
         { name: "Expiradas", filterName: "expired" },
         { name: "Finalizadas", filterName: "finished" },
         { name: "Arquivadas", filterName: "archived" },
     ];
 
+    const fallbackCategory = categories[0].filterName;
+
     const [selectedCategory, setSelectedCategory] = useState<string>(
-        category ?? categories[1].filterName,
+        category ?? fallbackCategory,
     );
 
     const {
@@ -133,8 +127,16 @@ const ChatsScreen = () => {
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
 
     useEffect(() => {
-        setSelectedCategory(category ?? categories[1].filterName);
-    }, [category]);
+        setSelectedCategory(category ?? fallbackCategory);
+    }, [category, fallbackCategory]);
+
+    useFocusEffect(
+        useCallback(() => {
+            queryClient.invalidateQueries({
+                queryKey: ["conversations"],
+            });
+        }, [queryClient]),
+    );
 
     return (
         <BaseContainer gap="$2">
@@ -143,7 +145,6 @@ const ChatsScreen = () => {
                 onPressNotifications={() => router.push("/notifications")}
                 notificationsCount={notificationsCount}
                 hide={true}
-
             />
             <Input
                 mt="$2"
@@ -183,7 +184,6 @@ const ChatsScreen = () => {
                                     size="md"
                                     textAlign="center"
                                     weight="bold"
-
                                 >
                                     Envie uma mensagem e aguarde o início de uma
                                     nova conexão.
@@ -210,15 +210,24 @@ const ChatsScreen = () => {
                                 return (
                                     <ChatCard
                                         chat={item}
-                                        name={item.participant.name}
+                                        name={
+                                            item.participant.name ||
+                                            "Unknown User"
+                                        }
                                         icon={item.participant.icon}
-                                        isOnline={isOnline}
+                                        isOnline={
+                                            item.participant.id
+                                                ? isOnline
+                                                : false
+                                        }
                                         isCreator={item.participant.isCreator}
                                         isProfessional={
                                             user?.type === "PROFESSIONAL"
                                         }
                                         onLongPress={() =>
-                                            setIdSelectedChat(item.id)
+                                            item.participant.id
+                                                ? setIdSelectedChat(item.id)
+                                                : undefined
                                         }
                                     />
                                 );
@@ -278,12 +287,7 @@ const ChatsScreen = () => {
                         </HStack>
                     </ActionsheetItem>
                     <ActionsheetItem px="$3" mt="-$2" mb="$2">
-                        <VStack
-                            p="$2"
-                            w="$full"
-                            rounded={20}
-                            bgColor="$gray50"
-                        >
+                        <VStack p="$2" w="$full" rounded={20} bgColor="$gray50">
                             <HStack
                                 py="$3"
                                 px="$3"

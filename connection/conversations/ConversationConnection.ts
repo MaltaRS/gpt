@@ -22,6 +22,9 @@ export type Conversation = {
     priority: ConversationPriority;
     needReply: boolean;
     messages: Message[];
+    showBlurredPhoto?: boolean;
+    displayPrice?: boolean;
+    canClick?: boolean;
 };
 
 export type Message = {
