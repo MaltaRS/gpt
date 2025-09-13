@@ -249,12 +249,12 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
 
                 {/* Renderizar os outros filtros normalmente */}
                 {!isLoadingCategories &&
-                    renderFilterTab("category", t("Categoria"))}
+                    renderFilterTab("category", t("common.category"))}
                 {!isLoadingCategories &&
                     filters.category &&
-                    renderFilterTab("subcategory", t("Subcategoria"))}
-                {renderFilterTab("age", t("Idade"))}
-                {renderFilterTab("gender", t("Sexo"))}
+                    renderFilterTab("subcategory", t("common.subcategory"))}
+                {renderFilterTab("age", t("common.age"))}
+                {renderFilterTab("gender", t("common.gender"))}
             </ScrollView>
 
             <HStack w="100%" alignItems="center">
@@ -281,7 +281,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                                     fontFamily="$Inter_500Medium"
                                     color="$primaryDefault"
                                 >
-                                    {t("Limpar filtros")}
+                                    {t("common.clearFilters")}
                                 </Text>
                             </TouchableOpacity>
                         </View>
@@ -290,7 +290,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                             <Title
 
                             >
-                                {t("Explore Dimber")}
+                                {t("explore.title")}
                             </Title>
                         </View>
                     )}
@@ -330,18 +330,18 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                                 size="md"
                                 fontFamily="$Inter_600SemiBold"
                             >
-                                {t("Selecionar")}{" "}
+                                {t("common.select")}{" "}
                                 {t(
-                                    currentFilterType === "country"
-                                        ? "País"
-                                        : currentFilterType === "category"
-                                          ? "Categoria"
-                                          : currentFilterType === "subcategory"
-                                            ? "Subcategoria"
-                                            : currentFilterType === "age"
-                                              ? "Idade"
-                                              : "Sexo",
-                                )}
+                                        currentFilterType === "country"
+                                            ? "common.country"
+                                            : currentFilterType === "category"
+                                              ? "common.category"
+                                              : currentFilterType === "subcategory"
+                                                ? "common.subcategory"
+                                                : currentFilterType === "age"
+                                                  ? "common.age"
+                                                  : "common.gender",
+                                    )}
                             </Text>
                             <TouchableOpacity
                                 onPress={() => setModalVisible(false)}
@@ -358,7 +358,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                                 justifyContent="center"
                                 py="$8"
                             >
-                                <Text color="$gray500">Carregando...</Text>
+                                <Text color="$gray500">{t("common.loading")}</Text>
                             </VStack>
                         ) : (
                             <FlatList

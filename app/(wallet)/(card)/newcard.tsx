@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Notice } from "@/components/ui/Notice";
-import { Paragraph, Title, Label } from "@/components/typography";
+import { Paragraph, Title, Label, Description } from "@/components/typography";
 
 import { useStripe, CardField } from "@stripe/stripe-react-native";
 import {
@@ -131,10 +131,10 @@ export default function NewCard() {
             <VStack space="xs" mt="$2">
                 <Title>Adicionar novo cartão</Title>
 
-                <Paragraph>
+                <Description>
                     Preencha os dados abaixo para cadastrar um novo método de
                     pagamento de forma segura
-                </Paragraph>
+                </Description>
             </VStack>
 
             <ScrollView showsVerticalScrollIndicator={false}>

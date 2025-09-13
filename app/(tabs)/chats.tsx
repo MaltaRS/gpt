@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Paragraph } from "@/components/typography";
+import { Paragraph, ProfileName } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
@@ -245,8 +245,8 @@ const ChatsScreen = () => {
                 onClose={() => setIdSelectedChat(null)}
             >
                 <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$gray200">
-                    <ActionsheetDragIndicatorWrapper bgColor="$gray200">
+                <ActionsheetContent bgColor="$white">
+                    <ActionsheetDragIndicatorWrapper bgColor="$white">
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
                     <ActionsheetItem>
@@ -281,7 +281,7 @@ const ChatsScreen = () => {
                                     {selectedChat?.participant.name}
                                 </ProfileName>
                             </HStack>
-                            <Pressable bg="$white" rounded="$full" p="$2"  onPress={() => setIdSelectedChat(null)}>
+                            <Pressable bg="$gray100" rounded="$full" p="$2"  onPress={() => setIdSelectedChat(null)}>
                                 <X size={20} color="#000" />
                             </Pressable>
                         </HStack>

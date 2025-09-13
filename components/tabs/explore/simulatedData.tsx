@@ -1,5 +1,4 @@
-// src/components/tabs/explore/simulatedData.ts
-
+import { useTranslation } from "react-i18next";
 import React from "react"; // Importe o React para usar JSX
 import BrasilLogo from "@/assets/icons/brasil.svg";
 import EuaLogo from "@/assets/icons/eua.svg";
@@ -56,7 +55,7 @@ export const countries: Country[] = [
 ];
 
 export const ages = [
-    { label: "18-24", value: "18-24" },
+    { label: "16-24", value: "18-24" },
     { label: "25-34", value: "25-34" },
     { label: "35-44", value: "35-44" },
     { label: "45-54", value: "45-54" },
@@ -64,7 +63,9 @@ export const ages = [
 ];
 
 export const genders = [
-    { label: "Masculino", value: "masculino" },
-    { label: "Feminino", value: "feminino" },
-    { label: "Outro", value: "outro" },
+    { label: "Masculino", value: "MALE" },
+    { label: "Feminino", value: "FEMALE" },
+    { label: "Trans Masculino", value: "TRANS_MALE" },
+    { label: " Trans Feminino", value: "TRANS_FEMALE" },
+    { label: "Não Binário", value: "NON_BINARY" },
 ];

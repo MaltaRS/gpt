@@ -104,12 +104,12 @@ const SignUp = () => {
                 .string({ message: t("signup.validation.passwordRequired") })
                 .min(6, t("signup.validation.passwordMinLength")),
             confirm_password: z.string({
-                required_error: t("signup.validation.confirmPasswordRequired"),
+                required_error: "A confirmação de senha é obrigatória.",
             }),
             name: z
                 .string({ required_error:  t("signup.validation.nameRequired")  })
                 .refine((name) => name.trim().includes(" "), {
-                    message: t("signup.validation.fullNameRequired"),
+                    message: "É obrigatório incluir pelo menos o nome e sobrenome.",
                 }),
             nickname: z.string().optional(),
             useNickname: z.boolean().optional(),
@@ -117,7 +117,7 @@ const SignUp = () => {
             birthDate: z
                 .string({ required_error:  t("signup.validation.birthDateRequired")  })
                 .superRefine((value, ctx) => {
-                    const result = validateBirthDate(value, t);
+                    const result = validateBirthDate(value);
 
                     if (!result.valid) {
                         ctx.addIssue({
@@ -135,31 +135,32 @@ const SignUp = () => {
             pronouns: z.enum(["HE", "SHE"]).optional(),
             username: z
                 .string()
-                .min(3, t("signup.validation.usernameMinLength"))
+                .min(3, "O nome de usuário deve ter no mínimo 3 caracteres.")
                 .regex(
                     /^[a-z-]+$/,
-                    t("signup.validation.usernameFormat"),
+
+                    "O nome de usuário deve conter apenas letras minusculas e hífens.",
                 )
                 .refine((username) => !username.includes(" "), {
-                    message: t("signup.validation.usernameNoSpaces"),
+                    message: "O nome de usuário não deve conter espaços.",
                 })
                 .optional(),
             type: z.enum(["REGULAR", "PROFESSIONAL"]).default("REGULAR"),
             faceValidation: z.boolean().optional(),
             document: z
-                .string({ required_error: t("signup.validation.cpfRequired") })
-                .refine((cpf) => validateDocument(cpf), t("signup.validation.cpfInvalid"))
+                .string({ required_error: "O CPF é obrigatório." })
+                .refine((cpf) => validateDocument(cpf), "CPF inválido")
                 .optional(),
             inviteCode: z.string().optional(),
             inviterId: z.number().optional(),
             proceedWithoutInvite: z.boolean().optional(),
             categories: z
                 .array(z.number())
-                .min(1, t("signup.validation.categoryRequired"))
+                .min(1, "Selecione pelo menos uma categoria.")
                 .optional(),
             interests: z
                 .array(z.string())
-                .min(3, t("signup.validation.interestsRequired"))
+                .min(3, "Selecione pelo menos 3 interesses.")
                 .optional(),
         })
         .refine(
@@ -171,7 +172,8 @@ const SignUp = () => {
                 return true;
             },
             {
-                message: t("signup.validation.inviteRequired"),
+                message:
+                    "O código de convite é obrigatório para contas profissionais.",
                 path: ["inviteCode"],
             },
         )
@@ -183,7 +185,7 @@ const SignUp = () => {
                 return true;
             },
             {
-                message: t("signup.validation.treatmentRequired"),
+                message: "Selecione como gostaria de ser tratado(a).",
                 path: ["pronouns"],
             },
         )
@@ -328,8 +330,8 @@ const SignUp = () => {
             setIsGlobalLoading(false);
 
             toast({
-                title: t("common.error"),
-                message: t("signup.errors.verificationCode"),
+                title: "Erro",
+                message: "Ocorreu um erro ao enviar o código de verificação.",
                 duration: 5000,
                 haptic: "error",
                 from: "top",
@@ -344,7 +346,7 @@ const SignUp = () => {
         setTimeLeft(300);
 
         return true;
-    }, [createPendingUser, getValues, t]);
+    }, [createPendingUser, getValues]);
 
     const getNextStep = useCallback(
         () => steps.activeStep + 1,
@@ -368,7 +370,8 @@ const SignUp = () => {
             if (password !== confirm_password) {
                 formProps.setError("confirm_password", {
                     type: "manual",
-                    message: t("signup.errors.passwordMismatch"),
+
+                    message: "As senhas não coincidem.",
                 });
 
                 return;
@@ -400,7 +403,6 @@ const SignUp = () => {
         steps.activeStep,
         steps.steps,
         getNextStep,
-        t,
     ]);
 
     const OnSubmit = async (data: CreateUserForm) => {
@@ -476,14 +478,34 @@ const SignUp = () => {
             if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
+                setIsBasicFlow(false);
+                const advancedSteps = getProfessionalAdvancedFlowSteps();
+                const faceStep = advancedSteps.findIndex((step) =>
+                    step.fields.includes("faceValidation"),
+                );
+
+                setSteps({
+                    steps: advancedSteps.map((step, idx) => ({
+                        ...step,
+                        active: idx === faceStep,
+                    })),
+                    activeStep: faceStep,
+                });
+
+                setNeedsAdvancedSetup(false);
+            } else if (
+                !useSignupStore.getState().basicUserCreated &&
+                data.type === "REGULAR"
+            ) {
+                setNeedsAdvancedSetup(false);
                 setSignupBasicComplete(true);
                 router.replace("/signup-welcome");
             }
         } catch (error: any) {
             console.error(error.request?._response);
             Alert.alert(
-                t("common.error"),
-                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+                "Erro",
+                `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
             setIsGlobalLoading(false);
@@ -503,13 +525,13 @@ const SignUp = () => {
             router.replace("/(auth)/awaiting-approval");
         } catch (error: any) {
             Alert.alert(
-                t("common.error"),
-                `${t("signupFlow.faceValidationError")} ${error.response?.data?.message || error}`,
+                "Erro",
+                `Ocorreu um erro após validação facial. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
             setIsGlobalLoading(false);
         }
-    }, [router, setIsGlobalLoading, t]);
+    }, [router, setIsGlobalLoading]);
 
     const resendCodeTiming = useMemo(
         () => (120 + (timeLeft - 300) <= 0 ? 0 : 120 + (timeLeft - 300)),
@@ -768,8 +790,8 @@ const SignUp = () => {
             });
         } catch (error: any) {
             Alert.alert(
-                t("common.error"),
-                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+                "Erro",
+                `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
             setIsGlobalLoading(false);
@@ -808,8 +830,8 @@ const SignUp = () => {
             console.error(error.response?.data);
 
             Alert.alert(
-                t("common.error"),
-                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+                "Erro",
+                `Ocorreu um erro ao criar o usuário. erro: ${error.response?.data?.message || error}`,
             );
         } finally {
             setIsGlobalLoading(false);
@@ -971,7 +993,9 @@ const SignUp = () => {
                                 )}
 
                                 {!isGlobalLoading && (
-                                    <ButtonText>{t("signupFlow.continueAdvanced")}</ButtonText>
+                                    <ButtonText>
+                                        Personalizar meu perfil
+                                    </ButtonText>
                                 )}
                             </Button>
 
@@ -981,7 +1005,7 @@ const SignUp = () => {
                                 onPress={handleBasicFlowComplete}
                             >
                                 <ButtonText color="$primaryDefault">
-                                    {t("signupFlow.skipAdvanced")}
+                                    Não, obrigado! Vou deixar para depois.
                                 </ButtonText>
                             </Button>
                         </VStack>
@@ -1053,7 +1077,7 @@ const SignUp = () => {
                                     )}
 
                                     {!isGlobalLoading && (
-                                        <ButtonText>{t("signupFlow.finalize")}</ButtonText>
+                                        <ButtonText>Finalizar</ButtonText>
                                     )}
                                 </Button>
                             </VStack>
@@ -1102,7 +1126,7 @@ const SignUp = () => {
                             )}
 
                             {!isGlobalLoading && (
-                                <ButtonText>{t("signupFlow.continue")}</ButtonText>
+                                <ButtonText>Continuar</ButtonText>
                             )}
                         </Button>
                     )}
@@ -1123,7 +1147,7 @@ const SignUp = () => {
                             textAlign="center"
                             disabled={resendCodeTiming !== 0}
                         >
-                            {t("signupFlow.resendCode")}{" "}
+                            Reenviar código{" "}
                             {resendCodeTiming !== 0
                                 ? `${resendCodeTiming}s`
                                 : ""}

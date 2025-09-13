@@ -36,7 +36,8 @@ export type TRole =
     | "title"
     | "paragraph"
     | "tag"
-    | "tabText";
+    | "tabText"
+    | "description";
 
 // Pesos simbólicos
 export type TWeight = "regular" | "medium" | "light" | "semibold" | "bold";
@@ -60,6 +61,7 @@ const defaultColorByRole: Partial<Record<TRole, string>> = {
     title: "$gray900",
     tag: "$gray500",
     tabText: "$gray600",
+    description: "$gray500",
 };
 
 export interface BaseTextProps

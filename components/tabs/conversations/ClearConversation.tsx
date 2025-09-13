@@ -83,7 +83,7 @@ export const ClearConversation = ({
 
             <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$gray200">
+                <ActionsheetContent bgColor="$white">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>

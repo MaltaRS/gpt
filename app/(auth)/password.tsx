@@ -23,7 +23,7 @@ import { EyeOff, Eye } from "lucide-react-native";
 
 import api from "@/utils/api";
 
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, Link } from "expo-router";
 
 import { Heading, Paragraph } from "@/components/typography";
 
@@ -167,17 +167,19 @@ const PasswordScreen = () => {
                                     {errors.password.message}
                                 </Text>
                             )}
-                        <Paragraph
-                            pt="$4"
-                            weight="semibold"
-                            color="$primaryDefault"
-                            textAlign="center"
-                            onPress={() => {
-                                router.push("/(auth)/reset-password");
-                            }}
-                        >
-                            {t("password.forgotPassword")}
-                        </Paragraph>
+                        
+                        <Link href="/(auth)/reset-password" asChild>
+                           <Text
+                             size="sm"
+                             textAlign="center"
+                             mt="$2"
+                             textDecorationColor="$primaryDefault"
+                             textDecorationLine="underline"
+                             color="$primaryDefault"
+                           >
+                             {t("password.forgotPassword")}
+                           </Text>
+                        </Link>
                     </VStack>
                 </VStack>
             </VStack>

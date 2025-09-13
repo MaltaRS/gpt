@@ -223,7 +223,7 @@ const PredefinedAmountPills = () => (
 
           <Notice
             title="Doe e ajude a transformar o nosso mundo."
-            description={"A sua doação será creditada 100% na conta da instituição. Todo o processo é feito através do nosso parceiros de pagamento Stripe."}
+            description={"A sua doação será creditada 100% na conta da instituição. Todo o processo é feito através do nosso parceiro de pagamento Stripe."}
             iconName="heart"
             />  
     </VStack>

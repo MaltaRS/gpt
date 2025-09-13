@@ -22,3 +22,5 @@ export { Title } from "./Title";
 export type { TitleProps } from "./Title";
 export { Price } from "./Price";
 export type { PriceProps } from "./Price";
+export { Description } from "./Description";
+export type { DescriptionProps } from "./Description";
