@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Paragraph, ProfileName } from "@/components/typography";
+import { Paragraph } from "@/components/typography";
+import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
 
 import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
@@ -94,6 +96,8 @@ const ChatsScreen = () => {
     const [searchTerm, setSearchTerm] = useState("");
 
     const [idSelectedChat, setIdSelectedChat] = useState<string | null>(null);
+    const [showNewConversationsModal, setShowNewConversationsModal] =
+        useState(false);
 
     const selectedChat = chats?.find((chat) => chat.id === idSelectedChat);
 
@@ -105,6 +109,16 @@ const ChatsScreen = () => {
     };
 
     const handleCategorySelect = (filterName: string) => {
+        // Check if professional user clicked on "new" filter
+        if (filterName === "new" && user?.type === "PROFESSIONAL") {
+            const dontShowAgain = SecureStoreUnencrypted.getItem(
+                "dontShowNewConversationsModal",
+            );
+            if (dontShowAgain !== "true") {
+                setShowNewConversationsModal(true);
+            }
+        }
+
         setSelectedCategory(
             categories.find((category) => category.filterName === filterName)
                 ?.filterName ?? "",
@@ -115,6 +129,22 @@ const ChatsScreen = () => {
         if (!hasMore) return;
 
         fetchNextChats();
+    };
+
+    const handleCloseNewConversationsModal = () => {
+        setShowNewConversationsModal(false);
+        // Remove o modal da pilha de navegação se estiver aberto
+        if (showNewConversationsModal) {
+            setShowNewConversationsModal(false);
+        }
+    };
+
+    const handleDontShowNewConversationsModalAgain = () => {
+        SecureStoreUnencrypted.saveItem(
+            "dontShowNewConversationsModal",
+            "true",
+        );
+        setShowNewConversationsModal(false);
     };
 
     const filteredChats =
@@ -129,6 +159,21 @@ const ChatsScreen = () => {
     useEffect(() => {
         setSelectedCategory(category ?? fallbackCategory);
     }, [category, fallbackCategory]);
+
+    // Show modal when screen loads with "new" filter for professionals
+    useEffect(() => {
+        if (selectedCategory === "new" && user?.type === "PROFESSIONAL") {
+            const dontShowAgain = SecureStoreUnencrypted.getItem(
+                "dontShowNewConversationsModal",
+            );
+            if (dontShowAgain !== "true") {
+                // Add small delay to ensure component is mounted
+                setTimeout(() => {
+                    setShowNewConversationsModal(true);
+                }, 100);
+            }
+        }
+    }, [selectedCategory, user?.type]);
 
     useFocusEffect(
         useCallback(() => {
@@ -210,10 +255,7 @@ const ChatsScreen = () => {
                                 return (
                                     <ChatCard
                                         chat={item}
-                                        name={
-                                            item.participant.name ||
-                                            "Unknown User"
-                                        }
+                                        name={item.participant.name}
                                         icon={item.participant.icon}
                                         isOnline={
                                             item.participant.id
@@ -245,8 +287,8 @@ const ChatsScreen = () => {
                 onClose={() => setIdSelectedChat(null)}
             >
                 <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$white">
-                    <ActionsheetDragIndicatorWrapper bgColor="$white">
+                <ActionsheetContent bgColor="$gray200">
+                    <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
                     <ActionsheetItem>
@@ -257,16 +299,16 @@ const ChatsScreen = () => {
                             w="$full"
                         >
                             <HStack
-                                gap="$4"
+                                gap="$2"
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar size="md" ml="$2"  bg="$gray100">
-                                    <AvatarFallbackText rounded="$lg" color="$gray300">
+                                <Avatar width={80} height={40} ml="$2">
+                                    <AvatarFallbackText rounded="$lg">
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>
                                     {selectedChat?.participant.icon && (
-                                        <AvatarImage  
+                                        <AvatarImage
                                             rounded="$full"
                                             source={{
                                                 uri: selectedChat?.participant
@@ -276,12 +318,15 @@ const ChatsScreen = () => {
                                         />
                                     )}
                                 </Avatar>
-                                <ProfileName size="md"
+                                <Text
+                                    size="lg"
+                                    fontFamily="$heading"
+                                    color="$black"
                                 >
                                     {selectedChat?.participant.name}
-                                </ProfileName>
+                                </Text>
                             </HStack>
-                            <Pressable bg="$gray100" rounded="$full" p="$2"  onPress={() => setIdSelectedChat(null)}>
+                            <Pressable onPress={() => setIdSelectedChat(null)}>
                                 <X size={20} color="#000" />
                             </Pressable>
                         </HStack>
@@ -295,12 +340,15 @@ const ChatsScreen = () => {
                                 gap="$3"
                             >
                                 <CircleUserRound size={20} color="#000" />
-                                <Paragraph
+                                <Text
+                                    fontFamily="$arialBody"
+                                    color="$black"
+                                    size="lg"
                                 >
                                     Ver Perfil
-                                </Paragraph>
+                                </Text>
                             </HStack>
-                            <Divider />
+                            <Divider bgColor="$gray300" />
                             <ClearConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -308,7 +356,7 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
-                            <Divider />
+                            <Divider bgColor="$gray300" />
                             <DeleteConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -316,7 +364,7 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
-                            <Divider />
+                            <Divider bgColor="$gray300" />
                             <BlockUser
                                 blockedId={selectedChat?.participant.id ?? ""}
                                 blockedName={
@@ -328,6 +376,12 @@ const ChatsScreen = () => {
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>
+
+            <NewConversationsModal
+                isVisible={showNewConversationsModal}
+                onClose={handleCloseNewConversationsModal}
+                onDontShowAgain={handleDontShowNewConversationsModalAgain}
+            />
         </BaseContainer>
     );
 };

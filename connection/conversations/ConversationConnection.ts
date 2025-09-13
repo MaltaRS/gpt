@@ -6,12 +6,13 @@ import api from "@/utils/api";
 export type Conversation = {
     id: string;
     participant: {
-        id: string;
-        name: string;
-        email: string;
+        id: string | null;
+        name: string | null;
+        email: string | null;
         icon: string | null;
         verifiedAt: string | null;
         isCreator: boolean;
+        gender: "male" | "female";
     };
     paidPrice: number;
     isPresenting: boolean;
