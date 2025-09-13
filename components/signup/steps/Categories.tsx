@@ -1,6 +1,9 @@
 import { memo, useState, useEffect } from "react";
 
-import { Title, Paragraph } from "@/components/typography";
+
+import { useTranslation } from "react-i18next";
+
+import { Title, Paragraph, Heading, Description } from "@/components/typography";
 
 import {
     fetchCategories,
@@ -47,6 +50,7 @@ export const StepCategories = memo(() => {
         formState: { errors },
         watch,
     } = useFormContext();
+    const { t } = useTranslation();
     const { values: savedValues } = useSignupStore();
 
     const [category, setCategory] = useState<string>("Todos");
@@ -289,7 +293,7 @@ export const StepCategories = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Title mb="$2">Categorias e Subcategorias</Title>
+                <Heading size="2xl">{t("Categorias e Subcategorias")}</Heading>
                 <Paragraph>
                     Selecione pelo menos uma subcategoria que melhor represente
                     você

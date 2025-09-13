@@ -1,84 +1,101 @@
-import { AlertCircle } from "lucide-react-native";
+import React from "react";
+
 import {
     AlertDialog,
     AlertDialogBackdrop,
+    AlertDialogBody,
     AlertDialogContent,
-    Box,
-    Button,
-    ButtonText,
-    HStack,
-    Text,
     VStack,
+    Box,
+    Text,
 } from "@/gluestackComponents";
+
+import { AlertCircle } from "lucide-react-native";
+
+import  {Heading, Paragraph, Description  } from "@/components/typography";
+
+
 import { Colors } from "@/constants/Colors";
+
+import { Button } from "@/components/ui/Button";
+import { ButtonText } from "@/components/typography";
 
 interface NoConversationModalProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-export const NoConversationModal = ({
+export const NoConversationModal: React.FC<NoConversationModalProps> = ({
     isOpen,
     onClose,
-}: NoConversationModalProps) => {
+}) => {
     return (
-        <AlertDialog isOpen={isOpen} onClose={onClose}>
-            <AlertDialogBackdrop backgroundColor="#00000080" />
+        <AlertDialog
+            isOpen={isOpen}
+            onClose={() => {
+                onClose();
+            }}
+        >
+            <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bg="$white"
+                bgColor="$white"
                 borderRadius={20}
-                maxWidth="90%"
-                width={320}
+                shadowColor="$black"
+                shadowOffset={{ width: 0, height: 2 }}
+                shadowOpacity={0.25}
+                shadowRadius={3.84}
+                elevation={5}
+                mx="$4"
             >
-                <VStack space="md" p="$4">
-                    <HStack
-                        space="sm"
-                        alignItems="center"
-                        justifyContent="center"
-                        mr="$8"
-                    >
-                        <Box bg="$orange100" p="$2" borderRadius="$full">
-                            <AlertCircle size={20} color={Colors.orange600} />
+                <AlertDialogBody p="$6">
+                    <VStack gap="$4" alignItems="center">
+                        <Box
+                            bg="$orange100"
+                            borderRadius="$full"
+                            p="$3"
+                            mt="$6"
+                        >
+                            <AlertCircle size={32} color={Colors.orange600} />
                         </Box>
-                        <Text
-                            size="md"
-                            fontFamily="$Inter_600SemiBold"
-                            color="$gray900"
-                        >
-                            Nenhuma conversa disponível
-                        </Text>
-                    </HStack>
-                    <Text
-                        size="sm"
-                        fontFamily="$Inter_400Regular"
-                        textAlign="center"
-                        color="$gray700"
-                        lineHeight="$md"
-                    >
-                        No momento não há conversas elegíveis para você. Tente
-                        novamente mais tarde ou explore outros profissionais
-                        disponíveis na plataforma.
-                    </Text>
-                    <Button
-                        variant="solid"
-                        bg="$primaryDefault"
-                        borderRadius="$3xl"
-                        py="$2"
-                        alignSelf="flex-end"
-                        mt="$2"
-                        onPress={onClose}
-                    >
-                        <ButtonText
-                            size="lg"
-                            textAlign="center"
-                            color="$white"
-                            fontFamily="$Inter_600SemiBold"
-                        >
-                            Entendi
-                        </ButtonText>
-                    </Button>
-                </VStack>
+
+                        <VStack gap="$2" alignItems="center">
+                            <Heading size="lg"
+
+                                textAlign="center"
+                            >
+                                Nenhuma conversa disponível
+                            </Heading>
+
+                            <Description
+
+                                textAlign="center"
+                            >
+                                No momento você possui conversas pendentes para responder. Clique no botão de leitura ou em "Entendi" para fechar esse aviso. 
+                                
+                            </Description>
+                        </VStack>
+
+                        <VStack gap="$1" w="$full" mt="$2">
+                            <Button size="lg" 
+                                mb="$2"
+                                onPress={() => {
+                                    console.log("Modal close button pressed");
+                                    onClose();
+                                }}
+                                $pressed={{ bg: "$primary600" }}
+                            >
+                                <ButtonText
+                                    color="white"
+                                    textAlign="center"
+                                >
+                                    Entendi
+                                </ButtonText>
+                            </Button>
+                        </VStack>
+                    </VStack>
+                </AlertDialogBody>
             </AlertDialogContent>
         </AlertDialog>
     );
 };
+

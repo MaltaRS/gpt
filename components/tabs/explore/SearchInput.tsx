@@ -290,6 +290,7 @@ export const SearchInput = ({
                                                             ""
                                                         }
                                                         index={index}
+                                                        
                                                         tags={
                                                             recentSearch.tags ??
                                                             []

@@ -7,7 +7,7 @@ export interface DescriptionProps extends Omit<BaseTextProps, "role"> {
 
 export const Description: React.FC<DescriptionProps> = ({ muted, children, ...rest }) => {
   return (
-    <Text role="description" size="sm" weight="light" color={muted ? "$gray500" : undefined} {...rest}>
+    <Text role="description" size="sm" weight="regular" color={muted ? "$gray500" : undefined} {...rest}>
       {children}
     </Text>
   );

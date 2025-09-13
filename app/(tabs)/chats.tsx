@@ -228,7 +228,7 @@ const ChatsScreen = () => {
                                 <Paragraph
                                     size="md"
                                     textAlign="center"
-                                    weight="bold"
+                                    weight="medium"
                                 >
                                     Envie uma mensagem e aguarde o início de uma
                                     nova conexão.

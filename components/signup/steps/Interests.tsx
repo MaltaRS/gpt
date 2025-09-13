@@ -1,6 +1,6 @@
 import { memo, useState, useEffect } from "react";
 
-import { Title, Paragraph } from "@/components/typography";
+import { Title, Paragraph, Heading } from "@/components/typography";
 
 import {
     VStack,
@@ -13,6 +13,8 @@ import {
 
 import { useFormContext } from "react-hook-form";
 import { useSignupStore } from "@/stores/signupStore";
+
+import { useTranslation } from "react-i18next";
 
 const interests = [
     "Finanças e Economia",
@@ -32,6 +34,7 @@ export const StepInterests = memo(() => {
         setValue,
         formState: { errors },
     } = useFormContext();
+    const { t } = useTranslation();
     const { values: savedValues } = useSignupStore();
     const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
     const [isInitialized, setIsInitialized] = useState(false);
@@ -68,7 +71,7 @@ export const StepInterests = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Title mb="$2">Interesses</Title>
+                <Heading size="2xl">{t("Interesses")}</Heading>
                 <Paragraph>
                     Selecione pelo menos 3 interesses que melhor representam
                     você

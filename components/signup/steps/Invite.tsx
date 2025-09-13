@@ -1,5 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 
+import { Link } from "expo-router";
+
 import {
     VStack,
     Input,
@@ -161,9 +163,16 @@ export const StepInvite = memo(
 
                     <HStack gap="$3" mt="$2" justifyContent="center">
                         <Pressable onPress={() => setShowNoInviteDialog(true)}>
-                            <Paragraph color="$primaryDefault">
+                            <Text    
+                                size="sm"
+                                textAlign="center"
+                                mt="$2"
+                                textDecorationColor="$primaryDefault"
+                                textDecorationLine="underline"
+                                color="$primaryDefault"
+                                >
                                 Não tenho convite
-                            </Paragraph>
+                            </Text>
                         </Pressable>
                     </HStack>
                 </VStack>

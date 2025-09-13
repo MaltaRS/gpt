@@ -11,8 +11,15 @@ import {
     Pressable,
 } from "@/gluestackComponents";
 
-import { MessageCircle } from "lucide-react-native";
+import { MessageCircleWarning } from "lucide-react-native";
+
+import { useTranslation } from "react-i18next";
+
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+
+import  {Caption, Heading, Label, Paragraph, Description  } from "@/components/typography";
+
+import { Colors } from "@/constants/Colors";
 
 import { Button } from "@/components/ui/Button";
 import { ButtonText } from "@/components/typography";
@@ -28,6 +35,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
     onClose,
     onDontShowAgain,
 }) => {
+    const { t } = useTranslation();
     return (
         <AlertDialog
             isOpen={isVisible}
@@ -49,36 +57,29 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                 <AlertDialogBody p="$6">
                     <VStack gap="$4" alignItems="center">
                         <Box
-                            bg="$primaryDefault"
+                            bg="$orange100"
                             borderRadius="$full"
                             p="$3"
-                            mt="$2"
-                            mb="$2"
+                            mt="$6"
                         >
-                            <MessageCircle size={32} color="white" />
+                            <MessageCircleWarning size={32} color={Colors.orange600} />
                         </Box>
 
                         <VStack gap="$2" alignItems="center">
-                            <Text
-                                fontSize={20}
-                                fontFamily="$Inter_700Bold"
-                                color="$gray800"
+                            <Heading size="lg"
                                 textAlign="center"
                             >
-                                Conversas Novas
-                            </Text>
+                                Novas conversas
+                            </Heading>
 
-                            <Text
-                                fontSize="$md"
-                                fontFamily="$Inter_400Regular"
-                                color="$gray600"
+                            <Description
+                             
                                 textAlign="center"
-                                lineHeight={20}
                             >
                                 Para visualizar e responder às novas conversas,
                                 clique no botão azul localizado na parte
                                 inferior da tela.
-                            </Text>
+                            </Description>
 
                             {/* Visual representation of the blue button */}
                             <Box
@@ -94,7 +95,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     color="$gray700"
                                     mb="$2"
                                 >
-                                    Botão azul nas abas:
+                                    Botão de leitura
                                 </Text>
                                 <Box
                                     bg="$primaryDefault"
@@ -114,18 +115,13 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     mt="$2"
                                     textAlign="center"
                                 >
-                                    Clique neste botão para acessar suas
-                                    conversas
+                                    Utilize o botão no rodapé do seu aplicativo.
                                 </Text>
                             </Box>
                         </VStack>
 
                         <VStack gap="$1" w="$full" mt="$2">
-                            <Button
-                                bg="$primaryDefault"
-                                borderRadius="$lg"
-                                py="$3"
-                                px="$5"
+                            <Button size="lg" 
                                 mb="$2"
                                 onPress={() => {
                                     console.log("Modal close button pressed");
@@ -135,7 +131,6 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                             >
                                 <ButtonText
                                     color="white"
-                                    fontSize="$md"
                                     textAlign="center"
                                 >
                                     Entendi
@@ -149,11 +144,10 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                 mb="$2"
                             >
                                 <Text
-                                    color="$gray500"
-                                    fontSize="$sm"
-                                    fontFamily="$Inter_400Regular"
-                                    textAlign="center"
-                                >
+                                  fontSize="$sm"
+                                  fontFamily="$Inter_400Regular"
+                                  color="$primaryDefault"
+                                  textAlign="center">
                                     Não mostrar novamente
                                 </Text>
                             </Pressable>

@@ -1,7 +1,7 @@
 import type { ViewStyle } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { Tag, ProfileName, Price } from "@/components/typography";
-
+import { useQueryClient } from "@tanstack/react-query";
 import {
   HStack,
   Avatar,
@@ -46,6 +46,7 @@ export const SavedSearchCard = ({
   style,
   ...rest
 }: SavedSearchCardProps) => {
+    const queryClient = useQueryClient();
   return (
     <Pressable {...rest} onPress={onPress} style={style}>
       <HStack
@@ -103,9 +104,9 @@ export const SavedSearchCard = ({
                 </HStack>
 
                 <Tag numberOfLines={1}>
-                  {tags && tags.length > 0
-                    ? tags.slice(0, 2).join(", ")
-                    : "Nenhuma categoria"}
+                    {tags && tags.length > 0
+                        ? tags.slice(0, 2).join(", ")
+                        : "Nenhuma categoria"}
                 </Tag>
               </VStack>
 
