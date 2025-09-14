@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
-import { ScrollView, Image } from "react-native";
+import { useState, useEffect } from 'react';
+import { ScrollView, Image } from 'react-native';
 
-import { SkeletonBox } from "@/components/ui/SkeletonBox";
+import { SkeletonBox } from '@/components/ui/SkeletonBox';
 
-import { useRouter, useLocalSearchParams } from "expo-router";
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import {
   VStack,
   HStack,
@@ -22,9 +22,9 @@ import {
   Pressable,
   Menu,
   Text,
-} from "@/gluestackComponents";
+} from '@/gluestackComponents';
 
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import {
   Search,
   X,
@@ -32,11 +32,11 @@ import {
   ChevronUp,
   FilePlus2,
   FolderOpen,
-} from "lucide-react-native";
-import { BaseContainer } from "@/components/ui/BaseContainer";
-import { Colors } from "@/constants/Colors";
-import { CategoryTabs, Category } from "@/components/tabs/explore/CategoryTabs";
-import { GoBack } from "@/components/ui/GoBack";
+} from 'lucide-react-native';
+import { BaseContainer } from '@/components/ui/BaseContainer';
+import { Colors } from '@/constants/Colors';
+import { CategoryTabs, Category } from '@/components/tabs/explore/CategoryTabs';
+import { GoBack } from '@/components/ui/GoBack';
 
 import {
   GetAllHelpScreens,
@@ -45,22 +45,25 @@ import {
   GetHelpScreensByCategory,
   IncrementHelpScreenClick,
   IHelpScreen,
-} from "@/connection/help/HelpConnection";
+} from '@/connection/help/HelpConnection';
+import * as Zendesk from 'react-native-zendesk-messaging';
 
 // Modal de novo chamado
-import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
+import { HelpNewTicket } from '@/components/tabs/config/help/HelpNewTicket';
 
 export default function HelpScreen() {
   const router = useRouter();
-  const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
+  const { category: prefCategoryParam } = useLocalSearchParams<{
+    category?: string;
+  }>();
 
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('All');
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [filteredItems, setFilteredItems] = useState<IHelpScreen[]>([]);
-  const [loading, setLoading] = useState(true);            // categorias + carga inicial
-  const [itemsLoading, setItemsLoading] = useState(true);  // apenas lista (filtro/busca)
+  const [loading, setLoading] = useState(true); // categorias + carga inicial
+  const [itemsLoading, setItemsLoading] = useState(true); // apenas lista (filtro/busca)
   const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
   const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
   const [showNewTicket, setShowNewTicket] = useState(false);
@@ -83,12 +86,12 @@ export default function HelpScreen() {
         setClickCounts(initialClickCounts);
 
         const categoryOptions: Category[] = [
-          { name: "Todos", filterName: "All" },
+          { name: 'Todos', filterName: 'All' },
           ...categoriesData.map((cat) => ({ name: cat, filterName: cat })),
         ];
         setCategories(categoryOptions);
       } catch (error) {
-        console.error("Error loading help data:", error);
+        console.error('Error loading help data:', error);
       } finally {
         setLoading(false);
       }
@@ -119,12 +122,12 @@ export default function HelpScreen() {
 
         let filtered: IHelpScreen[] = [];
 
-        if (search.trim() !== "") {
+        if (search.trim() !== '') {
           filtered = await SearchHelpScreens(search);
-          if (category !== "All") {
+          if (category !== 'All') {
             filtered = filtered.filter((item) => item.category === category);
           }
-        } else if (category !== "All") {
+        } else if (category !== 'All') {
           filtered = await GetHelpScreensByCategory(category);
         } else {
           filtered = helpData;
@@ -138,7 +141,7 @@ export default function HelpScreen() {
 
         setFilteredItems(sorted);
       } catch (error) {
-        console.error("Error filtering help data:", error);
+        console.error('Error filtering help data:', error);
         setFilteredItems([]);
       } finally {
         setItemsLoading(false);
@@ -150,7 +153,9 @@ export default function HelpScreen() {
     }
   }, [search, category, clickCounts, helpData, loading]);
 
-  const handleAccordionValueChange = async (value: string | string[] | undefined) => {
+  const handleAccordionValueChange = async (
+    value: string | string[] | undefined
+  ) => {
     if (!value) return;
     const id = Array.isArray(value) ? value[0] : value;
     if (!id) return;
@@ -165,8 +170,11 @@ export default function HelpScreen() {
         return next;
       });
     } catch (error) {
-      console.error("Error incrementing click count:", error);
-      setClickCounts((prev) => ({ ...prev, [id]: Math.max((prev[id] || 1) - 1, 0) }));
+      console.error('Error incrementing click count:', error);
+      setClickCounts((prev) => ({
+        ...prev,
+        [id]: Math.max((prev[id] || 1) - 1, 0),
+      }));
     }
   };
 
@@ -197,12 +205,16 @@ export default function HelpScreen() {
             rounded={18}
             {...triggerProps}
           >
-            <MaterialIcons name="support-agent" size={24} color={Colors.gray800} />
+            <MaterialIcons
+              name="support-agent"
+              size={24}
+              color={Colors.gray800}
+            />
           </Pressable>
         )}
       >
         <Menu.Item
-          onPress={() => setShowNewTicket(true)}
+          onPress={handlePressOpenButton}
           justifyContent="flex-start"
           alignItems="center"
           py="$3"
@@ -216,7 +228,7 @@ export default function HelpScreen() {
         </Menu.Item>
 
         <Menu.Item
-          onPress={() => router.push("/(config)/(app)/help/tickets")}
+          onPress={() => router.push('/(config)/(app)/help/tickets')}
           justifyContent="flex-start"
           alignItems="center"
           py="$3"
@@ -238,7 +250,11 @@ export default function HelpScreen() {
    * ---------------------------
    */
 
-  const shimmerProps = { animated: true, shimmer: true, duration: 1200 as const };
+  const shimmerProps = {
+    animated: true,
+    shimmer: true,
+    duration: 1200 as const,
+  };
 
   const PillSkeletonRow = () => (
     <HStack gap="$2" flexWrap="wrap">
@@ -270,12 +286,19 @@ export default function HelpScreen() {
         justifyContent="space-between"
         width="100%"
       >
-        <SkeletonBox height={16} width={"90%"} borderRadius={6} {...shimmerProps} />
-        <SkeletonBox height={16} width={16} borderRadius={999} {...shimmerProps} />
+        <SkeletonBox
+          height={16}
+          width={'90%'}
+          borderRadius={6}
+          {...shimmerProps}
+        />
+        <SkeletonBox
+          height={16}
+          width={16}
+          borderRadius={999}
+          {...shimmerProps}
+        />
       </HStack>
-
-
-   
     </VStack>
   );
 
@@ -286,6 +309,11 @@ export default function HelpScreen() {
       ))}
     </VStack>
   );
+
+  const handlePressOpenButton = () => {
+    console.log('Opening Zendesk Messaging View');
+    Zendesk.openMessagingView();
+  };
 
   return (
     <BaseContainer>
@@ -317,8 +345,8 @@ export default function HelpScreen() {
             onChangeText={setSearch}
           />
 
-          {search.trim() !== "" && (
-            <InputSlot pr="$3" pt="$1" onPress={() => setSearch("")}>
+          {search.trim() !== '' && (
+            <InputSlot pr="$3" pt="$1" onPress={() => setSearch('')}>
               <InputIcon>
                 <X size={20} color="#62656b" />
               </InputIcon>
@@ -359,7 +387,10 @@ export default function HelpScreen() {
                     borderColor="$gray200"
                     overflow="hidden"
                   >
-                    <AccordionItem value={item.id.toString()} style={{ backgroundColor: "#fff" }}>
+                    <AccordionItem
+                      value={item.id.toString()}
+                      style={{ backgroundColor: '#fff' }}
+                    >
                       <AccordionHeader>
                         <AccordionTrigger>
                           {({ isExpanded }) => (
@@ -370,7 +401,9 @@ export default function HelpScreen() {
                               justifyContent="space-between"
                               width="100%"
                             >
-                              <AccordionTitleText>{item.title}</AccordionTitleText>
+                              <AccordionTitleText>
+                                {item.title}
+                              </AccordionTitleText>
                               {isExpanded ? (
                                 <ChevronUp size={18} color={Colors.gray400} />
                               ) : (
@@ -381,17 +414,18 @@ export default function HelpScreen() {
                         </AccordionTrigger>
                       </AccordionHeader>
 
-
                       <AccordionContent>
                         <VStack space="md" px="$4" py="$3">
-                          <AccordionContentText>{item.body}</AccordionContentText>
+                          <AccordionContentText>
+                            {item.body}
+                          </AccordionContentText>
 
                           {item.image && (
                             <Image
                               source={{ uri: item.image }}
                               alt="Imagem ilustrativa"
                               style={{
-                                width: "100%",
+                                width: '100%',
                                 height: 200,
                                 borderRadius: 8,
                                 marginTop: 8,
@@ -410,7 +444,10 @@ export default function HelpScreen() {
         </ScrollView>
       </VStack>
 
-      <HelpNewTicket isOpen={showNewTicket} onClose={() => setShowNewTicket(false)} />
+      <HelpNewTicket
+        isOpen={showNewTicket}
+        onClose={() => setShowNewTicket(false)}
+      />
     </BaseContainer>
   );
 }
