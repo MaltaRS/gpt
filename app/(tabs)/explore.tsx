@@ -428,7 +428,7 @@ const ExploreScreen = () => {
             <VStack>
                 <HStack justifyContent="space-between" gap="$3">
                     <NavTabButton
-                        label="Destaques"
+                        label={t("explorer.highlights")}
                         isActive={activeNavTab === "home"}
                         onPress={() => {
                             setActiveNavTab("home");
@@ -447,7 +447,7 @@ const ExploreScreen = () => {
                         )}
                     />
                     <NavTabButton
-                        label="Explorar"
+                        label={t("explorer.explore")}
                         isActive={activeNavTab === "explore"}
                         onPress={() => {
                             setActiveNavTab("explore");
@@ -466,7 +466,7 @@ const ExploreScreen = () => {
                         )}
                     />
                     <NavTabButton
-                        label="Novidades"
+                        label={t("explorer.news")}
                         isActive={activeNavTab === "news"}
                         onPress={() => {
                             setActiveNavTab("news");
@@ -485,7 +485,7 @@ const ExploreScreen = () => {
                         )}
                     />
                     <NavTabButton
-                        label="Favoritos"
+                        label={t("explorer.favorites")}
                         isActive={activeNavTab === "favorites"}
                         onPress={() => {
                             setActiveNavTab("favorites");
@@ -516,9 +516,9 @@ const ExploreScreen = () => {
     };
 
     const EmptyListComponent = ({
-        message = "Verifique sua conexão de internet!",
-        title = "Usuário não encontrado.",
-        suggestion = "Favorite usuários para que possam ser encontrados ness",
+        message = message,
+        title = title,
+        suggestion = suggestion,
         onPress,
     }: EmptyListComponentProps) => (
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
@@ -580,7 +580,7 @@ const ExploreScreen = () => {
                                     rankingUsers?.length !== 0 &&
                                     !isLoadingRanking ? (
                                         <Fragment>
-                                            <Title>{t("Tops da semana")}</Title>
+                                            <Title>{t("explorer.weeklyTops")}</Title>
                                             <FlatList
                                                 key={"rankingUsers"}
                                                 data={rankingUsers || []}
@@ -642,7 +642,7 @@ const ExploreScreen = () => {
                                         </Fragment>
                                     ) : isLoadingRanking ? (
                                         <Fragment>
-                                            <Title>{t("Tops da semana")}</Title>
+                                            <Title>{t("explorer.weeklyTops")}</Title>
                                             <FlatList
                                                 data={Array.from({ length: 6 })}
                                                 horizontal
@@ -673,7 +673,7 @@ const ExploreScreen = () => {
                                             justifyContent="space-between"
                                         >
                                             <Title>
-                                                {t("Mais pesquisados")}
+                                                {t("explorer.mostSearched")}
                                             </Title>
                                             <TouchableOpacity 
                                                    onPress={() => {
@@ -709,7 +709,7 @@ const ExploreScreen = () => {
                                             !isLoadingPopularUsers &&
                                             popularUsers.length === 0 ? (
                                                   <EmptyList
-                                                    message="Nenhum usuário encontrado com esse filtro"
+                                                    message={t("explorer.noUserFoundWithFilter")}
                                                     // onPress={() => { /* abrir filtros ou refazer busca */ }}
                                                     />
                                             ) : null
@@ -808,7 +808,7 @@ const ExploreScreen = () => {
                                             justifyContent="space-between"
                                         >
                                             <Title>
-                                                {t("Em alta no Dimber")}
+                                                {t("explorer.trendingOnDimber")}
                                             </Title>
                                             <TouchableOpacity 
                                                    onPress={() => {
@@ -845,9 +845,8 @@ const ExploreScreen = () => {
                                             !isLoadingTrendingUsers &&
                                             trendingUsers.length === 0 ? (
                                                 <EmptyListComponent
-                                                    message="Nenhum usuário encontrado com esse filtro"
+                                                    message={t("explorer.noUserFoundWithFilter")}
                                                     onPress={() => {
-                                                        /* lÃ³gica para buscar novamente ou abrir filtros */
                                                     }}
                                                 />
                                             ) : null
@@ -949,8 +948,8 @@ const ExploreScreen = () => {
                                 {!isLoadingPopularUsers &&
                                 popularUsers.length === 0 ? (
                                      <EmptyList
-                                        message="Nenhum usuário encontrado com esse filtro"
-                                        // onPress={() => { /* abrir filtros ou refazer busca */ }}
+                                       message={t("explorer.noUserFoundWithFilter")}
+
                                         />
                                 ) : viewMode === "grid" ? (
                                     <ExploreGrid
@@ -999,7 +998,7 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "news" ? (
                             <VStack gap="$4">
-                                <Title>Novidades do Dimber</Title>
+                                <Title> {t("explorer.dimberNews")}</Title>
                                 <FlatList
                                     px={3}
                                     key={"recentUsers"}
@@ -1019,9 +1018,9 @@ const ExploreScreen = () => {
                                         !isLoadingRecentUsers &&
                                         recentUsers.length === 0 ? (
                                           <EmptyList
-                                            title="Novidades do Dimber"
-                                            message="Ainda não há novidades."
-                                            suggestion="Volte em breve para conferir atualizações."
+                                            title={t("explorer.dimberNews")}
+                                            message={t("explorer.noNewsYet")}
+                                            suggestion={t("explorer.comeBackForUpdates")}
                                             iconComponent={Megaphone}
                                         />
                                         ) : null
@@ -1107,7 +1106,7 @@ const ExploreScreen = () => {
                             </VStack>
                         ) : activeNavTab === "favorites" ? (
                             <VStack gap="$4">
-                                <Title>Meus favoritos</Title>
+                                <Title>{t("explorer.myFavorites")}</Title>
                                 <FlatList
                                     px={3}
                                     data={
@@ -1126,8 +1125,8 @@ const ExploreScreen = () => {
                                         !isLoadingFavorites &&
                                         favoriteUsers.length === 0 ? (
                                           <EmptyList
-                                            title="Usuário não encontrado."
-                                            suggestion="Favorite usuários para que eles possam aparecer nessa sessão."
+                                            title={t("explorer.userNotFound")}
+                                            suggestion={t("explorer.favoriteUsersToAppear")}
                                             iconComponent={AlertCircle}
                                         />
                                         ) : null

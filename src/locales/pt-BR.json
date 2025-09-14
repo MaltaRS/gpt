@@ -726,7 +726,7 @@
     "wallet": {
         "title": "Carteira",
         "totalBalance": "Saldo Total",
-        "available": "Disponível para uso",
+        "available": "Disponível",
         "withdraw": "Sacar",
         "cards": "Cartões",
         "donate": "Doar",

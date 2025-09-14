@@ -57,6 +57,7 @@ const MainTitle = React.memo(
         isBalanceVisible: boolean;
         onToggleBalance: () => void;
     }) => {
+        const { t } = useTranslation();
         return (
         <HStack justifyContent="space-between" alignItems="center" zIndex={3}>
          
@@ -65,7 +66,7 @@ const MainTitle = React.memo(
                     <Heading
                          size="2xl"
                     >
-                        Carteira
+                       {t("wallet.title")}
                     </Heading>
                 </HStack>
                             
@@ -125,6 +126,7 @@ const SaldoContainer = React.memo(
         onDonate,
         iconColor,
     }: any) => {
+        const { t } = useTranslation();
         return (
             <VStack w="$full" alignItems="center">
                 <HStack
@@ -149,7 +151,7 @@ const SaldoContainer = React.memo(
                             fontFamily="$Inter_500Medium"
                             color="$gray600"
                         >
-                            Saldo total
+                            {t("wallet.totalBalance")}
                         </Text>
                         <Text
                             size="xl"
@@ -184,7 +186,6 @@ const SaldoContainer = React.memo(
                         </HStack>
                     </VStack>
 
-                    {/* Botões de ação COM ICONES SVG */}
                     <HStack flex={1} justifyContent="flex-end" gap="$6" mt="$3">
                         <TouchableOpacity
                             onPress={onWithdraw}
@@ -212,7 +213,7 @@ const SaldoContainer = React.memo(
                                     fontFamily="$Inter_300Light"
                                     color="$gray700"
                                 >
-                                    Sacar
+                                    {t("wallet.withdraw")}
                                 </Text>
                             </VStack>
                         </TouchableOpacity>
@@ -243,7 +244,7 @@ const SaldoContainer = React.memo(
                                     fontFamily="$Inter_300Light"
                                     color="$gray700"
                                 >
-                                    Cartões
+                                    {t("wallet.cards")}
                                 </Text>
                             </VStack>
                         </TouchableOpacity>
@@ -274,7 +275,7 @@ const SaldoContainer = React.memo(
                                     fontFamily="$Inter_300Light"
                                     color="$gray700"
                                 >
-                                    Doar
+                                    {t("wallet.donate")} 
                                 </Text>
                             </VStack>
                         </TouchableOpacity>
@@ -383,14 +384,15 @@ export default function WalletScreen() {
 
     const getCategoryTitle = useCallback((tab: string) => {
         const titles: { [key: string]: string } = {
-            all: "Disponível",
-            receipt: "A receber",
-            refunds: "Vinculado",
-            payments: "Mediação",
-            processing: "Processando",
+            all: t("wallet.available"),
+            receipt: t("wallet.toReceive"),
+            refunds: t("wallet.linked"),
+            payments: t("wallet.mediation"),
+            processing: t("wallet.processing"),
         };
-        return titles[tab] || "Disponível";
-    }, []);
+
+        return titles[tab] || t("wallet.available");
+    }, [t]);
 
     const {
         data: queryTransactions,
@@ -447,41 +449,41 @@ export default function WalletScreen() {
         () => [
             {
                 key: "all",
-                title: "Disponível",
+                title: t("wallet.available"),
                 Icon: (p: { color: string }) => (
                     <Available width={23} height={23} {...p} />
                 ),
             },
             {
                 key: "receipt",
-                title: "A receber",
+                title: t("wallet.toReceive"),
                 Icon: (p: { color: string }) => (
                     <ToReceive width={23} height={23} {...p} />
                 ),
             },
             {
                 key: "refunds",
-                title: "Vinculado",
+                title: t("wallet.linked"),
                 Icon: (p: { color: string }) => (
                     <Held width={23} height={23} {...p} />
                 ),
             },
             {
                 key: "payments",
-                title: "Mediação",
+                title: t("wallet.mediation"),
                 Icon: (p: { color: string }) => (
                     <Mediation width={23} height={23} {...p} />
                 ), 
             },
             {
                 key: "processing",
-                title: "Processando",
+                title: t("wallet.processing"),
                 Icon: (p: { color: string }) => (
                     <Processing width={23} height={23} {...p} />
                 ),
-            }, // Ícone corrigido
+            }, 
         ],
-        [],
+       [t],
     );
 
     return (
@@ -551,7 +553,7 @@ s                notificationsCount={notificationsCount}
                     <Title
 
                     >
-                        Últimas Transações
+                       {t("wallet.transactions")}
                     </Title>
                     <TouchableOpacity
                         onPress={() => router.push("/(wallet)/extract")}

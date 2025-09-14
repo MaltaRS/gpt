@@ -478,28 +478,8 @@ const SignUp = () => {
             if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
-                setIsBasicFlow(false);
-                const advancedSteps = getProfessionalAdvancedFlowSteps();
-                const faceStep = advancedSteps.findIndex((step) =>
-                    step.fields.includes("faceValidation"),
-                );
-
-                setSteps({
-                    steps: advancedSteps.map((step, idx) => ({
-                        ...step,
-                        active: idx === faceStep,
-                    })),
-                    activeStep: faceStep,
-                });
-
-                setNeedsAdvancedSetup(false);
-            } else if (
-                !useSignupStore.getState().basicUserCreated &&
-                data.type === "REGULAR"
-            ) {
-                setNeedsAdvancedSetup(false);
                 setSignupBasicComplete(true);
-                router.replace("/signup-welcome");
+                router.replace("/(auth)/signup-welcome");
             }
         } catch (error: any) {
             console.error(error.request?._response);
@@ -825,7 +805,7 @@ const SignUp = () => {
 
             useSignupStore.getState().clearStorage();
 
-            router.replace("/signup-welcome");
+            router.replace("/(auth)/signup-welcome");
         } catch (error: any) {
             console.error(error.response?.data);
 
@@ -929,7 +909,7 @@ const SignUp = () => {
                                 onExitAdvanced={() => {
                                     // go to welcome without advanced
                                     setNeedsAdvancedSetup(false);
-                                    router.replace("/signup-welcome");
+                                    router.replace("/(auth)/signup-welcome");
                                 }}
                             />
                             <HStack gap="$1">
@@ -994,7 +974,7 @@ const SignUp = () => {
 
                                 {!isGlobalLoading && (
                                     <ButtonText>
-                                        Personalizar meu perfil
+                                        Sim! Quero personalizar meu perfil.
                                     </ButtonText>
                                 )}
                             </Button>
@@ -1160,4 +1140,3 @@ const SignUp = () => {
 };
 
 export default SignUp;
-

@@ -685,27 +685,33 @@
     "terms": {
         "title": "Terms of Use"
     },
-    "explore": {
-        "title": "Explore",
-        "tabs": {
-            "highlights": "Highlights",
-            "explore": "Explore",
-            "news": "News"
-        },
+    "explorer": {
+        "highlights": "Highlights",
+        "explore": "Explore",
+        "news": "News",
+        "favorites": "Favorites",
         "topsWeek": "Tops of the week",
+        "weeklyTops": "Tops of the week",
         "mostSearched": "Most searched",
         "trending": "Trending on Dimber",
+        "trendingOnDimber": "Trending on Dimber",
         "dimberNews": "Dimber News",
         "myFavorites": "My favorites",
-        "favorites": "Favorites",
         "mostPopular": "Most Popular",
         "noUsersFound": "No users found",
         "noUsersWithFilter": "No users found with this filter",
+        "noUserFoundWithFilter": "No users found with this filter",
         "noTrendingUsers": "No trending users yet.",
         "checkBackTrending": "Check back soon to see who's trending.",
         "noNews": "No news yet.",
+        "noNewsYet": "No news yet.",
         "checkBackNews": "Check back soon for updates.",
-        "favoriteUsersToShow": "Favorite users so they can appear in this section."
+        "comeBackForUpdates": "Check back soon for updates.",
+        "favoriteUsersToShow": "Favorite users so they can appear in this section.",
+        "favoriteUsersToAppear": "Favorite users so they can appear in this section.",
+        "checkConnection": "Check your internet connection!",
+        "userNotFound": "User not found.",
+        "favoriteUsersToFind": "Favorite users so they can be found in this section"
     },
     "countries": {
         "brazil": "Brazil",
@@ -726,7 +732,11 @@
     "wallet": {
         "title": "Wallet",
         "totalBalance": "Total Balance",
-        "available": "Available to use",
+        "available": "Available",
+        "toReceive": "To Receive",
+        "linked": "Linked",
+        "mediation": "Mediation",
+        "processing": "Processing",
         "withdraw": "Withdraw",
         "cards": "Cards",
         "donate": "Donate",
@@ -738,7 +748,7 @@
         "paymentTo": "Payment to {{name}}",
         "transaction": "Transaction",
         "balance": "Balance",
-        "transactions": "Transactions",
+        "transactions": "Latest Transactions",
         "addFunds": "Add Funds",
         "viewAll": "View All"
     },

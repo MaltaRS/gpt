@@ -59,7 +59,7 @@ const ConfigScreen = () => {
         <BaseContainer>
             <VStack flex={1} gap="$2">
                 <MainTitle
-                    title="Configurações"
+                    title={t("config.title")}
                     onPressNotifications={() => router.push("/notifications")}
                     notificationsCount={notificationsCount}
                     hide={true}
