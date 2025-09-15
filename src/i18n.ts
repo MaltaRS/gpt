@@ -7,6 +7,7 @@ import ptBR from "./locales/pt-BR.json";
 import es from "./locales/es.json";
 import it from "./locales/it.json";
 import fr from "./locales/fr.json";
+import ru from "./locales/ru.json";
 
 i18n.use(initReactI18next).init({
     compatibilityJSON: "v4",
@@ -17,6 +18,7 @@ i18n.use(initReactI18next).init({
         es: { translation: es },
         it: { translation: it },
         fr: { translation: fr },
+        ru: { translation: ru },
     },
     fallbackLng: "en", 
     interpolation: {

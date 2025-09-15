@@ -290,7 +290,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                             <Title
 
                             >
-                                {t("explore.title")}
+                                {t("explorer.title")}
                             </Title>
                         </View>
                     )}

@@ -25,6 +25,7 @@ import MexicoLogo from "@/assets/icons/mexico.svg";
 import ItaliaLogo from "@/assets/icons/italia.svg";
 import EuaLogo from "@/assets/icons/eua.svg";
 import PortugalLogo from "@/assets/icons/portugal.svg";
+import RussianLogo from "@/assets/icons/russian.svg";
 import SpanhaLogo from "@/assets/icons/spanha.svg"; WorldLogo
 import WorldLogo from "@/assets/icons/world.svg";
 interface ConfigItemProps {
@@ -58,6 +59,7 @@ const LanguageItem = ({
       es:   <SpanhaLogo width={20} height={20} />,
       it:   <ItaliaLogo width={20} height={20} />,
       fr:   <FrancaLogo width={20} height={20} />,
+      ru:   <RussianLogo width={20} height={20} />,
 
     };
     return flags[languageCode] || "🌐";
@@ -154,6 +156,7 @@ export default function IdiomScreen() {
     { label: t("language.es"), code: "es" },
     { label: t("language.it"), code: "it" },
     { label: t("language.fr"), code: "fr" },
+    { label: t("Russo"), code: "ru" },
   ];
 
   const handleToggleSwitch = useCallback(

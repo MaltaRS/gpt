@@ -685,16 +685,14 @@
     "terms": {
         "title": "Termos de Uso"
     },
-    "explore": {
+    "explorer": {
         "title": "Explorar",
-        "tabs": {
-            "highlights": "Destaques",
-            "explore": "Explorar",
-            "news": "Novidades"
-        },
-        "topsWeek": "Tops da semana",
+        "highlights": "Destaques",
+        "explore": "Explorar",
+        "news": "Novidades",
+        "weeklyTops": "Tops da semana",
         "mostSearched": "Mais pesquisados",
-        "trending": "Trending no Dimber",
+        "trendingOnDimber": "Em alta no Dimber",
         "dimberNews": "Novidades do Dimber",
         "myFavorites": "Meus favoritos",
         "favorites": "Favoritos",
