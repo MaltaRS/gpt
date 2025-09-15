@@ -51,7 +51,6 @@ type ExtendedUser = User & {
     createdAt?: string | null;
     isBlocked?: boolean;
     last7Days?: Last7Days;
-    subcategories?: string[];
 };
 
 type SearchParams = {
@@ -291,7 +290,9 @@ export default function ProfileScreen() {
                             <Fragment>
                                 <ProfileAbout
                                     content={validatedUser.about}
-                                    subcategories={validatedUser.subcategories}
+                                    subcategories={validatedUser.subcategories?.map(
+                                        (sub) => sub.name,
+                                    )}
                                     interests={validatedUser.interests}
                                 />
                                 <SocialLinks links={validatedUser.links} />
