@@ -74,18 +74,19 @@ const ChatsScreen = () => {
 
     const fallbackCategory = categories[0].filterName;
 
-    const [selectedCategory, setSelectedCategory] = useState<string>(
-        category ?? fallbackCategory,
-    );
+    const activeCategory = category ?? fallbackCategory;
+
+    const [selectedCategory, setSelectedCategory] =
+        useState<string>(activeCategory);
 
     const {
         data: queryChats,
         fetchNextPage: fetchNextChats,
         isLoading,
     } = useInfiniteQuery({
-        queryKey: ["conversations", selectedCategory],
+        queryKey: ["conversations", selectedCategory ?? activeCategory],
         queryFn: ({ pageParam }) =>
-            findConversations(pageParam, selectedCategory),
+            findConversations(pageParam, selectedCategory ?? activeCategory),
         initialPageParam: 0,
         getNextPageParam: (lastPage) => lastPage.nextPage,
     });
@@ -109,7 +110,6 @@ const ChatsScreen = () => {
     };
 
     const handleCategorySelect = (filterName: string) => {
-        // Check if professional user clicked on "new" filter
         if (filterName === "new" && user?.type === "PROFESSIONAL") {
             const dontShowAgain = SecureStoreUnencrypted.getItem(
                 "dontShowNewConversationsModal",
@@ -133,7 +133,6 @@ const ChatsScreen = () => {
 
     const handleCloseNewConversationsModal = () => {
         setShowNewConversationsModal(false);
-        // Remove o modal da pilha de navegação se estiver aberto
         if (showNewConversationsModal) {
             setShowNewConversationsModal(false);
         }
@@ -157,17 +156,15 @@ const ChatsScreen = () => {
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
 
     useEffect(() => {
-        setSelectedCategory(category ?? fallbackCategory);
-    }, [category, fallbackCategory]);
+        setSelectedCategory(activeCategory);
+    }, [activeCategory]);
 
-    // Show modal when screen loads with "new" filter for professionals
     useEffect(() => {
         if (selectedCategory === "new" && user?.type === "PROFESSIONAL") {
             const dontShowAgain = SecureStoreUnencrypted.getItem(
                 "dontShowNewConversationsModal",
             );
             if (dontShowAgain !== "true") {
-                // Add small delay to ensure component is mounted
                 setTimeout(() => {
                     setShowNewConversationsModal(true);
                 }, 100);
@@ -216,7 +213,7 @@ const ChatsScreen = () => {
             <VStack gap="$2" flex={1}>
                 <CategoryTabs
                     categories={categories}
-                    selectedCategory={selectedCategory}
+                    selectedCategory={selectedCategory ?? activeCategory}
                     onSelectCategory={handleCategorySelect}
                     type="lightBlue"
                 />

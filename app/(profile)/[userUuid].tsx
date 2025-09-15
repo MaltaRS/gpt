@@ -108,8 +108,6 @@ export default function ProfileScreen() {
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
 
-    console.log("validatedUser", validatedUser.subcategories);
-
     function handleCreateConversation() {
         if (!socket || !validatedUser || creatingConversation) return;
         setCreatingConversation(true);
