@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-
+import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 
 import {
@@ -37,50 +37,45 @@ import {
     RequestPasswordReset,
 } from "@/connection/auth/resetPasswordConnection";
 
-const resetPasswordSchema = z
-    .object({
-        emailOrUsername: z
-            .string({
-                message: "O campo de email ou nome de usuário é obrigatório.",
-            })
-            .min(1, "O campo de email ou nome de usuário é obrigatório.")
-            .refine(
-                (value) =>
-                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
-                    /^[a-zA-Z0-9_.-]+$/.test(value),
-                {
-                    message: "Insira um email válido ou nome de usuário.",
-                },
-            ),
-        password: z
-            .string({ required_error: "O senha é obrigatória." })
-            .min(6, "A senha deve ter no mínimo 6 caracteres."),
-        confirm_password: z.string({
-            required_error: "A confirmação de senha é obrigatória.",
-        }),
-    })
-    .refine((data) => data.password === data.confirm_password, {
-        message: "As senhas não coincidem.",
-    })
-    .transform((data) => {
-        return {
-            emailOrUsername: data.emailOrUsername.trim(),
-            password: data.password,
-        };
-    });
-
-type ResetPasswordSchema = z.infer<typeof resetPasswordSchema> & {
-    confirm_password: string;
-};
-
-export type Step = {
-    component: JSX.Element;
-    active: boolean;
-    fields: (keyof ResetPasswordSchema)[];
-};
-
 const ResetPassword = () => {
+    const { t } = useTranslation();
     const router = useRouter();
+
+    const resetPasswordSchema = z
+        .object({
+            emailOrUsername: z
+                .string({
+                    message: t("resetPassword.validation.emailRequired"),
+                })
+                .min(1, t("resetPassword.validation.emailRequired"))
+                .refine(
+                    (value) =>
+                        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ||
+                        /^[a-zA-Z0-9_.-]+$/.test(value),
+                    {
+                        message: t("resetPassword.validation.emailInvalid"),
+                    },
+                ),
+            password: z
+                .string({ required_error: t("resetPassword.validation.passwordRequired") })
+                .min(6, t("resetPassword.validation.passwordMinLength")),
+            confirm_password: z.string({
+                required_error: t("resetPassword.validation.confirmPasswordRequired"),
+            }),
+        })
+        .refine((data) => data.password === data.confirm_password, {
+            message: t("resetPassword.validation.passwordMismatch"),
+        })
+        .transform((data) => {
+            return {
+                emailOrUsername: data.emailOrUsername.trim(),
+                password: data.password,
+            };
+        });
+
+    type ResetPasswordSchema = z.infer<typeof resetPasswordSchema> & {
+        confirm_password: string;
+    };
 
     const [userEmail, setUserEmail] = useState<string | null>(null);
 
@@ -156,7 +151,7 @@ const ResetPassword = () => {
 
             formProps.setError("emailOrUsername", {
                 type: "manual",
-                message: "Nenhum usuário encontrado com esse email ou nome.",
+                message: t("resetPassword.validation.userNotFound"),
             });
 
             return false;
@@ -169,7 +164,7 @@ const ResetPassword = () => {
         setTimeLeft(300);
 
         return true;
-    }, [requestPasswordReset, getValues]);
+    }, [requestPasswordReset, getValues, t]);
 
     const HandleChangeStep = useCallback(async () => {
         if (isGlobalLoading) return;
@@ -187,7 +182,7 @@ const ResetPassword = () => {
             if (password !== confirm_password) {
                 formProps.setError("confirm_password", {
                     type: "manual",
-                    message: "As senhas não coincidem.",
+                    message: t("resetPassword.validation.passwordMismatch"),
                 });
                 return;
             }
@@ -222,6 +217,7 @@ const ResetPassword = () => {
         sendVerificationEmail,
         steps.activeStep,
         steps.steps,
+        t,
     ]);
 
     const OnSubmit = async (data: ResetPasswordSchema) => {
@@ -238,8 +234,8 @@ const ResetPassword = () => {
         } catch (error: any) {
             console.error(error.request?._response);
             Alert.alert(
-                "Erro",
-                `Ocorreu um erro ao criar o usuário. erro: ${error}`,
+                t("resetPassword.error.title"),
+                t("resetPassword.error.message", { error: error.toString() }),
             );
         } finally {
             setIsGlobalLoading(false);
@@ -316,8 +312,8 @@ const ResetPassword = () => {
                     {!isGlobalLoading && (
                         <ButtonText textAlign="center" size="md">
                             {steps.activeStep === steps.steps.length - 1
-                                ? "Entrar na minha conta"
-                                : "Continuar"}
+                                ? t("resetPassword.confirmButton")
+                                : t("resetPassword.continueButton")}
                         </ButtonText>
                     )}
                 </Button>
@@ -337,9 +333,9 @@ const ResetPassword = () => {
                             textDecorationLine="underline"
                             disabled={resendCodeTiming !== 0}
                         >
-                            Reenviar código{" "}
+                            {t("resetPassword.resendCode")}{" "}
                             {resendCodeTiming !== 0
-                                ? `${resendCodeTiming}s`
+                                ? t("resetPassword.resendTimer", { seconds: resendCodeTiming })
                                 : ""}
                         </Text>
                     </Pressable>
@@ -347,6 +343,12 @@ const ResetPassword = () => {
             </VStack>
         </BaseContainer>
     );
+};
+
+export type Step = {
+    component: JSX.Element;
+    active: boolean;
+    fields: (keyof any)[];
 };
 
 export default ResetPassword;
