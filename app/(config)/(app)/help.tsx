@@ -354,7 +354,6 @@ export default function HelpScreen() {
           )}
         </Input>
 
-        {/* Categorias: skeleton enquanto carrega as categorias iniciais */}
         {loading ? (
           <PillSkeletonRow />
         ) : (
@@ -367,7 +366,6 @@ export default function HelpScreen() {
         )}
 
         <ScrollView showsVerticalScrollIndicator={false}>
-          {/* Lista: skeleton independente do loading das categorias */}
           {itemsLoading ? (
             <FAQSkeletonList count={6} />
           ) : (

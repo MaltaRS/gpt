@@ -8571,6 +8571,7 @@ __metadata:
     react-native-svg: 15.8.0
     react-native-svg-transformer: ~1.5.0
     react-native-web: ~0.19.10
+    react-native-zendesk-messaging: ^0.3.2
     react-test-renderer: 18.2.0
     socket.io-client: ~4.8.1
     typescript: ~5.3.3
@@ -15033,6 +15034,16 @@ __metadata:
     react: ^18.0.0
     react-dom: ^18.0.0
   checksum: 15077f88204cb980203b8e3784c092c8c25c972bf281db43fd4ccc9696b603380a49f5289fb9a742daddd8e7599baab5798a1f1c857bdd634add827bc39fd8d8
+  languageName: node
+  linkType: hard
+
+"react-native-zendesk-messaging@npm:^0.3.2":
+  version: 0.3.2
+  resolution: "react-native-zendesk-messaging@npm:0.3.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: cee4db0186c0861f8fb4f1f9cac3b3995563adb2e57e4b6d5ce24e11b34cb5dbe38962e0afaa59f7e2b5836f30d67b8ff8be1e50ff98a9c8d413afb977e36c13
   languageName: node
   linkType: hard
 

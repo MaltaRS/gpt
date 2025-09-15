@@ -1,11 +1,24 @@
+// ---------- Plugins / Plugin Management ----------
 pluginManagement {
+    // Repositórios para plugins do Gradle
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+
+    // Inclui o build do plugin do RN
     includeBuild(new File(
         ["node", "--print", "require.resolve('@react-native/gradle-plugin/package.json', { paths: [require.resolve('react-native/package.json')] })"]
             .execute(null, rootDir).text.trim()
     ).getParentFile().toString())
 }
-plugins { id("com.facebook.react.settings") }
 
+plugins {
+    id("com.facebook.react.settings")
+}
+
+// ---------- Autolinking (Expo) ----------
 extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
     if (System.getenv('EXPO_USE_COMMUNITY_AUTOLINKING') == '1') {
         ex.autolinkLibrariesFromCommand()
@@ -24,9 +37,33 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
     }
 }
 
+// ---------- Nome do projeto ----------
 rootProject.name = 'Dimber'
 
+// ---------- Repositórios e Catálogo de Versões ----------
 dependencyResolutionManagement {
+    // IMPORTANTE: permitir repositórios em projetos sem falhar,
+    // priorizando os repositórios definidos aqui no settings.gradle
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+
+    repositories {
+        google()
+        mavenCentral()
+
+        // JitPack (algumas libs publicadas lá)
+        maven { url 'https://jitpack.io' }
+
+        // Zendesk (para messaging-android)
+        maven { url 'https://zendesk.jfrog.io/zendesk/repo' }
+        maven { url 'https://zendesk.jfrog.io/artifactory/repo' }
+
+        // Maven local do React Native (evita que o plugin precise adicionar em nível de projeto)
+        maven { url("$rootDir/../node_modules/react-native/android") }
+
+        // (Opcional) jsc-android, caso alguma dependência o utilize
+        maven { url("$rootDir/../node_modules/jsc-android/dist") }
+    }
+
     versionCatalogs {
         reactAndroidLibs {
             from(files(new File(
@@ -38,6 +75,7 @@ dependencyResolutionManagement {
     }
 }
 
+// ---------- Expo Autolinking ----------
 apply from: new File(
     ["node", "--print", "require.resolve('expo/package.json')"]
         .execute(null, rootDir).text.trim(),
@@ -45,12 +83,16 @@ apply from: new File(
 )
 useExpoModules()
 
+// ---------- Módulos / Includes ----------
 include ':app'
+
+// Inclui novamente o build do plugin do RN (necessário para alguns setups)
 includeBuild(new File(
     ["node", "--print", "require.resolve('@react-native/gradle-plugin/package.json', { paths: [require.resolve('react-native/package.json')] })"]
         .execute(null, rootDir).text.trim()
 ).getParentFile())
 
+// Módulo nativo custom (exemplo)
 include ':facetecwrapper'
 project(':facetecwrapper').projectDir = new File(rootDir, 'facetecwrapper')
 
@@ -84,4 +126,4 @@ project(':react-native-gesture-handler').projectDir = new File(
     rootDir,
     '../node_modules/react-native-gesture-handler/android'
 )
-// ——— End manual linkage ———
+
