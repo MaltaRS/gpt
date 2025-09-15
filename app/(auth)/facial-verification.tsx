@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
 
 import { useAuth } from "@/Context/AuthProvider";
 import { completeFacialVerification } from "@/connection/auth/UserConnection";
@@ -15,6 +16,8 @@ import { toast } from "burnt";
 
 const FacialVerificationScreen = () => {
     const [isFaceTecLoading, setIsFaceTecLoading] = useState(false);
+    const { t } = useTranslation();
+
     const { signOut } = useAuth();
     const router = useRouter();
     const queryClient = useQueryClient();
@@ -32,14 +35,13 @@ const FacialVerificationScreen = () => {
         },
         onError: (error) => {
             console.error("Failed to complete facial verification", error);
-            toast({
-                title: "Erro!",
-                message:
-                    "Erro ao completar a verificação facial, tente novamente mais tarde.",
-                haptic: "error",
-                duration: 3000,
-                preset: "error",
-            });
+           toast({
+            title: t("facialVerification.errorTitle"),
+            message: t("facialVerification.errorMessage"),
+            haptic: "error",
+            duration: 3000,
+            preset: "error",
+        });
         },
     });
 
@@ -65,7 +67,8 @@ const FacialVerificationScreen = () => {
                 bgColor="$negative"
                 disabled={isFaceTecLoading || isCompletingVerification}
             >
-                <ButtonText textAlign="center">Sair</ButtonText>
+              <ButtonText textAlign="center">{t("facialVerification.signOutButton")}</ButtonText>
+
             </Button>
         </BaseContainer>
     );
