@@ -86,9 +86,9 @@ export const ChatCard = ({
         if (chat.participant?.gender) {
             const gender = chat.participant.gender;
             if (gender === "male") {
-                return { type: "gender", content: "H", bgColor: "$pink500" };
-            } else if (gender === "female") {
                 return { type: "gender", content: "M", bgColor: "$blue500" };
+            } else if (gender === "female") {
+                return { type: "gender", content: "F", bgColor: "$pink500" };
             }
         }
 
@@ -97,11 +97,14 @@ export const ChatCard = ({
 
     const avatarContent = getAvatarContent();
 
-    const generateRandomAsterisks = (conversationId: string) => {
+    const generateRandomAsterisks = (conversationId: string | number) => {
+        conversationId = String(conversationId);
+
         const seed = conversationId
             .split("")
             .reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        const length = (seed % 15) + 10;
+        const length = (seed % 6) + 5;
+
         return "*".repeat(length);
     };
 
@@ -111,6 +114,8 @@ export const ChatCard = ({
 
     const lastMessageRead =
         newMessages.length > 0 && !!newMessages[newMessages.length - 1].readAt;
+
+    const showAsterisks = chat.showBlurredPhoto || chat.displayPrice;
 
     return (
         <Pressable
@@ -234,7 +239,7 @@ export const ChatCard = ({
                             </Fragment>
                         ) : (
                             <Fragment>
-                                {lastMessageRead && (
+                                {lastMessageRead && !chat.showBlurredPhoto && (
                                     <Read
                                         width={12}
                                         height={12}
@@ -246,15 +251,13 @@ export const ChatCard = ({
                                     />
                                 )}
                                 <MessageText
+                                    parseContent={!showAsterisks}
                                     content={
-                                        newMessages.length > 0
-                                            ? chat.showBlurredPhoto ||
-                                              chat.displayPrice
-                                                ? generateRandomAsterisks(
-                                                      chat.id,
-                                                  )
-                                                : lastMessage.content
-                                            : "Envie a primeira mensagem"
+                                        showAsterisks
+                                            ? generateRandomAsterisks(chat.id)
+                                            : newMessages.length > 0
+                                              ? lastMessage.content
+                                              : "Envie a primeira mensagem"
                                     }
                                     preview
                                     previewRead={lastMessageRead}

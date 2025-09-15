@@ -1,9 +1,10 @@
-import { Box, Text } from "@/gluestackComponents";
-import { Caption, ProfileName, Paragraph, Title} from "@/components/typography";
+import { Box } from "@/gluestackComponents";
+import { Paragraph } from "@/components/typography";
 
 type MessageTextProps = {
     content: string;
     rightSpace?: number;
+    parseContent?: boolean;
     preview?: boolean;
     previewRead?: boolean;
 };
@@ -11,6 +12,7 @@ type MessageTextProps = {
 export const MessageText = ({
     content,
     rightSpace,
+    parseContent = true,
     preview = false,
     previewRead = false,
 }: MessageTextProps) => {
@@ -48,7 +50,9 @@ export const MessageText = ({
         sanitizedContent += "...";
     }
 
-    const parsedContent = parseMessageContent(sanitizedContent);
+    const parsedContent = parseContent
+        ? parseMessageContent(sanitizedContent)
+        : [{ text: sanitizedContent, bold: false }];
 
     return (
         <Paragraph
@@ -58,16 +62,17 @@ export const MessageText = ({
             numberOfLines={preview ? 1 : 0}
             alignItems="center"
         >
-            {parsedContent.map((part, index) => (
-                <Paragraph
-                    key={index}
-                    size={preview ? "sm" : "md"}
-                    color={preview ? "$gray500" : "$gray800"}
-                   weight= { part.bold ? "bold" : "normal"}
-                >
-                    {part.text}
-                </Paragraph>
-            ))}
+            {Array.isArray(parsedContent) &&
+                parsedContent.map((part, index) => (
+                    <Paragraph
+                        key={index}
+                        size={preview ? "sm" : "md"}
+                        color={preview ? "$gray500" : "$gray800"}
+                        weight={part.bold ? "bold" : "normal"}
+                    >
+                        {part.text}
+                    </Paragraph>
+                ))}
             {rightSpace && (
                 <Box width={rightSpace} height={17} marginBottom="-$2" />
             )}

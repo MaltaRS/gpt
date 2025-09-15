@@ -51,6 +51,7 @@ type ExtendedUser = User & {
     createdAt?: string | null;
     isBlocked?: boolean;
     last7Days?: Last7Days;
+    subcategories?: string[];
 };
 
 type SearchParams = {
@@ -107,6 +108,8 @@ export default function ProfileScreen() {
               createdAt: user?.createdAt || null,
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
+
+    console.log("validatedUser", validatedUser.subcategories);
 
     function handleCreateConversation() {
         if (!socket || !validatedUser || creatingConversation) return;
@@ -168,12 +171,7 @@ export default function ProfileScreen() {
             <Box bg="$white" style={styles.header}>
                 <HStack alignItems="center" justifyContent="space-between">
                     <GoBack onPress={() => router.back()} />
-                    <Title
-                        size="md"
-                        flex={1}
-                        textAlign="center"
-
-                    >
+                    <Title size="md" flex={1} textAlign="center">
                         {t("profile.title")}
                     </Title>
                     {validatedUser.id && IsNotLoggedUser ? (
@@ -293,9 +291,7 @@ export default function ProfileScreen() {
                             <Fragment>
                                 <ProfileAbout
                                     content={validatedUser.about}
-                                    subcategories={validatedUser.subcategories?.map(
-                                        (s) => s.name,
-                                    )}
+                                    subcategories={validatedUser.subcategories}
                                     interests={validatedUser.interests}
                                 />
                                 <SocialLinks links={validatedUser.links} />
