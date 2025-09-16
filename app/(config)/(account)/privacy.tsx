@@ -203,34 +203,34 @@ const PrivacyScreen = () => {
   return (
     <BaseContainer>
       <VStack flex={1} gap="$4">
-        <HeaderContainer title={t("privacySettings.title", "Privacidade e Segurança")} />
-        <VStack mt="$2"><ConfigItem title={t("privacySettings.blocked", "Usuários Bloqueados")} icon={UserX} onPress={handleBlockedUsers} /></VStack>
+        <HeaderContainer title={t("privacySettings.title")} />
+        <VStack mt="$2"><ConfigItem title={t("privacySettings.blocked")} icon={UserX} onPress={handleBlockedUsers} /></VStack>
         <Divider />
 
         {isInitialLoading ? <LoadingSkeleton /> : (
           <VStack gap="$4">
-            <ConfigItem title={t("privacySettings.showOnline", "Mostrar status online")} icon={Eye} hasSwitch switchValue={localSettings.showOnline} onToggle={(value) => handleSettingUpdate({ showOnline: value })} />
-            <ConfigItem title={t("privacySettings.showLastUpdate", "Mostrar visto por último")} icon={EyeOff} hasSwitch switchValue={localSettings.showLastUpdate} onToggle={(value) => handleSettingUpdate({ showLastUpdate: value })} />
-            <ConfigItem title={t("privacySettings.showStatistics", "Exibir estatísticas públicas")} icon={BarChart3} hasSwitch switchValue={localSettings.showStatistics} onToggle={(value) => handleSettingUpdate({ showStatistics: value })} />
-            <ConfigItem title={t("privacySettings.vacationMode", "Modo Férias")} icon={Plane} hasSwitch switchValue={localSettings.vacationMode} onToggle={(value) => handleSettingUpdate({ vacationMode: value })} />
+            <ConfigItem title={t("privacySettings.showOnline")} icon={Eye} hasSwitch switchValue={localSettings.showOnline} onToggle={(value) => handleSettingUpdate({ showOnline: value })} />
+            <ConfigItem title={t("privacySettings.showLastUpdate")} icon={EyeOff} hasSwitch switchValue={localSettings.showLastUpdate} onToggle={(value) => handleSettingUpdate({ showLastUpdate: value })} />
+            <ConfigItem title={t("privacySettings.showStatistics")} icon={BarChart3} hasSwitch switchValue={localSettings.showStatistics} onToggle={(value) => handleSettingUpdate({ showStatistics: value })} />
+            <ConfigItem title={t("privacySettings.vacationMode")} icon={Plane} hasSwitch switchValue={localSettings.vacationMode} onToggle={(value) => handleSettingUpdate({ vacationMode: value })} />
             
             {localSettings.vacationMode && (
               <VStack style={styles.dateInputContainer} space="md">
-                <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">{t("privacySettings.vacationPeriodTitle", "Definir período de férias")}</Text>
+                <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">{t("privacySettings.vacationPeriodTitle")}</Text>
                 
                 <HStack justifyContent="space-between">
-                  <DateTimeSelector label={t("common.from", "De")} value={localSettings.vacationStartDate.toLocaleDateString('pt-BR')} onPress={() => handleDateTimePress('date', 'start')} icon={Calendar} />
-                  <DateTimeSelector label={t("common.to", "Até")} value={localSettings.vacationEndDate.toLocaleDateString('pt-BR')} onPress={() => handleDateTimePress('date', 'end')} icon={Calendar} />
+                  <DateTimeSelector label={t("common.from")} value={localSettings.vacationStartDate.toLocaleDateString('pt-BR')} onPress={() => handleDateTimePress('date', 'start')} icon={Calendar} />
+                  <DateTimeSelector label={t("common.to")} value={localSettings.vacationEndDate.toLocaleDateString('pt-BR')} onPress={() => handleDateTimePress('date', 'end')} icon={Calendar} />
                 </HStack>
 
                 <HStack justifyContent="space-between">
-                  <DateTimeSelector label={t("common.startTime", "Hora inicial")} value={localSettings.vacationStartTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'start')} icon={Clock} />
-                  <DateTimeSelector label={t("common.endTime", "Hora final")} value={localSettings.vacationEndTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'end')} icon={Clock} />
+                  <DateTimeSelector label={t("common.startTime")} value={localSettings.vacationStartTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'start')} icon={Clock} />
+                  <DateTimeSelector label={t("common.endTime")} value={localSettings.vacationEndTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'end')} icon={Clock} />
                 </HStack>
 
                 <HStack alignItems="center" space="sm" mt="$2" style={styles.warningContainer}>
                   <Info size={16} color={Colors.gray500} />
-                  <Text size="xs" color="$gray500" flex={1}>{t("privacySettings.vacationWarning", "Durante o período de férias, seu perfil não será exibido nas abas do Explorer.")}</Text>
+                  <Text size="xs" color="$gray500" flex={1}>{t("privacySettings.vacationWarning")}</Text>
                 </HStack>
               </VStack>
             )}

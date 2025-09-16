@@ -202,7 +202,8 @@
     "security": {
         "title": "Security",
         "changePassword": "Change Password",
-        "activate2fa": "Enable 2FA Security"
+        "activate2fa": "Enable 2FA Security",
+        "accountDeleted": "Account deleted"
     },
     "security2fa": {
         "activate2fa": "Enable 2FA Security"
@@ -222,7 +223,8 @@
         "to": "To",
         "startTime": "Start time",
         "endTime": "End time",
-        "vacationWarning": "During the vacation period, your profile will not be displayed in Explorer tabs"
+        "vacationWarning": "During the vacation period, your profile will not be displayed in Explorer tabs",
+        "vacationPeriodTitle": "Vacation Period"
     },
     "permissions": {
         "title": "Permissions",
@@ -259,6 +261,10 @@
             "title": "Regular Account",
             "description": "Your profile will be private and hidden from receiving paid messages."
         },
+        "personal": {
+            "title": "Personal Account",
+            "description": "Your profile will be private and hidden from receiving paid messages."
+        },
         "placeholder": {
             "inviteCode": "Enter invite code"
         },
@@ -267,6 +273,26 @@
         },
         "updated": {
             "title": "Updated"
+        },
+        "approval": {
+            "body": "Body",
+            "note": "Note",
+            "title": "Title"
+        },
+        "updateDocumentError": "Error updating document",
+        "updateError": "Error updating account type",
+        "validate": {
+            "cpfExplainer": "CPF is required for account verification",
+            "cpfInvalid": "Invalid CPF format",
+            "haveInvite": "Do you have an invite?",
+            "inviteInvalid": "Invalid invite code",
+            "invitePlaceholder": "Enter invite code",
+            "inviteSuccessInline": "Invite code validated successfully",
+            "inviteValidMsg": "Valid invite code",
+            "inviteValidTitle": "Valid Invite",
+            "noInvite": "No invite code",
+            "requestInvite": "Request invite",
+            "title": "Title"
         }
     },
     "values": {
@@ -432,68 +458,47 @@
         "thankYou": "Thank you for your contribution!",
         "confirmPayment": "Confirm Payment"
     },
-    "confirmPayMsg": {
-        "sendDetails": "Send Details",
-        "paymentMethod": "Payment Method",
-        "walletBalance": "Wallet Balance",
-        "messageWaitingPayment": "Message waiting for payment",
-        "copyPixCode": "Copy Pix Code"
-    },
-    "categories": {
-        "filter": {
-            "all": "All"
+    "interests": {
+        "title": "Interests",
+        "description": "Select at least 3 interests that represent you",
+        "searchPlaceholder": "Search interests...",
+        "selectedInterests": "Selected interests",
+        "remove": "Remove",
+        "limitAlert": {
+            "title": "Limit reached",
+            "message": "You can select a maximum of 10 interests. Remove one to add a new one.",
+            "ok": "OK"
         },
-        "success": {
-            "updated": "Categories updated successfully"
-        }
-    },
-    "tags": {
-        "title": "Categories",
-        "save": "Save",
-        "description": "These categories help users discover profiles similar to yours. You can modify them as needed.",
-        "toastSuccess": "Categories updated successfully"
+        "errorMessage": "Error loading interests",
+        "errorTitle": "Loading Error",
+        "instruction": "Select at least 3 interests that represent you",
+        "toastSuccess": "Operation completed successfully"
     },
     "editProfile": {
         "title": "Edit Profile",
+        "name": "Name",
+        "bio": "Bio",
+        "location": "Location",
+        "website": "Website",
         "save": "Save",
-        "successTitle": "Success",
-        "imageSuccess": "Profile image updated successfully!",
-        "imageErrorPrefix": "Could not update the profile image due to:",
-        "updateSuccess": "Profile updated successfully!",
-        "usernameInUse": "Username is already in use",
-        "updateError": "Could not update the profile. Error:",
-        "permissionTitle": "Permission required",
-        "cameraPermission": "We need permission to access your camera.",
-        "galleryPermission": "We need permission to access your photos.",
-        "imageTooLarge": "Image too large. Please choose an image up to 5MB.",
-        "imageCheckError": "Error checking image size.",
-        "imageUploadError": "Could not upload the image.",
-        "confirmSaveTitle": "Save changes",
-        "confirmSaveMessage": "Do you want to save the changes made to the profile?",
-        "confirmBackTitle": "Discard changes",
-        "confirmBackMessage": "Are you sure you want to leave? All unsaved changes will be lost.",
+        "saving": "Saving...",
+        "successTitle": "Profile updated",
+        "successMessage": "Your profile has been updated successfully.",
+        "errorTitle": "Error",
+        "errorMessage": "Could not update your profile. Please try again.",
         "validation": {
             "nameRequired": "Name is required",
-            "usernameRequired": "Username is required",
-            "bioMaxLength": "Bio must be at most 90 characters"
+            "nameMinLength": "Name must be at least 2 characters",
+            "bioMaxLength": "Bio must be less than 500 characters",
+            "websiteInvalid": "Please enter a valid website URL"
         }
     },
-    "interests": {
-        "title": "Interests",
-        "save": "Save",
-        "instruction": "Select at least 3 categories so we can personalize your experience.",
-        "toastSuccess": "Interests updated successfully",
-        "errorTitle": "Select more interests",
-        "errorMessage": "You need to select at least 3 interests to continue.",
-        "finance": "Finance and Economy",
-        "sports": "Sports",
-        "artCulture": "Art and Culture",
-        "travel": "Travel",
-        "beauty": "Beauty"
-    },
     "social": {
-        "facebook": "Facebook",
+        "title": "Social Networks",
+        "description": "Add your social networks to your profile",
         "instagram": "Instagram",
+        "twitter": "Twitter",
+        "facebook": "Facebook",
         "tiktok": "TikTok",
         "youtube": "YouTube",
         "linkedin": "LinkedIn"
@@ -562,7 +567,11 @@
         "loading": "Loading...",
         "checkConnection": "Check your internet connection!",
         "userNotFound": "User not found.",
-        "favoriteUsersSuggestion": "Favorite users so they can be found in this section."
+        "favoriteUsersSuggestion": "Favorite users so they can be found in this section.",
+        "endTime": "End Time",
+        "from": "From",
+        "startTime": "Start Time",
+        "to": "To"
     },
     "searchInput": {
         "placeholder": "Search",
@@ -814,7 +823,118 @@
         "modal": {
             "title": "Do you really want to sign out?",
             "message": "Are you sure you want to sign out of your account?"
+        },
+        "resetPassword": {
+            "validation": {
+                "emailRequired": "Email or username is required.",
+                "emailInvalid": "Enter a valid email or username.",
+                "passwordRequired": "Password is required.",
+                "passwordMinLength": "Password must be at least 6 characters.",
+                "confirmPasswordRequired": "Password confirmation is required.",
+                "passwordMismatch": "Passwords do not match.",
+                "userNotFound": "No user found with this email or username."
+            },
+            "confirmButton": "Confirm Password Change",
+            "continueButton": "Continue",
+            "resendCode": "Resend code",
+            "resendTimer": "{{seconds}}s",
+            "error": {
+                "title": "Error",
+                "message": "An error occurred while creating the user. Error: {{error}}"
+            }
+        }
+    },
+    "/user/email/${data": {
+        "emailOrUsername}": "API Endpoint"
+    },
+    "/user/username/${data": {
+        "emailOrUsername}": "API Endpoint"
+    },
+    "Política de Privacidade": "Privacy Policy",
+    "REGULAR": "Regular",
+    "Russo": "Russian",
+    "Share Code": "Share Code",
+    "Termos de Serviço do Dimber": "Dimber Terms of Service",
+    "Voltar ao topo": "Back to Top",
+    "Índice": "Index",
+    "awaitingApproval": {
+        "continueButton": "Continue to App",
+        "description": "Your account is being reviewed. You'll be notified once approved.",
+        "title": "Account Under Review"
+    },
+    "changePasswordScreen": {
+        "button": {
+            "submit": "Submit",
+            "submitting": "Submitting..."
+        },
+        "errors": {
+            "unexpected": "An unexpected error occurred"
+        },
+        "fields": {
+            "confirm": {
+                "label": "Confirm New Password",
+                "mismatch": "Values do not match",
+                "required": "This field is required",
+                "placeholder": "Confirm your new password"
+            },
+            "current": {
+                "label": "Current Password",
+                "required": "This field is required",
+                "placeholder": "Enter your current password"
+            },
+            "new": {
+                "label": "New Password",
+                "minLength": "Minimum length required",
+                "regex": "Invalid format",
+                "placeholder": "Enter your new password"
+            }
+        },
+        "modal": {
+            "confirmText": "Confirm",
+            "title": "Confirm Password Change",
+            "message": "Your password has been changed successfully. Please log in again with your new password."
+        },
+        "notice": {
+            "description": "Your password will be changed and you'll need to log in again",
+            "title": "Important Notice"
+        },
+        "title": "Change Password"
+    },
+    "facialVerification": {
+        "errorMessage": "Facial verification failed. Please try again.",
+        "errorTitle": "Verification Error",
+        "signOutButton": "Sign Out"
+    },
+    "genderScreen": {
+        "leave": {
+            "message": "Are you sure you want to leave without saving?",
+            "title": "Leave Without Saving?"
+        },
+        "subtitle": "This information helps us personalize your experience",
+        "title": "Select Your Gender",
+        "toast": {
+            "error": "Error updating gender",
+            "success": "Gender updated successfully"
+        },
+        "validation": {
+            "required": "This field is required"
+        }
+    },
+    "resetPassword": {
+        "confirmButton": "Confirm",
+        "continueButton": "Continue",
+        "error": {
+            "title": "Reset Password Error"
+        },
+        "resendCode": "Resend Code",
+        "validation": {
+            "confirmPasswordRequired": "Password confirmation is required",
+            "emailInvalid": "Please enter a valid email",
+            "emailRequired": "Email is required",
+            "passwordMinLength": "Password must be at least 6 characters",
+            "passwordMismatch": "Passwords do not match",
+            "passwordRequired": "Password is required",
+            "userNotFound": "User not found"
         }
     }
 }
-

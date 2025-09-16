@@ -21,150 +21,136 @@ import { z } from "zod";
 import { updateProfile } from "@/connection/auth/UserConnection";
 
 import { toast } from "burnt";
+import { useTranslation } from "react-i18next";
 
-const GenderSchema = z.object({
-    gender: z.string().min(1, { message: "Gênero é obrigatório" }),
-});
+const GenderSchema = (t: any) =>
+  z.object({
+    gender: z.enum(["MALE", "FEMALE"], {
+      required_error: t("genderScreen.validation.required"),
+    }),
+  });
 
 const GenderScreen = () => {
-    const { control, handleSubmit, watch } = useForm<
-        z.infer<typeof GenderSchema>
-    >({
-        resolver: zodResolver(GenderSchema),
-    });
+  const { t } = useTranslation();
+  const { control, handleSubmit, watch } = useForm<z.infer<ReturnType<typeof GenderSchema>>>({
+    resolver: zodResolver(GenderSchema(t)),
+  });
 
-    const queryClient = useQueryClient();
-    const [isSaving, setIsSaving] = useState(false);
-    const [modalVisible, setModalVisible] = useState(false);
+  const queryClient = useQueryClient();
+  const [isSaving, setIsSaving] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
 
-    const handleSave = async (data: z.infer<typeof GenderSchema>) => {
-        setIsSaving(true);
-        try {
-            await updateProfile({
-                gender: data.gender === "masculino" ? "MALE" : "FEMALE",
-            });
-            queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
-            toast({ title: "Gênero salvo com sucesso!", haptic: "success" });
-            router.replace("/(profile)/(screens)/categories");
-        } catch (e: any) {
-            console.error(e.response.data.message);
-            toast({
-                title: `Ocorreu um erro ao salvar gênero, tente novamente.`,
-                preset: "error",
-                haptic: "error",
-            });
-        } finally {
-            setIsSaving(false);
-        }
-    };
+  const handleSave = async (data: z.infer<ReturnType<typeof GenderSchema>>) => {
+    setIsSaving(true);
+    try {
+      await updateProfile({
+        gender: data.gender, // "MALE" | "FEMALE"
+      });
+      queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
+      toast({ title: t("genderScreen.toast.success"), haptic: "success" });
+      router.replace("/(profile)/(screens)/categories");
+    } catch (e: any) {
+      console.error(e?.response?.data?.message);
+      toast({
+        title: t("common.error"),
+        message: t("genderScreen.toast.error"),
+        preset: "error",
+        haptic: "error",
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
-    return (
-        <BaseContainer>
-            <HeaderContainer
-                title="Selecione seu gênero"
-                onBackPress={() => setModalVisible(true)}
-            />
-            <ConfirmationModal
-                isOpen={modalVisible}
-                onClose={() => setModalVisible(false)}
-                onConfirm={() => router.back()}
-                title="Realmente deseja sair?"
-                message="Suas alterações não salvas serão perdidas."
-            />
-            <VStack
-                flex={1}
-                mt="$6"
-                justifyContent="space-between"
-                alignItems="center"
-            >
-                <VStack>
-                    <Text size="sm" textAlign="center">
-                        Estamos quase lá! Preencha seu gênero
-                    </Text>
-                    <Controller
-                        control={control}
-                        name="gender"
-                        render={({ field: { onChange, value } }) => (
-                            <HStack mt="$4" space="md" width="100%">
-                                <TouchableOpacity
-                                    onPress={() => onChange("masculino")}
-                                    style={{
-                                        flex: 1,
-                                        borderWidth: 1,
-                                        borderColor:
-                                            value === "masculino"
-                                                ? "#007AFF"
-                                                : "#ccc",
-                                        borderRadius: 12,
-                                        padding: 24,
-                                        alignItems: "center",
-                                        backgroundColor:
-                                            value === "masculino"
-                                                ? "#E3F0FF"
-                                                : "#fff",
-                                    }}
-                                >
-                                    <Text
-                                        fontSize={18}
-                                        color={
-                                            value === "masculino"
-                                                ? "$blue600"
-                                                : "$gray900"
-                                        }
-                                        bold={value === "masculino"}
-                                    >
-                                        Masculino
-                                    </Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    onPress={() => onChange("feminino")}
-                                    style={{
-                                        flex: 1,
-                                        borderWidth: 1,
-                                        borderColor:
-                                            value === "feminino"
-                                                ? "#E040FB"
-                                                : "#ccc",
-                                        borderRadius: 12,
-                                        padding: 24,
-                                        alignItems: "center",
-                                        backgroundColor:
-                                            value === "feminino"
-                                                ? "#F8E1FF"
-                                                : "#fff",
-                                    }}
-                                >
-                                    <Text
-                                        fontSize={18}
-                                        color={
-                                            value === "feminino"
-                                                ? "$purple600"
-                                                : "$gray900"
-                                        }
-                                        bold={value === "feminino"}
-                                    >
-                                        Feminino
-                                    </Text>
-                                </TouchableOpacity>
-                            </HStack>
-                        )}
-                    />
-                </VStack>
-                <Button
-                    size="xl"
-                    mb="$4"
-                    variant="solid"
-                    action="primary"
-                    isDisabled={!watch("gender") || isSaving}
-                    onPress={() => handleSubmit(handleSave)()}
+  const selected = watch("gender");
+
+  return (
+    <BaseContainer>
+      <HeaderContainer
+        title={t("genderScreen.title")}
+        onBackPress={() => setModalVisible(true)}
+      />
+
+      <ConfirmationModal
+        isOpen={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onConfirm={() => router.back()}
+        title={t("genderScreen.leave.title")}
+        message={t("genderScreen.leave.message")}
+      />
+
+      <VStack flex={1} mt="$6" justifyContent="space-between" alignItems="center">
+        <VStack>
+          <Text size="sm" textAlign="center">
+            {t("genderScreen.subtitle")}
+          </Text>
+
+          <Controller
+            control={control}
+            name="gender"
+            render={({ field: { onChange, value } }) => (
+              <HStack mt="$4" space="md" width="100%">
+                <TouchableOpacity
+                  onPress={() => onChange("MALE")}
+                  style={{
+                    flex: 1,
+                    borderWidth: 1,
+                    borderColor: value === "MALE" ? "#007AFF" : "#ccc",
+                    borderRadius: 12,
+                    padding: 24,
+                    alignItems: "center",
+                    backgroundColor: value === "MALE" ? "#E3F0FF" : "#fff",
+                  }}
                 >
-                    <ButtonText textAlign="center">
-                        {isSaving ? "Salvando..." : "Salvar"}
-                    </ButtonText>
-                </Button>
-            </VStack>
-        </BaseContainer>
-    );
+                  <Text
+                    fontSize={18}
+                    color={value === "MALE" ? "$blue600" : "$gray900"}
+                    bold={value === "MALE"}
+                  >
+                    {t("genders.male")}
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => onChange("FEMALE")}
+                  style={{
+                    flex: 1,
+                    borderWidth: 1,
+                    borderColor: value === "FEMALE" ? "#E040FB" : "#ccc",
+                    borderRadius: 12,
+                    padding: 24,
+                    alignItems: "center",
+                    backgroundColor: value === "FEMALE" ? "#F8E1FF" : "#fff",
+                  }}
+                >
+                  <Text
+                    fontSize={18}
+                    color={value === "FEMALE" ? "$purple600" : "$gray900"}
+                    bold={value === "FEMALE"}
+                  >
+                    {t("genders.female")}
+                  </Text>
+                </TouchableOpacity>
+              </HStack>
+            )}
+          />
+        </VStack>
+
+        <Button
+          size="xl"
+          mb="$4"
+          variant="solid"
+          action="primary"
+          isDisabled={!selected || isSaving}
+          onPress={() => handleSubmit(handleSave)()}
+        >
+          <ButtonText textAlign="center">
+            {isSaving ? t("common.saving") : t("common.save")}
+          </ButtonText>
+        </Button>
+      </VStack>
+    </BaseContainer>
+  );
 };
 
 export default GenderScreen;

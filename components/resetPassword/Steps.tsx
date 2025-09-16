@@ -13,6 +13,7 @@ import {
     InputSlot,
     Text,
     VStack,
+    Input,
 } from "@/gluestackComponents";
 
 import { useMutation } from "@tanstack/react-query";
@@ -23,7 +24,6 @@ import { useFormContext, Controller } from "react-hook-form";
 
 import OTPCodeInput from "@/components/signup/OtpCodeInput";
 
-import { Input } from "../ui/Input";
 
 import { VerifyOtpCode } from "@/connection/auth/resetPasswordConnection";
 
@@ -47,10 +47,8 @@ export const StepEmailOrUsername = memo(() => {
                     field: { onBlur, onChange, ref, value, disabled },
                 }) => (
                     <Input
-                        size="lg"
-                        isDisabled={disabled}
+                        variant="outline"
                         isInvalid={!!errors.emailOrUsername?.message}
-                        $invalid-borderColor="$negative"
                     >
                         <InputField
                             placeholder="Email ou nome de usuário"

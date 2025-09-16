@@ -23,6 +23,8 @@ import { Heading, Paragraph, Title } from "@/components/typography";
 import { User, Briefcase, AlertCircle, CheckCircle } from "lucide-react-native";
 import { useAuth } from "@/Context/AuthProvider";
 import { toast } from "burnt";
+import { useTranslation } from "react-i18next";
+
 import {
     updateProfile,
     updateUserAccountType,
@@ -36,6 +38,8 @@ import { ProfessionalOnboardingFlow } from "@/components/signup/ProfessionalOnbo
 
 const AccountType = () => {
     const { user } = useAuth();
+    const { t } = useTranslation();
+
 
     console.log(user);
     
@@ -64,11 +68,12 @@ const AccountType = () => {
                 });
             },
             onError: (error: any) => {
-                toast({
-                    title: "Erro",
-                    message: "Falha ao atualizar documento.",
+               toast({
+                    title: t("common.error"),
+                    message: t("accountType.updateDocumentError"),
                     haptic: "error",
                 });
+
             },
         });
 
@@ -113,18 +118,17 @@ const AccountType = () => {
             setIsValidatingCode(true);
             try {
                 setCodeSuccess(true);
-                toast({
-                    title: "Código válido",
-                    message: "Iniciando configuração profissional...",
-                    haptic: "success",
-                });
+                toast({ 
+                    title: t("accountType.validate.inviteValidTitle"), 
+                    message: t("accountType.validate.inviteValidMsg"),
+                    haptic: "success"
+                })
                 setTimeout(() => {
                     setShowProfessionalFlow(true);
                 }, 1000);
             } catch (err: any) {
                 setCodeError(
-                    err?.response?.data?.message ||
-                    "Código de convite inválido.",
+                    err?.response?.data?.message ?? t("accountType.validate.inviteInvalid")
                 );
             } finally {
                 setIsValidatingCode(false);
@@ -154,16 +158,18 @@ const AccountType = () => {
                 type: selectedAccountType,
             }));
             toast({
-                title: "Atualizado",
-                message: "Sucesso.",
+                title: t("common.updated"),
+                message: t("common.success"),
                 haptic: "success",
             });
+
         } catch {
             toast({
-                title: "Erro",
-                message: "Falha ao atualizar.",
+                title: t("common.error"),
+                message: t("accountType.updateError"),
                 haptic: "error",
             });
+
         } finally {
             setIsSaving(false);
         }
@@ -195,7 +201,7 @@ const AccountType = () => {
             onPress={onSelect}
             borderWidth={1.5}
             borderColor={isSelected ? "$primaryDefault" : "$gray200"}
-            borderRadius="$lg"
+            borderRadius="$2xl"
             p="$4"
             bg={isSelected ? "$white" : "$white"}
         >
@@ -240,7 +246,8 @@ const AccountType = () => {
         return (
             <BaseContainer>
                 <VStack flex={1}>
-                    <HeaderContainer title="Tipo de conta" />
+                    <HeaderContainer title={t("accountType.title")} />
+
                     <VStack flex={1} justifyContent="center" alignItems="center" px="$6">
                         <Box
                             bg="$gray50"
@@ -253,14 +260,13 @@ const AccountType = () => {
                         >
                             <Briefcase size={48} color={Colors.gray600} />
                             <Heading level={1} mt="$4" textAlign="center">
-                                Análise em Andamento
+                                 {t("accountType.approval.title")}
                             </Heading>
                             <Paragraph size="md" mt="$2" textAlign="center" color="$gray600">
-                                Sua solicitação para se tornar um profissional está sendo analisada.
-                                Isso pode levar alguns dias. Você será notificado assim que a análise for concluída.
+                                {t("accountType.approval.body")}
                             </Paragraph>
                             <Paragraph size="sm" mt="$4" textAlign="center" color="$gray500">
-                                Enquanto isso, você pode continuar usando sua conta pessoal normalmente.
+                               {t("accountType.approval.note")}
                             </Paragraph>
                         </Box>
                     </VStack>
@@ -310,15 +316,14 @@ const AccountType = () => {
                                 <Fragment>
                                     <VStack gap="$4" mt="$2">
                                         <Paragraph>
-                                            Defina o tipo de conta ideal para a
-                                            sua experiência no Dimber.
+                                             {t("accountType.subtitle")}
                                         </Paragraph>
                                     </VStack>
 
                                     <VStack gap="$4" mt="$6">
                                         <AccountCard
-                                            title="Conta Pessoal"
-                                            description="Ideal para se conectar e enviar mensagens. Seu perfil não aparecerá em buscas públicas."
+                                            title={t("accountType.personal.title")}
+                                            description={t("accountType.personal.description")}
                                             icon={User}
                                             isSelected={
                                                 selectedAccountType ===
@@ -331,9 +336,9 @@ const AccountType = () => {
                                             }
                                         />
                                         <AccountCard
-                                            title="Conta Profissional"
-                                            description="Ideal para personalidades ou para quem presta serviços. Permite receber mensagens pagas e seu perfil aparecerá nas buscas."
-                                            icon={Briefcase}
+                                             title={t("accountType.professional.title")}
+                                             description={t("accountType.professional.description")}
+                                             icon={Briefcase}
                                             isSelected={
                                                 selectedAccountType ===
                                                 "PROFESSIONAL"
@@ -351,7 +356,7 @@ const AccountType = () => {
                                         "PROFESSIONAL" &&
                                         !user?.wasProfessional && (
                                             <VStack mt="$6" space="sm">
-                                                <Title>Validar conta</Title>
+                                                <Title>{t("accountType.validate.title")}</Title>
                                                 <HStack
                                                     mt="$2"
                                                     space="md"
@@ -378,7 +383,7 @@ const AccountType = () => {
                                                                     : "$Inter_400Regular"
                                                             }
                                                         >
-                                                            Possuo convite
+                                                            {t("accountType.validate.haveInvite")}
                                                         </Text>
                                                     </Pressable>
                                                     <Pressable
@@ -400,7 +405,7 @@ const AccountType = () => {
                                                                     : "$Inter_400Regular"
                                                             }
                                                         >
-                                                            Não possuo convite
+                                                           {t("accountType.validate.noInvite")}
                                                         </Text>
                                                     </Pressable>
                                                 </HStack>
@@ -422,7 +427,7 @@ const AccountType = () => {
                                                         >
 
                                                             <InputField
-                                                                placeholder="Digite o código de convite"
+                                                                placeholder={t("accountType.validate.invitePlaceholder")}
                                                                 value={
                                                                     inviteCode
                                                                 }
@@ -479,9 +484,7 @@ const AccountType = () => {
                                                                     }
                                                                     color="$success600"
                                                                 >
-                                                                    Código
-                                                                    válido!
-                                                                    Iniciando configuração...
+                                                                  {t("accountType.validate.inviteSuccessInline")}
                                                                 </Text>
                                                             </HStack>
                                                         )}
@@ -502,12 +505,12 @@ const AccountType = () => {
                                                                 >
                                                                     <Spinner color="white" />
                                                                     <ButtonText>
-                                                                        Verificando...
+                                                                        {t("common.verifying")}
                                                                     </ButtonText>
                                                                 </HStack>
                                                             ) : (
                                                                 <ButtonText>
-                                                                    Verificar
+                                                                    {t("common.verify")}
                                                                 </ButtonText>
                                                             )}
                                                         </Button>
@@ -519,12 +522,7 @@ const AccountType = () => {
                                                             color="$gray700"
                                                             mb="$4"
                                                         >
-                                                            Digite o seu CPF
-                                                            para solicitar o
-                                                            convite, ele é
-                                                            essencial para
-                                                            futuros saques
-                                                            bancários.
+                                                            {t("accountType.validate.cpfExplainer")}
                                                         </Paragraph>
                                                         <Input
                                                             variant="outline"
@@ -554,9 +552,7 @@ const AccountType = () => {
                                                                             cleanCpf,
                                                                         )
                                                                     ) {
-                                                                        setCpfError(
-                                                                            "CPF inválido",
-                                                                        );
+                                                                        setCpfError(t("accountType.validate.cpfInvalid"));
                                                                     } else {
                                                                         setCpfError(
                                                                             null,
@@ -621,13 +617,12 @@ const AccountType = () => {
                                                                 >
                                                                     <Spinner color="white" />
                                                                     <ButtonText>
-                                                                        Salvando...
+                                                                        {t("common.saving")}
                                                                     </ButtonText>
                                                                 </HStack>
                                                             ) : (
-                                                                <ButtonText>
-                                                                    Solicitar
-                                                                    convite
+                                                               <ButtonText>
+                                                                {t("accountType.validate.requestInvite")}
                                                                 </ButtonText>
                                                             )}
                                                         </Button>
@@ -656,11 +651,12 @@ const AccountType = () => {
                                 {isSaving ? (
                                     <HStack space="sm" alignItems="center">
                                         <Spinner color="white" />
-                                        <ButtonText>Salvando...</ButtonText>
+                                        <ButtonText>{t("common.saving")}</ButtonText>
                                     </HStack>
                                 ) : (
-                                    <ButtonText>Salvar</ButtonText>
+                                    <ButtonText>{t("common.save")}</ButtonText>
                                 )}
+
                             </Button>
                         </VStack>
                     )}

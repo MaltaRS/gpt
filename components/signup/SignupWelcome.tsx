@@ -37,12 +37,11 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                         textAlign="center"
                         color="#222"
                     >
-                        {t("signup.welcome.title", "Cadastro completo!")}
+                        {t("signup.welcome.title")}
                     </Text>
                     <Text fontSize="$md" textAlign="center" color="#555">
                         {t(
-                            "signup.welcome.subtitle",
-                            "Você está pronto para começar a usar o Dimber.",
+                            "signup.welcome.subtitle"
                         )}
                     </Text>
                 </VStack>
@@ -56,7 +55,7 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                 <ButtonText
 
                 >
-                    {t("signup.welcome.cta", "Vamos lá!")}
+                    {t("signup.welcome.cta")}
                 </ButtonText>
             </Button>
         </BaseContainer>
