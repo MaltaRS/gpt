@@ -180,8 +180,6 @@ const ChatsScreen = () => {
         }, [queryClient, selectedCategory, activeCategory]),
     );
 
-    console.log(selectedCategory);
-
     return (
         <BaseContainer gap="$2">
             <MainTitle

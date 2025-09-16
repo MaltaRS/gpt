@@ -45,7 +45,7 @@ export default function TabLayout() {
         },
         {
             name: "chats",
-            href: "/chats?category=",
+            href: "/chats",
         },
         {
             name: "chats",
