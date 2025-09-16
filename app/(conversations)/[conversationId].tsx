@@ -49,10 +49,6 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { ActionMenu, ActionMenuItem } from "@/components/ui/ActionMenu";
 import { ProfileMenu } from "@/components/profile/ProfileMenu";
 
-
-
-
-
 import { FakeTabs } from "@/components/chats/Faketabs";
 import { GoBack } from "@/components/ui/GoBack";
 import {
@@ -91,16 +87,18 @@ const ChatsScreen = () => {
     const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
     const [showReviewModal, setShowReviewModal] = useState(false);
 
-    const handleBlock = () => {};     // depois pluga seu modal de bloqueio
-    const handlePayments = () => {};  // depois abre seu fluxo de pagamento
-    const handleReport = () => {};   
+    const handleBlock = () => {}; // depois pluga seu modal de bloqueio
+    const handlePayments = () => {}; // depois abre seu fluxo de pagamento
+    const handleReport = () => {};
 
-       const chatMenuItems: ActionMenuItem[] = [
+    const chatMenuItems: ActionMenuItem[] = [
         {
             key: "refund",
             label: "Estorno",
             // icon: <Refund width={16} height={16} />, // use seu SVG se existir
-            icon: <MaterialIcons name="undo" size={18} color={Colors.gray700} />, // fallback
+            icon: (
+                <MaterialIcons name="undo" size={18} color={Colors.gray700} />
+            ), // fallback
         },
         {
             key: "report",
@@ -112,9 +110,15 @@ const ChatsScreen = () => {
             key: "mediation",
             label: "Mediação",
             // icon: <Mediation width={16} height={16} />, // use seu SVG se existir
-            icon: <MaterialIcons name="handshake" size={18} color={Colors.gray700} />, // fallback
+            icon: (
+                <MaterialIcons
+                    name="handshake"
+                    size={18}
+                    color={Colors.gray700}
+                />
+            ), // fallback
         },
-        ];
+    ];
 
     const { conversationId } = useLocalSearchParams<{
         conversationId: string;
@@ -489,106 +493,134 @@ const ChatsScreen = () => {
     return (
         <BaseContainer px="$0" pt={36}>
             <>
-              <HStack
-                gap="$3"
-                px="$3"
-                py="$2"
-                alignItems="center"
-                borderColor="$gray200"
-                bgColor="$white"
-                borderBottomWidth={1}
-                justifyContent="space-between"
-                >
-                {/* Esquerda: voltar + Infos Profile */}
-                <HStack gap="$3" alignItems="center" flex={1}>
-                    <GoBack
-                    onPress={() => {
-                        if (formActive && (contactConversation?.messages.length ?? 0) > 0) {
-                        setFormActive(false);
-                        return;
-                        }
-                        router.back();
-                    }}
-                    />
-
-                    <Pressable
+                <HStack
                     gap="$3"
+                    px="$3"
+                    py="$2"
                     alignItems="center"
-                    flexDirection="row"
-                    onPress={() => {
-                        if (!contact || isLoading) return;
-                        router.push(`(profile)/${contact.uuid}`);
-                    }}
-                    flex={1}
-                    >
-                    {isLoading ? (
-                        <ConversationHeaderSkeleton />
-                    ) : (
-                        contact && (
-                        <>
-                        {isLoading ? (
-                <ConversationHeaderSkeleton />
-                ) : (
-                contact && (
-                    <>
-                    <Avatar size="sm">
-                        <AvatarFallbackText>{contact.name}</AvatarFallbackText>
-                        {contact.icon && (
-                        <AvatarImage
-                            source={{ uri: contact.icon }}
-                            alt={`Foto de perfil de ${contact.name}`}
+                    borderColor="$gray200"
+                    bgColor="$white"
+                    borderBottomWidth={1}
+                    justifyContent="space-between"
+                >
+                    <HStack gap="$3" alignItems="center" flex={1}>
+                        <GoBack
+                            onPress={() => {
+                                if (
+                                    formActive &&
+                                    (contactConversation?.messages.length ??
+                                        0) > 0
+                                ) {
+                                    setFormActive(false);
+                                    return;
+                                }
+                                router.back();
+                            }}
                         />
-                        )}
-                        {isOnline && <AvatarBadge />}
-                    </Avatar>
 
-                    <VStack gap={2}>
-                        <HStack alignItems="center" gap="$1">
-                            <ProfileName size="md">{contact.name}</ProfileName>
-                            {contact.verifiedAt !== null && (
-                                <MaterialIcons
-                                name="verified"
-                                size={12}
-                                color={Colors.primaryDefault}
-                                style={{ marginTop: 2 }}
-                                />
+                        <Pressable
+                            gap="$3"
+                            alignItems="center"
+                            flexDirection="row"
+                            onPress={() => {
+                                if (!contact || isLoading) return;
+                                router.push(`/(profile)/${contact.uuid}`);
+                            }}
+                            flex={1}
+                        >
+                            {isLoading ? (
+                                <ConversationHeaderSkeleton />
+                            ) : (
+                                contact && (
+                                    <>
+                                        {isLoading ? (
+                                            <ConversationHeaderSkeleton />
+                                        ) : (
+                                            contact && (
+                                                <>
+                                                    <Avatar size="sm">
+                                                        <AvatarFallbackText>
+                                                            {contact.name}
+                                                        </AvatarFallbackText>
+                                                        {contact.icon && (
+                                                            <AvatarImage
+                                                                source={{
+                                                                    uri: contact.icon,
+                                                                }}
+                                                                alt={`Foto de perfil de ${contact.name}`}
+                                                            />
+                                                        )}
+                                                        {isOnline && (
+                                                            <AvatarBadge />
+                                                        )}
+                                                    </Avatar>
+
+                                                    <VStack gap={2}>
+                                                        <HStack
+                                                            alignItems="center"
+                                                            gap="$1"
+                                                        >
+                                                            <ProfileName size="md">
+                                                                {contact.name}
+                                                            </ProfileName>
+                                                            {contact.verifiedAt !==
+                                                                null && (
+                                                                <MaterialIcons
+                                                                    name="verified"
+                                                                    size={12}
+                                                                    color={
+                                                                        Colors.primaryDefault
+                                                                    }
+                                                                    style={{
+                                                                        marginTop: 2,
+                                                                    }}
+                                                                />
+                                                            )}
+                                                        </HStack>
+
+                                                        <HStack
+                                                            alignItems="center"
+                                                            gap="$1"
+                                                        >
+                                                            <Tag
+                                                                size="xs"
+                                                                color="$gray500"
+                                                            >
+                                                                {formatCentsToMoney(
+                                                                    contact.price ??
+                                                                        6000,
+                                                                )}
+                                                            </Tag>
+                                                            {isOnline && (
+                                                                <Label
+                                                                    size="sm"
+                                                                    color="$green600"
+                                                                >
+                                                                    • Online
+                                                                </Label>
+                                                            )}
+                                                        </HStack>
+                                                    </VStack>
+                                                </>
+                                            )
+                                        )}
+                                    </>
+                                )
                             )}
-                        </HStack>
+                        </Pressable>
+                    </HStack>
 
-                        <HStack alignItems="center" gap="$1">
-                            <Tag size="xs" color="$gray500">
-                                {formatCentsToMoney(contact.price ?? 6000)}
-                            </Tag>
-                            {isOnline && (
-                                <Label size="sm" color="$green600">
-                                • Online
-                                </Label>
-                            )}
-                        </HStack>
-                    </VStack>
-                    </>
-                )
-                )}
-            </>
-            )
-        )}
-        </Pressable>
-    </HStack>
-
-        {contact?.id ? (
-            <ProfileMenu
-            userId={String(contact.id)}
-            // opcional: informe o estado inicial, se tiver
-            // isBlocked={contactConversation?.isBlocked}
-            onBlock={handleBlock}
-            onPayments={handlePayments}
-            onReport={handleReport}
-            />
-        ) : (
-            <Box width={40} /> 
-        )}
-        </HStack>
-
+                    {contact?.id ? (
+                        <ProfileMenu
+                            userId={String(contact.id)}
+                            onBlock={handleBlock}
+                            onPayments={handlePayments}
+                            onReport={handleReport}
+                        />
+                    ) : (
+                        <Box width={40} />
+                    )}
+                </HStack>
 
                 <VStack flex={1}>
                     {formActive ? (

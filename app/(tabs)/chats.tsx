@@ -175,10 +175,12 @@ const ChatsScreen = () => {
     useFocusEffect(
         useCallback(() => {
             queryClient.invalidateQueries({
-                queryKey: ["conversations"],
+                queryKey: ["conversations", selectedCategory ?? activeCategory],
             });
-        }, [queryClient]),
+        }, [queryClient, selectedCategory, activeCategory]),
     );
+
+    console.log(selectedCategory);
 
     return (
         <BaseContainer gap="$2">

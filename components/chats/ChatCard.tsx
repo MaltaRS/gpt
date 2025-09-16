@@ -165,13 +165,9 @@ export const ChatCard = ({
                     <ProfileName size="md">
                         {chat.displayPrice
                             ? formatCentsToMoney(chat.paidPrice)
-                            : !isProfessional || isCreator
-                              ? name ||
-                                chat.participant?.gender ||
-                                "Unknown User"
-                              : chat.paidPrice > 0
-                                ? formatCentsToMoney(chat.paidPrice)
-                                : "Not paid"}
+                            : name ||
+                              chat.participant?.gender ||
+                              "Unknown User"}
                     </ProfileName>
                     <HStack alignItems="center">
                         {newMessages.length > 1 ? (
