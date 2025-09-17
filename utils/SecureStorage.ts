@@ -3,7 +3,8 @@ import { MMKV } from "react-native-mmkv";
 export class SecureStoreEncrypted {
     private static storage = new MMKV({
         id: "secure_encrypted_storage",
-        encryptionKey: process.env.SECURE_STORAGE_KEY || "secure_storage_key",
+        encryptionKey:
+            process.env.EXPO_PUBLIC_SECURE_STORAGE_KEY || "secure_storage_key",
     });
 
     static saveItem(key: string, value: string): void {
