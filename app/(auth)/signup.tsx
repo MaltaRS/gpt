@@ -92,79 +92,98 @@ export type Step = {
 };
 
 const SignUp = () => {
-    const { t } = useTranslation(); // Hook movido para dentro do componente
-    
-    // Schema criado dentro do componente para ter acesso ao t
+    const { t } = useTranslation();
+
     const createUserFormSchema = z
         .object({
             email: z
-              .string({ required_error: t("signup.validation.emailRequired") })
-              .email(t("signup.validation.emailInvalid")),
+                .string({
+                    required_error: t("signup.validation.emailRequired"),
+                })
+                .email(t("signup.validation.emailInvalid")),
             password: z
-              .string({ required_error: t("signup.validation.passwordRequired") })
-              .min(6, t("signup.validation.passwordMinLength")),
+                .string({
+                    required_error: t("signup.validation.passwordRequired"),
+                })
+                .min(6, t("signup.validation.passwordMinLength")),
 
             confirm_password: z.string({
                 required_error: t("signup.validation.confirmPasswordRequired"),
-                }),
+            }),
 
-           name: z
+            name: z
                 .string({ required_error: t("signup.validation.nameRequired") })
                 .refine((name) => name.trim().includes(" "), {
-                  message: t("signup.validation.fullNameRequired"),
+                    message: t("signup.validation.fullNameRequired"),
                 }),
 
             nickname: z.string().optional(),
             useNickname: z.boolean().optional(),
-            country: z.string({ required_error:  t("signup.validation.countryRequired") }),
+            country: z.string({
+                required_error: t("signup.validation.countryRequired"),
+            }),
             birthDate: z
-                .string({ required_error:  t("signup.validation.birthDateRequired")  })
+                .string({
+                    required_error: t("signup.validation.birthDateRequired"),
+                })
                 .superRefine((value, ctx) => {
                     const result = validateBirthDate(value);
 
                     if (!result.valid) {
                         ctx.addIssue({
                             code: z.ZodIssueCode.custom,
-                            message: result.error || t("signup.validation.birthDateInvalid") ,
+                            message:
+                                result.error ||
+                                t("signup.validation.birthDateInvalid"),
                         });
                     }
                 }),
             gender: z.enum(
                 ["MALE", "FEMALE", "TRANS_MALE", "TRANS_FEMALE", "NON_BINARY"],
                 {
-                    required_error:  t("signup.validation.genderRequired") ,
+                    required_error: t("signup.validation.genderRequired"),
                 },
             ),
             pronouns: z.enum(["HE", "SHE"]).optional(),
             username: z
-              .string()
-              .min(3, t("signup.validation.usernameMinLength"))
-              .regex(/^[a-z-]+$/, t("signup.validation.usernameFormat"))
-              .refine((username) => !username.includes(" "), {
-                message: t("signup.validation.usernameNoSpaces"),
-              })
-              .optional(),
+                .string()
+                .min(3, t("signup.validation.usernameMinLength"))
+                .regex(/^[a-z-]+$/, t("signup.validation.usernameFormat"))
+                .refine((username) => !username.includes(" "), {
+                    message: t("signup.validation.usernameNoSpaces"),
+                })
+                .optional(),
 
             type: z.enum(["REGULAR", "PROFESSIONAL"]).default("REGULAR"),
             faceValidation: z.boolean().optional(),
-            
+
             document: z
-              .string({ required_error: t("signup.validation.cpfRequired") })
-              .refine((cpf) => validateDocument(cpf), t("signup.validation.cpfInvalid"))
-              .optional(),
+                .string({ required_error: t("signup.validation.cpfRequired") })
+                .refine(
+                    (cpf) => validateDocument(cpf),
+                    t("signup.validation.cpfInvalid"),
+                )
+                .optional(),
 
             inviteCode: z.string().optional(),
             inviterId: z.number().optional(),
             proceedWithoutInvite: z.boolean().optional(),
-            
-            categories: z.array(z.number()).min(1, t("signup.validation.categoryRequired")).optional(),
-            interests: z.array(z.string()).min(3, t("signup.validation.interestsRequired")).optional(),
 
+            categories: z
+                .array(z.number())
+                .min(1, t("signup.validation.categoryRequired"))
+                .optional(),
+            interests: z
+                .array(z.string())
+                .min(3, t("signup.validation.interestsRequired"))
+                .optional(),
         })
         .refine(
             (data) => {
-                // Se for profissional, convite é obrigatório a menos que opte por prosseguir sem convite
-                if (data.type === "PROFESSIONAL" && !data.proceedWithoutInvite) {
+                if (
+                    data.type === "PROFESSIONAL" &&
+                    !data.proceedWithoutInvite
+                ) {
                     return Boolean(data.inviteCode) && Boolean(data.inviterId);
                 }
                 return true;
@@ -212,7 +231,7 @@ const SignUp = () => {
     type CreateUserForm = z.infer<typeof createUserFormSchema> & {
         confirm_password: string;
     };
-    
+
     const router = useRouter();
     const queryClient = useQueryClient();
 
@@ -223,12 +242,11 @@ const SignUp = () => {
     const [revalidateEmail, setRevalidateEmail] = useState(false);
 
     const verifiedEmail = useMemo(() => {
-      const manual = SecureStoreUnencrypted.getItem("verified_email");
-      if (manual) return manual;
-      if (user?.email) return user.email;
-      return "";
+        const manual = SecureStoreUnencrypted.getItem("verified_email");
+        if (manual) return manual;
+        if (user?.email) return user.email;
+        return "";
     }, [revalidateEmail, user]);
-
 
     const { mutateAsync: createPendingUser } = useMutation({
         mutationFn: CreatePendingUser,
@@ -330,7 +348,6 @@ const SignUp = () => {
                 preset: "error",
             });
 
-
             return false;
         }
 
@@ -340,7 +357,6 @@ const SignUp = () => {
 
         return true;
     }, [createPendingUser, getValues, t]);
-
 
     const getNextStep = useCallback(
         () => steps.activeStep + 1,
@@ -365,7 +381,7 @@ const SignUp = () => {
                 formProps.setError("confirm_password", {
                     type: "manual",
 
-                   message: t("signup.errors.passwordMismatch"),
+                    message: t("signup.errors.passwordMismatch"),
                 });
 
                 return;
@@ -389,7 +405,7 @@ const SignUp = () => {
             })),
             activeStep: nextStep,
         });
-        }, [
+    }, [
         formProps,
         getValues,
         isGlobalLoading,
@@ -398,8 +414,7 @@ const SignUp = () => {
         steps.steps,
         getNextStep,
         t,
-      ]);
-
+    ]);
 
     const OnSubmit = async (data: CreateUserForm) => {
         setIsGlobalLoading(true);
@@ -474,8 +489,31 @@ const SignUp = () => {
             if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
+                setIsBasicFlow(false);
+                const advancedSteps = getProfessionalAdvancedFlowSteps();
+                const faceStep = advancedSteps.findIndex((step) =>
+                    step.fields.includes("faceValidation"),
+                );
+
+                setSteps({
+                    steps: advancedSteps.map((step, idx) => ({
+                        ...step,
+                        active: idx === faceStep,
+                    })),
+                    activeStep: faceStep,
+                });
+
+                setNeedsAdvancedSetup(false);
+            } else if (
+                isBasicFlow &&
+                steps.activeStep === getBasicFlowSteps().length - 1
+            ) {
                 setSignupBasicComplete(true);
-                router.replace("/(auth)/signup-welcome");
+                router.replace("/signup-welcome");
+            } else {
+                setNeedsAdvancedSetup(false);
+                setSignupBasicComplete(true);
+                router.replace("/signup-welcome");
             }
         } catch (error: any) {
             console.error(error.request?._response);
@@ -483,7 +521,6 @@ const SignUp = () => {
                 t("common.error"),
                 `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
             );
-
         } finally {
             setIsGlobalLoading(false);
         }
@@ -502,14 +539,13 @@ const SignUp = () => {
             router.replace("/(auth)/awaiting-approval");
         } catch (error: any) {
             Alert.alert(
-              t("common.error"),
-              `${t("signupFlow.faceValidationError")} ${error.response?.data?.message || error}`,
+                t("common.error"),
+                `${t("signupFlow.faceValidationError")} ${error.response?.data?.message || error}`,
             );
-
         } finally {
             setIsGlobalLoading(false);
         }
-}, [router, setIsGlobalLoading, t, setAwaitingApproval]);
+    }, [router, setIsGlobalLoading, t, setAwaitingApproval]);
 
     const resendCodeTiming = useMemo(
         () => (120 + (timeLeft - 300) <= 0 ? 0 : 120 + (timeLeft - 300)),
@@ -767,11 +803,10 @@ const SignUp = () => {
                 activeStep: basicStepsLength - 1,
             });
         } catch (error: any) {
-           Alert.alert(
-              t("common.error"),
-              `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+            Alert.alert(
+                t("common.error"),
+                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
             );
-
         } finally {
             setIsGlobalLoading(false);
         }
@@ -809,10 +844,9 @@ const SignUp = () => {
             console.error(error.response?.data);
 
             Alert.alert(
-              t("common.error"),
-              `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+                t("common.error"),
+                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
             );
-
         } finally {
             setIsGlobalLoading(false);
         }
@@ -973,8 +1007,8 @@ const SignUp = () => {
                                 )}
 
                                 {!isGlobalLoading && (
-                                  <ButtonText>
-                                    {t("signupFlow.continueAdvanced")}
+                                    <ButtonText>
+                                        {t("signupFlow.continueAdvanced")}
                                     </ButtonText>
                                 )}
                             </Button>
@@ -985,7 +1019,7 @@ const SignUp = () => {
                                 onPress={handleBasicFlowComplete}
                             >
                                 <ButtonText color="$primaryDefault">
-                                  {t("signupFlow.skipAdvanced")}
+                                    {t("signupFlow.skipAdvanced")}
                                 </ButtonText>
                             </Button>
                         </VStack>
@@ -1057,7 +1091,9 @@ const SignUp = () => {
                                     )}
 
                                     {!isGlobalLoading && (
-                                      <ButtonText>{t("signupFlow.finalize")}</ButtonText>
+                                        <ButtonText>
+                                            {t("signupFlow.finalize")}
+                                        </ButtonText>
                                     )}
                                 </Button>
                             </VStack>
@@ -1106,7 +1142,9 @@ const SignUp = () => {
                             )}
 
                             {!isGlobalLoading && (
-                              <ButtonText>{t("signupFlow.continue")}</ButtonText>
+                                <ButtonText>
+                                    {t("signupFlow.continue")}
+                                </ButtonText>
                             )}
                         </Button>
                     )}
@@ -1127,9 +1165,12 @@ const SignUp = () => {
                             textAlign="center"
                             disabled={resendCodeTiming !== 0}
                         >
-                        {t("signupFlow.resendCode")}{" "}
-                        {resendCodeTiming !== 0 ? t("common.secondsShort", { count: resendCodeTiming }) : ""}
-
+                            {t("signupFlow.resendCode")}{" "}
+                            {resendCodeTiming !== 0
+                                ? t("common.secondsShort", {
+                                      count: resendCodeTiming,
+                                  })
+                                : ""}
                         </Paragraph>
                     </Pressable>
                 )}
