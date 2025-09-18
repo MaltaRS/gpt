@@ -308,7 +308,7 @@ const AccountType = () => {
             <VStack flex={1} justifyContent="space-between">
                 <ScrollView flex={1} showsVerticalScrollIndicator={false}>
                     <VStack pb="$4">
-                        <HeaderContainer title="Tipo de conta" />
+                        <HeaderContainer title={t("accountType.title")} />
                         <VStack mt="$2">
                             {selectedAccountType == null ? (
                                 <LoadingSkeleton />
@@ -651,10 +651,10 @@ const AccountType = () => {
                                 {isSaving ? (
                                     <HStack space="sm" alignItems="center">
                                         <Spinner color="white" />
-                                        <ButtonText>{t("common.saving")}</ButtonText>
+                                        <ButtonText  size="lg">{t("common.saving")}</ButtonText>
                                     </HStack>
                                 ) : (
-                                    <ButtonText>{t("common.save")}</ButtonText>
+                                    <ButtonText size="lg">{t("common.save")}</ButtonText>
                                 )}
 
                             </Button>

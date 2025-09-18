@@ -15,6 +15,8 @@ import {
   VStack,
   Spinner, // 👈 Import do spinner
 } from "@/gluestackComponents";
+import PrimaryButton from "@/components/ui/PrimaryButton";
+
 
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
@@ -155,7 +157,7 @@ const WelcomeScreen = () => {
             <Paragraph weight="semibold">
               {t("welcome.emailOrUsernameLabel")}
             </Paragraph>
-            <VStack gap="$2">
+            <VStack gap="$2" mb="$4">
               <Controller
                 control={control}
                 name="emailOrUsername"
@@ -176,18 +178,15 @@ const WelcomeScreen = () => {
                 </Paragraph>
               )}
             </VStack>
-          </VStack>
-          <Button
-            mt="$4"
-            onPress={handleSubmit(HandleLogin)}
-            isDisabled={!watch("emailOrUsername") || isLoading} // 👈 trava botão
-          >
-            {isLoading ? (
-              <Spinner color="white" /> // 👈 Spinner no lugar do texto
-            ) : (
-              <ButtonText>{t("welcome.continueButton")}</ButtonText>
-            )}
-          </Button>
+          </VStack >
+          <PrimaryButton 
+            variant="lg"
+            title={t("welcome.continueButton")}
+            onPress={handleSubmit(HandleLogin)}                 // << full width
+            isDisabled={!watch("emailOrUsername") || isLoading} // << trava quando vazio ou carregando
+            icon={isLoading ? <Spinner color="white" /> : undefined} // << mostra spinner como ícone
+            iconPosition="right"                                // << mantém texto estável
+          />
           <Link href="/(auth)/signup" asChild>
             <Text
               size="sm"

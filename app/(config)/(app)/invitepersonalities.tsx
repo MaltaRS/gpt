@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 
 import { Share, Alert, StyleSheet, Animated } from "react-native";
 
+import { useTranslation } from "react-i18next";
+
 import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 
@@ -46,6 +48,7 @@ export default function SharedDimberScreen() {
     const [loading, setLoading] = useState(true);
     const [allowed, setAllowed] = useState<boolean>(false);
     const router = useRouter();
+    const { t } = useTranslation();
 
     useEffect(() => {
         const loadData = async () => {
@@ -120,46 +123,46 @@ export default function SharedDimberScreen() {
         },
         onError: (err) => console.error("Erro ao gerar código:", err),
     });
+const handleGenerateCode = async () => {
+    if (cooldown > 0) {
+        Alert.alert(
+            t("sharedDimber.waitTitle"),
+            t("sharedDimber.waitMessage", { cooldown }),
+        );
+        return;
+    }
 
-    const handleGenerateCode = async () => {
-        if (cooldown > 0) {
-            Alert.alert(
-                "Aguarde",
-                `Você pode gerar outro código em ${cooldown}s.`,
-            );
-            return;
-        }
+    setCooldown(30);
+    try {
+        await generateCodeMutation.mutateAsync();
+    } catch (error) {
+        console.error(t("sharedDimber.generateCodeError"), error);
+        setCooldown(0); // Reset cooldown on error
+    }
+};
 
-        setCooldown(30);
-        try {
-            await generateCodeMutation.mutateAsync();
-        } catch (error) {
-            console.error("Erro ao gerar código:", error);
-            setCooldown(0); // Reset cooldown on error
-        }
-    };
+const handleCopyCode = async () => {
+    if (!referralCode) return;
+    await Clipboard.setStringAsync(referralCode);
+    Alert.alert(t("sharedDimber.copiedTitle"), t("sharedDimber.copiedMessage"));
+};
 
-    const handleCopyCode = async () => {
-        if (!referralCode) return;
-        await Clipboard.setStringAsync(referralCode);
-        Alert.alert("Copiado!", "Seu código de indicação foi copiado.");
-    };
+const handleShareCode = async () => {
+    if (!referralCode) return;
+    try {
+        await Share.share({
+            message: t("sharedDimber.shareMessage", { referralCode }),
+        });
+    } catch (error) {
+        console.error(t("sharedDimber.shareError"), error);
+    }
+};
 
-    const handleShareCode = async () => {
-        if (!referralCode) return;
-        try {
-            await Share.share({
-                message: `Use meu código de indicação para ganhar benefícios: https://dimber.io/${referralCode}`,
-            });
-        } catch (error) {
-            console.error("Erro ao compartilhar:", error);
-        }
-    };
 
     return (
         <BaseContainer>
             <VStack flex={1}>
-                <HeaderContainer title="Convidar Personalidades" />
+                <HeaderContainer title={t("sharedDimber.headerTitle")} />
                 <VStack px="$4" py="$16" gap="$6" width="100%">
                     {/* Hero Section */}
                     <VStack alignItems="center" gap="$6">
@@ -181,7 +184,7 @@ export default function SharedDimberScreen() {
                         <VStack alignItems="center" gap="$2" maxWidth="$80">
                             <Title size="2xl" textAlign="center">
                                 {" "}
-                                Compartilhe o Dimber com seus amigos
+                                {t("sharedDimber.mainTitle")}
                             </Title>
                         </VStack>
                     </VStack>
@@ -190,8 +193,7 @@ export default function SharedDimberScreen() {
                         {!referralCode ? (
                             <VStack style={styles.generateCodeContainer}>
                                 <Paragraph textAlign="center">
-                                    Gere seu código de indicação para começar a
-                                    compartilhar
+                                   {t("sharedDimber.generateDescription")}
                                 </Paragraph>
                                 <Button
                                     borderRadius={300}
@@ -212,7 +214,7 @@ export default function SharedDimberScreen() {
                                         textAlign="center"
                                         fontFamily="$Inter_400Regular"
                                     >
-                                        Gerar Meu Código
+                                      {t("sharedDimber.generateButton")}
                                     </ButtonText>
                                 </Button>
                             </VStack>
@@ -231,7 +233,7 @@ export default function SharedDimberScreen() {
                                             color="#00A8FF"
                                         />
                                         <Paragraph textAlign="center">
-                                            Código único para cada indicação.
+                                           {t("sharedDimber.codeDescription")}
                                         </Paragraph>
                                     </HStack>
 
@@ -269,8 +271,9 @@ export default function SharedDimberScreen() {
                                                 fontFamily="$Inter_500Medium"
                                             >
                                                 {cooldown > 0
-                                                    ? `Aguarde ${cooldown}s para gerar um novo código`
-                                                    : "Gerar novo código"}
+                                                    ? t("sharedDimber.cooldownMessage", { cooldown })
+                                                    : t("sharedDimber.generateNewCode")
+}
                                             </ButtonText>
                                         </Button>
                                     </HStack>
@@ -304,14 +307,14 @@ export default function SharedDimberScreen() {
                         textAlign="center"
                         fontFamily="$Inter_500Medium"
                     >
-                        Ficou com alguma dúvida?
+                      {t("sharedDimber.questionsText")}
                     </Text>
                     <Pressable
                         onPress={() => router.push("/(config)/(app)/terms")}
                         style={styles.termsButton}
                     >
-                        <Paragraph color={Colors.primaryDefault}>
-                            Leia nossos termos e condições
+                        <Paragraph size="sm" color={Colors.primaryDefault}>
+                           {t("sharedDimber.termsText")}
                         </Paragraph>
                         <MaterialIcons
                             name="arrow-forward"

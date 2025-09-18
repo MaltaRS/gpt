@@ -12,10 +12,16 @@ import {
     ButtonGroup,
     ButtonText,
     HStack,
+    VStack,
     Text,
 } from "@/gluestackComponents";
 
 import { X } from "lucide-react-native";
+
+import { useTranslation } from "react-i18next";
+
+
+import { Heading, Description, Paragraph } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -35,6 +41,7 @@ type ConfirmationModalProps = {
 };
 
 export const ConfirmationModal = ({
+    
     isOpen,
     title,
     message,
@@ -42,14 +49,20 @@ export const ConfirmationModal = ({
     confirmTextSize = 16,
     cancelTextSize = 16,
     invert,
-    confirmText = "Sim",
-    cancelText = "Cancelar",
+    confirmText = "confirm.yes",
+    cancelText = "confirm.cancel",
     showCloseButton = true,
     onClose,
     onConfirm,
 }: ConfirmationModalProps) => {
+    const { t } = useTranslation();
     return (
-        <AlertDialog isOpen={isOpen} onClose={onClose}>
+        <AlertDialog 
+            isOpen={isOpen} 
+            onClose={() => {
+                onClose();
+            }}
+        >
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
                 bgColor="$white"
@@ -59,127 +72,117 @@ export const ConfirmationModal = ({
                 shadowOpacity={0.25}
                 shadowRadius={3.84}
                 elevation={5}
+                mx="$4"
             >
                 <AlertDialogHeader alignItems="center">
                     <HStack
                         alignItems="center"
-                        justifyContent="space-between"
+                        justifyContent="centers"
                         width="100%"
                     >
-                        <Text
-                            fontSize={titleSize}
-                            fontFamily="$Inter_600SemiBold"
-                            color="$gray800"
+                        <Heading 
+                            size="lg"
+                            textAlign="center"
                         >
                             {title}
-                        </Text>
-                        <AlertDialogCloseButton
-                            bg="$gray100"
-                            borderRadius="$full"
-                        >
-                            <X size={20} color={Colors.gray800} />
-                        </AlertDialogCloseButton>
+                        </Heading>
+              
                     </HStack>
                 </AlertDialogHeader>
-                <AlertDialogBody mb="$1">
-                    <Text
-                        textAlign="center"
-                        fontSize="$md"
-                        color="$gray800"
-                        fontFamily="$Inter_400Regular"
-                        lineHeight="$sm"
-                    >
-                        {message}
-                    </Text>
+                
+                <AlertDialogBody p="$6">
+                    <VStack gap="$4" alignItems="center">
+                        <VStack gap="$2" alignItems="center">
+                            <Paragraph size="sm"
+                                textAlign="center"
+                            >
+                                {message}
+                            </Paragraph>
+                        </VStack>
+                    </VStack>
                 </AlertDialogBody>
+                
                 <AlertDialogFooter>
-                    <ButtonGroup gap="$4" width="100%">
-                        {!invert ? (
-                            <Fragment>
-                                {showCloseButton && (
+                    <VStack gap="$1" w="$full" mt="$2">
+                        <ButtonGroup gap="$4" width="100%">
+                            {!invert ? (
+                                <Fragment>
+                                    {showCloseButton && (
+                                        <Button
+                                            flex={1}
+                                            action="negative"
+                                            size="md"
+                                            mb="$2"
+                                            onPress={onClose}
+                                            bg="$gray100"
+                                            $pressed={{ bg: "$gray200" }}
+                                        >
+                                            <ButtonText
+                                                color="$gray600"
+                                                textAlign="center"
+                                            >
+                                                {t(cancelText)}
+                                            </ButtonText>
+                                        </Button>
+                                    )}
                                     <Button
                                         flex={1}
-                                        action="negative"
-                                        rounded="$full"
-                                        onPress={onClose}
-                                        bg="$gray100"
-                                        $pressed={{ bg: "$gray200" }}
+                                        size="md"
+                                        mb="$2"
+                                        onPress={() => {
+                                            onConfirm();
+                                            onClose();
+                                        }}
+                                        $pressed={{ bg: "$primary600" }}
                                     >
                                         <ButtonText
                                             textAlign="center"
-                                            color="$gray600"
-                                            fontFamily="$Inter_600SemiBold"
-                                            letterSpacing={0.2}
-                                            fontSize={cancelTextSize}
                                         >
-                                            {cancelText}
+                                             {t(confirmText)}
                                         </ButtonText>
                                     </Button>
-                                )}
-                                <Button
-                                    flex={1}
-                                    bg="$primaryDefault"
-                                    rounded="$full"
-                                    onPress={() => {
-                                        onConfirm();
-                                        onClose();
-                                    }}
-                                    $pressed={{ bg: "$primary600" }}
-                                >
-                                    <ButtonText
-                                        textAlign="center"
-                                        fontFamily="$Inter_600SemiBold"
-                                        letterSpacing={0.2}
-                                        fontSize={confirmTextSize}
-                                    >
-                                        {confirmText}
-                                    </ButtonText>
-                                </Button>
-                            </Fragment>
-                        ) : (
-                            <Fragment>
-                                <Button
-                                    flex={1}
-                                    bg="$primaryDefault"
-                                    rounded="$full"
-                                    onPress={() => {
-                                        onConfirm();
-                                        onClose();
-                                    }}
-                                    $pressed={{ bg: "$primary600" }}
-                                >
-                                    <ButtonText
-                                        textAlign="center"
-                                        fontFamily="$Inter_600SemiBold"
-                                        letterSpacing={0.2}
-                                        fontSize={confirmTextSize}
-                                    >
-                                        {confirmText}
-                                    </ButtonText>
-                                </Button>
-                                {showCloseButton && (
+                                </Fragment>
+                            ) : (
+                                <Fragment>
                                     <Button
                                         flex={1}
-                                        action="negative"
-                                        rounded="$full"
-                                        onPress={onClose}
-                                        bg="$gray100"
-                                        $pressed={{ bg: "$gray200" }}
+                                        size="md"
+                                        mb="$2"
+                                        onPress={() => {
+                                            onConfirm();
+                                            onClose();
+                                        }}
+                                        $pressed={{ bg: "$primary600" }}
                                     >
                                         <ButtonText
+                                            color="white"
                                             textAlign="center"
-                                            color="$gray600"
-                                            fontFamily="$Inter_600SemiBold"
-                                            letterSpacing={0.2}
-                                            fontSize={cancelTextSize}
                                         >
-                                            {cancelText}
+                                            {confirmText}
                                         </ButtonText>
                                     </Button>
-                                )}
-                            </Fragment>
-                        )}
-                    </ButtonGroup>
+                                    {showCloseButton && (
+                                        <Button
+                                            flex={1}
+                                            action="negative"
+                                            size="md"
+                                            mb="$2"
+                                            onPress={onClose}
+                                            bg="$gray100"
+                                            $pressed={{ bg: "$gray200" }}
+                                        >
+                                            <ButtonText
+                                                color="$gray600"
+                                                textAlign="center"
+                                            >
+                                                {t(cancelText)}
+                                            </ButtonText>
+                                        </Button>
+                                    )}
+                                </Fragment>
+                            )}
+                        </ButtonGroup>
+                    </VStack>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>

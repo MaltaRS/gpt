@@ -12,7 +12,10 @@ import {
 
 import { AlertCircle } from "lucide-react-native";
 
+import { useTranslation } from "react-i18next";
+
 import  {Heading, Paragraph, Description  } from "@/components/typography";
+import PrimaryButton from "@/components/ui/PrimaryButton";
 
 
 import { Colors } from "@/constants/Colors";
@@ -29,6 +32,7 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
     isOpen,
     onClose,
 }) => {
+    const { t } = useTranslation();
     return (
         <AlertDialog
             isOpen={isOpen}
@@ -63,34 +67,24 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
 
                                 textAlign="center"
                             >
-                                Nenhuma conversa disponível
+                               {t("noConversationModal.title")}
                             </Heading>
 
                             <Description
 
                                 textAlign="center"
                             >
-                                No momento você possui conversas pendentes para responder. Clique no botão de leitura ou em "Entendi" para fechar esse aviso. 
+                               {t("noConversationModal.description")} 
                                 
                             </Description>
                         </VStack>
 
-                        <VStack gap="$1" w="$full" mt="$2">
-                            <Button size="lg" 
-                                mb="$2"
-                                onPress={() => {
-                                    console.log("Modal close button pressed");
-                                    onClose();
-                                }}
-                                $pressed={{ bg: "$primary600" }}
-                            >
-                                <ButtonText
-                                    color="white"
-                                    textAlign="center"
-                                >
-                                    Entendi
-                                </ButtonText>
-                            </Button>
+                        <VStack gap="$1" w="$full" mt="$2" mb="$2">
+                          <PrimaryButton 
+                            variant="lg"
+                            title= {t("noConversationModal.understoodButton")} 
+                            onPress={onClose()}    
+                          />
                         </VStack>
                     </VStack>
                 </AlertDialogBody>

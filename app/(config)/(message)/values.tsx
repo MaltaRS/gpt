@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, Fragment } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ScrollView, StyleSheet } from "react-native";
 
@@ -25,6 +26,7 @@ import { Notice } from "@/components/ui/Notice";
 import { toast } from "burnt";
 
 export default function ConfigDefinedValueMsgScreen() {
+    const { t } = useTranslation();
     const router = useRouter();
     const { settings, updateSettings } = useSettings();
     const hasInitialized = useRef(false);
@@ -57,10 +59,11 @@ export default function ConfigDefinedValueMsgScreen() {
             const base = values.basePrice ? Number(values.basePrice) : 10000;
             if (base < 50) {
                 toast({
-                    title: "Erro",
-                    message: "O valor mínimo da base de preço é de R$ 0,50",
+                    title: t("price.errorTitle"),
+                    message: t("price.errorMin"),
                     haptic: "error",
                 });
+
                 return;
             }
             await updateSettings({
@@ -80,17 +83,24 @@ export default function ConfigDefinedValueMsgScreen() {
             router.back();
         } catch (error) {
             console.error(error);
-            toast({
-                title: "Erro",
-                message: "Não foi possível salvar os valores. Tente novamente.",
+           toast({
+                title: t("price.errorTitle"),
+                message: t("price.errorGeneric"),
                 haptic: "error",
             });
+
         }
     };
 
     const LoadingSkeleton = () => (
         <VStack gap="$6" flex={1}>
-            {["Base de preço", "Anexo", "Vídeo", "Imagem"].map((title, idx) => (
+        {[
+            t("price.basePriceTitle"),
+            t("price.attachmentTitle"),
+            t("price.videoTitle"),
+            t("price.imageTitle"),
+        ].map((title, idx) => (
+                
                 <Fragment key={idx}>
                     <GlueBox px="$1" py="$2">
                         <Text fontSize={16} fontWeight="$bold">
@@ -111,7 +121,7 @@ export default function ConfigDefinedValueMsgScreen() {
     const ContainerDinamic = () => (
         <VStack style={styles.containerDinamic}>
             <Paragraph size="lg" color="$gray400">
-                *Dinâmico
+                {t("price.dynamicLabel")}
             </Paragraph>
         </VStack>
     );
@@ -119,7 +129,7 @@ export default function ConfigDefinedValueMsgScreen() {
     return (
         <BaseContainer>
             <VStack flex={1} gap="$4">
-                <HeaderContainer title="Definir Valores" />
+                <HeaderContainer title={t("price.title")} />
 
                 <ScrollView
                     showsVerticalScrollIndicator={false}
@@ -131,79 +141,80 @@ export default function ConfigDefinedValueMsgScreen() {
                         <>
                             <VStack px="$1" gap="$4" mt="$2">
                                 <GlueBox>
-                                    <Paragraph>
-                                        Defina o valor que você deseja cobrar
-                                        por cada interação.
+                                   <Paragraph>
+                                        {t("price.description")}
                                     </Paragraph>
+
+
                                 </GlueBox>
 
                                 <GlueBox>
-                                    <Title>Base de preço</Title>
+                                    <Title>{t("price.basePriceTitle")}</Title>
                                     <ContainerDinamic />
                                 </GlueBox>
 
                                 <GlueBox>
-                                    <PercentageSelect
-                                        title="Anexo"
-                                        description="Porcentagem extra a ser cobrada por anexo"
+                                   <PercentageSelect
+                                        title={t("price.attachmentTitle")}
+                                        description={t("price.attachmentDescription")}
                                         placeholder="10%"
                                         value={values.attachmentPercentage}
-                                        onChangeText={(v) =>
-                                            setValues((prev) => ({
-                                                ...prev,
-                                                attachmentPercentage: v,
-                                            }))
-                                        }
-                                    />
+                                        onChangeText={(v) => setValues((prev) => ({
+                                            ...prev,
+                                            attachmentPercentage: v,
+                                    }))}
+                                    />          
+
                                 </GlueBox>
 
                                 <GlueBox>
                                     <PercentageSelect
-                                        title="Video"
-                                        description="Porcentagem extra a ser cobrada por vídeo"
+                                        title={t("price.videoTitle")}
+                                        description={t("price.videoDescription")}
                                         placeholder="10%"
                                         value={values.videoPercentage}
-                                        onChangeText={(v) =>
-                                            setValues((prev) => ({
-                                                ...prev,
-                                                videoPercentage: v,
-                                            }))
-                                        }
+                                        onChangeText={(v) => setValues((prev) => ({
+                                            ...prev,
+                                            videoPercentage: v,
+                                        }))}
                                     />
+
                                 </GlueBox>
 
                                 <GlueBox>
                                     <PercentageSelect
-                                        title="Imagem"
-                                        description="Porcentagem extra a ser cobrada por imagem"
+                                        title={t("price.imageTitle")}
+                                        description={t("price.imageDescription")}
                                         placeholder="10%"
                                         value={values.imagePercentage}
-                                        onChangeText={(v) =>
-                                            setValues((prev) => ({
-                                                ...prev,
-                                                imagePercentage: v,
-                                            }))
-                                        }
+                                        onChangeText={(v) => setValues((prev) => ({
+                                            ...prev,
+                                            imagePercentage: v,
+                                        }))}
                                     />
+
                                 </GlueBox>
 
                                 <Notice
-                                    title="Preço Dinâmico!"
-                                    description="O preço é calculado dinamicamente conforme a oferta e a procura, com base no volume de mensagens lidas e recebidas."
+                                    title={t("price.dynamicNotice.title")}
+                                    description={t("price.dynamicNotice.description")}
                                     iconName="alert-circle"
-                                    iconColor={Colors.primaryDefault} // cor do ícone (e da borda esquerda)
+                                    iconColor={Colors.primaryDefault}
                                     textColor={Colors.gray600}
                                     backgroundColor="$primaryLight"
                                 />
+
                             </VStack>
                         </>
                     )}
                 </ScrollView>
 
                 <GlueBox px="$1" pb="$4">
+                    
                     <Button onPress={handleSave}>
-                        <ButtonText>Salvar</ButtonText>
+                        <ButtonText size="lg">{t("price.saveButton")}</ButtonText>
                     </Button>
+
                 </GlueBox>
             </VStack>
         </BaseContainer>

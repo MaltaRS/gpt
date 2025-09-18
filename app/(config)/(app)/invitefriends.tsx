@@ -26,8 +26,9 @@ export default function SharedDimberScreen() {
                 const invite = await GenerateInvitation();
                 if (isMounted && invite?.code) setCodigoIndicacao(invite.code);
             } catch (error) {
-                console.error("Erro ao carregar/criar convite:", error);
+                console.error(t("invite.loadCreateError"), error);
             }
+
         };
         loadOrCreateInvite();
         return () => {
@@ -38,11 +39,12 @@ export default function SharedDimberScreen() {
     const compartilharCodigo = async () => {
         try {
             await Share.share({
-                message: `Use meu código de indicação para obter benefícios no Dimber: https://dimber.io/${codigoIndicacao}`,
+                message: t("invite.shareMessage", { codigoIndicacao }),
             });
         } catch (error) {
-            console.error("Erro ao compartilhar:", error);
+            console.error(t("invite.shareError"), error);
         }
+
     };
 
     return (
@@ -66,11 +68,10 @@ export default function SharedDimberScreen() {
                         <VStack alignItems="center" gap="$2" maxWidth="$80">
                             <Title size="2xl" textAlign="center">
                                 {" "}
-                                Compartilhe o Dimber com seus amigos
+                                {t("invite.mainTitle")}
                             </Title>
                             <Paragraph textAlign="center">
-                                Convide seus amigos para uma nova forma de se
-                                comunicar.
+                                {t("invite.description")}
                             </Paragraph>
                         </VStack>
                     </VStack>
@@ -112,7 +113,7 @@ export default function SharedDimberScreen() {
                                         py="$1"
                                     >
                                         <Paragraph size="xs" color="white">
-                                            Escaneie
+                                           {t("invite.scanText")}
                                         </Paragraph>
                                     </Badge>
                                 </Box>
@@ -141,7 +142,7 @@ export default function SharedDimberScreen() {
                                 size={18}
                                 color="white"
                             />
-                            <ButtonText>{t("Share Code")}</ButtonText>
+                            <ButtonText>{t("invite.shareCode")}</ButtonText>
                         </HStack>
                     </Button>
                 </VStack>

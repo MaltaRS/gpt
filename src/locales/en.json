@@ -275,9 +275,9 @@
             "title": "Updated"
         },
         "approval": {
-            "body": "Body",
-            "note": "Note",
-            "title": "Title"
+            "note": "You will be notified once it is approved.",
+            "body": "Your account is being reviewed.",
+            "title": "Account Under Review"
         },
         "updateDocumentError": "Error updating document",
         "updateError": "Error updating account type",
@@ -316,7 +316,11 @@
         "saveButton": "Save",
         "errorTitle": "Error",
         "errorMin": "The minimum base price is $0.50",
-        "errorGeneric": "Unable to save the values. Please try again."
+        "errorGeneric": "Unable to save the values. Please try again.",
+        "dynamicNotice": {
+            "title": "Dynamic Pricing!",
+            "description": "The price is calculated dynamically according to supply and demand, based on the volume of messages read and received."
+        }
     },
     "extract": {
         "title": "Statement",
@@ -686,20 +690,7 @@
     "help": {
         "title": "Help"
     },
-    "invite": {
-        "header": "Invite friends",
-        "title": "Share Dimber and earn benefits!",
-        "description": "Invite your friends and enjoy exclusive advantages (list them here)",
-        "codeLabel": "Your referral code:",
-        "copiedTitle": "Copied!",
-        "copiedMessage": "Your referral code has been copied.",
-        "qrTitle": "Share with QR Code",
-        "saveQR": "Save QR Code",
-        "haveQuestions": "Have any questions?",
-        "clickToRead": "Click here and read the",
-        "termsLink": "terms and conditions",
-        "shareButton": "Share code"
-    },
+    
     "language": {
         "title": "Languages",
         "autoTranslate": "Translate automatically",
@@ -722,6 +713,7 @@
         "title": "Terms of Use"
     },
     "explorer": {
+        "title": "Explore Dimber",
         "highlights": "Highlights",
         "explore": "Explore",
         "news": "News",
@@ -858,9 +850,11 @@
     "Voltar ao topo": "Back to Top",
     "Índice": "Index",
     "awaitingApproval": {
-        "continueButton": "Continue to App",
-        "description": "Your account is being reviewed. You'll be notified once approved.",
-        "title": "Account Under Review"
+        "title": "Your professional registration is under review",
+        "description": "An administrator will review your registration soon. You can wait here or browse as a personal user.",
+        "continueButton": "Continue browsing"
+        
+
     },
     "changePasswordScreen": {
         "button": {
@@ -936,5 +930,58 @@
             "passwordRequired": "Password is required",
             "userNotFound": "User not found"
         }
+        
+    },
+
+    "noConversationModal": {
+        "title": "No conversations available",
+        "description": "You currently have pending conversations to respond to. Click the read button or 'Got it' to close this notice.",
+        "understoodButton": "Got it"
+    },
+    "sharedDimber": {
+        "generateCodeError": "Error generating code:",
+        "waitTitle": "Please wait",
+        "waitMessage": "You can generate another code in {{cooldown}}s.",
+        "copiedTitle": "Copied!",
+        "copiedMessage": "Your referral code has been copied.",
+        "shareMessage": "Use my referral code to earn benefits: https://dimber.io/${referralCode}",
+        "shareError": "Error sharing:",
+        "headerTitle": "Invite Personalities",
+        "mainTitle": "Share Dimber with your friends",
+        "generateDescription": "Generate your referral code to start sharing",
+        "generateButton": "Generate My Code",
+        "codeDescription": "Unique code for each referral.",
+        "cooldownMessage": "Wait {{cooldown}}s to generate a new code",
+        "generateNewCode": "Generate new code",
+        "questionsText": "Have any questions?",
+        "termsText": "Read our terms and conditions"
+    },
+    "invite": {
+        "header": "Invite Friends",
+        "title": "Share Dimber and earn benefits!",
+        "loadCreateError": "Error loading/creating invite:",
+        "shareMessage": "Use my referral code to get benefits on Dimber: https://dimber.io/{{codigoIndicacao}}",
+        "shareError": "Error sharing:",
+        "mainTitle": "Share Dimber with your friends",
+        "description": "Invite your friends to a new way of communicating.",
+        "descriptionBenefits": "Invite your friends and enjoy exclusive advantages (list them here )",
+        "codeLabel": "Your referral code:",
+        "copiedTitle": "Copied!",
+        "copiedMessage": "Your referral code has been copied.",
+        "qrTitle": "Share with QR Code",
+        "scanText": "Scan",
+        "saveQR": "Save QR Code",
+        "haveQuestions": "Have any questions?",
+        "clickToRead": "Click here and read the",
+        "termsLink": "terms and conditions",
+        "shareCode": "Share Code",
+        "shareButton": "Share code"
+    },
+    "confirm": {
+        "yes": "Confirm",
+        "cancel": "Cancel"
     }
+    
+
+
 }
