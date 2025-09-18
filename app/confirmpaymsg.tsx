@@ -9,7 +9,7 @@ import {
     Box,
  } from "@/gluestackComponents";
 
- import  ButtonPadrao  from "@/components/ui/ButtonPadrao";
+ import  ButtonPadrao  from "@/components/ui/PrimaryButton";
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Feather from '@expo/vector-icons/Feather';
 

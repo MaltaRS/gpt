@@ -275,9 +275,9 @@
             "title": "Atualizado"
         },
         "approval": {
-            "body": "Corpo",
-            "note": "Nota",
-            "title": "Título"
+            "note": "Você será notificado quando for aprovada.",
+            "body": "Sua conta está sendo analisada.",
+            "title": "Conta em Análise"
         },
         "updateDocumentError": "Erro ao atualizar documento",
         "updateError": "Erro ao atualizar tipo de conta",

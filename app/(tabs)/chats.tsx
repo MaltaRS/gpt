@@ -315,6 +315,7 @@ const ChatsScreen = () => {
                                         />
                                     )}
                                 </Avatar>
+                                
                                 <Text
                                     size="lg"
                                     fontFamily="$heading"

@@ -5,7 +5,7 @@ import { Text, VStack, HStack, Image, Heading } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
-import ButtonPadrao from "@/components/ui/ButtonPadrao";
+import ButtonPadrao from "@/components/ui/PrimaryButton";
 
 import Row from "../components/ui/Row";
 
