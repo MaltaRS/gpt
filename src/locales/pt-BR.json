@@ -1131,6 +1131,119 @@
         "profilePhotoAlt": "Foto de perfil de {{name}}",
         "noCategories": "Nenhuma categoria",
         "viewProfile": "Ver perfil"
+    },
+    "extracts": {
+        "headerTitle": "Extrato",
+        "searchPlaceholder": "Pesquisar",
+        "generalTab": "Geral",
+        "receivedTab": "Recebidas",
+        "sentTab": "Enviadas",
+        "cancelledTab": "Cancelado",
+        "withdrawalsTab": "Saques",
+        "mediationsTab": "Mediações",
+        "periodLabel": "Período",
+        "filterByPeriod": "Filtrar por período",
+        "lastDaysLabel": "Últimos {{selectedPeriod}} dias",
+        "selectPeriodManually": "Selecionar período manualmente",
+        "fromLabel": "De",
+        "toLabel": "Até",
+        "applyManualFilter": "Aplicar Filtro Manual",
+        "clearFilters": "Limpar filtros"
+    },
+    "newCard": {
+        "headerTitle": "Cartões",
+        "title": "Adicionar novo cartão",
+        "description": "Preencha os dados abaixo para cadastrar um novo método de pagamento de forma segura",
+        "cardDataLabel": "Dados do cartão",
+        "cardNameLabel": "Nome impresso no cartão",
+        "cardNamePlaceholder": "Ex: João Silva Santos",
+        "documentLabel": "CPF/CNPJ do titular",
+        "nicknameLabel": "Apelido",
+        "nicknamePlaceholder": "Ex: Cartão Principal",
+        "securityTitle": "Seus dados estão seguros",
+        "securityDescription": "Utilizamos criptografia de ponta para proteger suas informações financeiras",
+        "processing": "Processando...",
+        "continue": "Continuar",
+        "invalidDocument": "CPF/CNPJ inválido",
+        "nameMinLength": "Nome deve ter no mínimo 3 caracteres",
+        "nicknameMinLength": "Apelido deve ter no mínimo 3 caracteres",
+        "saveError": "Erro ao salvar cartão",
+        "processError": "Erro ao processar cartão"
+    },
+    "myCards": {
+        "headerTitle": "Meus Cartões",
+        "credit": "crédito",
+        "debit": "débito"
+    },
+    "card": {
+        "removeSuccess": "Cartão removido com sucesso",
+        "removeError": "Erro ao remover cartão",
+        "addNewCard": "Adicionar novo cartão",
+        "default": "Padrão",
+        "removeCard": "Remover Cartão"
+    },
+    "withdraw": {
+        "title": "Sacar",
+        "errorTitle": "Erro",
+        "availableBalance": "Saldo disponível",
+        "history": "Histórico",
+        "amountLabel": "Valor para saque",
+        "validation": {
+            "invalidAmount": "Por favor, insira um valor válido",
+            "pixRequired": "Por favor, insira uma chave PIX",
+            "bankRequired": "Por favor, preencha todos os dados bancários"
+        },
+        "processing": {
+            "title": "Processando saque",
+            "subtitle": "Aguarde enquanto processamos sua solicitação",
+            "error": "Erro ao processar saque. Tente novamente.",
+            "steps": {
+                "validating": "Validando dados",
+                "connectingBank": "Conectando com o banco",
+                "processing": "Processando transação",
+                "confirming": "Confirmando operação"
+            }
+        },
+        "method": {
+            "label": "Método de saque",
+            "pix": {
+                "title": "PIX",
+                "subtitle": "Instantânea",
+                "fee": "Sem taxa"
+            },
+            "bank": {
+                "title": "Transferência",
+                "subtitle": "TED/DOC",
+                "fee": "Taxa: R$ 2,50",
+                "time": "1 dia"
+            }
+        },
+        "pix": {
+            "placeholder": "Digite sua chave PIX"
+        },
+        "cta": {
+            "withdraw": "Sacar"
+        },
+        "bank": {
+            "bankPlaceholder": "Nome do banco",
+            "agencyPlaceholder": "Agência",
+            "accountPlaceholder": "Conta"
+        },
+        "notice": {
+            "title": "Importante",
+            "pix": "Certifique-se de que a chave PIX está correta. Não será possível cancelar após a confirmação.",
+            "bank": "Verifique se os dados bancários estão corretos. Transferências incorretas podem demorar até 5 dias úteis para retorno."
+        }
+    },
+    "historicbalance": {
+        "update": "Atualizar"
+    },
+    "common": {
+        "loading": "Carregando..."
     }
-
 }
+
+
+
+
+

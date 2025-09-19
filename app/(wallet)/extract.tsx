@@ -10,6 +10,8 @@ import Withdrawal from "@/assets/icons/appIcons/withdrawal.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
 import { AlertMessage } from "@/components/ui/AlertMessage"; 
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useTranslation } from "react-i18next";
+
 
 import {
     Text,
@@ -51,6 +53,7 @@ export default function ExtractsPay() {
     const [datePickerTarget, setDatePickerTarget] = useState<'start' | 'end'>('start');
     const [activeTab, setActiveTab] = useState("all");
     const router = useRouter();
+    const { t } = useTranslation();
     const {
         data: queryTransactions,
         fetchNextPage: fetchNextTransactions,
@@ -167,7 +170,8 @@ export default function ExtractsPay() {
             >
                 <HStack justifyContent="space-between" alignItems="center" position="relative" ml="-18">
                     <TabButton
-                        title="Geral"
+                        title= {t("extracts.generalTab")}
+
                         icon={
                             <All
                                 size={20}
@@ -183,7 +187,7 @@ export default function ExtractsPay() {
                         tabKey="all"
                     />
                     <TabButton
-                        title="Recebidas"
+                        title={t("extracts.receivedTab")}
                         icon={
                             <Receipt
                                 size={22}
@@ -199,7 +203,7 @@ export default function ExtractsPay() {
                         tabKey="receipt"
                     />
                     <TabButton
-                        title="Enviadas"
+                        title={t("extracts.sentTab")}
                         icon={
                             <Payment
                                 size={22}
@@ -217,7 +221,7 @@ export default function ExtractsPay() {
 
 
                     <TabButton
-                        title="Cancelado"
+                        title={t("extracts.cancelledTab")}
                         icon={
                             <Refund
                                 size={20}
@@ -236,7 +240,7 @@ export default function ExtractsPay() {
 
 
                     <TabButton
-                        title="Saques"
+                        title={t("extracts.withdrawalsTab")}
                         icon={
                             <Withdrawal
                                 size={22}
@@ -252,7 +256,7 @@ export default function ExtractsPay() {
                         tabKey="withdraw"
                     />
                     <TabButton
-                        title="Cancelado"
+                        title={t("extracts.mediationsTab")}
                         icon={
                             <Refund
                                 size={20}
@@ -269,7 +273,7 @@ export default function ExtractsPay() {
                     />
 
                     <TabButton
-                        title="Mediações"
+                        title={t("extracts.mediationsTab")}
                         icon={
                             <Mediation
                                 name="bank-remove"
@@ -293,7 +297,7 @@ export default function ExtractsPay() {
 
     const getPeriodLabel = () => {
         if (typeof selectedPeriod === 'number') {
-            return `Últimos ${selectedPeriod} dias`;
+        return t("extracts.lastDaysLabel", { selectedPeriod });
         }
         if (selectedPeriod && typeof selectedPeriod === 'object') {
             return `${selectedPeriod.start.toLocaleDateString('pt-BR')} - ${selectedPeriod.end.toLocaleDateString('pt-BR')}`;
@@ -320,7 +324,7 @@ export default function ExtractsPay() {
                                 fontFamily="$Inter_400Regular"
                                 color="$gray600"
                             >
-                                Período
+                               {t("extracts.periodLabel")}
                             </Text>
                             <Feather
                                 name="chevron-down"
@@ -400,7 +404,7 @@ export default function ExtractsPay() {
 
     return (
         <BaseContainer gap="$4">
-            <HeaderContainer title="Extrato" />
+            <HeaderContainer title= {t("extracts.headerTitle")} />
 
             <Input
                 mt="$2"
@@ -418,7 +422,7 @@ export default function ExtractsPay() {
                 <InputField
                     pl="$3"
                     bgColor="$gray100"
-                    placeholder="Pesquisar"
+                    placeholder= {t("extracts.searchPlaceholder")}
                     placeholderTextColor="$gray400"
                     size="md"
                     value={searchQuery}
@@ -446,7 +450,7 @@ export default function ExtractsPay() {
                                 size="md"
                                 color="$gray700"
                             >
-                                Filtrar por período
+                                {t("extracts.filterByPeriod")}
                             </Text>
                             <TouchableOpacity
                                 onPress={() => setModalVisible(false)}
@@ -488,33 +492,34 @@ export default function ExtractsPay() {
                                                 : "$gray700"
                                         }
                                     >
-                                        Últimos {days} dias
+                                        {t("extracts.lastDaysLabel", { selectedPeriod: days })}
                                     </Text>
+
                                 </TouchableOpacity>
                             ))}
                         </HStack>
                         <Divider my="$2" />
                         <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">
-                            Selecionar período manualmente
+                           {t("extracts.selectPeriodManually")}
                         </Text>
                         <HStack justifyContent="space-between" alignItems="center" mt="$2">
                             <TouchableOpacity onPress={() => showDatepickerFor('start')} style={styles.dateInput}>
                                 <VStack>
-                                    <Text size="xs" color="$gray500">De</Text>
+                                    <Text size="xs" color="$gray500">{t("extracts.fromLabel")}</Text>
                                     <Text size="sm" color="$gray800">{startDate.toLocaleDateString('pt-BR')}</Text>
                                 </VStack>
                                 <Calendar size={18} color={Colors.gray500} />
                             </TouchableOpacity>
                             <TouchableOpacity onPress={() => showDatepickerFor('end')} style={styles.dateInput}>
                                 <VStack>
-                                    <Text size="xs" color="$gray500">Até</Text>
+                                    <Text size="xs" color="$gray500">{t("extracts.toLabel")}</Text>
                                     <Text size="sm" color="$gray800">{endDate.toLocaleDateString('pt-BR')}</Text>
                                 </VStack>
                                 <Calendar size={18} color={Colors.gray500} />
                             </TouchableOpacity>
                         </HStack>
                         <Button mt="$4" onPress={applyManualDateFilter} >
-                            <ButtonText>Aplicar Filtro Manual</ButtonText>
+                            <ButtonText>{t("extracts.applyManualFilter")}</ButtonText>
                         </Button>
                     </VStack>
 
@@ -526,7 +531,7 @@ export default function ExtractsPay() {
                             }}
                         >
                             <Text style={styles.cancelButton}>
-                                Limpar filtros
+                                {t("extracts.clearFilters")}
                             </Text>
                         </TouchableOpacity>
                     </Modal.Footer>

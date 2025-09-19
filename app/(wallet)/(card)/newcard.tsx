@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Notice } from "@/components/ui/Notice";
@@ -32,23 +33,24 @@ import {
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { savePaymentMethod } from "@/connection/wallet/WalletConnection";
 import { toast } from "burnt";
-import { Colors } from "@/constants/Colors"; // <-- import de Colors
-
-const NewCardSchema = z.object({
-    document: z.string().refine((val) => validateDocument(val), {
-        message: "CPF/CNPJ inválido",
-    }),
-    name: z.string().min(3, "Nome deve ter no mínimo 3 caracteres"),
-    nickname: z.string().min(3, "Apelido deve ter no mínimo 3 caracteres"),
-});
+import { Colors } from "@/constants/Colors";
 
 type NewCardData = z.infer<typeof NewCardSchema>;
 
 export default function NewCard() {
+    const { t } = useTranslation();
     const router = useRouter();
     const queryClient = useQueryClient();
     const { createPaymentMethod } = useStripe();
     const [isProcessing, setIsProcessing] = useState(false);
+
+    const NewCardSchema = useMemo(() => z.object({
+        document: z.string().refine((val) => validateDocument(val), {
+            message: t("newCard.invalidDocument"),
+        }),
+        name: z.string().min(3, t("newCard.nameMinLength")),
+        nickname: z.string().min(3, t("newCard.nicknameMinLength")),
+    }), [t]);
 
     const {
         control,
@@ -68,7 +70,7 @@ export default function NewCard() {
         onError: (error) => {
             console.error(error);
             toast({
-                title: "Erro ao salvar cartão",
+                title: t("newCard.saveError"),
                 haptic: "error",
                 duration: 3000,
                 preset: "error",
@@ -100,7 +102,7 @@ export default function NewCard() {
 
             if (error) {
                 toast({
-                    title: "Erro ao processar cartão",
+                    title: t("newCard.processError"),
                     message: error.message,
                     preset: "error",
                     haptic: "error",
@@ -116,7 +118,7 @@ export default function NewCard() {
         } catch (error) {
             console.error(error);
             toast({
-                title: "Erro ao processar cartão",
+                title: t("newCard.processError"),
                 preset: "error",
                 haptic: "error",
             });
@@ -127,18 +129,17 @@ export default function NewCard() {
 
     return (
         <BaseContainer gap="$4">
-            <HeaderContainer title="Cartões" />
+            <HeaderContainer title={t("newCard.headerTitle")} />
             <VStack space="xs" mt="$2">
-                <Title>Adicionar novo cartão</Title>
+                <Title>{t("newCard.title")}</Title>
 
                 <Description>
-                    Preencha os dados abaixo para cadastrar um novo método de
-                    pagamento de forma segura
+                    {t("newCard.description")}
                 </Description>
             </VStack>
 
             <ScrollView showsVerticalScrollIndicator={false}>
-                <Label>Dados do cartão</Label>
+                <Label>{t("newCard.cardDataLabel")}</Label>
 
                 <Box
                     mb="$4"
@@ -159,7 +160,7 @@ export default function NewCard() {
                     />
                 </Box>
 
-                <Label>Nome impresso no cartão</Label>
+                <Label>{t("newCard.cardNameLabel")}</Label>
                 <Controller
                     control={control}
                     name="name"
@@ -178,7 +179,7 @@ export default function NewCard() {
                             <InputField
                                 size="md"
                                 fontFamily="$Inter_400Regular"
-                                placeholder="Ex: João Silva Santos"
+                                placeholder={t("newCard.cardNamePlaceholder")}
                                 placeholderTextColor="$gray400"
                                 value={value}
                                 onChangeText={onChange}
@@ -189,7 +190,7 @@ export default function NewCard() {
                     )}
                 />
 
-                <Label>CPF/CNPJ do titular</Label>
+                <Label>{t("newCard.documentLabel")}</Label>
                 <Controller
                     control={control}
                     name="document"
@@ -228,7 +229,7 @@ export default function NewCard() {
                     )}
                 />
 
-                <Label>Apelido</Label>
+                <Label>{t("newCard.nicknameLabel")}</Label>
                 <Controller
                     control={control}
                     name="nickname"
@@ -249,7 +250,7 @@ export default function NewCard() {
                             <InputField
                                 size="md"
                                 fontFamily="$Inter_400Regular"
-                                placeholder="Ex: Cartão Principal"
+                                placeholder={t("newCard.nicknamePlaceholder")}
                                 placeholderTextColor="$gray400"
                                 value={value}
                                 onChangeText={onChange}
@@ -260,8 +261,8 @@ export default function NewCard() {
                     )}
                 />
                 <Notice
-                    title="Seus dados estão seguros"
-                    description="Utilizamos criptografia de ponta para proteger suas informações financeiras"
+                    title={t("newCard.securityTitle")}
+                    description={t("newCard.securityDescription")}
                     iconName="shield-checkmark"
                     iconColor={Colors.blue500}
                     borderLeftColor={Colors.blue400}
@@ -278,8 +279,8 @@ export default function NewCard() {
                     >
                         <ButtonText>
                             {isPending || isProcessing
-                                ? "Processando..."
-                                : "Continuar"}
+                                ? t("newCard.processing")
+                                : t("newCard.continue")}
                         </ButtonText>
                     </Button>
                 </Box>
@@ -287,3 +288,4 @@ export default function NewCard() {
         </BaseContainer>
     );
 }
+

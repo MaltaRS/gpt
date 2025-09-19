@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
     View,
@@ -43,6 +44,7 @@ import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
 const WithdrawScreen = () => {
+    const { t } = useTranslation();
     const [amount, setAmount] = useState("");
     const router = useRouter();
 
@@ -89,15 +91,16 @@ const WithdrawScreen = () => {
 
     const handleWithdraw = async () => {
         if (!amount || parseFloat(amount.replace(",", ".")) <= 0) {
-            Alert.alert("Erro", "Digite um valor válido");
+            Alert.alert(t("withdraw.errorTitle"), t("withdraw.validation.invalidAmount"));
             return;
         }
         if (selectedMethod === "pix" && !pixKey) {
-            Alert.alert("Erro", "Digite sua chave PIX");
+            Alert.alert(t("withdraw.errorTitle"), t("withdraw.validation.pixRequired"));
             return;
         }
         if (selectedMethod === "bank" && (!bankData.bank || !bankData.agency || !bankData.account)) {
-            Alert.alert("Erro", "Preencha todos os dados bancários");
+           Alert.alert(t("withdraw.errorTitle"), t("withdraw.validation.bankRequired"));
+
             return;
         }
         setIsLoading(true);
@@ -106,7 +109,8 @@ const WithdrawScreen = () => {
             setShowSuccess(true);
             animateSuccess();
         } catch {
-            Alert.alert("Erro", "Falha ao processar saque");
+            Alert.alert(t("withdraw.errorTitle"), t("withdraw.processing.error"));
+
         } finally {
             setIsLoading(false);
         }
@@ -114,11 +118,12 @@ const WithdrawScreen = () => {
 
     const simulateProcessing = async () => {
         const steps = [
-            "Validando dados...",
-            "Conectando com o banco...",
-            "Processando transação...",
-            "Confirmando operação...",
+            t("withdraw.processing.steps.validating"),
+            t("withdraw.processing.steps.connectingBank"),
+            t("withdraw.processing.steps.processing"),
+            t("withdraw.processing.steps.confirming"),
         ];
+
         for (const step of steps) {
             await new Promise((resolve) => setTimeout(resolve, 700));
         }
@@ -198,8 +203,8 @@ const WithdrawScreen = () => {
                         <View style={styles.loadingSpinner}>
                             <Icon name="bank-transfer" size={60} color={Colors.primaryDefault} />
                         </View>
-                        <Text style={styles.loadingTitle}>Processando Saque</Text>
-                        <Text style={styles.loadingText}>Aguarde enquanto processamos sua solicitação</Text>
+                        <Text style={styles.loadingTitle}>{t("withdraw.processing.title")}</Text>
+                        <Text style={styles.loadingText}>{t("withdraw.processing.subtitle")}</Text>         
                         <View style={styles.loadingProgress}>
                             <View style={styles.progressDots}>
                                 {[0, 1, 2, 3].map((i) => (
@@ -219,12 +224,14 @@ const WithdrawScreen = () => {
     return (
         <BaseContainer>
             <VStack gap="$4" >
-                <HeaderContainer title="Saque" />
+                <HeaderContainer title={t("withdraw.title")} />
+
                 <Box style={styles.card} >
                     <VStack alignItems="center" >
-                        <Paragraph size="xs">Saldo Disponível</Paragraph>
+                        <Paragraph size="xs">{t("withdraw.availableBalance")}</Paragraph>
+
                         <Text style={styles.balanceAmount}>
-                            {isBalanceLoading ? "Carregando..." : formattedBalance}
+                            {isBalanceLoading ? t("common.loading") : formattedBalance}
                         </Text>
                         <HStack style={styles.balanceActions}>
                             <TouchableOpacity
@@ -232,12 +239,12 @@ const WithdrawScreen = () => {
                                 style={styles.balanceAction}
                             >
                                 <MaterialIcons name="history" size={18} color={Colors.gray500} />
-                                <Text size="xs">Histórico</Text>
+                                <Text size="xs">{t("withdraw.history")}</Text>
                             </TouchableOpacity>
                             
                             <TouchableOpacity style={styles.balanceAction}>
                                 <Icon name="refresh" size={18} color={Colors.gray500} />
-                                <Text size="xs">Atualizar</Text>
+                                <Text size="xs">{t("historicbalance.update")}</Text>
                             </TouchableOpacity>
                         </HStack>
                     </VStack>
@@ -245,7 +252,7 @@ const WithdrawScreen = () => {
 
               <Animated.View style={[{ marginTop: -2, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]} >
                 <VStack gap="$4">
-                <Label >Valor do Saque</Label>
+                <Label>{t("withdraw.amountLabel")}</Label>
                  <Input variant="outline">
                     <TextInput
                     style={styles.amountInput}
@@ -301,38 +308,40 @@ const WithdrawScreen = () => {
 
                 <Animated.View style={{ marginTop: -2, opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
                     <VStack gap="$4">
-                        <Label>Método de Saque</Label>
+                        <Label>{t("withdraw.method.label")}</Label>
+
                         <HStack gap="$4" >
-                            <CheckboxOption
+                           <CheckboxOption
                                 method="pix"
-                                title="Pix"
-                                subtitle="Instantâneo"
-                                fee="Grátis"
+                                title={t("withdraw.method.pix.title")}
+                                subtitle={t("withdraw.method.pix.subtitle")}
+                                fee={t("withdraw.method.pix.fee")}
                                 icon={<MaterialIcons name="pix" size={18} color={selectedMethod === 'pix' ? '#fff' : Colors.gray500} />}
                             />
-                            <CheckboxOption
+                                <CheckboxOption
                                 method="bank"
-                                title="Bancário"
-                                subtitle="TED"
-                                fee="R$ 3,50"
-                                time=" 1 dia"
+                                title={t("withdraw.method.bank.title")}
+                                subtitle={t("withdraw.method.bank.subtitle")}
+                                fee={t("withdraw.method.bank.fee")}
+                               time={t("withdraw.method.bank.time")}
                                 icon={<Icon name="bank" size={18} color={selectedMethod === 'bank' ? '#fff' : Colors.gray700} />}
                             />
+
                         </HStack>
                         {selectedMethod === "pix" ? (
                             <VStack gap="$4">
                               <Input variant="outline">
-                                    <InputField
-                                        placeholder="Digite sua chave PIX"
+                                   
+                                     <InputField
+                                        placeholder={t("withdraw.pix.placeholder")}
                                         value={pixKey}
                                         onChangeText={setPixKey}
-                                     />
+                                        />
                                 </Input>
-                                <Notice
-                                    title="Atenção!"
-                                      iconName="alert-circle"
-                                    description="Utilize somente chaves vinculadas ao seu CPF."
-                                  
+                               <Notice
+                                title={t("withdraw.notice.title")}
+                                iconName="alert-circle"
+                                description={t("withdraw.notice.pix")}
                                 />
                             </VStack>
                         ) : (
@@ -341,7 +350,7 @@ const WithdrawScreen = () => {
 
                                 <Input variant="outline">
                                     <InputField
-                                        placeholder="Banco"
+                                        placeholder={t("withdraw.bank.bankPlaceholder")}
                                         value={bankData.bank}
                                         onChangeText={(t) => setBankData((bd) => ({ ...bd, bank: t }))}>
                                     </InputField>
@@ -350,15 +359,15 @@ const WithdrawScreen = () => {
                                 <HStack gap="$2" justifyContent="space-between">
                                     <Input variant="outline" width={"47%"} >
                                         <InputField
-                                            placeholder="Agência"
-                                                value={bankData.agency}
-                                                onChangeText={(t) => setBankData((bd) => ({ ...bd, agency: t }))}>
+                                            placeholder={t("withdraw.bank.agencyPlaceholder")}
+                                            value={bankData.agency}
+                                            onChangeText={(t) => setBankData((bd) => ({ ...bd, agency: t }))}>
                                         </InputField>
                                     </Input>
 
                                      <Input variant="outline" width={"50%"} >
                                         <InputField
-                                            placeholder="Conta"
+                                            placeholder={t("withdraw.bank.accountPlaceholder")}
                                             value={bankData.account}
                                             onChangeText={(t) => setBankData((bd) => ({ ...bd, account: t }))}>
                                         </InputField>
@@ -367,11 +376,11 @@ const WithdrawScreen = () => {
                                      
                                        
                                     </HStack>
-                                                                    <Notice
-                                                                     title="Atenção!"
-                                                                     iconName="alert-circle"
-                                                                     description="Utilize somente contas vinculadas ao seu CPF."                                 
-                                                                    />
+                                       <Notice
+                                        title={t("withdraw.notice.title")}
+                                        iconName="alert-circle"
+                                        description={t("withdraw.notice.bank")}
+                                        />
                                 </VStack>
 
                             </>
@@ -390,9 +399,11 @@ const WithdrawScreen = () => {
                         onPress={handleWithdraw}
                         disabled={!amount || !selectedMethod}
                     >
+                       
                         <ButtonText>
-                            Realizar Saque
+                            {t("withdraw.cta.withdraw")}
                         </ButtonText>
+
                     </Button>
                 </Animated.View>
             </VStack>
@@ -404,13 +415,18 @@ const WithdrawScreen = () => {
                 ]}>
                     <View style={styles.successContent}>
                         <Icon name="check-circle" size={80} color={Colors.primaryDefault} />
-                        <Text style={styles.successTitle}>Saque Realizado!</Text>
-                        <Text style={styles.successText}>Seu saque de {amount} foi processado com sucesso</Text>
-                        <Text style={styles.successSubtext}>
+                        <Text style={styles.successTitle}>
+                            {t("withdraw.success.title")}
+                            </Text>
+                            <Text style={styles.successText}>
+                            {t("withdraw.success.message", { amount })}
+                            </Text>
+                            <Text style={styles.successSubtext}>
                             {selectedMethod === "pix"
-                                ? "O valor será creditado instantaneamente"
-                                : "O valor será creditado em 1 dia útil"}
+                                ? t("withdraw.success.pixTime")
+                                : t("withdraw.success.bankTime")}
                         </Text>
+
                     </View>
                 </Animated.View>
             )}
@@ -689,6 +705,11 @@ const styles = StyleSheet.create({
     pillSelected: {
     backgroundColor: Colors.primaryLight ?? "#00A8FF25",
     borderColor: "transparent",
+    },
+
+    pillText: {
+    fontFamily: "Inter_600SemiBold",
+    color: Colors.gray700,
     },
 
     pillTextSelected: {

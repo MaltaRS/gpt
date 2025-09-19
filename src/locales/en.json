@@ -345,8 +345,8 @@
         "toReceive": "To Receive",
         "linked": "Linked",
         "mediation": "Mediation",
-        "processing": "Processing",
-        "balanceToReceive": "Balance to Receive"
+        "processing": "Processing"
+
     },
     "totalbalance": {
         "title": "Balances",
@@ -447,6 +447,57 @@
         }
     },
     "withdraw": {
+        "title": "Withdraw",
+        "errorTitle": "Error",
+        "availableBalance": "Available balance",
+        "history": "History",
+        "amountLabel": "Withdrawal amount",
+        "validation": {
+            "invalidAmount": "Please enter a valid amount",
+            "pixRequired": "Please enter a PIX key",
+            "bankRequired": "Please fill in all bank details"
+        },
+        "processing": {
+            "title": "Processing withdrawal",
+            "subtitle": "Please wait while we process your request",
+            "error": "Error processing withdrawal. Please try again.",
+            "steps": {
+                "validating": "Validating data",
+                "connectingBank": "Connecting to bank",
+                "processing": "Processing transaction",
+                "confirming": "Confirming operation"
+            }
+        },
+        "method": {
+            "label": "Withdrawal method",
+            "pix": {
+                "title": "PIX",
+                "subtitle": "Instant transfer",
+                "fee": "No fee"
+            },
+            "bank": {
+                "title": "Bank transfer",
+                "subtitle": "TED/DOC",
+                "fee": "Fee: R$2,50",
+                "time": "1 day"
+            }
+        },
+        "pix": {
+            "placeholder": "Enter your PIX key"
+        },
+        "cta": {
+            "withdraw": "withdraw"
+        },
+        "bank": {
+            "bankPlaceholder": "Bank name",
+            "agencyPlaceholder": "Branch",
+            "accountPlaceholder": "Account"
+        },
+        "notice": {
+            "title": "Important",
+            "pix": "Make sure your PIX key is correct. It will not be possible to cancel after confirmation.",
+            "bank": "Verify that the bank details are correct. Incorrect transfers may take up to 5 business days to return."
+        },
         "defaultBalance": "$0.00"
     },
     "comprovantpix": {
@@ -1020,7 +1071,57 @@
         "profilePhotoAlt": "Profile photo of {{name}}",
         "noCategories": "No categories",
         "viewProfile": "View profile"
+    },
+    "extracts": {
+        "headerTitle": "Statement",
+        "searchPlaceholder": "Search",
+        "generalTab": "All",
+        "receivedTab": "Received",
+        "sentTab": "Sent",
+        "cancelledTab": "Cancelled",
+        "withdrawalsTab": "Withdrawals",
+        "mediationsTab": "Mediations",
+        "periodLabel": "Period",
+        "filterByPeriod": "Filter by period",
+        "lastDaysLabel": "Last {{selectedPeriod}} days",
+        "selectPeriodManually": "Select period manually",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "applyManualFilter": "Apply Manual Filter",
+        "clearFilters": "Clear filters"
+    },
+    "newCard": {
+        "headerTitle": "Cards",
+        "title": "Add new card",
+        "description": "Fill in the details below to securely register a new payment method",
+        "cardDataLabel": "Card details",
+        "cardNameLabel": "Name on card",
+        "cardNamePlaceholder": "Ex: John Silva Santos",
+        "documentLabel": "Cardholder's CPF/CNPJ",
+        "nicknameLabel": "Nickname",
+        "nicknamePlaceholder": "Ex: Main Card",
+        "securityTitle": "Your data is secure",
+        "securityDescription": "We use state-of-the-art encryption to protect your financial information",
+        "processing": "Processing...",
+        "continue": "Continue",
+        "invalidDocument": "Invalid CPF/CNPJ",
+        "nameMinLength": "Name must be at least 3 characters",
+        "nicknameMinLength": "Nickname must be at least 3 characters",
+        "saveError": "Error saving card",
+        "processError": "Error processing card"
+    },
+    "myCards": {
+        "headerTitle": "My Cards",
+        "credit": "credit",
+        "debit": "debit"
+    },
+    "card": {
+        "removeSuccess": "Card removed successfully",
+        "removeError": "Error removing card",
+        "addNewCard": "Add new card",
+        "default": "Default",
+        "removeCard": "Remove Card"
     }
-
-
+    
+    
 }

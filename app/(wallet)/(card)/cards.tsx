@@ -16,9 +16,12 @@ import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Card } from "@/components/wallet/Card";
+import { useTranslation } from "react-i18next";
+
 
 export default function MyCartsScreen() {
     const router = useRouter();
+    const { t } = useTranslation();
 
     const { data: paymentMethodsData, isLoading } = useQuery({
         queryKey: ["paymentMethods"],
@@ -28,7 +31,7 @@ export default function MyCartsScreen() {
     return (
         <BaseContainer>
             <VStack gap="$4">
-                <HeaderContainer title="Meus Cartões" />
+                <HeaderContainer title={t("myCards.headerTitle")} />
 
                 <ScrollView showsVerticalScrollIndicator={false}>
                     {isLoading ? (
@@ -76,7 +79,7 @@ export default function MyCartsScreen() {
                                     <Card
                                         key={paymentMethod.id}
                                         name={paymentMethod.nickname}
-                                        description={`${paymentMethod.cardBrand} ${paymentMethod.type === "CREDIT_CARD" ? "crédito" : "débito"} ••••${paymentMethod.last4}`}
+                                        description={`${paymentMethod.cardBrand} ${paymentMethod.type === "CREDIT_CARD" ? t("myCards.credit") : t("myCards.debit")} ••••${paymentMethod.last4}`}
                                         cardBrand={paymentMethod.cardBrand.toLowerCase()}
                                         isDefault={paymentMethod.isDefault}
                                         id={paymentMethod.id}

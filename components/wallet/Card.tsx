@@ -28,6 +28,10 @@ import { toast } from "burnt";
 import AddCard from "@/assets/icons/appIcons/newCard.svg";
 import Mastercard from "@/assets/icons/cardBrands/mastercard.svg";
 import Visa from "@/assets/icons/cardBrands/visa.svg";
+import { useTranslation } from "react-i18next";
+
+
+
 
 type CardProps = {
     name?: string;
@@ -53,13 +57,13 @@ export const Card = ({
     showMenu = true,
 }: CardProps) => {
     const queryClient = useQueryClient();
-
+    const { t } = useTranslation();
     const { mutate: removeCard } = useMutation({
         mutationFn: removePaymentMethod,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["paymentMethods"] });
             toast({
-                title: "Cartão removido com sucesso",
+                title: t("card.removeSuccess"),
                 haptic: "success",
                 duration: 3000,
                 preset: "done",
@@ -69,7 +73,7 @@ export const Card = ({
         onError: (error) => {
             console.error(error);
             toast({
-                title: "Erro ao remover cartão",
+                title: t("card.removeError"),
                 haptic: "error",
                 duration: 3000,
                 preset: "error",
@@ -125,7 +129,7 @@ export const Card = ({
                     <VStack>
                         {newCard ? (
                             <Title size="md">
-                                Adicionar novo cartão
+                                {t("card.addNewCard")}
                             </Title>
                         ) : (
                             <Fragment>
@@ -134,9 +138,10 @@ export const Card = ({
                                         {name}
                                     </Title>
                                     {isDefault && !isSelected && (
-                                        <Paragraph size="xs" color="$green500" >
-                                            Padrão
+                                        <Paragraph size="xs" color="$green500">
+                                            {t("card.default")}
                                         </Paragraph>
+
                                     )}
                                 </HStack>
 
@@ -182,15 +187,13 @@ export const Card = ({
                                 justifyContent="flex-start"
                                 alignItems="center"
                                 py="$2"
-                                textValue="Remover Cartão"
+                                textValue={t("card.removeCard")}
                             >
                                 <Box rounded="$full" bgColor="$gray100" p="$3">
                                     <Trash2 size={20} color={Colors.gray700} />
                                 </Box>
-                                <Paragraph
-                                    ml="$3"
-                                >
-                                    Remover Cartão
+                                <Paragraph ml="$3">
+                                    {t("card.removeCard")}
                                 </Paragraph>
                             </Menu.Item>
                         </Menu>
