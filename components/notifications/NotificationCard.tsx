@@ -61,7 +61,7 @@ export const NotificationCard = ({
                 )}
             </Box>
             <VStack flex={1} gap="$1" mt="$2">
-                <Title size="md">{title}</Title>
+                <Title size="sm">{title}</Title>
                 <Paragraph size="sm" color="$gray700">
                     {description}
                 </Paragraph>

@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Colors } from "@/constants/Colors";
 import { Paragraph, Title } from "@/components/typography";
+import { useTranslation } from "react-i18next";
+
 
 import { useRouter } from "expo-router";
 import {
@@ -50,6 +52,7 @@ export const SearchInput = ({
     onCancel,
     onLike,
 }: SearchInputProps) => {
+    const { t } = useTranslation();
     const router = useRouter();
     const isKeyboardVisible = useKeyboardVisibility();
     const { socket } = useSocket();
@@ -142,8 +145,8 @@ export const SearchInput = ({
                     DeleteAllRecentSearchs();
                     setShowConfirmation(false);
                 }}
-                title="Limpar histórico"
-                message="Você realmente deseja limpar o histórico de buscas?"
+                title={t("search.clearHistoryTitle")}
+                message={t("search.clearHistoryMessage")}
             />
             <HStack gap="$2" alignItems="center" bg="#fff">
                 <Input
@@ -164,7 +167,7 @@ export const SearchInput = ({
                     <InputField
                         pl="$3"
                         bgColor="$gray100"
-                        placeholder="Pesquisar"
+                        placeholder={t("search.placeholder")}
                         placeholderTextColor={Colors.gray400}
                         size="md"
                         value={value}
@@ -233,7 +236,7 @@ export const SearchInput = ({
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Title>Recentes</Title>
+                                        <Title>{t("search.recentTitle")}</Title>
 
                                         <Text
                                             fontSize="$sm"
@@ -244,7 +247,7 @@ export const SearchInput = ({
                                                 setShowConfirmation(true)
                                             }
                                         >
-                                            Limpar histórico
+                                            {t("search.clearHistoryButton")}
                                         </Text>
                                     </HStack>
                                 ) : (
@@ -254,7 +257,7 @@ export const SearchInput = ({
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Title>Resultado da pesquisa</Title>
+                                        <Title>{t("search.searchResultTitle")}</Title>
 
                                         <Text
                                             fontSize="$sm"
@@ -273,8 +276,7 @@ export const SearchInput = ({
                                             px="$4"
                                             size="sm"
                                         >
-                                            Tente buscar por nomes de usuários,
-                                            emails, nomes completos ou apelidos.
+                                            {t("search.searchHint")}
                                         </Paragraph>
                                     ) : (
                                         <VStack>
@@ -344,8 +346,7 @@ export const SearchInput = ({
                                         mt="$2"
                                         px="$4"
                                     >
-                                        Nenhum resultado encontrado, tente
-                                        buscar por outra palavras-chave.
+                                        {t("search.noResultsFound")}
                                     </Text>
                                 ) : (
                                     <VStack w="$full" gap="$3">

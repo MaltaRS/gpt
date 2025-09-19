@@ -242,7 +242,8 @@
         "showNotifications": "Show notifications",
         "payments": "Payments",
         "support": "Support",
-        "solicitation": "Message request"
+        "solicitation": "Message request",
+        "headerTitle": "Notifications"
     },
     "accountType": {
         "title": "Account Type",
@@ -980,8 +981,32 @@
     "confirm": {
         "yes": "Confirm",
         "cancel": "Cancel"
+    },
+    "exploreCard": {
+        "addFavorite": "Add to favorites",
+        "removeFavorite": "Remove from favorites",
+        "newBadge": "New",
+        "profilePhotoAlt": "Profile photo of {{name}}",
+        "openProfileAlt": "Open {{name}}'s profile",
+        "dimberLogoAlt": "Dimber Logo",
+        "noCategories": "No categories",
+        "likeUpdateError": "Failed to update like status:"
+    },
+
+    "rating": {
+        "singleReview": "review",
+        "multipleReviews": "reviews"
+    },
+    "search": {
+        "clearHistoryTitle": "Clear history",
+        "clearHistoryMessage": "Do you really want to clear your search history?",
+        "placeholder": "Search",
+        "recentTitle": "Recent",
+        "clearHistoryButton": "Clear history",
+        "searchResultTitle": "Search results",
+        "searchHint": "Try searching by usernames, full names or nicknames.",
+        "noResultsFound": "No results found, try searching with other keywords."
     }
     
-
 
 }

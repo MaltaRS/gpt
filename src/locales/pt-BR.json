@@ -551,7 +551,8 @@
         "showNotifications": "Mostrar notificações",
         "payments": "Pagamentos",
         "support": "Suporte",
-        "solicitation": "Solicitação de mensagem"
+        "solicitation": "Solicitação de mensagem",
+        "headerTitle": "Notificações"
     },
     "password": {
         "title": "Bem-vindo de volta.",
@@ -1091,6 +1092,31 @@
     "confirm": {
         "yes": "Sim",
         "cancel": "Cancelar"
+    },
+
+    "rating": {
+        "singleReview": "avaliação",
+        "multipleReviews": "avaliações"
+    },
+    "search": {
+        "clearHistoryTitle": "Limpar histórico",
+        "clearHistoryMessage": "Você realmente deseja limpar o histórico de buscas?",
+        "placeholder": "Pesquisar",
+        "recentTitle": "Recentes",
+        "clearHistoryButton": "Limpar histórico",
+        "searchResultTitle": "Resultado da pesquisa",
+        "searchHint": "Tente buscar por nomes de usuários, nomes completos ou apelidos.",
+        "noResultsFound": "Nenhum resultado encontrado, tente buscar por outra palavras-chave."
+    },
+    "exploreCard": {
+        "addFavorite": "Adicionar aos favoritos",
+        "removeFavorite": "Remover dos favoritos",
+        "newBadge": "Novo",
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "openProfileAlt": "Abrir perfil de {{name}}",
+        "dimberLogoAlt": "Dimber Logo",
+        "noCategories": "Sem categorias",
+        "likeUpdateError": "Falha ao atualizar status de curtida:"
     }
 
 }

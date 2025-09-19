@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 
+import { useTranslation } from "react-i18next";
+
+
 import { VStack, Box, ScrollView, Spinner } from "@/gluestackComponents";
 
 import HeaderContainer from "../components/ui/HeaderContainer";
@@ -9,6 +12,7 @@ import { NotificationCard } from "@/components/notifications/NotificationCard";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 const ChatsScreen = () => {
+    const { t } = useTranslation();
     const { paginatedNotifications, isLoadingNotifications, markAsRead } =
         useNotifications();
 
@@ -26,7 +30,7 @@ const ChatsScreen = () => {
     return (
         <BaseContainer>
             <VStack gap="$4">
-                <HeaderContainer title="Notificações" />
+                <HeaderContainer title={t("notifications.headerTitle")} />
             </VStack>
             <Box pt="$6">
                 {isLoadingNotifications ? (

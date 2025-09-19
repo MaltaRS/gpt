@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Colors } from "@/constants/Colors";
 import { ProfileName, Tag, Caption, Price } from "@/components/typography";
 import RatingStars from "@/components/ui/RatingStars";
+import { useTranslation } from "react-i18next";
 
 import {
     HStack,
@@ -47,9 +48,11 @@ export type ExploreCardProps = {
 const RatingLikeButton = ({
     liked,
     onPress,
+    t,
 }: {
     liked: boolean;
     onPress: () => void;
+    t: (key: string) => string;
 }) => (
     <Pressable
         onPress={onPress}
@@ -63,7 +66,7 @@ const RatingLikeButton = ({
         elevation={0}
         accessibilityRole="button"
         accessibilityLabel={
-            liked ? "Remover dos favoritos" : "Adicionar aos favoritos"
+            liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
         }
     >
         <Heart
@@ -74,8 +77,7 @@ const RatingLikeButton = ({
     </Pressable>
 );
 
-// ------------------ Badges ------------------
-const NewUserBadge = () => (
+const NewUserBadge = ({ t }: { t: (key: string) => string }) => (
     <Box
         position="absolute"
         top={0}
@@ -94,7 +96,7 @@ const NewUserBadge = () => (
             color="$white"
             textTransform="uppercase"
         >
-            Novo
+            {t("exploreCard.newBadge")}
         </Caption>
     </Box>
 );
@@ -114,17 +116,19 @@ const CardAvatar = ({
     name,
     imageLink,
     isOnline,
+    t,
 }: {
     name: string;
     imageLink?: string;
     isOnline?: boolean;
+    t: (key: string, params?: any) => string;
 }) => (
     <Avatar size="2xl" position="relative" mb="$1" bgColor="$gray200">
         <AvatarFallbackText size="2xl">{name}</AvatarFallbackText>
         {imageLink ? (
             <AvatarImage
                 source={{ uri: imageLink }}
-                alt={`Foto de perfil de ${name}`}
+                alt={t("exploreCard.profilePhotoAlt", { name })}
             />
         ) : null}
         {isOnline && <AvatarBadge/>}
@@ -132,7 +136,13 @@ const CardAvatar = ({
 );
 
 // ------------------ Price Pill ------------------
-const PricePill = ({ price }: { price: number | string }) => (
+const PricePill = ({ 
+    price, 
+    t 
+}: { 
+    price: number | string;
+    t: (key: string) => string;
+}) => (
     <Box
         bgColor={Colors.primaryDefault}
         borderRadius="$full"
@@ -152,7 +162,7 @@ const PricePill = ({ price }: { price: number | string }) => (
             <Image
                 source={DimberLogo}
                 style={{ width: 30, height: 20 }}
-                alt="Dimber Logo"
+                alt={t("exploreCard.dimberLogoAlt")}
             />
             <HStack>
                 <Price>{formatCentsToMoney(Number(price))}</Price>
@@ -178,6 +188,7 @@ export const ExploreCard = ({
     style,
     ...rest
 }: ExploreCardProps) => {
+    const { t } = useTranslation();
     const queryClient = useQueryClient();
     const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
@@ -191,7 +202,7 @@ export const ExploreCard = ({
         try {
             await onLike(id, !prev);
         } catch (e) {
-            console.error("Failed to update like status:", e);
+            console.error(t("exploreCard.likeUpdateError"), e);
             setLiked(prev);
         }
     };
@@ -215,11 +226,12 @@ export const ExploreCard = ({
                             name={name}
                             imageLink={icon}
                             isOnline={isOnline}
+                            t={t}
                         />
-                        {showNewBadge && <NewUserBadge />}
+                        {showNewBadge && <NewUserBadge t={t} />}
                     </Pressable>
 
-                    <RatingLikeButton liked={liked} onPress={handleLike} />
+                    <RatingLikeButton liked={liked} onPress={handleLike} t={t} />
 
                     <VStack alignItems="center" w="$full">
                         <HStack
@@ -252,7 +264,7 @@ export const ExploreCard = ({
                         >
                             {tags && tags.length > 0
                                 ? tags.slice(0, 2).join(", ")
-                                : "Sem categorias"}
+                                : t("exploreCard.noCategories")}
                         </Tag>
 
                         <RatingStars
@@ -265,10 +277,11 @@ export const ExploreCard = ({
 
                 <HStack w="$full" justifyContent="center">
                     <Pressable onPress={onPress}>
-                        <PricePill price={price} />
+                        <PricePill price={price} t={t} />
                     </Pressable>
                 </HStack>
             </Card>
         </Pressable>
     );
 };
+

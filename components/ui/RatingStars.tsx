@@ -4,6 +4,8 @@ import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 import { HStack, VStack } from "@/gluestackComponents";
 import { Caption, Paragraph, Label, Heading } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
+import { useTranslation } from "react-i18next";
+
 
 export type RatingStarsProps = {
   rating?: number;            // 0–5 (aceita decimais)
@@ -67,6 +69,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
   const clipPrefix = useMemo(() => Math.random().toString(36).slice(2), []);
   const px = starPxBySize[size];
   const capSize = captionSizeBySize[size];
+  const { t } = useTranslation();
 
   const stars = [] as React.ReactNode[];
   for (let i = 0; i < 5; i++) {
@@ -92,7 +95,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
             </Label>
             {typeof reviewCount === "number" && (
               <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
-                ({reviewCount} {reviewCount === 1 ? "avaliação" : "avaliações"})
+                  ({reviewCount} {reviewCount === 0 ? t("rating.singleReview") : reviewCount === 1 ? t("rating.singleReview") : t("rating.multipleReviews")})
               </Paragraph>
             )}
           </HStack>
@@ -112,7 +115,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
           </Heading>
           {typeof reviewCount === "number" && (
             <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
-              ({reviewCount} {reviewCount === 0 ? "avaliação" : reviewCount === 1 ? "avaliação" : "avaliações" })
+              ({reviewCount} {reviewCount === 0 ? t("rating.singleReview") : reviewCount === 1 ? t("rating.singleReview") : t("rating.multipleReviews")})
             </Paragraph>
           )}
         </HStack>

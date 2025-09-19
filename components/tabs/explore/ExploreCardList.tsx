@@ -4,6 +4,8 @@ import { Heart } from "lucide-react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { Colors } from "@/constants/Colors";
 import RatingStars from "@/components/ui/RatingStars";
+import { useTranslation } from "react-i18next";
+
 import {
     Caption,
     Tag,
@@ -48,9 +50,11 @@ export type ExploreCardListProps = {
 const RatingLikeButton = ({
     liked,
     onPress,
+    t,
 }: {
     liked: boolean;
     onPress: () => void;
+    t: (key: string) => string;
 }) => (
     <Pressable
         onPress={onPress}
@@ -62,7 +66,7 @@ const RatingLikeButton = ({
         elevation={0}
         accessibilityRole="button"
         accessibilityLabel={
-            liked ? "Remover dos favoritos" : "Adicionar aos favoritos"
+            liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
         }
     >
         <Heart
@@ -73,7 +77,7 @@ const RatingLikeButton = ({
     </Pressable>
 );
 
-const NewUserBadge = () => (
+const NewUserBadge = ({ t }: { t: (key: string) => string }) => (
     <Box
         position="absolute"
         top={10}
@@ -93,7 +97,7 @@ const NewUserBadge = () => (
             color="$white"
             textTransform="uppercase"
         >
-            Novo
+            {t("exploreCard.newBadge")}
         </Caption>
     </Box>
 );
@@ -125,6 +129,7 @@ export const ExploreCardList = ({
     onLike,
     ...rest
 }: ExploreCardListProps) => {
+    const { t } = useTranslation();
     const queryClient = useQueryClient();
     const [liked, setLiked] = useState(initialLiked);
     const showNewBadge = isNewUser(createdAt);
@@ -140,7 +145,7 @@ export const ExploreCardList = ({
         try {
             await onLike(id, !previousLiked);
         } catch (error) {
-            console.error("Failed to update like status:", error);
+            console.error(t("exploreCard.likeUpdateError"), error);
             setLiked(previousLiked);
         }
     };
@@ -151,7 +156,8 @@ export const ExploreCardList = ({
             onPress={onPress}
             style={style}
             accessibilityRole="button"
-            accessibilityLabel={`Abrir perfil de ${name}`}
+            accessibilityLabel={t("exploreCard.openProfileAlt", { name })}
+
         >
             <HStack
                 gap="$2"
@@ -171,7 +177,7 @@ export const ExploreCardList = ({
                         {!!icon && (
                             <AvatarImage
                                 source={{ uri: icon }}
-                                alt={`Foto de perfil de ${name}`}
+                                alt={t("exploreCard.profilePhotoAlt", { name })}
                             />
                         )}
                         {isOnline && <AvatarBadge  />}
@@ -245,7 +251,7 @@ export const ExploreCardList = ({
                                 <Tag numberOfLines={1}>
                                     {tags && tags.length > 0
                                         ? tags.slice(0, 2).join(", ")
-                                        : "Nenhuma categoria"}
+                                        : t("exploreCard.noCategories")}
                                 </Tag>
 
                                 <RatingStars
@@ -257,6 +263,7 @@ export const ExploreCardList = ({
                             <RatingLikeButton
                                 liked={liked}
                                 onPress={handleLike}
+                                t={t} 
                             />
 
                             <HStack
@@ -275,8 +282,7 @@ export const ExploreCardList = ({
                     </VStack>
                 </HStack>
             </HStack>
-
-            {showNewBadge && <NewUserBadge />}
+            {showNewBadge && <NewUserBadge t={t} />} 
         </Pressable>
     );
 };
