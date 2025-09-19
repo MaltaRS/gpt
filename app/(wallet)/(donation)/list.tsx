@@ -9,7 +9,7 @@ import { FilePlus2, FolderOpen } from "lucide-react-native";
 import Entypo from '@expo/vector-icons/Entypo';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-
+import { useTranslation } from "react-i18next";
 
 import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -49,7 +49,7 @@ import {
 
 export default function ListInstitution() {
   const router = useRouter();
-
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Geral");
   const [allInstitutions, setAllInstitutions] = useState<Institution[]>([]);
@@ -144,28 +144,28 @@ export default function ListInstitution() {
 
   // Handle category change
   const handleCategoryChange = useCallback((newCategory: string) => {
-    setSelectedCategory(newCategory);
+    setSelectedCategory(newCategory); 
   }, []);
 
-  // formata as tags para exibição em português
   const formatTagForDisplay = (tag: string): string => {
     switch (tag) {
       case "CHILDREN":
-        return "Crianças";
+        return t("donations.categories.children");
       case "ANIMALS":
-        return "Animais";
+        return t("donations.categories.animals");
       case "EDUCATION":
-        return "Educação";
+        return t("donations.categories.education");
       case "HEALTH":
-        return "Saúde";
+        return t("donations.categories.health");
       case "ENVIRONMENT":
-        return "Meio Ambiente";
+        return t("donations.categories.environment");
       case "OTHER":
-        return "Outros";
+        return t("donations.categories.other");
       default:
         return tag.charAt(0) + tag.slice(1).toLowerCase();
     }
   };
+
 
   const ItemListProfile = ({ institution }: { institution: Institution }) => (
     <TouchableOpacity
@@ -229,7 +229,7 @@ export default function ListInstitution() {
         color={Colors.gray800}
         lineHeight={24}
       >
-        Doações
+        {t("donations.title")}
       </Text>
 
 
@@ -237,7 +237,7 @@ export default function ListInstitution() {
         onPress={() =>
           router.push({
             pathname: "/(config)/(app)/help",
-            params: { category: "Doação" },
+            params: { category:  t("donations.title") },
           })
         }>
             <MaterialCommunityIcons name="help-circle-outline" size={22} color={Colors.gray800} />
@@ -288,7 +288,7 @@ export default function ListInstitution() {
           <InputField
             pl="$3"
             bgColor="$gray100"
-            placeholder="Pesquisar"
+            placeholder={t("donations.searchPlaceholder")}
             placeholderTextColor={Colors.gray400}
             size="md"
             value={search}
@@ -304,9 +304,9 @@ export default function ListInstitution() {
         </Input>
 
         {tabsLoading ? (
-          <Text color="$gray500">Carregando categorias...</Text>
+          <Text color="$gray500">{t("donations.loading.categories")}</Text>
         ) : tabsError ? (
-          <Text color="red">Erro ao carregar categorias</Text>
+          <Text color="red">{t("donations.errors.categoriesError")}</Text>
         ) : (
           <CategoryTabs
             categories={tabs}
@@ -330,7 +330,7 @@ export default function ListInstitution() {
             }}
           />
         ) : error ? (
-          <Text color="red">Erro ao carregar instituições</Text>
+          <Text color="red">{t("donations.errors.institutionsError")}</Text>
         ) : (
           <FlatList
             data={allInstitutions as any}
@@ -343,7 +343,7 @@ export default function ListInstitution() {
               showLoadMoreIndicator ? (
                 <Box p="$4">
                   <Text color="$gray500" textAlign="center">
-                    Carregando mais...
+                    {t("donations.loading.loadingMore")}
                   </Text>
                 </Box>
               ) : null

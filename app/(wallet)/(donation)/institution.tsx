@@ -43,12 +43,16 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { Paragraph, Title, Label, ProfileName, Tag, TabText } from "@/components/typography";
 import { Notice } from "@/components/ui/Notice";
+import { useTranslation } from "react-i18next";
+
+
 
 interface DonationFormData {
   amount: string;
 }
 
 export default function DonationInstituitionValuescreen() {
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [showModal, setShowModal] = useState(false);
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
@@ -155,8 +159,7 @@ export default function DonationInstituitionValuescreen() {
 const PredefinedAmountPills = () => (
   <VStack gap="$4">
     <Paragraph size="sm">
-       
-      Valores sugeridos:
+     {t("donation.suggestedAmounts")}
     </Paragraph>
 
     <HStack gap="$3" flexWrap="wrap" justifyContent="space-between">
@@ -193,7 +196,7 @@ const PredefinedAmountPills = () => (
   const AmountSection = () => (
     <VStack width="100%" space="md">
       <Title  size="md" >
-        Escolha o valor que deseja doar.
+        {t("donation.chooseAmount")}
       </Title>
 
       <PredefinedAmountPills />
@@ -201,7 +204,7 @@ const PredefinedAmountPills = () => (
       <HStack alignItems="center" space="sm">
         <Box flex={1} height={1} backgroundColor="$gray200" />
         <Paragraph  size="xs" color="$gray500" >
-          ou digite um valor
+          {t("donation.orEnterAmount")}
         </Paragraph>
         <Box flex={1} height={1} backgroundColor="$gray200" />
       </HStack>
@@ -214,30 +217,30 @@ const PredefinedAmountPills = () => (
 
       <HStack alignItems="center">
         <Paragraph size="sm" >
-          Saldo disponível:&nbsp;
+          {t("donation.availableBalance")}&nbsp;
         </Paragraph>
         <Paragraph fontSize="$sm" weight="semibold" >
-          {isBalanceLoading ? "Carregando..." : formattedBalance}
+          {isBalanceLoading ? t("common.loading") : formattedBalance}
         </Paragraph>
       </HStack>
 
           <Notice
-            title="Doe e ajude a transformar o nosso mundo."
-            description={"A sua doação será creditada 100% na conta da instituição. Todo o processo é feito através do nosso parceiro de pagamento Stripe."}
+            title={t("donation.notice.title")}
+            description={t("donation.notice.description")}
             iconName="heart"
             />  
     </VStack>
   );
 
   const onSubmit = (data: DonationFormData) => {
-    console.log("Doação confirmada:", data);
+    console.log(t("donation.confirmationLog"), data);
     setShowModal(false);
   };
 
   if (loading) {
     return (
       <BaseContainer>
-        <HeaderContainer title="Doação" />
+        <HeaderContainer title={t("donation.title")} />
         <VStack
           flex={1}
           justifyContent="center"
@@ -246,10 +249,10 @@ const PredefinedAmountPills = () => (
           mt="$8"
         >
           <Text fontSize={16} color="$gray700" textAlign="center">
-            Carregando dados da instituição...
+            {t("donation.loading.institution")}
           </Text>
           <Text fontSize={14} color="$gray500" textAlign="center" mt="$2">
-            Por favor, aguarde um momento.
+           {t("donation.loading.wait")}
           </Text>
         </VStack>
       </BaseContainer>
@@ -259,7 +262,7 @@ const PredefinedAmountPills = () => (
   if (error || !institution) {
     return (
       <BaseContainer>
-        <HeaderContainer title="Doação" />
+        <HeaderContainer title= {t("donation.title")} />
         <VStack
           flex={1}
           justifyContent="center"
@@ -273,19 +276,19 @@ const PredefinedAmountPills = () => (
             color="$red600"
             textAlign="center"
           >
-            Ops! Algo deu errado
+             {t("donation.error.title")}
           </Text>
           <Text fontSize={16} color="$gray700" textAlign="center">
             {error
-              ? "Não foi possível carregar os dados da instituição. Verifique sua conexão com a internet."
-              : "A instituição que você está procurando não foi encontrada ou pode ter sido removida."}
+              ? t("donation.error.connectionMessage")
+              : t("donation.error.notFoundMessage")}
           </Text>
           <VStack space="sm" width="100%" mt="$4">
             <Button onPress={() => refetch()} variant="outline">
-              <ButtonText>Tentar novamente</ButtonText>
+              <ButtonText>{t("common.tryAgain")}</ButtonText>
             </Button>
             <Text fontSize={14} color="$gray500" textAlign="center" mt="$2">
-              ID da instituição: {id || "Não informado"}
+               {t("donation.institutionId")} {id || t("common.notInformed")}
             </Text>
           </VStack>
         </VStack>
@@ -295,7 +298,7 @@ const PredefinedAmountPills = () => (
 
   return (
     <BaseContainer>
-      <HeaderContainer title="Doação" />
+      <HeaderContainer title= {t("donation.title")} />
 
       <FormProvider {...methods}>
         <VStack flex={1} width="$full" gap="$4" mt="$6">
@@ -310,7 +313,7 @@ const PredefinedAmountPills = () => (
           >
             <ButtonText
             >
-              Doar
+              {t("donation.donateButton")}
             </ButtonText>
           </Button>
         </Box>
@@ -337,26 +340,25 @@ const PredefinedAmountPills = () => (
                 </View>
 
                 <Title mb="$6" >
-                  Confirmação de doação
+                  {t("donation.confirmation.title")}
                 </Title>
 
                 <Paragraph size="md" color="$gray800" >
-                  Você está prestes a doar{" "}
+                  {t("donation.confirmation.aboutToDonate")}{" "}
                   <Paragraph
                     color="$gray800"
                     size="md"
                   >
                     R$ {methods.watch("amount")}
                   </Paragraph>{" "}
-                  para{" "}
+                  {t("donation.confirmation.to")}{" "}
                   <Paragraph
                     color="$gray800"
                     size="md"
                   >
                     {institution.name}
                   </Paragraph>
-                  . Deseja confirmar essa ação? Sua contribuição fará a
-                  diferença!
+                  {t("donation.confirmation.confirmMessage")}
                 </Paragraph>
 
                 <VStack mt="$6" mb="$3">
@@ -364,7 +366,7 @@ const PredefinedAmountPills = () => (
                     <ButtonText
 
                     >
-                      Confirmar doação
+                     {t("donation.confirmation.confirmButton")}
                     </ButtonText>
                   </Button>
                 </VStack>

@@ -84,6 +84,13 @@
         "errorTitle": "Erro",
         "errorMessage": "Não foi possível desbloquear o usuário. Tente novamente."
     },
+    "card": {
+        "removeSuccess": "Cartão removido com sucesso",
+        "removeError": "Erro ao remover cartão",
+        "addNewCard": "Adicionar novo cartão",
+        "default": "Padrão",
+        "removeCard": "Remover Cartão"
+    },
     "cards": {
         "title": "Cartões",
         "cardType": {
@@ -190,6 +197,14 @@
         "search": "Buscar",
         "loadingMore": "Carregando mais"
     },
+    "common": {
+        "loading": "Carregando..."
+    },
+    "common": {
+        "loading": "Carregando...",
+        "tryAgain": "Tentar novamente",
+        "notInformed": "Não informado"
+    },
     "comprovantpix": {
         "date": "26 de setembro de 2024 às 18:21",
         "time": "19:00",
@@ -252,6 +267,10 @@
             }
         }
     },
+    "confirm": {
+        "yes": "Sim",
+        "cancel": "Cancelar"
+    },
     "countries": {
         "brazil": "Brasil",
         "spain": "Espanha",
@@ -302,11 +321,38 @@
         "invalidConfirmation": "Digite 'EXCLUIR' para confirmar"
     },
     "donation": {
-        "category": {
-            "children": "Crianças",
-            "education": "Educação",
-            "health": "Saúde",
-            "donation": "Doação"
+        "title": "Doação",
+        "suggestedAmounts": "Valores sugeridos:",
+        "chooseAmount": "Escolha o valor que deseja doar.",
+        "orEnterAmount": "ou digite um valor",
+        "availableBalance": "Saldo disponível:",
+        "donateButton": "Doar",
+        "confirmationLog": "Doação confirmada:",
+        "institutionId": "ID da instituição:",
+        "notice": {
+            "title": "Doe e ajude a transformar o nosso mundo.",
+            "description": "A sua doação será creditada 100% na conta da instituição. Todo o processo é feito através do nosso parceiro de pagamento Stripe."
+        },
+        "loading": {
+            "institution": "Carregando dados da instituição...",
+            "wait": "Por favor, aguarde um momento."
+        },
+        "error": {
+            "title": "Ops! Algo deu errado",
+            "connectionMessage": "Não foi possível carregar os dados da instituição. Verifique sua conexão com a internet.",
+            "notFoundMessage": "A instituição que você está procurando não foi encontrada ou pode ter sido removida."
+        },
+        "confirmation": {
+            "title": "Confirmação de doação",
+            "aboutToDonate": "Você está prestes a doar",
+            "to": "para",
+            "confirmMessage": ". Deseja confirmar essa ação? Sua contribuição fará a diferença!",
+            "confirmButton": "Confirmar doação"
+        },
+        "common": {
+            "loading": "Loading...",
+            "tryAgain": "Try again",
+            "notInformed": "Not informed"
         }
     },
     "donationProfile": {
@@ -349,6 +395,16 @@
     "error": {
         "title": "Erro",
         "createConversation": "Falha ao iniciar conversa, tente novamente mais tarde!"
+    },
+    "exploreCard": {
+        "addFavorite": "Adicionar aos favoritos",
+        "removeFavorite": "Remover dos favoritos",
+        "newBadge": "Novo",
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "openProfileAlt": "Abrir perfil de {{name}}",
+        "dimberLogoAlt": "Dimber Logo",
+        "noCategories": "Sem categorias",
+        "likeUpdateError": "Falha ao atualizar status de curtida:"
     },
     "explorer": {
         "title": "Explore o Dimber",
@@ -415,6 +471,24 @@
         },
         "header": "Extrato"
     },
+    "extracts": {
+        "headerTitle": "Extrato",
+        "searchPlaceholder": "Pesquisar",
+        "generalTab": "Geral",
+        "receivedTab": "Recebidas",
+        "sentTab": "Enviadas",
+        "cancelledTab": "Cancelado",
+        "withdrawalsTab": "Saques",
+        "mediationsTab": "Mediações",
+        "periodLabel": "Período",
+        "filterByPeriod": "Filtrar por período",
+        "lastDaysLabel": "Últimos {{selectedPeriod}} dias",
+        "selectPeriodManually": "Selecionar período manualmente",
+        "fromLabel": "De",
+        "toLabel": "Até",
+        "applyManualFilter": "Aplicar Filtro Manual",
+        "clearFilters": "Limpar filtros"
+    },
     "facialVerification": {
         "errorMessage": "Falha na verificação facial. Tente novamente.",
         "errorTitle": "Erro de Verificação",
@@ -446,6 +520,9 @@
         "title": "Ajuda"
     },
     "historicbalance": {
+        "update": "Atualizar"
+    },
+    "historicbalance": {
         "title": "Saldo Disponível",
         "balance": "Saldo",
         "update": "Atualizar",
@@ -472,7 +549,27 @@
         "instruction": "Selecione pelo menos 3 categorias para que possamos personalizar sua experiência.",
         "toastSuccess": "Interesses atualizados com sucesso"
     },
-    
+    "invite": {
+        "header": "Convidar Amigos",
+        "title": "Compartilhe o Dimber e ganhe benefícios!",
+        "loadCreateError": "Erro ao carregar/criar convite:",
+        "shareMessage": "Use meu código de indicação para obter benefícios no Dimber: https://dimber.io/{{codigoIndicacao}}",
+        "shareError": "Erro ao compartilhar:",
+        "mainTitle": "Compartilhe o Dimber com seus amigos",
+        "description": "Convide seus amigos para uma nova forma de se comunicar.",
+        "descriptionBenefits": "Convide seus amigos e aproveite vantagens exclusivas (liste-as aqui )",
+        "codeLabel": "Seu código de indicação:",
+        "copiedTitle": "Copiado!",
+        "copiedMessage": "Seu código de indicação foi copiado.",
+        "qrTitle": "Compartilhar com QR Code",
+        "scanText": "Escaneie",
+        "saveQR": "Salvar QR Code",
+        "haveQuestions": "Ficou com alguma dúvida?",
+        "clickToRead": "Clique aqui e leia os",
+        "termsLink": "termos e condições",
+        "shareCode": "Compartilhar Código",
+        "shareButton": "Compartilhar código"
+    },
     "invitePro": {
         "footer": {
             "terms": "Ver Termos e Condições",
@@ -514,6 +611,40 @@
         "cancelMessageTitle": "Cancelar Mensagem?",
         "deleteConversationsButton": "Excluir Conversas",
         "cancelPaidMessageConfirmation": "Você está prestes a cancelar o envio da mensagem paga para Virginia Fonseca."
+    },
+    "myCards": {
+        "headerTitle": "Meus Cartões",
+        "credit": "crédito",
+        "debit": "débito"
+    },
+    "newCard": {
+        "headerTitle": "Cartões",
+        "title": "Adicionar novo cartão",
+        "description": "Preencha os dados abaixo para cadastrar um novo método de pagamento de forma segura",
+        "cardDataLabel": "Dados do cartão",
+        "cardNameLabel": "Nome impresso no cartão",
+        "cardNamePlaceholder": "Ex: João Silva Santos",
+        "documentLabel": "CPF/CNPJ do titular",
+        "nicknameLabel": "Apelido",
+        "nicknamePlaceholder": "Ex: Cartão Principal",
+        "securityTitle": "Seus dados estão seguros",
+        "securityDescription": "Utilizamos criptografia de ponta para proteger suas informações financeiras",
+        "processing": "Processando...",
+        "continue": "Continuar",
+        "invalidDocument": "CPF/CNPJ inválido",
+        "nameMinLength": "Nome deve ter no mínimo 3 caracteres",
+        "nicknameMinLength": "Apelido deve ter no mínimo 3 caracteres",
+        "saveError": "Erro ao salvar cartão",
+        "processError": "Erro ao processar cartão"
+    },
+    "newConversationsModal": {
+        "title": "Novas conversas",
+        "description": "Para visualizar e responder às novas conversas, clique no botão azul localizado na parte inferior da tela.",
+        "readButtonLabel": "Botão de leitura",
+        "footerInstruction": "Utilize o botão no rodapé do seu aplicativo.",
+        "understoodButton": "Entendi",
+        "dontShowAgain": "Não mostrar novamente",
+        "closeButtonLog": "Botão de fechar modal pressionado"
     },
     "newcard": {
         "title": "Cartões",
@@ -623,6 +754,10 @@
         "blockedSuccess": "Usuário bloqueado com sucesso",
         "unblockedSuccess": "Usuário desbloqueado com sucesso"
     },
+    "rating": {
+        "singleReview": "avaliação",
+        "multipleReviews": "avaliações"
+    },
     "report": {
         "title": "Denunciar Usuário",
         "description": "Se este usuário se comportou de forma inadequada, selecione o motivo da denúncia. Sua identidade não será revelada.",
@@ -651,6 +786,21 @@
             "userNotFound": "Usuário não encontrado"
         }
     },
+    "savedSearchCard": {
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "noCategories": "Nenhuma categoria",
+        "viewProfile": "Ver perfil"
+    },
+    "search": {
+        "clearHistoryTitle": "Limpar histórico",
+        "clearHistoryMessage": "Você realmente deseja limpar o histórico de buscas?",
+        "placeholder": "Pesquisar",
+        "recentTitle": "Recentes",
+        "clearHistoryButton": "Limpar histórico",
+        "searchResultTitle": "Resultado da pesquisa",
+        "searchHint": "Tente buscar por nomes de usuários, nomes completos ou apelidos.",
+        "noResultsFound": "Nenhum resultado encontrado, tente buscar por outra palavras-chave."
+    },
     "searchInput": {
         "placeholder": "Buscar",
         "clearHistory": "Limpar Histórico"
@@ -663,6 +813,24 @@
     },
     "security2fa": {
         "activate2fa": "Ativar 2FA"
+    },
+    "sharedDimber": {
+        "generateCodeError": "Erro ao gerar código:",
+        "waitTitle": "Aguarde",
+        "waitMessage": "Você pode gerar outro código em {{cooldown}}s.",
+        "copiedTitle": "Copiado!",
+        "copiedMessage": "Seu código de indicação foi copiado.",
+        "shareMessage": "Use meu código de indicação para ganhar benefícios: https://dimber.io/${referralCode}",
+        "shareError": "Erro ao compartilhar:",
+        "headerTitle": "Convidar Personalidades",
+        "mainTitle": "Compartilhe o Dimber com seus amigos",
+        "generateDescription": "Gere seu código de indicação para começar a compartilhar",
+        "generateButton": "Gerar Meu Código",
+        "codeDescription": "Código único para cada indicação.",
+        "cooldownMessage": "Aguarde {{cooldown}}s para gerar um novo código",
+        "generateNewCode": "Gerar novo código",
+        "questionsText": "Ficou com alguma dúvida?",
+        "termsText": "Leia nossos termos e condições"
     },
     "signup": {
         "welcome": {
@@ -990,6 +1158,59 @@
         "userNotFound": "Não conseguimos encontrar um usuário com essas credenciais"
     },
     "withdraw": {
+        "title": "Sacar",
+        "errorTitle": "Erro",
+        "availableBalance": "Saldo disponível",
+        "history": "Histórico",
+        "amountLabel": "Valor para saque",
+        "validation": {
+            "invalidAmount": "Por favor, insira um valor válido",
+            "pixRequired": "Por favor, insira uma chave PIX",
+            "bankRequired": "Por favor, preencha todos os dados bancários"
+        },
+        "processing": {
+            "title": "Processando saque",
+            "subtitle": "Aguarde enquanto processamos sua solicitação",
+            "error": "Erro ao processar saque. Tente novamente.",
+            "steps": {
+                "validating": "Validando dados",
+                "connectingBank": "Conectando com o banco",
+                "processing": "Processando transação",
+                "confirming": "Confirmando operação"
+            }
+        },
+        "method": {
+            "label": "Método de saque",
+            "pix": {
+                "title": "PIX",
+                "subtitle": "Instantânea",
+                "fee": "Sem taxa"
+            },
+            "bank": {
+                "title": "Transferência",
+                "subtitle": "TED/DOC",
+                "fee": "Taxa: R$ 2,50",
+                "time": "1 dia"
+            }
+        },
+        "pix": {
+            "placeholder": "Digite sua chave PIX"
+        },
+        "cta": {
+            "withdraw": "Sacar"
+        },
+        "bank": {
+            "bankPlaceholder": "Nome do banco",
+            "agencyPlaceholder": "Agência",
+            "accountPlaceholder": "Conta"
+        },
+        "notice": {
+            "title": "Importante",
+            "pix": "Certifique-se de que a chave PIX está correta. Não será possível cancelar após a confirmação.",
+            "bank": "Verifique se os dados bancários estão corretos. Transferências incorretas podem demorar até 5 dias úteis para retorno."
+        }
+    },
+    "withdraw": {
         "defaultBalance": "R$ 0,00",
         "availableBalance": "Saldo disponível",
         "processing": {
@@ -1050,198 +1271,64 @@
     },
     "Índice": "Índice",
 
-    "sharedDimber": {
-        "generateCodeError": "Erro ao gerar código:",
-        "waitTitle": "Aguarde",
-        "waitMessage": "Você pode gerar outro código em {{cooldown}}s.",
-        "copiedTitle": "Copiado!",
-        "copiedMessage": "Seu código de indicação foi copiado.",
-        "shareMessage": "Use meu código de indicação para ganhar benefícios: https://dimber.io/${referralCode}",
-        "shareError": "Erro ao compartilhar:",
-        "headerTitle": "Convidar Personalidades",
-        "mainTitle": "Compartilhe o Dimber com seus amigos",
-        "generateDescription": "Gere seu código de indicação para começar a compartilhar",
-        "generateButton": "Gerar Meu Código",
-        "codeDescription": "Código único para cada indicação.",
-        "cooldownMessage": "Aguarde {{cooldown}}s para gerar um novo código",
-        "generateNewCode": "Gerar novo código",
-        "questionsText": "Ficou com alguma dúvida?",
-        "termsText": "Leia nossos termos e condições"
-    },
-    "invite": {
-        "header": "Convidar Amigos",
-        "title": "Compartilhe o Dimber e ganhe benefícios!",
-        "loadCreateError": "Erro ao carregar/criar convite:",
-        "shareMessage": "Use meu código de indicação para obter benefícios no Dimber: https://dimber.io/{{codigoIndicacao}}",
-        "shareError": "Erro ao compartilhar:",
-        "mainTitle": "Compartilhe o Dimber com seus amigos",
-        "description": "Convide seus amigos para uma nova forma de se comunicar.",
-        "descriptionBenefits": "Convide seus amigos e aproveite vantagens exclusivas (liste-as aqui )",
-        "codeLabel": "Seu código de indicação:",
-        "copiedTitle": "Copiado!",
-        "copiedMessage": "Seu código de indicação foi copiado.",
-        "qrTitle": "Compartilhar com QR Code",
-        "scanText": "Escaneie",
-        "saveQR": "Salvar QR Code",
-        "haveQuestions": "Ficou com alguma dúvida?",
-        "clickToRead": "Clique aqui e leia os",
-        "termsLink": "termos e condições",
-        "shareCode": "Compartilhar Código",
-        "shareButton": "Compartilhar código"
-    },
-    "confirm": {
-        "yes": "Sim",
-        "cancel": "Cancelar"
+    "institution": {
+        "title": "Instituição",
+        "loading": {
+            "error": "Erro ao carregar dados da instituição ou instituição não encontrada."
+        },
+        "alert": {
+            "warning": "Aviso",
+            "noLinkProvided": "Nenhum link informado.",
+            "error": "Erro",
+            "cannotOpenLink": "Não foi possível abrir o link."
+        },
+        "tabs": {
+            "about": "Sobre",
+            "information": "Informações"
+        },
+        "sections": {
+            "aboutUs": "Sobre Nós",
+            "noDescription": "Nenhuma descrição disponível.",
+            "socialReason": "Razão Social",
+            "socialReasonNotProvided": "Razão Social não informada.",
+            "cnpj": "CNPJ",
+            "cnpjNotProvided": "CNPJ não informado.",
+            "address": "Endereço",
+            "addressNotProvided": "Endereço não informado.",
+            "contacts": "Contatos",
+            "emailNotProvided": "Email não informado.",
+            "phoneNotProvided": "Telefone não informado",
+            "website": "Site",
+            "noLinkProvided": "Nenhum link informado."
+        },
+        "donateButton": "Fazer uma doação"
     },
 
-    "rating": {
-        "singleReview": "avaliação",
-        "multipleReviews": "avaliações"
-    },
-    "search": {
-        "clearHistoryTitle": "Limpar histórico",
-        "clearHistoryMessage": "Você realmente deseja limpar o histórico de buscas?",
-        "placeholder": "Pesquisar",
-        "recentTitle": "Recentes",
-        "clearHistoryButton": "Limpar histórico",
-        "searchResultTitle": "Resultado da pesquisa",
-        "searchHint": "Tente buscar por nomes de usuários, nomes completos ou apelidos.",
-        "noResultsFound": "Nenhum resultado encontrado, tente buscar por outra palavras-chave."
-    },
-    "exploreCard": {
-        "addFavorite": "Adicionar aos favoritos",
-        "removeFavorite": "Remover dos favoritos",
-        "newBadge": "Novo",
-        "profilePhotoAlt": "Foto de perfil de {{name}}",
-        "openProfileAlt": "Abrir perfil de {{name}}",
-        "dimberLogoAlt": "Dimber Logo",
-        "noCategories": "Sem categorias",
-        "likeUpdateError": "Falha ao atualizar status de curtida:"
-    },
-    "newConversationsModal": {
-        "title": "Novas conversas",
-        "description": "Para visualizar e responder às novas conversas, clique no botão azul localizado na parte inferior da tela.",
-        "readButtonLabel": "Botão de leitura",
-        "footerInstruction": "Utilize o botão no rodapé do seu aplicativo.",
-        "understoodButton": "Entendi",
-        "dontShowAgain": "Não mostrar novamente",
-        "closeButtonLog": "Botão de fechar modal pressionado"
-    },
-    "savedSearchCard": {
-        "profilePhotoAlt": "Foto de perfil de {{name}}",
-        "noCategories": "Nenhuma categoria",
-        "viewProfile": "Ver perfil"
-    },
-    "extracts": {
-        "headerTitle": "Extrato",
+    "donations": {
+        "title": "Doações",
         "searchPlaceholder": "Pesquisar",
-        "generalTab": "Geral",
-        "receivedTab": "Recebidas",
-        "sentTab": "Enviadas",
-        "cancelledTab": "Cancelado",
-        "withdrawalsTab": "Saques",
-        "mediationsTab": "Mediações",
-        "periodLabel": "Período",
-        "filterByPeriod": "Filtrar por período",
-        "lastDaysLabel": "Últimos {{selectedPeriod}} dias",
-        "selectPeriodManually": "Selecionar período manualmente",
-        "fromLabel": "De",
-        "toLabel": "Até",
-        "applyManualFilter": "Aplicar Filtro Manual",
-        "clearFilters": "Limpar filtros"
-    },
-    "newCard": {
-        "headerTitle": "Cartões",
-        "title": "Adicionar novo cartão",
-        "description": "Preencha os dados abaixo para cadastrar um novo método de pagamento de forma segura",
-        "cardDataLabel": "Dados do cartão",
-        "cardNameLabel": "Nome impresso no cartão",
-        "cardNamePlaceholder": "Ex: João Silva Santos",
-        "documentLabel": "CPF/CNPJ do titular",
-        "nicknameLabel": "Apelido",
-        "nicknamePlaceholder": "Ex: Cartão Principal",
-        "securityTitle": "Seus dados estão seguros",
-        "securityDescription": "Utilizamos criptografia de ponta para proteger suas informações financeiras",
-        "processing": "Processando...",
-        "continue": "Continuar",
-        "invalidDocument": "CPF/CNPJ inválido",
-        "nameMinLength": "Nome deve ter no mínimo 3 caracteres",
-        "nicknameMinLength": "Apelido deve ter no mínimo 3 caracteres",
-        "saveError": "Erro ao salvar cartão",
-        "processError": "Erro ao processar cartão"
-    },
-    "myCards": {
-        "headerTitle": "Meus Cartões",
-        "credit": "crédito",
-        "debit": "débito"
-    },
-    "card": {
-        "removeSuccess": "Cartão removido com sucesso",
-        "removeError": "Erro ao remover cartão",
-        "addNewCard": "Adicionar novo cartão",
-        "default": "Padrão",
-        "removeCard": "Remover Cartão"
-    },
-    "withdraw": {
-        "title": "Sacar",
-        "errorTitle": "Erro",
-        "availableBalance": "Saldo disponível",
-        "history": "Histórico",
-        "amountLabel": "Valor para saque",
-        "validation": {
-            "invalidAmount": "Por favor, insira um valor válido",
-            "pixRequired": "Por favor, insira uma chave PIX",
-            "bankRequired": "Por favor, preencha todos os dados bancários"
+        "loading": {
+            "categories": "Carregando categorias...",
+            "institutions": "Erro ao carregar instituições",
+            "loadingMore": "Carregando mais..."
         },
-        "processing": {
-            "title": "Processando saque",
-            "subtitle": "Aguarde enquanto processamos sua solicitação",
-            "error": "Erro ao processar saque. Tente novamente.",
-            "steps": {
-                "validating": "Validando dados",
-                "connectingBank": "Conectando com o banco",
-                "processing": "Processando transação",
-                "confirming": "Confirmando operação"
-            }
+        "errors": {
+            "categoriesError": "Erro ao carregar categorias",
+            "institutionsError": "Erro ao carregar instituições"
         },
-        "method": {
-            "label": "Método de saque",
-            "pix": {
-                "title": "PIX",
-                "subtitle": "Instantânea",
-                "fee": "Sem taxa"
-            },
-            "bank": {
-                "title": "Transferência",
-                "subtitle": "TED/DOC",
-                "fee": "Taxa: R$ 2,50",
-                "time": "1 dia"
-            }
-        },
-        "pix": {
-            "placeholder": "Digite sua chave PIX"
-        },
-        "cta": {
-            "withdraw": "Sacar"
-        },
-        "bank": {
-            "bankPlaceholder": "Nome do banco",
-            "agencyPlaceholder": "Agência",
-            "accountPlaceholder": "Conta"
-        },
-        "notice": {
-            "title": "Importante",
-            "pix": "Certifique-se de que a chave PIX está correta. Não será possível cancelar após a confirmação.",
-            "bank": "Verifique se os dados bancários estão corretos. Transferências incorretas podem demorar até 5 dias úteis para retorno."
+        "categories": {
+            "children": "Crianças",
+            "animals": "Animais",
+            "education": "Educação",
+            "health": "Saúde",
+            "environment": "Meio Ambiente",
+            "other": "Outros"
         }
-    },
-    "historicbalance": {
-        "update": "Atualizar"
-    },
-    "common": {
-        "loading": "Carregando..."
     }
 }
+
+
+
 
 
 

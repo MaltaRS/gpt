@@ -411,15 +411,44 @@
             "processCard": "Error processing card"
         }
     },
+
     "donation": {
-        "category": {
-            "children": "Children",
-            "education": "Education",
-            "health": "Health",
-            "donation": "Donation"
-        }
-    },
-    "donationProfile": {
+        "title": "Donation",
+        "suggestedAmounts": "Suggested amounts:",
+        "chooseAmount": "Choose the amount you want to donate.",
+        "orEnterAmount": "or enter an amount",
+        "availableBalance": "Available balance:",
+        "donateButton": "Donate",
+        "confirmationLog": "Donation confirmed:",
+        "institutionId": "Institution ID:",
+        "notice": {
+            "title": "Donate and help transform our world.",
+            "description": "Your donation will be credited 100% to the institution's account. The entire process is done through our payment partner Stripe."
+        },
+        "loading": {
+            "institution": "Loading institution data...",
+            "wait": "Please wait a moment."
+        },
+        "error": {
+            "title": "Oops! Something went wrong",
+            "connectionMessage": "Could not load institution data. Please check your internet connection.",
+            "notFoundMessage": "The institution you are looking for was not found or may have been removed."
+        },
+        "confirmation": {
+            "title": "Donation confirmation",
+            "aboutToDonate": "You are about to donate",
+            "to": "to",
+            "confirmMessage": ". Do you want to confirm this action? Your contribution will make a difference!",
+            "confirmButton": "Confirm donation"
+        },
+    "common": {
+        "loading": "Loading...",
+        "tryAgain": "Try again",
+        "notInformed": "Not informed"
+    }
+},
+
+"donationProfile": {
         "title": "Institution",
         "noDescription": "No description available.",
         "noSocialReason": "Social reason not provided.",
@@ -1121,7 +1150,65 @@
         "addNewCard": "Add new card",
         "default": "Default",
         "removeCard": "Remove Card"
+    },
+
+    "institution": {
+        "title": "Institution",
+        "loading": {
+            "error": "Error loading institution data or institution not found."
+        },
+        "alert": {
+            "warning": "Warning",
+            "noLinkProvided": "No link provided.",
+            "error": "Error",
+            "cannotOpenLink": "Could not open the link."
+        },
+        "tabs": {
+            "about": "About",
+            "information": "Information"
+        },
+        "sections": {
+            "aboutUs": "About Us",
+            "noDescription": "No description available.",
+            "socialReason": "Company Name",
+            "socialReasonNotProvided": "Company name not provided.",
+            "cnpj": "Tax ID",
+            "cnpjNotProvided": "Tax ID not provided.",
+            "address": "Address",
+            "addressNotProvided": "Address not provided.",
+            "contacts": "Contacts",
+            "emailNotProvided": "Email not provided.",
+            "phoneNotProvided": "Phone not provided",
+            "website": "Website",
+            "noLinkProvided": "No link provided."
+        },
+        "donateButton": "Make a donation"
+    },
+
+    "donations": {
+        "title": "Donations",
+        "searchPlaceholder": "Search",
+        "loading": {
+            "categories": "Loading categories...",
+            "institutions": "Error loading institutions",
+            "loadingMore": "Loading more..."
+        },
+        "errors": {
+            "categoriesError": "Error loading categories",
+            "institutionsError": "Error loading institutions"
+        },
+        "categories": {
+            "children": "Children",
+            "animals": "Animals",
+            "education": "Education",
+            "health": "Health",
+            "environment": "Environment",
+            "other": "Others"
+        }
     }
-    
-    
 }
+
+
+
+
+

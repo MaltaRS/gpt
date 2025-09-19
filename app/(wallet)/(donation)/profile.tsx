@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Linking, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
-
+import { useTranslation } from "react-i18next";
 import {
   VStack,
   HStack,
@@ -28,13 +28,12 @@ import {
 
 export default function ProfileInstitution() {
   const router = useRouter();
+  const { t } = useTranslation();
   const { id } = useLocalSearchParams();
 
-  // garante que o id seja string, mesmo que venha como string[] ou undefined
   const institutionId =
     Array.isArray(id) ? id[0] : typeof id === "string" ? id : undefined;
 
-  // 🔧 FIX: usar "informacoes" ao invés de "doadores"
   const [activeTab, setActiveTab] = useState<"sobre" | "informacoes">("sobre");
 
   const {
@@ -50,7 +49,7 @@ export default function ProfileInstitution() {
   if (isLoading) {
     return (
       <BaseContainer>
-        <HeaderContainer title="Instituição" />
+        <HeaderContainer title={t("institution.title")} />
         <VStack flex={1} gap="$4" pt="$6">
           <ProfileHeaderSkeleton />
         </VStack>
@@ -61,10 +60,10 @@ export default function ProfileInstitution() {
   if (error || !institutionData) {
     return (
       <BaseContainer>
-        <HeaderContainer title="Instituição" />
+        <HeaderContainer title={t("institution.title")} />
         <VStack flex={1} justifyContent="center" alignItems="center">
           <Paragraph>
-            Erro ao carregar dados da instituição ou instituição não encontrada.
+             {t("institution.loading.error")}
           </Paragraph>
         </VStack>
       </BaseContainer>
@@ -81,14 +80,14 @@ export default function ProfileInstitution() {
   const handleOpenLink = (url?: string) => {
     const safe = normalizeUrl(url);
     if (!safe) {
-      Alert.alert("Aviso", "Nenhum link informado.");
+      Alert.alert(t("institution.alert.warning"), t("institution.alert.noLinkProvided"));
       return;
     }
     Linking.canOpenURL(safe).then((supported) => {
       if (supported) {
         Linking.openURL(safe);
       } else {
-        Alert.alert("Erro", "Não foi possível abrir o link.");
+        Alert.alert(t("institution.alert.error"), t("institution.alert.cannotOpenLink"));
       }
     });
   };
@@ -100,9 +99,9 @@ export default function ProfileInstitution() {
         contentContainerStyle={{ paddingVertical: 16 }}
       >
         <VStack gap="$2">
-          <Title>Sobre Nós</Title>
+          <Title>{t("institution.sections.aboutUs")}</Title>
           <Paragraph textAlign= "justify"  size="sm">
-            {institutionData.description || "Nenhuma descrição disponível."}
+            {institutionData.description || t("institution.sections.noDescription")}
           </Paragraph>
         </VStack>
       </ScrollView>
@@ -112,35 +111,35 @@ export default function ProfileInstitution() {
   const DonationsSection = () => (
     <VStack mt="$4" gap="$4">
       <VStack gap="$2">
-        <Title>Razão Social</Title>
+        <Title>{t("institution.sections.socialReason")}</Title>
         <Paragraph size="sm">
-          {institutionData.socialReason || "Razão Social não informada."}
+          {institutionData.socialReason || t("institution.sections.socialReasonNotProvided")}
         </Paragraph>
       </VStack>
 
       <VStack gap="$2">
-        <Title>CNPJ</Title>
-        <Paragraph size="sm">{institutionData.document || "CNPJ não informado."}</Paragraph>
+        <Title>{t("institution.sections.cnpj")}</Title>
+        <Paragraph size="sm">{institutionData.document || t("institution.sections.cnpjNotProvided")}</Paragraph>
       </VStack>
 
       <VStack gap="$2">
-        <Title>Endereço</Title>
+        <Title>{t("institution.sections.address")}</Title>
         <Paragraph size="sm">
-          {institutionData.address || "Endereço não informado."}
+          {institutionData.address || t("institution.sections.addressNotProvided")}
         </Paragraph>
       </VStack>
 
       <VStack gap="$2">
-        <Title>Contatos</Title>
-        <Paragraph size="sm">{institutionData.email || "Email não informado."}</Paragraph>
-        <Paragraph size="sm">{institutionData.phone || "Telefone não informado"}</Paragraph>
+        <Title>{t("institution.sections.contacts")}</Title>
+        <Paragraph size="sm">{institutionData.email || t("institution.sections.emailNotProvided")}</Paragraph>
+        <Paragraph size="sm">{institutionData.phone || t("institution.sections.phoneNotProvided")}</Paragraph>
       </VStack>
 
       <VStack gap="$2">
-        <Title>Site</Title>
+        <Title>{t("institution.sections.website")}</Title>
         <Pressable onPress={() => handleOpenLink(institutionData.link)}>
           <Paragraph color="#0097E6" size="sm">
-            {institutionData.link || "Nenhum link informado."}
+            {institutionData.link || t("institution.sections.noLinkProvided")}
           </Paragraph>
         </Pressable>
       </VStack>
@@ -150,7 +149,7 @@ export default function ProfileInstitution() {
   return (
     <BaseContainer>
       <VStack gap="$4">
-        <HeaderContainer title="Instituição" />
+        <HeaderContainer title={t("institution.title")} />
 
         <ScrollView
           mt="$2"
@@ -176,12 +175,12 @@ export default function ProfileInstitution() {
             width="$full"
           >
             <TabButton
-              title="Sobre"
+              title={t("institution.tabs.about")}
               isActive={activeTab === "sobre"}
               onPress={() => setActiveTab("sobre")}
             />
             <TabButton
-              title="Informações"
+              title={t("institution.tabs.information")}
               isActive={activeTab === "informacoes"}        // 🔧 FIX
               onPress={() => setActiveTab("informacoes")}   // 🔧 FIX
             />
@@ -206,7 +205,7 @@ export default function ProfileInstitution() {
           }}
           disabled={false}
         >
-          <ButtonText>Fazer uma doação</ButtonText>
+          <ButtonText>{t("institution.donateButton")}</ButtonText>
         </Button>
       </VStack>
     </BaseContainer>
