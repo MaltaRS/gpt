@@ -13,6 +13,9 @@ import {
 
 import { MaterialIcons } from "@expo/vector-icons";
 
+import { useTranslation } from "react-i18next";
+
+
 export type SavedSearchCardProps = {
   id: string;
   icon: string;
@@ -47,6 +50,7 @@ export const SavedSearchCard = ({
   ...rest
 }: SavedSearchCardProps) => {
     const queryClient = useQueryClient();
+    const { t } = useTranslation();
   return (
     <Pressable {...rest} onPress={onPress} style={style}>
       <HStack
@@ -63,7 +67,7 @@ export const SavedSearchCard = ({
             {icon && (
               <AvatarImage
                 source={{ uri: icon }}
-                alt={`Foto de perfil de ${name}`}
+                alt={t("savedSearchCard.profilePhotoAlt", { name })}
               />
             )}
           </Avatar>
@@ -106,7 +110,7 @@ export const SavedSearchCard = ({
                 <Tag numberOfLines={1}>
                     {tags && tags.length > 0
                         ? tags.slice(0, 2).join(", ")
-                        : "Nenhuma categoria"}
+                        : t("savedSearchCard.noCategories")}
                 </Tag>
               </VStack>
 
@@ -117,9 +121,10 @@ export const SavedSearchCard = ({
                   px="$4"
               >
                 <Price
-                  size="xs"
+                  size="2xs"
                 >
-                  Ver perfil
+                  {t("savedSearchCard.viewProfile")}
+
                 </Price>
               </HStack>
             </HStack>

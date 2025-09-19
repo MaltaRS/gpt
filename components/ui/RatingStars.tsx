@@ -104,7 +104,6 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
     );
   }
 
-  // inline
   return (
     <HStack alignItems="center" gap={gap}>
       <HStack gap={gap}>{stars}</HStack>

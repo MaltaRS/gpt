@@ -1117,6 +1117,20 @@
         "dimberLogoAlt": "Dimber Logo",
         "noCategories": "Sem categorias",
         "likeUpdateError": "Falha ao atualizar status de curtida:"
+    },
+    "newConversationsModal": {
+        "title": "Novas conversas",
+        "description": "Para visualizar e responder às novas conversas, clique no botão azul localizado na parte inferior da tela.",
+        "readButtonLabel": "Botão de leitura",
+        "footerInstruction": "Utilize o botão no rodapé do seu aplicativo.",
+        "understoodButton": "Entendi",
+        "dontShowAgain": "Não mostrar novamente",
+        "closeButtonLog": "Botão de fechar modal pressionado"
+    },
+    "savedSearchCard": {
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "noCategories": "Nenhuma categoria",
+        "viewProfile": "Ver perfil"
     }
 
 }

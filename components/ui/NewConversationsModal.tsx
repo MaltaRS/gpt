@@ -69,16 +69,14 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                             <Heading size="lg"
                                 textAlign="center"
                             >
-                                Novas conversas
+                                {t("newConversationsModal.title")}
                             </Heading>
 
                             <Description
                              
                                 textAlign="center"
                             >
-                                Para visualizar e responder às novas conversas,
-                                clique no botão azul localizado na parte
-                                inferior da tela.
+                                {t("newConversationsModal.description")}
                             </Description>
 
                             {/* Visual representation of the blue button */}
@@ -95,7 +93,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     color="$gray700"
                                     mb="$2"
                                 >
-                                    Botão de leitura
+                                    {t("newConversationsModal.readButtonLabel")}
                                 </Text>
                                 <Box
                                     bg="$primaryDefault"
@@ -115,7 +113,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     mt="$2"
                                     textAlign="center"
                                 >
-                                    Utilize o botão no rodapé do seu aplicativo.
+                                    {t("newConversationsModal.footerInstruction")}
                                 </Text>
                             </Box>
                         </VStack>
@@ -133,7 +131,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     color="white"
                                     textAlign="center"
                                 >
-                                    Entendi
+                                    {t("newConversationsModal.understoodButton")}
                                 </ButtonText>
                             </Button>
 
@@ -148,7 +146,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                   fontFamily="$Inter_400Regular"
                                   color="$primaryDefault"
                                   textAlign="center">
-                                    Não mostrar novamente
+                                    {t("newConversationsModal.dontShowAgain")}
                                 </Text>
                             </Pressable>
                         </VStack>

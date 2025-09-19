@@ -1006,7 +1006,21 @@
         "searchResultTitle": "Search results",
         "searchHint": "Try searching by usernames, full names or nicknames.",
         "noResultsFound": "No results found, try searching with other keywords."
+    },
+    "newConversationsModal": {
+        "title": "New conversations",
+        "description": "To view and respond to new conversations, click the blue button located at the bottom of the screen.",
+        "readButtonLabel": "Read button",
+        "footerInstruction": "Use the button at the bottom of your app.",
+        "understoodButton": "Got it",
+        "dontShowAgain": "Don't show again",
+        "closeButtonLog": "Modal close button pressed"
+    },
+    "savedSearchCard": {
+        "profilePhotoAlt": "Profile photo of {{name}}",
+        "noCategories": "No categories",
+        "viewProfile": "View profile"
     }
-    
+
 
 }
