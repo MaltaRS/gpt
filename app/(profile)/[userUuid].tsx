@@ -312,8 +312,9 @@ export default function ProfileScreen() {
                                                     color={Colors.gray400}
                                                 />
                                             }
-                                            title="Você não possui Conta Profissional"
-                                            description="Conclua seu cadastro completo para obter acesso às suas estatísticas"
+                                            title={t("profile.noProfessionalAccount.title")}
+                                            description={t("profile.noProfessionalAccount.description")}
+
                                         />
                                         <Pressable
                                             onPress={() =>
@@ -323,8 +324,9 @@ export default function ProfileScreen() {
                                             }
                                         >
                                             <Text color="#00A8FF" fontSize={14}>
-                                                Mudar para Conta Profissional
+                                                {t("profile.noProfessionalAccount.upgradeLink")}
                                             </Text>
+
                                         </Pressable>
                                     </VStack>
                                 ) : (

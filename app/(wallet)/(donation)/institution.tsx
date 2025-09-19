@@ -41,7 +41,7 @@ import {
   TouchableWithoutFeedback,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Paragraph, Title, Label, ProfileName, Tag, TabText } from "@/components/typography";
+import { Paragraph, Title, Label, ProfileName, Tag, TabText, Description } from "@/components/typography";
 import { Notice } from "@/components/ui/Notice";
 import { useTranslation } from "react-i18next";
 
@@ -311,7 +311,7 @@ const PredefinedAmountPills = () => (
             onPress={() => setShowModal(true)}
             disabled={!methods.watch("amount")}
           >
-            <ButtonText
+            <ButtonText size="lg"
             >
               {t("donation.donateButton")}
             </ButtonText>
@@ -354,7 +354,7 @@ const PredefinedAmountPills = () => (
                   {t("donation.confirmation.to")}{" "}
                   <Paragraph
                     color="$gray800"
-                    size="md"
+                    size="sm"
                   >
                     {institution.name}
                   </Paragraph>
@@ -363,7 +363,7 @@ const PredefinedAmountPills = () => (
 
                 <VStack mt="$6" mb="$3">
                   <Button onPress={methods.handleSubmit(onSubmit)}>
-                    <ButtonText
+                    <ButtonText size="lg"
 
                     >
                      {t("donation.confirmation.confirmButton")}

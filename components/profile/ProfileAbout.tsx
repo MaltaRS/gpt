@@ -6,6 +6,8 @@ import { VStack, HStack, Divider } from "@/gluestackComponents";
 
 import { CategoryTag } from "./CategoryTag";
 
+import { useTranslation } from "react-i18next";
+
 import { Title, Paragraph } from "@/components/typography";
 
 interface ProfileAboutProps {
@@ -19,10 +21,11 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
     subcategories = [],
     interests = [],
 }) => {
+    const { t } = useTranslation();
     const [isExpanded, setIsExpanded] = useState(false);
     const MAX_CHARS = 240;
 
-    const displayContent = content || "Sem descrição";
+    const displayContent = content || t("profile.aboutSection.noDescription");
     const shouldShowMore = displayContent.length > MAX_CHARS;
     const truncatedText = shouldShowMore
         ? displayContent.substring(0, MAX_CHARS) + "..."
@@ -33,7 +36,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
 
     return (
         <VStack gap="$4">
-            <Title>Sobre mim</Title>
+            <Title>{t("profile.aboutSection.title")}</Title>
 
             <Paragraph size="sm" textAlign="justify">
                 {isExpanded ? displayContent : truncatedText}
@@ -43,7 +46,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
                 {shouldShowMore && (
                     <Pressable onPress={() => setIsExpanded(!isExpanded)}>
                         <Paragraph color="$primaryDefault" size="sm">
-                            {isExpanded ? "Ver menos" : "Ver mais"}
+                            {isExpanded ? t("profile.aboutSection.seeLess") : t("profile.aboutSection.seeMore")}
                         </Paragraph>
                     </Pressable>
                 )}
@@ -52,7 +55,7 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
 
             {shouldShowCategories && (
                 <VStack gap="$4">
-                    <Title>Categorias</Title>
+                    <Title>{t("profile.aboutSection.categoriesTitle")}</Title>
 
                     <VStack>
                         <HStack flexWrap="wrap">

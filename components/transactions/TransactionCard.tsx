@@ -5,149 +5,146 @@ import { useRouter } from "expo-router";
 import { Text, VStack, HStack, Box, Divider } from "@/gluestackComponents";
 
 import { formatCurrency } from "@/utils/formatters";
-import { getRelativeTime } from "@/utils/dateFormat";
+// ⬇️ use o hook de data/hora
+import { useDateFormatters } from "@/utils/dateFormat";
 
 import { getTransactionCategory } from "./transactionUtils";
+import { useTranslation } from "react-i18next";
 
 export interface Transaction {
-    id: string;
-    type: "PAYMENT" | "REFUND" | "DEPOSIT";
-    amount: number;
-    description?: string;
-    destinationName?: string;
-    intention?: string;
-    createdAt: string;
+  id: string;
+  type: "PAYMENT" | "REFUND" | "DEPOSIT";
+  amount: number; // em centavos
+  description?: string;
+  destinationName?: string;
+  intention?: string;
+  createdAt: string; // ISO
 }
 
 interface TransactionCardProps {
-    transaction: Transaction;
-    onPress?: (transaction: Transaction) => void;
-    showRelativeTime?: boolean;
-    maxDescriptionWidth?: number;
+  transaction: Transaction;
+  onPress?: (transaction: Transaction) => void;
+  showRelativeTime?: boolean;
+  maxDescriptionWidth?: number;
 }
 
 export const TransactionCard = ({
-    transaction,
-    onPress,
-    showRelativeTime = true,
-    maxDescriptionWidth = 200,
+  transaction,
+  onPress,
+  showRelativeTime = true,
+  maxDescriptionWidth = 200,
 }: TransactionCardProps) => {
-    const router = useRouter();
+  const router = useRouter();
+  const { t } = useTranslation();
+  const { getRelativeTime } = useDateFormatters();
 
-    if (!transaction) return null;
+  if (!transaction) return null;
 
-    const isNegative = transaction.type !== "DEPOSIT";
-    const formattedAmount = formatCurrency(
-        Math.abs(transaction.amount / 100 || 0),
-    );
+  const isNegative = transaction.type !== "DEPOSIT";
+  const formattedAmount = formatCurrency(Math.abs((transaction.amount ?? 0) / 100));
 
-    const category = getTransactionCategory(transaction);
+  const category = getTransactionCategory(transaction);
 
-    const handlePress = () => {
-        if (onPress) {
-            onPress(transaction);
-        } else {
-            router.push(`/(wallet)/${transaction.id}`);
-        }
-    };
+  const handlePress = () => {
+    if (onPress) onPress(transaction);
+    else router.push(`/(wallet)/${transaction.id}`);
+  };
 
-    const getTransactionTitle = () => {
-        if (transaction.intention === "CHAT_APRESENTATION") {
-            if (transaction.type === "PAYMENT") {
-                return "Envio para " + (transaction.destinationName || "");
-            } else if (
-                transaction.description?.toLowerCase() ===
-                "recebimento de mensagem"
-            ) {
-                return "Recebimento de " + (transaction.destinationName || "");
-            } else if (
-                transaction.description?.toLowerCase() ===
-                "depósito automático para pagamento"
-            ) {
-                return "Saldo provisionado";
-            } else {
-                return "Recebido de " + (transaction.destinationName || "");
-            }
-        }
-        return transaction.description || "Transação";
-    };
+  const getTransactionTitle = () => {
+    const name = transaction.destinationName || "";
+    if (transaction.intention === "CHAT_APRESENTATION") {
+      if (transaction.type === "PAYMENT") {
+        return t("transactionCard.sendTo", { name });
+      } else if ((transaction.description || "").toLowerCase() === t("transactionCard.descriptions.messageReceived").toLowerCase()) {
+        return t("transactionCard.receiveFrom", { name });
+      } else if (
+        (transaction.description || "").toLowerCase() ===
+        t("transactionCard.descriptions.automaticDeposit").toLowerCase()
+      ) {
+        return t("transactionCard.provisionedBalance");
+      } else {
+        return t("transactionCard.receivedFrom", { name });
+      }
+    }
+    return transaction.description || t("transactionCard.transaction");
+  };
 
-    return (
-        <TouchableOpacity onPress={handlePress}>
-            <HStack gap="$4"  px="$1" alignItems="center" justifyContent="space-between" >
-                <Box
-                    width={36}
-                    height={36}
-                    borderRadius={18}
-                    alignItems="center"
-                    justifyContent="center"
-                    backgroundColor={category.backgroundColor}
-                    style={{
-                        shadowColor: category.backgroundColor,
-                        shadowOffset: { width: 0, height: 2 },
-                        shadowOpacity: 0.3,
-                        shadowRadius: 3,
-                        elevation: 0,
-                    }}
+  return (
+    <TouchableOpacity onPress={handlePress}>
+      <HStack gap="$4" px="$1" alignItems="center" justifyContent="space-between">
+        <Box
+          width={36}
+          height={36}
+          borderRadius={18}
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor={category.backgroundColor}
+          style={{
+            shadowColor: category.backgroundColor,
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.3,
+            shadowRadius: 3,
+            elevation: 0,
+          }}
+        >
+          {category.icon}
+        </Box>
+
+        <HStack
+          borderBottomWidth={1}
+          borderColor="$gray200"
+          py="$4"
+          alignItems="center"
+          width="87%"
+          justifyContent="space-between"
+        >
+          <HStack justifyContent="space-between" alignItems="center">
+            <VStack>
+              <HStack alignItems="center" gap="$1">
+                <Text
+                  maxWidth={maxDescriptionWidth}
+                  size="sm"
+                  lineHeight="$xs"
+                  fontFamily="$Inter_500Medium"
+                  color="$gray900"
+                  numberOfLines={1}
                 >
-                    {category.icon}
-                </Box>
-                <HStack borderBottomWidth={1} borderColor="$gray200" py="$4"
-                    alignItems="center"
-                    width="87%"
-                    justifyContent="space-between"
-                >
-                    <HStack justifyContent="space-between" alignItems="center">
+                  {getTransactionTitle()}
+                </Text>
+              </HStack>
 
+              <Text
+                maxWidth={maxDescriptionWidth}
+                fontSize="$xs"
+                color="$gray500"
+                lineHeight="$xs"
+                fontFamily="$Inter_400Regular"
+                numberOfLines={1}
+              >
+                {transaction.description || t("transactionCard.transaction")}
+              </Text>
+            </VStack>
+          </HStack>
 
-                        <VStack >
-                            <HStack alignItems="center" space="xs">
-                                <Text
-                                    maxWidth={maxDescriptionWidth}
-                                    size="sm"
-                                    lineHeight="$xs"
-                                    fontFamily="$Inter_500Medium"
-                                    color="$gray900"
-                                >
-                                  {getTransactionTitle()}
-                                </Text>
-                            </HStack>
+          <VStack alignItems="flex-end">
+            <Text
+              fontFamily="$Inter_500Medium"
+              size="sm"
+              color={isNegative ? "$red600" : "$gray900"}
+            >
+              {isNegative ? `- ${formattedAmount}` : `+ ${formattedAmount}`}
+            </Text>
 
-                            <Text
-                                maxWidth={maxDescriptionWidth}
-                                fontSize="$xs"
-                                color="$gray500"
-                                lineHeight="$xs"
-                                fontFamily="$Inter_400Regular"
-                            >
-                                {transaction.description || "Transação"}
-                            </Text>
-                        </VStack>
-                    </HStack>
+            <Text size="2xs" color="$gray500" fontFamily="$Inter_400Regular">
+              {showRelativeTime
+                ? getRelativeTime(transaction.createdAt)
+                : transaction.createdAt}
+            </Text>
+          </VStack>
+        </HStack>
 
-                    <VStack alignItems="flex-end">
-                        <Text
-                            fontFamily="$Inter_500Medium"
-                            size="sm"
-                            color={isNegative ? "$red600" : "$gray900"}
-                        >
-                            {isNegative
-                                ? `- ${formattedAmount}`
-                                : `+ ${formattedAmount}`}
-                        </Text>
-                        <Text
-                            size="2xs"
-                            color="$gray500"
-                            fontFamily="$Inter_400Regular"
-                        >
-                            {showRelativeTime
-                                ? getRelativeTime(transaction.createdAt)
-                                : transaction.createdAt}
-                        </Text>
-                    </VStack>
-                </HStack>
-                <Divider />
-            </HStack>
-        </TouchableOpacity>
-    );
+        <Divider />
+      </HStack>
+    </TouchableOpacity>
+  );
 };

@@ -373,28 +373,97 @@
             "loading": "Carregando"
         }
     },
+    "donations": {
+        "title": "Doações",
+        "searchPlaceholder": "Pesquisar",
+        "loading": {
+            "categories": "Carregando categorias...",
+            "institutions": "Erro ao carregar instituições",
+            "loadingMore": "Carregando mais..."
+        },
+        "errors": {
+            "categoriesError": "Erro ao carregar categorias",
+            "institutionsError": "Erro ao carregar instituições"
+        },
+        "categories": {
+            "children": "Crianças",
+            "animals": "Animais",
+            "education": "Educação",
+            "health": "Saúde",
+            "environment": "Meio Ambiente",
+            "other": "Outros"
+        }
+    },
     "editProfile": {
         "title": "Editar Perfil",
         "name": "Nome",
         "bio": "Bio",
         "location": "Localização",
-        "website": "Site",
+        "website": "Website",
         "save": "Salvar",
         "saving": "Salvando...",
-        "successTitle": "Sucesso",
+        "successTitle": "Perfil atualizado",
         "successMessage": "Seu perfil foi atualizado com sucesso.",
         "errorTitle": "Erro",
         "errorMessage": "Não foi possível atualizar seu perfil. Tente novamente.",
         "validation": {
             "nameRequired": "Nome é obrigatório",
             "nameMinLength": "Nome deve ter pelo menos 2 caracteres",
-            "bioMaxLength": "Bio deve ter no máximo 90 caracteres",
-            "websiteInvalid": "Digite uma URL de site válida"
+            "bioMaxLength": "Bio deve ter menos de 500 caracteres",
+            "websiteInvalid": "Por favor, insira uma URL válida"
+        },
+        "back": "Voltar",
+        "form": {
+            "fullName": "Nome completo",
+            "fullNameHelper": "Será usado nas buscas do perfil profissional e nos envios",
+            "namePlaceholder": "Nome...",
+            "username": "Usuário",
+            "about": "Sobre",
+            "aboutPlaceholder": "Conte mais sobre você..."
+        },
+        "validationExtended": {
+            "usernameRequired": "O usuário é obrigatório",
+            "bioMaxLengthShort": "A bio deve ter no máximo 90 caracteres",
+            "usernameInUse": "Username já está em uso"
+        },
+        "professionalInfo": "Informações profissionais",
+        "sections": {
+            "categories": "Categorias",
+            "interests": "Interesses",
+            "social": "Social",
+            "verifyAccount": "Verificar conta"
+        },
+        "alerts": {
+            "imageSuccess": "Imagem de perfil atualizada com sucesso!",
+            "imageError": "Não foi possível atualizar a imagem de perfil devido a:",
+            "profileSuccess": "Perfil atualizado com sucesso!",
+            "profileError": "Não foi possível atualizar o perfil:",
+            "cameraPermission": "Precisamos de permissão para acessar sua câmera.",
+            "galleryPermission": "Precisamos de permissão para acessar suas fotos.",
+            "imageTooLarge": "Escolha uma imagem com até 5MB.",
+            "imageUploadError": "Não foi possível fazer upload da imagem.",
+            "imageSizeError": "Erro ao verificar o tamanho da imagem.",
+            "permissionRequired": "Permissão necessária",
+            "imageTooLargeTitle": "Imagem muito grande"
+        },
+        "modals": {
+            "saveTitle": "Salvar alterações",
+            "saveMessage": "Deseja salvar as alterações feitas no perfil?",
+            "discardTitle": "Descartar alterações",
+            "discardMessage": "Tem certeza que deseja sair? Todas as alterações não salvas serão perdidas."
+        },
+        "comingSoon": {
+            "title": "Em breve",
+            "message": "Esta funcionalidade ainda não está disponível."
         }
     },
     "error": {
         "title": "Erro",
         "createConversation": "Falha ao iniciar conversa, tente novamente mais tarde!"
+    },
+    "error": {
+        "title": "Erro",
+        "createConversation": "Não foi possível criar a conversa"
     },
     "exploreCard": {
         "addFavorite": "Adicionar aos favoritos",
@@ -532,6 +601,38 @@
         "mediation": "Mediação",
         "processing": "Processando",
         "balanceToReceive": "Saldo a Receber"
+    },
+    "institution": {
+        "title": "Instituição",
+        "loading": {
+            "error": "Erro ao carregar dados da instituição ou instituição não encontrada."
+        },
+        "alert": {
+            "warning": "Aviso",
+            "noLinkProvided": "Nenhum link informado.",
+            "error": "Erro",
+            "cannotOpenLink": "Não foi possível abrir o link."
+        },
+        "tabs": {
+            "about": "Sobre",
+            "information": "Informações"
+        },
+        "sections": {
+            "aboutUs": "Sobre Nós",
+            "noDescription": "Nenhuma descrição disponível.",
+            "socialReason": "Razão Social",
+            "socialReasonNotProvided": "Razão Social não informada.",
+            "cnpj": "CNPJ",
+            "cnpjNotProvided": "CNPJ não informado.",
+            "address": "Endereço",
+            "addressNotProvided": "Endereço não informado.",
+            "contacts": "Contatos",
+            "emailNotProvided": "Email não informado.",
+            "phoneNotProvided": "Telefone não informado",
+            "website": "Site",
+            "noLinkProvided": "Nenhum link informado."
+        },
+        "donateButton": "Fazer uma doação"
     },
     "interests": {
         "title": "Interesses",
@@ -752,11 +853,30 @@
         "notFound": "Perfil não encontrado ou desabilitado para mensagens.",
         "sendMessage": "Enviar Mensagem",
         "blockedSuccess": "Usuário bloqueado com sucesso",
-        "unblockedSuccess": "Usuário desbloqueado com sucesso"
+        "unblockedSuccess": "Usuário desbloqueado com sucesso",
+        "aboutSection": {
+            "title": "Sobre mim",
+            "noDescription": "Sem descrição",
+            "seeMore": "Ver mais",
+            "seeLess": "Ver menos",
+            "categoriesTitle": "Categorias"
+        },
+        "noProfessionalAccount": {
+            "title": "Você não possui Conta Profissional",
+            "description": "Conclua seu cadastro completo para obter acesso às suas estatísticas",
+            "upgradeLink": "Mudar para Conta Profissional"
+        }
+    },
+    "profileHeader": {
+        "newBadge": "Novo",
+        "lastConnection": "Última conexão"
     },
     "rating": {
         "singleReview": "avaliação",
         "multipleReviews": "avaliações"
+    },
+    "report": {
+        "success": "Denúncia enviada com sucesso!"
     },
     "report": {
         "title": "Denunciar Usuário",
@@ -1270,62 +1390,47 @@
         "amountLabel": "Valor do saque"
     },
     "Índice": "Índice",
-
-    "institution": {
-        "title": "Instituição",
-        "loading": {
-            "error": "Erro ao carregar dados da instituição ou instituição não encontrada."
-        },
-        "alert": {
-            "warning": "Aviso",
-            "noLinkProvided": "Nenhum link informado.",
-            "error": "Erro",
-            "cannotOpenLink": "Não foi possível abrir o link."
-        },
-        "tabs": {
-            "about": "Sobre",
-            "information": "Informações"
-        },
-        "sections": {
-            "aboutUs": "Sobre Nós",
-            "noDescription": "Nenhuma descrição disponível.",
-            "socialReason": "Razão Social",
-            "socialReasonNotProvided": "Razão Social não informada.",
-            "cnpj": "CNPJ",
-            "cnpjNotProvided": "CNPJ não informado.",
-            "address": "Endereço",
-            "addressNotProvided": "Endereço não informado.",
-            "contacts": "Contatos",
-            "emailNotProvided": "Email não informado.",
-            "phoneNotProvided": "Telefone não informado",
-            "website": "Site",
-            "noLinkProvided": "Nenhum link informado."
-        },
-        "donateButton": "Fazer uma doação"
-    },
-
-    "donations": {
-        "title": "Doações",
-        "searchPlaceholder": "Pesquisar",
-        "loading": {
-            "categories": "Carregando categorias...",
-            "institutions": "Erro ao carregar instituições",
-            "loadingMore": "Carregando mais..."
+    
+    "dateFormat": {
+        "today": "hoje às",
+        "yesterday": "ontem às",
+        "timeAgo": {
+            "day": "dia",
+            "days": "dias",
+            "week": "semana",
+            "weeks": "semanas",
+            "month": "mês",
+            "months": "meses",
+            "prefix": "há"
         },
         "errors": {
-            "categoriesError": "Erro ao carregar categorias",
-            "institutionsError": "Erro ao carregar instituições"
-        },
-        "categories": {
-            "children": "Crianças",
-            "animals": "Animais",
-            "education": "Educação",
-            "health": "Saúde",
-            "environment": "Meio Ambiente",
-            "other": "Outros"
+            "invalidDate": "Data inválida",
+            "formatError": "Erro ao formatar a data:",
+            "successFormatError": "Erro ao formatar a data de sucesso:",
+            "lastAccessFormatError": "Erro ao formatar data de último acesso:"
+        }
+    },
+    "transactionCard": {
+        "sendTo": "Envio para {{name}}",
+        "receiveFrom": "Recebimento de {{name}}",
+        "receivedFrom": "Recebido de {{name}}",
+        "provisionedBalance": "Saldo provisionado",
+        "transaction": "Transação",
+        "descriptions": {
+            "messageReceived": "recebimento de mensagem",
+            "automaticDeposit": "depósito automático para pagamento"
+        }
+    },
+    "payments": {
+        "descriptions": {
+            "messagePayment": "Envio de mensagem",
+            "default": "Transação"
         }
     }
+
 }
+
+
 
 
 

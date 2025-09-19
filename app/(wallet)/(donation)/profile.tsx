@@ -205,7 +205,7 @@ export default function ProfileInstitution() {
           }}
           disabled={false}
         >
-          <ButtonText>{t("institution.donateButton")}</ButtonText>
+          <ButtonText size="lg">{t("institution.donateButton")}</ButtonText>
         </Button>
       </VStack>
     </BaseContainer>

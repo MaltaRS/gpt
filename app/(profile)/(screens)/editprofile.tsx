@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
+
+import { useTranslation } from "react-i18next";
 
 import { ActivityIndicator, Alert } from "react-native";
 
@@ -49,38 +51,21 @@ import {
 } from "@/connection/auth/UserConnection";
 import { toast } from "burnt";
 
-const EditProfileSchema = z
-    .object({
-        name: z.string().min(1, "O nome é obrigatório"),
-        username: z.string().min(1, "O usuário é obrigatório"),
-        bio: z
-            .string()
-            .max(90, "A bio deve ter no máximo 90 caracteres")
-            .optional(),
-        about: z.string().optional(),
-    })
-    .transform((data) => ({
-        name: data.name,
-        username: data.username.trim().toLocaleLowerCase(),
-        bio: data.bio,
-        about: data.about,
-    }));
-
-type EditProfileData = z.infer<typeof EditProfileSchema>;
-
 const EditProfileHeader = ({
     onSave,
     onBack,
     isLoading,
+    t,
 }: {
     onSave: () => void;
     onBack: () => void;
     isLoading: boolean;
+    t: (key: string) => string;
 }) => (
     <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             <Pressable onPress={onBack}>
-                <Paragraph color="$primaryDefault">Voltar</Paragraph>
+                <Paragraph color="$primaryDefault">{t("editProfile.back")}</Paragraph>
             </Pressable>
             <Text
                 flex={1}
@@ -89,11 +74,11 @@ const EditProfileHeader = ({
                 size="md"
                 color="$gray800"
             >
-                Editar perfil
+                {t("editProfile.title")}
             </Text>
             <Pressable onPress={onSave} disabled={isLoading}>
                 <Paragraph color={isLoading ? "$gray400" : "$primaryDefault"}>
-                    Salvar
+                    {t("editProfile.save")}
                 </Paragraph>
             </Pressable>
         </HStack>
@@ -101,6 +86,22 @@ const EditProfileHeader = ({
 );
 
 const EditProfileScreen = () => {
+    const { t } = useTranslation();
+    
+    const EditProfileSchema = useMemo(() => z.object({
+        name: z.string().min(1, t("editProfile.validationExtended.nameRequired")),
+        username: z.string().min(1, t("editProfile.validationExtended.usernameRequired")),
+        bio: z.string().max(90, t("editProfile.validationExtended.bioMaxLengthShort")).optional(),
+        about: z.string().optional(),
+    }).transform((data) => ({
+        name: data.name,
+        username: data.username.trim().toLocaleLowerCase(),
+        bio: data.bio,
+        about: data.about,
+    })), [t]);
+
+    type EditProfileData = z.infer<typeof EditProfileSchema>;
+
     const router = useRouter();
     const queryClient = useQueryClient();
     const { user } = useAuth();
@@ -134,8 +135,8 @@ const EditProfileScreen = () => {
             mutationFn: updateProfileImage,
             onSuccess: () => {
                 Alert.alert(
-                    "Sucesso",
-                    "Imagem de perfil atualizada com sucesso!",
+                    t("editProfile.successTitle"),
+                    t("editProfile.alerts.imageSuccess"),
                 );
                 queryClient.invalidateQueries({
                     queryKey: ["authenticatedUser"],
@@ -144,8 +145,8 @@ const EditProfileScreen = () => {
             onError: (error: any) => {
                 console.error(error.response.data.message);
                 Alert.alert(
-                    "Erro",
-                    `Não foi possível atualizar a imagem de perfil devido a: ${error.response.data.message}`,
+                    t("editProfile.errorTitle"),
+                    `${t("editProfile.alerts.imageError")} ${error.response.data.message}`,
                 );
             },
         });
@@ -161,7 +162,7 @@ const EditProfileScreen = () => {
                     SecureStoreUnencrypted.deleteItem("bio_reminder_disabled");
                 }
 
-                Alert.alert("Sucesso", "Perfil atualizado com sucesso!");
+                Alert.alert(t("editProfile.successTitle"), t("editProfile.alerts.profileSuccess"));
                 queryClient.invalidateQueries({
                     queryKey: ["authenticatedUser"],
                 });
@@ -171,13 +172,13 @@ const EditProfileScreen = () => {
                 console.error(error.response.data.message);
                 if (error.response.data.message === "Username já está em uso") {
                     setError("username", {
-                        message: "Username já está em uso",
+                        message: t("editProfile.validationExtended.usernameInUse"),
                     });
                     return;
                 }
                 Alert.alert(
-                    "Erro",
-                    `Não foi possível atualizar o perfil: ${error.response.data.message}`,
+                    t("editProfile.errorTitle"),
+                    `${t("editProfile.alerts.profileError")} ${error.response.data.message}`,
                 );
             },
         });
@@ -186,8 +187,8 @@ const EditProfileScreen = () => {
         const { status } = await ImagePicker.requestCameraPermissionsAsync();
         if (status !== "granted") {
             Alert.alert(
-                "Permissão necessária",
-                "Precisamos de permissão para acessar sua câmera.",
+                t("editProfile.alerts.permissionRequired"),
+                t("editProfile.alerts.cameraPermission"),
             );
             return;
         }
@@ -208,8 +209,8 @@ const EditProfileScreen = () => {
             await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (status !== "granted") {
             Alert.alert(
-                "Permissão necessária",
-                "Precisamos de permissão para acessar suas fotos.",
+                t("editProfile.alerts.permissionRequired"),
+                t("editProfile.alerts.galleryPermission"),
             );
             return;
         }
@@ -238,8 +239,8 @@ const EditProfileScreen = () => {
             const sizeInMB = blob.size / (1024 * 1024);
             if (sizeInMB > 5) {
                 Alert.alert(
-                    "Imagem muito grande",
-                    "Escolha uma imagem com até 5MB.",
+                    t("editProfile.alerts.imageTooLargeTitle"),
+                    t("editProfile.alerts.imageTooLarge"),
                 );
                 return;
             }
@@ -247,7 +248,7 @@ const EditProfileScreen = () => {
             uploadImage(uri);
         } catch (error) {
             console.error(error);
-            Alert.alert("Erro", "Erro ao verificar o tamanho da imagem.");
+            Alert.alert(t("editProfile.errorTitle"), t("editProfile.alerts.imageSizeError"));
         }
     };
 
@@ -261,7 +262,7 @@ const EditProfileScreen = () => {
             updateImage(imageUrl);
         } catch (error) {
             console.error("Error uploading image:", error);
-            Alert.alert("Erro", "Não foi possível fazer upload da imagem.");
+            Alert.alert(t("editProfile.errorTitle"), t("editProfile.alerts.imageUploadError"));
         } finally {
             setIsUploadingImage(false);
         }
@@ -293,6 +294,7 @@ const EditProfileScreen = () => {
                     }}
                     onBack={handleBack}
                     isLoading={isUpdatingProfile}
+                    t={t}
                 />
 
                 <ScrollView
@@ -336,7 +338,7 @@ const EditProfileScreen = () => {
                         <VStack space="xl">
                             <FormControl>
                                 <FormControlLabel>
-                                    <Label size="md">Nome completo</Label>
+                                    <Label size="md">{t("editProfile.form.fullName")}</Label>
                                 </FormControlLabel>
                                 <FormControlHelper>
                                     <FormControlLabelText
@@ -345,8 +347,7 @@ const EditProfileScreen = () => {
                                         fontFamily="$Inter_400Regular"
                                         lineHeight="$sm"
                                     >
-                                        Será usado nas buscas do perfil
-                                        profissional e nos envios
+                                        {t("editProfile.form.fullNameHelper")}
                                     </FormControlLabelText>
                                 </FormControlHelper>
                                 <Controller
@@ -360,9 +361,10 @@ const EditProfileScreen = () => {
                                             isInvalid={!!errors.name}
                                         >
                                             <InputField
-                                                placeholder="Nome..."
+                                                placeholder={t("editProfile.form.namePlaceholder")}
                                                 size="md"
                                                 maxLength={50}
+                                                color="$gray600"
                                                 value={value}
                                                 onChangeText={onChange}
                                             />
@@ -378,7 +380,7 @@ const EditProfileScreen = () => {
 
                             <FormControl>
                                 <FormControlLabel mb="$4">
-                                    <Label size="md">Usuário</Label>
+                                    <Label size="md">{t("editProfile.form.username")}</Label>
                                 </FormControlLabel>
                                 <Controller
                                     control={control}
@@ -414,7 +416,6 @@ const EditProfileScreen = () => {
                                 )}
                             </FormControl>
 
-                            {/* BIO (com contador já existente) */}
                             <FormControl>
                                 <HStack
                                     justifyContent="space-between"
@@ -422,7 +423,7 @@ const EditProfileScreen = () => {
                                     mb="$4"
                                 >
                                     <FormControlLabel w="50%">
-                                        <Label size="md">Bio</Label>
+                                        <Label size="md">{t("editProfile.bio")}</Label>
                                     </FormControlLabel>
                                     <Text
                                         w="50%"
@@ -439,14 +440,7 @@ const EditProfileScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Input
-                                            size="md"
-                                            minHeight={60}
-                                            borderWidth={1}
-                                            borderRadius={10}
-                                            isInvalid={!!errors.bio}
-                                            style={{ height: "auto" }}
-                                        >
+                                        <Input isInvalid={!!errors.bio}>
                                             <InputField
                                                 placeholder="Bio..."
                                                 size="md"
@@ -461,17 +455,21 @@ const EditProfileScreen = () => {
                                         </Input>
                                     )}
                                 />
+                                {errors.bio?.message && (
+                                    <Text color="$negative" size="md" mt="$1">
+                                        {errors.bio.message}
+                                    </Text>
+                                )}
                             </FormControl>
 
-                            {/* SOBRE MIM (agora com contador à direita, idêntico ao padrão da Bio) */}
-                            <FormControl>
+<FormControl>
                                 <HStack
                                     justifyContent="space-between"
                                     alignItems="center"
                                     mb="$4"
                                 >
                                     <FormControlLabel w="50%">
-                                        <Label size="md">Sobre mim</Label>
+                                        <Label size="md">{t("editProfile.form.about")}</Label>
                                     </FormControlLabel>
                                     <Text
                                         w="50%"
@@ -495,8 +493,8 @@ const EditProfileScreen = () => {
                                         >
                                             <InputField
                                                 textAlign="justify" // Correção: 'textAlignImput' para 'textAlign'
-                                                placeholder="Sobre..."
-                                                color="$gray800"
+                                                placeholder={t("editProfile.form.aboutPlaceholder")}
+                                                color="$gray600"
                                                 value={value}
                                                 onChangeText={onChange}
                                                 maxLength={500}
@@ -506,12 +504,12 @@ const EditProfileScreen = () => {
                                         </Input>
                                     )}
                                 />
-                            </FormControl>
+                            </FormControl>            
 
-                            <Title>Informações profissionais</Title>
+                            <Title>{t("editProfile.professionalInfo")}</Title>
 
                             <ConfigItem
-                                title="Categorias"
+                                title={t("editProfile.sections.categories")}
                                 icon={Tag}
                                 onPress={() =>
                                     router.push(
@@ -520,7 +518,7 @@ const EditProfileScreen = () => {
                                 }
                             />
                             <ConfigItem
-                                title="Interesses"
+                                title={t("editProfile.sections.interests")}
                                 icon={Heart}
                                 onPress={() =>
                                     router.push(
@@ -529,22 +527,21 @@ const EditProfileScreen = () => {
                                 }
                             />
                             <ConfigItem
-                                title="Social"
+                                title={t("editProfile.sections.social")}
                                 icon={Share2}
                                 onPress={() =>
                                     router.push("/(profile)/(screens)/social")
                                 }
                             />
                             <ConfigItem
-                                title="Verificar conta"
+                                title={t("editProfile.sections.verifyAccount")}
                                 icon={CheckCircle}
                                 onPress={() => {
                                     toast({
-                                        title: "Em breve",
+                                        title: t("editProfile.comingSoon.title"),
                                         preset: "done",
                                         duration: 3000,
-                                        message:
-                                            "Esta funcionalidade ainda não está disponível.",
+                                        message: t("editProfile.comingSoon.message"),
                                     });
                                 }}
                             />
@@ -559,8 +556,8 @@ const EditProfileScreen = () => {
                         handleSubmit(handleSave)();
                         setIsSaveModalOpen(false);
                     }}
-                    title="Salvar alterações"
-                    message="Deseja salvar as alterações feitas no perfil?"
+                    title={t("editProfile.modals.saveTitle")}
+                    message={t("editProfile.modals.saveMessage")}
                 />
 
                 <ConfirmationModal
@@ -570,8 +567,8 @@ const EditProfileScreen = () => {
                         router.back();
                         setIsBackModalOpen(false);
                     }}
-                    title="Descartar alterações"
-                    message="Tem certeza que deseja sair? Todas as alterações não salvas serão perdidas."
+                    title={t("editProfile.modals.discardTitle")}
+                    message={t("editProfile.modals.discardMessage")}
                     invert
                 />
 
@@ -589,3 +586,4 @@ const EditProfileScreen = () => {
 };
 
 export default EditProfileScreen;
+
