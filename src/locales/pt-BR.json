@@ -1426,8 +1426,65 @@
             "messagePayment": "Envio de mensagem",
             "default": "Transação"
         }
-    }
+    },
 
+    "profileStatistics": {
+        "last7Days": "Últimos 7 dias",
+        "general": "Geral",
+        "favorited": "Favoritado",
+        "messages": "Mensagens",
+        "rating": "Nota",
+        "views": "Visualizações",
+        "metricsSince": "Métricas desde {{date}}"
+    },
+
+    "modalScreen": {
+        "cancelMessage": "Cancelar Mensagem?",
+        "deleteConversations": "Apagar Conversas",
+        "cancel": "Cancelar",
+        "reportUser": "Denunciar Usuário",
+        "reportDescription": "Se este usuário teve um comportamento inadequado, selecione o motivo da denúncia. Sua identidade não será revelada.",
+        "cancelConfirmation": "Você está prestes a cancelar o envio da mensagem paga para {{userName}}.",
+        "reportOptions": {
+            "inappropriateBehavior": "Comportamento impróprio",
+            "harassment": "Assédio ou abuso verbal",
+            "offensiveContent": "Conteúdo ofensivo ou inapropriado",
+            "identityFraud": "Falsificação de identidade",
+            "scamFraud": "Golpe ou Fraude"
+        },
+    "chatsScreen": {
+        "menu": {
+            "refund": "Estorno",
+            "report": "Denunciar",
+            "mediation": "Mediação"
+        },
+        "facetec": {
+            "verificationComplete": "Verificação concluída",
+            "mandatoryResponseSent": "Resposta obrigatória enviada com sucesso",
+            "sendError": "Erro ao enviar",
+            "tryAgain": "Tente novamente",
+            "identityValidationError": "Erro ao validar sua identidade, tente novamente!"
+        },
+        "payment": {
+            "answer": "Resposta",
+            "message": "Mensagem",
+            "document": "Documento",
+            "image": "Imagem",
+            "video": "Vídeo"
+        },
+        "errors": {
+            "accessDenied": "Acesso negado à conversa, voltando...",
+            "conversationAccessDenied": "Acesso negado à conversa",
+            "conversationUnavailable": "Esta conversa não está disponível no momento."
+        },
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "onlineStatus": "• Online",
+        "noMessagesFound": "Nenhuma mensagem encontrada",
+        "chatBackgroundAlt": "Imagem de fundo do chat",
+        "messagePlaceholder": "Mensagem..."
+    }
+}
+    
 }
 
 

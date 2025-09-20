@@ -31,6 +31,14 @@
           }
         },
         {
+          "client_id": "890182422231-s0folb6bhkasm9t4i7t9pt0ms40rdb0c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dimber.app",
+            "certificate_hash": "1c122f46212cd9953dfbca0f1a8b3fd35d5a04b5"
+          }
+        },
+        {
           "client_id": "890182422231-p4r4ad206h345nid8dlo7ubjf5jv764b.apps.googleusercontent.com",
           "client_type": 3
         }

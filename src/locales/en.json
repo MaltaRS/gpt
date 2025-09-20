@@ -1292,9 +1292,67 @@
             "messagePayment": "Message sending",
             "default": "Transaction"
         }
+    },
+    "profileStatistics": {
+        "last7Days": "Last 7 days",
+        "general": "General",
+        "favorited": "Favorited",
+        "messages": "Messages",
+        "rating": "Rating",
+        "views": "Views",
+        "metricsSince": "Metrics since {{date}}"
+    },
+
+    "modalScreen": {
+        "cancelMessage": "Cancel Message?",
+        "deleteConversations": "Delete Conversations",
+        "cancel": "Cancel",
+        "reportUser": "Report User",
+        "reportDescription": "If this user had inappropriate behavior, select the reason for the report. Your identity will not be revealed.",
+        "cancelConfirmation": "You are about to cancel sending the paid message to {{userName}}.",
+        "reportOptions": {
+            "inappropriateBehavior": "Inappropriate behavior",
+            "harassment": "Harassment or verbal abuse",
+            "offensiveContent": "Offensive or inappropriate content",
+            "identityFraud": "Identity fraud",
+            "scamFraud": "Scam or Fraud"
+        },
+
+    "chatsScreen": {
+        "menu": {
+            "refund": "Refund",
+            "report": "Report",
+            "mediation": "Mediation"
+        },
+        "facetec": {
+            "verificationComplete": "Verification completed",
+            "mandatoryResponseSent": "Mandatory response sent successfully",
+            "sendError": "Error sending",
+            "tryAgain": "Try again",
+            "identityValidationError": "Error validating your identity, try again!"
+        },
+        "payment": {
+            "answer": "Answer",
+            "message": "Message",
+            "document": "Document",
+            "image": "Image",
+            "video": "Video"
+        },
+        "errors": {
+            "accessDenied": "Access denied to conversation, going back...",
+            "conversationAccessDenied": "Access denied to conversation",
+            "conversationUnavailable": "This conversation is not available at the moment."
+        },
+        "profilePhotoAlt": "Profile photo of {{name}}",
+        "onlineStatus": "• Online",
+        "noMessagesFound": "No messages found",
+        "chatBackgroundAlt": "Chat background image",
+        "messagePlaceholder": "Message..."
     }
+}
     
 }
+
 
 
 

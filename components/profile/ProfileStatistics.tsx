@@ -1,4 +1,5 @@
 import { Text, VStack, HStack, Box as GlueBox } from "@/gluestackComponents";
+import { useTranslation } from "react-i18next";
 
 import { Colors } from "@/constants/Colors";
 
@@ -92,11 +93,13 @@ const StatusCard = ({
     favorite,
     messages,
     score,
+    t,
 }: {
     title: string;
     favorite: string;
     messages: string;
     score: string;
+    t: (key: string) => string;
 }) => (
     <GlueBox
         bgColor="#FFFFFF"
@@ -123,7 +126,7 @@ const StatusCard = ({
                         fontFamily="$Inter_400Regular"
                         color="$gray700"
                     >
-                        Favoritado
+                        {t("profileStatistics.favorited")}
                     </Text>
                 </HStack>
                 <Text
@@ -142,7 +145,7 @@ const StatusCard = ({
                         fontFamily="$Inter_400Regular"
                         color="$gray700"
                     >
-                        Mensagens
+                        {t("profileStatistics.messages")}
                     </Text>
                 </HStack>
                 <Text
@@ -161,7 +164,7 @@ const StatusCard = ({
                         fontFamily="$Inter_400Regular"
                         color="$gray700"
                     >
-                        Nota
+                        {t("profileStatistics.rating")}
                     </Text>
                 </HStack>
                 <Text
@@ -183,14 +186,16 @@ export const ProfileStatistics = ({
     last7Days?: Last7Days;
     user: User;
 }) => {
+    const { t } = useTranslation();
+
     return (
         <VStack gap="$4">
-            <TitleInfo title="Últimos 7 dias" />
+            <TitleInfo title={t("profileStatistics.last7Days")} />
 
             <VStack space="sm">
                 <HStack space="sm" justifyContent="space-between">
                     <MetricCard
-                        title="Favoritado"
+                        title={t("profileStatistics.favorited")}
                         number={last7Days?.favorites.toString() ?? "0"}
                         change={last7Days?.favoritesVariation.toString() ?? "0"}
                         icon={Heart}
@@ -198,7 +203,7 @@ export const ProfileStatistics = ({
                         isPositive={true}
                     />
                     <MetricCard
-                        title="Nota"
+                        title={t("profileStatistics.rating")}
                         number={((last7Days?.rating ?? 0) / 2).toString()}
                         change={last7Days?.ratingVariation.toString() ?? "0"}
                         icon={Star}
@@ -209,7 +214,7 @@ export const ProfileStatistics = ({
 
                 <HStack space="sm" justifyContent="space-between">
                     <MetricCard
-                        title="Visualizações"
+                        title={t("profileStatistics.views")}
                         number={Math.round(last7Days?.views ?? 0).toString()}
                         change={(last7Days?.viewsVariation ?? 0).toFixed(0)}
                         icon={Eye}
@@ -217,7 +222,7 @@ export const ProfileStatistics = ({
                         isPositive={false}
                     />
                     <MetricCard
-                        title="Mensagens"
+                        title={t("profileStatistics.messages")}
                         number={last7Days?.messages.toString() ?? "0"}
                         change={last7Days?.messagesVariation.toString() ?? "0"}
                         icon={MessageCircle}
@@ -226,13 +231,14 @@ export const ProfileStatistics = ({
                     />
                 </HStack>
             </VStack>
-            <TitleInfo title="Geral" />
+            <TitleInfo title={t("profileStatistics.general")} />
             <VStack space="sm">
                 <StatusCard
-                    title={`Métricas desde ${formatDate(user.createdAt)}`}
+                    title={t("profileStatistics.metricsSince", { date: formatDate(user.createdAt) })}
                     favorite={user.favoriteCount?.toString() ?? "0"}
                     messages={user.messageCount?.toString() ?? "0"}
                     score={((user.averageRating ?? 0) / 2).toString()}
+                    t={t}
                 />
             </VStack>
         </VStack>
