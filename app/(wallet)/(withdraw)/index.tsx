@@ -256,7 +256,7 @@ const WithdrawScreen = () => {
                  <Input variant="outline">
                     <TextInput
                     style={styles.amountInput}
-                    placeholder="R$"
+                    placeholder=" R$"
                     keyboardType="numeric"
                     value={amount}
                     onChangeText={handleAmountChange}

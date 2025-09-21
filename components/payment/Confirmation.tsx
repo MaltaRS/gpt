@@ -525,8 +525,6 @@ export const Confirmation = ({
                             <Button mt="$4" onPress={handleProceedToSummary}>
                                 <ButtonText
                                     textAlign="center"
-                                    fontFamily="$Inter_600SemiBold"
-                                    size="lg"
                                 >
                                     Continuar
                                 </ButtonText>
@@ -593,9 +591,6 @@ export const Confirmation = ({
                             >
                                 <ButtonText
                                     textAlign="center"
-                                    fontFamily="$heading"
-                                    size="lg"
-                                    fontWeight="$bold"
                                 >
                                     {hasNoCards ? "Cadastrar" : "Continuar"}
                                 </ButtonText>
@@ -820,9 +815,7 @@ export const Confirmation = ({
                                     ) : (
                                         <ButtonText
                                             textAlign="center"
-                                            fontFamily="$Inter_600SemiBold"
-                                            size={pixData ? "2xl" : "lg"}
-                                            fontWeight="$bold"
+                                            size={pixData ? "md" : "md"}
                                             mb={pixData ? 4 : 0}
                                             color={
                                                 pixData

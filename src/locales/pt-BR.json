@@ -1,9 +1,9 @@
 {
-    "/user/email/${data": {
-        "emailOrUsername}": "Endpoint da API"
+    "/user/email/{{data}}": {
+        "emailOrUsername": "Endpoint da API"
     },
-    "/user/username/${data": {
-        "emailOrUsername}": "Endpoint da API"
+    "/user/username/{{data}}": {
+        "emailOrUsername": "Endpoint da API"
     },
     "Política de Privacidade": "Política de Privacidade",
     "REGULAR": "Regular",
@@ -164,50 +164,44 @@
         "unblockedSuccess": "Usuário desbloqueado com sucesso"
     },
     "common": {
-        "cancel": "Cancelar",
-        "warning": "Aviso",
-        "success": "Sucesso",
-        "copied": "Copiado!",
-        "select": "Selecionar",
         "age": "Idade",
-        "category": "Categoria",
-        "subcategory": "Subcategoria",
         "backToTop": "Voltar ao topo",
+        "cancel": "Cancelar",
+        "category": "Categoria",
+        "checkConnection": "Verifique sua conexão com a internet!",
         "clearFilters": "Limpar filtros",
-        "shareCode": "Compartilhar Código",
+        "copied": "Copiado!",
+        "country": "País",
+        "endTime": "Hora de fim",
+        "error": "Erro",
+        "favoriteUsersSuggestion": "Favoritar usuários para que possam ser encontrados nesta seção.",
+        "from": "De",
+        "gender": "Gênero",
         "index": "Índice",
-        "video": "Vídeo",
+        "loading": "Carregando...",
+        "loadingMore": "Carregando mais",
+        "notInformed": "Não informado",
         "save": "Salvar",
         "saving": "Salvando...",
+        "search": "Buscar",
+        "select": "Selecionar",
+        "shareCode": "Compartilhar Código",
+        "startTime": "Hora de início",
+        "subcategory": "Subcategoria",
+        "success": "Sucesso",
+        "to": "Para",
+        "tryAgain": "Tentar novamente",
+        "updateFailed": "Falha na atualização.",
+        "updated": "Atualizado",
+        "userNotFound": "Usuário não encontrado.",
         "verify": "Verificar",
         "verifying": "Verificando...",
-        "updated": "Atualizado",
-        "error": "Erro",
-        "updateFailed": "Falha na atualização.",
-        "country": "País",
-        "gender": "Gênero",
-        "loading": "Carregando...",
-        "checkConnection": "Verifique sua conexão com a internet!",
-        "userNotFound": "Usuário não encontrado.",
-        "favoriteUsersSuggestion": "Favoritar usuários para que possam ser encontrados nesta seção.",
-        "endTime": "Hora de fim",
-        "from": "De",
-        "startTime": "Hora de início",
-        "to": "Para",
-        "search": "Buscar",
-        "loadingMore": "Carregando mais"
-    },
-    "common": {
-        "loading": "Carregando..."
-    },
-    "common": {
-        "loading": "Carregando...",
-        "tryAgain": "Tentar novamente",
-        "notInformed": "Não informado"
+        "video": "Vídeo",
+        "warning": "Aviso"
     },
     "comprovantpix": {
-        "date": "26 de setembro de 2024 às 18:21",
-        "time": "19:00",
+        "date": "{{date}}",
+        "time": "{{time}}",
         "institutionName": "Nome da Instituição",
         "bankCode": "Código do Banco",
         "accountType": "Tipo de Conta",
@@ -215,7 +209,7 @@
         "accountNumber": "Número da Conta",
         "fullName": "Nome Completo",
         "paymentMethod": "Método de Pagamento",
-        "amount": "Valor",
+        "amount": "{{amount}}",
         "thankYou": "Obrigado pela sua contribuição!",
         "confirmPayment": "Confirmar Pagamento"
     },
@@ -350,9 +344,9 @@
             "confirmButton": "Confirmar doação"
         },
         "common": {
-            "loading": "Loading...",
-            "tryAgain": "Try again",
-            "notInformed": "Not informed"
+            "loading": "Carregando...",
+            "tryAgain": "Tentar novamente",
+            "notInformed": "Não informado"
         }
     },
     "donationProfile": {
@@ -361,16 +355,6 @@
         "noSocialReason": "Razão social não informada.",
         "error": {
             "openLink": "Falha ao abrir link."
-        }
-    },
-    "donations": {
-        "list": {
-            "error": "Erro"
-        },
-        "header": "Cabeçalho",
-        "categories": {
-            "error": "Erro",
-            "loading": "Carregando"
         }
     },
     "donations": {
@@ -460,10 +444,6 @@
     "error": {
         "title": "Erro",
         "createConversation": "Falha ao iniciar conversa, tente novamente mais tarde!"
-    },
-    "error": {
-        "title": "Erro",
-        "createConversation": "Não foi possível criar a conversa"
     },
     "exploreCard": {
         "addFavorite": "Adicionar aos favoritos",
@@ -589,9 +569,6 @@
         "title": "Ajuda"
     },
     "historicbalance": {
-        "update": "Atualizar"
-    },
-    "historicbalance": {
         "title": "Saldo Disponível",
         "balance": "Saldo",
         "update": "Atualizar",
@@ -654,7 +631,7 @@
         "header": "Convidar Amigos",
         "title": "Compartilhe o Dimber e ganhe benefícios!",
         "loadCreateError": "Erro ao carregar/criar convite:",
-        "shareMessage": "Use meu código de indicação para obter benefícios no Dimber: https://dimber.io/{{codigoIndicacao}}",
+        "shareMessage": "Use meu código de indicação para obter benefícios no Dimber: https://dimber.io/{{referralCode}}",
         "shareError": "Erro ao compartilhar:",
         "mainTitle": "Compartilhe o Dimber com seus amigos",
         "description": "Convide seus amigos para uma nova forma de se comunicar.",
@@ -876,9 +853,7 @@
         "multipleReviews": "avaliações"
     },
     "report": {
-        "success": "Denúncia enviada com sucesso!"
-    },
-    "report": {
+        "success": "Denúncia enviada com sucesso!",
         "title": "Denunciar Usuário",
         "description": "Se este usuário se comportou de forma inadequada, selecione o motivo da denúncia. Sua identidade não será revelada.",
         "reason": {
@@ -940,7 +915,7 @@
         "waitMessage": "Você pode gerar outro código em {{cooldown}}s.",
         "copiedTitle": "Copiado!",
         "copiedMessage": "Seu código de indicação foi copiado.",
-        "shareMessage": "Use meu código de indicação para ganhar benefícios: https://dimber.io/${referralCode}",
+        "shareMessage": "Use meu código de indicação para ganhar benefícios: https://dimber.io/{{referralCode}}",
         "shareError": "Erro ao compartilhar:",
         "headerTitle": "Convidar Personalidades",
         "mainTitle": "Compartilhe o Dimber com seus amigos",
@@ -1102,7 +1077,7 @@
         "title": "Confirmar sua conta",
         "descriptionPrefix": "Enviamos um código de 6 dígitos para o email",
         "descriptionSuffix": "Verifique sua caixa de entrada",
-        "description": "Enviamos um código de 6 dígitos para o email {email}. Verifique sua caixa de entrada.",
+        "description": "Enviamos um código de 6 dígitos para o email {{email}}. Verifique sua caixa de entrada.",
         "successMessage": "Código verificado com sucesso!",
         "defaultError": "Erro de verificação, tente novamente!",
         "codeError": "Erro ao verificar código, tente novamente!",
@@ -1149,22 +1124,22 @@
         "available": {
             "status": "Disponível",
             "description": "Valor total foi liberado e está pronto para uso.",
-            "amount": "R$ 7.000,00"
+            "amount": "{{amount}}"
         },
         "linked": {
             "status": "Vinculado",
             "description": "Aguardando liberação. Este valor estará disponível em breve.",
-            "amount": "R$ 4.000,00"
+            "amount": "{{amount}}"
         },
         "blocked": {
             "status": "Bloqueado",
             "description": "Valor retido devido a análise ou questões pendentes.",
-            "amount": "R$ 1.500,00"
+            "amount": "{{amount}}"
         },
         "pending": {
             "status": "Pendente",
             "description": "Pagamento está sendo processado. Aguarde a confirmação.",
-            "amount": "R$ 2.500,00"
+            "amount": "{{amount}}"
         },
         "retained": {
             "description": "Valor retido devido a análise ou questões pendentes."
@@ -1278,27 +1253,19 @@
         "userNotFound": "Não conseguimos encontrar um usuário com essas credenciais"
     },
     "withdraw": {
-        "title": "Sacar",
-        "errorTitle": "Erro",
-        "availableBalance": "Saldo disponível",
-        "history": "Histórico",
         "amountLabel": "Valor para saque",
-        "validation": {
-            "invalidAmount": "Por favor, insira um valor válido",
-            "pixRequired": "Por favor, insira uma chave PIX",
-            "bankRequired": "Por favor, preencha todos os dados bancários"
+        "availableBalance": "Saldo disponível",
+        "bank": {
+            "bankPlaceholder": "Nome do banco",
+            "agencyPlaceholder": "Agência",
+            "accountPlaceholder": "Conta"
         },
-        "processing": {
-            "title": "Processando saque",
-            "subtitle": "Aguarde enquanto processamos sua solicitação",
-            "error": "Erro ao processar saque. Tente novamente.",
-            "steps": {
-                "validating": "Validando dados",
-                "connectingBank": "Conectando com o banco",
-                "processing": "Processando transação",
-                "confirming": "Confirmando operação"
-            }
+        "cta": {
+            "withdraw": "Sacar"
         },
+        "defaultBalance": "{{defaultBalance}}",
+        "errorTitle": "Erro",
+        "history": "Histórico",
         "method": {
             "label": "Método de saque",
             "pix": {
@@ -1313,84 +1280,33 @@
                 "time": "1 dia"
             }
         },
+        "notice": {
+            "title": "Important",
+            "pix": "Use apenas chaves PIX vinculadas ao seu CPF.",
+            "bank": "Use apenas contas bancárias vinculadas ao seu CPF."
+        },
         "pix": {
             "placeholder": "Digite sua chave PIX"
         },
-        "cta": {
-            "withdraw": "Sacar"
-        },
-        "bank": {
-            "bankPlaceholder": "Nome do banco",
-            "agencyPlaceholder": "Agência",
-            "accountPlaceholder": "Conta"
-        },
-        "notice": {
-            "title": "Importante",
-            "pix": "Certifique-se de que a chave PIX está correta. Não será possível cancelar após a confirmação.",
-            "bank": "Verifique se os dados bancários estão corretos. Transferências incorretas podem demorar até 5 dias úteis para retorno."
-        }
-    },
-    "withdraw": {
-        "defaultBalance": "R$ 0,00",
-        "availableBalance": "Saldo disponível",
         "processing": {
-            "title": "Processo de saque",
+            "title": "Processando saque",
+            "subtitle": "Aguarde enquanto processamos sua solicitação",
+            "error": "Erro ao processar saque. Tente novamente.",
             "steps": {
-                "validating": "Validando",
-                "processing": "Processando",
-                "confirming": "Confirmando",
-                "connectingBank": "Conectando ao banco"
-            },
-            "subtitle": "Aguarde enquanto processamos seu saque",
-            "error": "Erro"
-        },
-        "history": "Histórico",
-        "notice": {
-            "pix": "PIX",
-            "title": "Aviso",
-            "bank": "Banco"
-        },
-        "method": {
-            "label": "Método do saque",
-            "pix": {
-                "title": "PIX",
-                "subtitle": "Instantâneo",
-                "fee": "Taxa"
-            },
-            "bank": {
-                "fee": "Taxa",
-                "time": "Prazo",
-                "subtitle": "Transferência",
-                "title": "Ted"
+                "validating": "Validando dados",
+                "connectingBank": "Conectando com o banco",
+                "processing": "Processando transação",
+                "confirming": "Confirmando operação"
             }
         },
-        "success": {
-            "pixTime": "Tempo via PIX",
-            "bankTime": "Tempo via Banco",
-            "title": "Saque realizado"
-        },
-        "validation": {
-            "bankRequired": "Banco obrigatório",
-            "pixRequired": "PIX obrigatório",
-            "invalidAmount": "Valor inválido"
-        },
         "title": "Saque",
-        "pix": {
-            "placeholder": "Chave PIX"
-        },
-        "cta": {
-            "withdraw": "Sacar"
-        },
-        "bank": {
-            "agencyPlaceholder": "Agência",
-            "bankPlaceholder": "Banco",
-            "accountPlaceholder": "Conta"
-        },
-        "errorTitle": "Erro",
-        "amountLabel": "Valor do saque"
+        "validation": {
+            "invalidAmount": "Por favor, insira um valor válido",
+            "pixRequired": "Por favor, insira uma chave PIX",
+            "bankRequired": "Por favor, preencha todos os dados bancários"
+        }
     },
     "Índice": "Índice",
-    
     "dateFormat": {
         "today": "hoje às",
         "yesterday": "ontem às",
@@ -1427,7 +1343,6 @@
             "default": "Transação"
         }
     },
-
     "profileStatistics": {
         "last7Days": "Últimos 7 dias",
         "general": "Geral",
@@ -1437,7 +1352,6 @@
         "views": "Visualizações",
         "metricsSince": "Métricas desde {{date}}"
     },
-
     "modalScreen": {
         "cancelMessage": "Cancelar Mensagem?",
         "deleteConversations": "Apagar Conversas",
@@ -1451,7 +1365,8 @@
             "offensiveContent": "Conteúdo ofensivo ou inapropriado",
             "identityFraud": "Falsificação de identidade",
             "scamFraud": "Golpe ou Fraude"
-        },
+        }
+    },
     "chatsScreen": {
         "menu": {
             "refund": "Estorno",
@@ -1484,15 +1399,3 @@
         "messagePlaceholder": "Mensagem..."
     }
 }
-    
-}
-
-
-
-
-
-
-
-
-
-

@@ -110,7 +110,7 @@ export const ChatCard = ({
 
   return (
     <Pressable pt="$4" onPress={HandleOpenConversation} onLongPress={onLongPress}>
-      <HStack gap="$4" alignItems="center">
+      <HStack gap="$4" alignItems="center" pl="1">
         <Avatar
           size="lg"
           bgColor={avatarContent.type === "icon" ? "transparent" : (avatarContent as any).bgColor}

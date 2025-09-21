@@ -179,14 +179,17 @@ const WelcomeScreen = () => {
               )}
             </VStack>
           </VStack >
-          <PrimaryButton 
-            variant="lg"
-            title={t("welcome.continueButton")}
-            onPress={handleSubmit(HandleLogin)}                 // << full width
-            isDisabled={!watch("emailOrUsername") || isLoading} // << trava quando vazio ou carregando
-            icon={isLoading ? <Spinner color="white" /> : undefined} // << mostra spinner como ícone
-            iconPosition="right"                                // << mantém texto estável
-          />
+          <Button
+              mt="$4"
+              onPress={handleSubmit(HandleLogin)}
+              isDisabled={!watch("emailOrUsername")}
+          >
+              <ButtonText
+
+              >
+                  {t("welcome.continueButton")}
+              </ButtonText>
+          </Button>
           <Link href="/(auth)/signup" asChild>
             <Text
               size="sm"

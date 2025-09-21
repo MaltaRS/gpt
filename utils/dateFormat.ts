@@ -120,3 +120,14 @@ export const useDateFormatters = () => {
     formatLastAccess,
   };
 };
+// No final do arquivo dateFormatters.ts
+export const formatSuccessDate = (dateString: string) => {
+    try {
+        const date = parseISO(dateString);
+        return format(date, "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR });
+    } catch (error) {
+        console.error("Erro ao formatar data de sucesso", error);
+        return "Data inválida";
+    }
+};
+

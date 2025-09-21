@@ -199,7 +199,7 @@ const PasswordScreen = () => {
                         </ButtonIcon>
                     )}
                     {!isLoading && (
-                        <ButtonText>{t("password.loginButton")}</ButtonText>
+                        <ButtonText >{t("password.loginButton")}</ButtonText>
                     )}
                 </Button>
             </VStack>

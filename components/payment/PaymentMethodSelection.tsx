@@ -214,7 +214,6 @@ export const PaymentMethodSelection = ({
                         <Pix width={22} height={22} />
                         <Text
                             fontSize={17}
-                            fontFamily="$heading"
                             color="#000"
                             lineHeight={24}
                             bold

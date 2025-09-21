@@ -151,13 +151,20 @@ const PricePill = ({
         mt="$1"
         mb={4}
         w="$full"
+        w="$full"
+        maxWidth={190}
+        shadowColor="#000000"
+        shadowOffset={{ width: 0, height: 3 }}
+        shadowOpacity={0.15}
+        shadowRadius={4}
+        elevation={4}
     >
         <HStack
             alignItems="center"
             justifyContent="space-between"
             gap="$4"
-            paddingLeft={18}
-            paddingRight={18}
+            paddingLeft={8}
+            paddingRight={12}
         >
             <Image
                 source={DimberLogo}

@@ -462,7 +462,6 @@ export const InternalMessages = ({
                                     <Text
                                         mt="$1"
                                         textAlign="center"
-                                        fontFamily="$arialHeading"
                                         fontWeight="$bold"
                                         fontSize={17}
                                         color="$black"
@@ -474,7 +473,6 @@ export const InternalMessages = ({
                                 {msg.text.content && (
                                     <Text
                                         textAlign="center"
-                                        fontFamily="$arialHeading"
                                         fontWeight="$bold"
                                         fontSize={msg.text.fontSize}
                                         color={msg.text.color}
@@ -557,10 +555,7 @@ export const InternalMessages = ({
                                         >
                                             <ButtonText
                                                 textAlign="center"
-                                                fontFamily="$Inter_600SemiBold"
-                                                size="xl"
-                                                lineHeight={24}
-                                                letterSpacing={0.2}
+                                                size="lg"
                                                 color={
                                                     button.textColor
                                                         ? button.textColor
@@ -710,8 +705,6 @@ export const InternalMessages = ({
                                                 >
                                                     <ButtonText
                                                         textAlign="center"
-                                                        fontFamily="$heading"
-                                                        size="lg"
                                                         color={
                                                             button.textColor
                                                                 ? button.textColor
@@ -720,7 +713,6 @@ export const InternalMessages = ({
                                                                   ? "$white"
                                                                   : "$primaryDefault"
                                                         }
-                                                        fontWeight="$bold"
                                                     >
                                                         {button.text}
                                                     </ButtonText>

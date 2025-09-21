@@ -677,19 +677,19 @@ const StyledText = styled(
         },
       },
       size: {
-        xs: {
+       "$2xs": {
           fontSize: "$2xs",
         },
-        sm: {
+        xs: {
           fontSize: "$xs",
         },
-        md: {
+        sm: {
           fontSize: "$sm",
         },
-        lg: {
+        md: {
           fontSize: "$md",
         },
-       "2xl": {
+       lg: {
           fontSize: "$lg",
         },
         xl: {

@@ -1,9 +1,9 @@
 {
-    "/user/email/${data": {
-        "emailOrUsername}": "API Endpoint"
+    "/user/email/{{data}}": {
+        "emailOrUsername": "API Endpoint"
     },
-    "/user/username/${data": {
-        "emailOrUsername}": "API Endpoint"
+    "/user/username/{{data}}": {
+        "emailOrUsername": "API Endpoint"
     },
     "Política de Privacidade": "Privacy Policy",
     "REGULAR": "Regular",
@@ -163,6 +163,37 @@
         "blockedSuccess": "User blocked successfully",
         "unblockedSuccess": "User unblocked successfully"
     },
+    "chatsScreen": {
+        "menu": {
+            "refund": "Refund",
+            "report": "Report",
+            "mediation": "Mediation"
+        },
+        "facetec": {
+            "verificationComplete": "Verification completed",
+            "mandatoryResponseSent": "Mandatory response sent successfully",
+            "sendError": "Error sending",
+            "tryAgain": "Try again",
+            "identityValidationError": "Error validating your identity, try again!"
+        },
+        "payment": {
+            "answer": "Answer",
+            "message": "Message",
+            "document": "Document",
+            "image": "Image",
+            "video": "Video"
+        },
+        "errors": {
+            "accessDenied": "Access denied to conversation, going back...",
+            "conversationAccessDenied": "Access denied to conversation",
+            "conversationUnavailable": "This conversation is not available at the moment."
+        },
+        "profilePhotoAlt": "Profile photo of {{name}}",
+        "onlineStatus": "• Online",
+        "noMessagesFound": "No messages found",
+        "chatBackgroundAlt": "Chat background image",
+        "messagePlaceholder": "Message..."
+    },
     "common": {
         "cancel": "Cancel",
         "warning": "Warning",
@@ -196,8 +227,8 @@
         "to": "To"
     },
     "comprovantpix": {
-        "date": "September 26, 2024 at 6:21 PM",
-        "time": "7:00 PM",
+        "date": "{{date}}",
+        "time": "{{time}}",
         "institutionName": "Institution Name",
         "bankCode": "Bank Code",
         "accountType": "Account Type",
@@ -205,7 +236,7 @@
         "accountNumber": "Account Number",
         "fullName": "Full Name",
         "paymentMethod": "Payment Method",
-        "amount": "Amount",
+        "amount": "{{amount}}",
         "thankYou": "Thank you for your contribution!",
         "confirmPayment": "Confirm Payment"
     },
@@ -269,6 +300,25 @@
         "italy": "Italy",
         "mexico": "Mexico",
         "portugal": "Portugal"
+    },
+    "dateFormat": {
+        "today": "today at",
+        "yesterday": "yesterday at",
+        "timeAgo": {
+            "day": "day",
+            "days": "days",
+            "week": "week",
+            "weeks": "weeks",
+            "month": "month",
+            "months": "months",
+            "prefix": "ago"
+        },
+        "errors": {
+            "invalidDate": "Invalid date",
+            "formatError": "Error formatting date:",
+            "successFormatError": "Error formatting success date:",
+            "lastAccessFormatError": "Error formatting last access date:"
+        }
     },
     "deleteAccount": {
         "title": "Delete Account",
@@ -603,7 +653,7 @@
         "header": "Invite Friends",
         "title": "Share Dimber and earn benefits!",
         "loadCreateError": "Error loading/creating invite:",
-        "shareMessage": "Use my referral code to get benefits on Dimber: https://dimber.io/{{codigoIndicacao}}",
+        "shareMessage": "Use my referral code to get benefits on Dimber: https://dimber.io/{{referralCode}}",
         "shareError": "Error sharing:",
         "mainTitle": "Share Dimber with your friends",
         "description": "Invite your friends to a new way of communicating.",
@@ -639,6 +689,21 @@
         "cancelMessageTitle": "Cancel Message?",
         "deleteConversationsButton": "Delete Conversations",
         "cancelPaidMessageConfirmation": "You are about to cancel sending the paid message to Virginia Fonseca."
+    },
+    "modalScreen": {
+        "cancelMessage": "Cancel Message?",
+        "deleteConversations": "Delete Conversations",
+        "cancel": "Cancel",
+        "reportUser": "Report User",
+        "reportDescription": "If this user had inappropriate behavior, select the reason for the report. Your identity will not be revealed.",
+        "cancelConfirmation": "You are about to cancel sending the paid message to {{userName}}.",
+        "reportOptions": {
+            "inappropriateBehavior": "Inappropriate behavior",
+            "harassment": "Harassment or verbal abuse",
+            "offensiveContent": "Offensive or inappropriate content",
+            "identityFraud": "Identity fraud",
+            "scamFraud": "Scam or Fraud"
+        }
     },
     "myCards": {
         "headerTitle": "My Cards",
@@ -725,6 +790,12 @@
         "required": "Password is required.",
         "minLength": "Password must be at least 6 characters."
     },
+    "payments": {
+        "descriptions": {
+            "messagePayment": "Message sending",
+            "default": "Transaction"
+        }
+    },
     "permissions": {
         "title": "Permissions",
         "responseTitle": "Right to reply",
@@ -797,6 +868,15 @@
         "newBadge": "New",
         "lastConnection": "Last seen"
     },
+    "profileStatistics": {
+        "last7Days": "Last 7 days",
+        "general": "General",
+        "favorited": "Favorited",
+        "messages": "Messages",
+        "rating": "Rating",
+        "views": "Views",
+        "metricsSince": "Metrics since {{date}}"
+    },
     "rating": {
         "singleReview": "review",
         "multipleReviews": "reviews"
@@ -864,7 +944,7 @@
         "waitMessage": "You can generate another code in {{cooldown}}s.",
         "copiedTitle": "Copied!",
         "copiedMessage": "Your referral code has been copied.",
-        "shareMessage": "Use my referral code to earn benefits: https://dimber.io/${referralCode}",
+        "shareMessage": "Use my referral code to earn benefits: https://dimber.io/{{referralCode}}",
         "shareError": "Error sharing:",
         "headerTitle": "Invite Personalities",
         "mainTitle": "Share Dimber with your friends",
@@ -1026,7 +1106,7 @@
         "title": "Confirm your account",
         "descriptionPrefix": "We sent a 6-digit code to the email",
         "descriptionSuffix": "Check your inbox",
-        "description": "We sent a 6-digit code to the email {email}. Check your inbox.",
+        "description": "We sent a 6-digit code to the email {{email}}. Check your inbox.",
         "successMessage": "Code verified successfully!",
         "defaultError": "Verification error, please try again!",
         "codeError": "Error verifying code, please try again!",
@@ -1073,22 +1153,22 @@
         "available": {
             "status": "Available",
             "description": "Total amount has been released and is ready for use.",
-            "amount": "$1,400.00"
+            "amount": "{{amount}}"
         },
         "linked": {
             "status": "Linked",
             "description": "Awaiting release. This amount will be available soon.",
-            "amount": "$800.00"
+            "amount": "{{amount}}"
         },
         "blocked": {
             "status": "Blocked",
             "description": "Amount retained due to analysis or pending issues.",
-            "amount": "$300.00"
+            "amount": "{{amount}}"
         },
         "pending": {
             "status": "Pending",
             "description": "Payment is being processed. Please wait for confirmation.",
-            "amount": "$500.00"
+            "amount": "{{amount}}"
         },
         "retained": {
             "description": "Amount retained due to analysis or pending issues."
@@ -1114,6 +1194,17 @@
         },
         "donation": {
             "description": "You can choose to donate the message amount"
+        }
+    },
+    "transactionCard": {
+        "sendTo": "Send to {{name}}",
+        "receiveFrom": "Received from {{name}}",
+        "receivedFrom": "Received from {{name}}",
+        "provisionedBalance": "Provisioned balance",
+        "transaction": "Transaction",
+        "descriptions": {
+            "messageReceived": "message received",
+            "automaticDeposit": "automatic deposit for payment"
         }
     },
     "transactionDetails": {
@@ -1250,113 +1341,11 @@
         },
         "notice": {
             "title": "Important",
-            "pix": "Make sure your PIX key is correct. It will not be possible to cancel after confirmation.",
-            "bank": "Verify that the bank details are correct. Incorrect transfers may take up to 5 business days to return."
-        },
-        "defaultBalance": "$0.00"
-    },
-    "Índice": "Index",
-
-    "dateFormat": {
-        "today": "today at",
-        "yesterday": "yesterday at",
-        "timeAgo": {
-            "day": "day",
-            "days": "days",
-            "week": "week",
-            "weeks": "weeks",
-            "month": "month",
-            "months": "months",
-            "prefix": "ago"
-        },
-        "errors": {
-            "invalidDate": "Invalid date",
-            "formatError": "Error formatting date:",
-            "successFormatError": "Error formatting success date:",
-            "lastAccessFormatError": "Error formatting last access date:"
-        }
-    },
-    "transactionCard": {
-        "sendTo": "Send to {{name}}",
-        "receiveFrom": "Received from {{name}}",
-        "receivedFrom": "Received from {{name}}",
-        "provisionedBalance": "Provisioned balance",
-        "transaction": "Transaction",
-        "descriptions": {
-            "messageReceived": "message received",
-            "automaticDeposit": "automatic deposit for payment"
-        }
-    },
-    "payments": {
-        "descriptions": {
-            "messagePayment": "Message sending",
-            "default": "Transaction"
-        }
-    },
-    "profileStatistics": {
-        "last7Days": "Last 7 days",
-        "general": "General",
-        "favorited": "Favorited",
-        "messages": "Messages",
-        "rating": "Rating",
-        "views": "Views",
-        "metricsSince": "Metrics since {{date}}"
-    },
-
-    "modalScreen": {
-        "cancelMessage": "Cancel Message?",
-        "deleteConversations": "Delete Conversations",
-        "cancel": "Cancel",
-        "reportUser": "Report User",
-        "reportDescription": "If this user had inappropriate behavior, select the reason for the report. Your identity will not be revealed.",
-        "cancelConfirmation": "You are about to cancel sending the paid message to {{userName}}.",
-        "reportOptions": {
-            "inappropriateBehavior": "Inappropriate behavior",
-            "harassment": "Harassment or verbal abuse",
-            "offensiveContent": "Offensive or inappropriate content",
-            "identityFraud": "Identity fraud",
-            "scamFraud": "Scam or Fraud"
+            "pix": "Use only PIX keys linked to your CPF.",
+            "bank": "Use only bank accounts linked to your CPF."
         },
 
-    "chatsScreen": {
-        "menu": {
-            "refund": "Refund",
-            "report": "Report",
-            "mediation": "Mediation"
-        },
-        "facetec": {
-            "verificationComplete": "Verification completed",
-            "mandatoryResponseSent": "Mandatory response sent successfully",
-            "sendError": "Error sending",
-            "tryAgain": "Try again",
-            "identityValidationError": "Error validating your identity, try again!"
-        },
-        "payment": {
-            "answer": "Answer",
-            "message": "Message",
-            "document": "Document",
-            "image": "Image",
-            "video": "Video"
-        },
-        "errors": {
-            "accessDenied": "Access denied to conversation, going back...",
-            "conversationAccessDenied": "Access denied to conversation",
-            "conversationUnavailable": "This conversation is not available at the moment."
-        },
-        "profilePhotoAlt": "Profile photo of {{name}}",
-        "onlineStatus": "• Online",
-        "noMessagesFound": "No messages found",
-        "chatBackgroundAlt": "Chat background image",
-        "messagePlaceholder": "Message..."
-    }
+        "defaultBalance": "{{defaultBalance}}"
+    },
+    "Índice": "Index"
 }
-    
-}
-
-
-
-
-
-
-
-

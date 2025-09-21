@@ -173,7 +173,7 @@ export const BlockUser = ({
                                     </ButtonIcon>
                                 ) : (
                                     <ButtonText
-                                    >
+                                    >   
                                         {isBlocked ? "Desbloquear" : "Bloquear"}
                                     </ButtonText>
                                 )}

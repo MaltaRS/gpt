@@ -163,8 +163,8 @@ export const ExploreCardList = ({
                 gap="$2"
                 justifyContent="center"
                 alignItems="center"
-                pr="$0"
-                pl="$0"
+                pr="1"
+                pl="2"
                 p="$2"
             >
                 <HStack gap="$3" alignItems="center" flex={1}>
@@ -273,6 +273,11 @@ export const ExploreCardList = ({
                                 py="$2"
                                 bgColor={Colors.primaryDefault}
                                 borderRadius="$full"
+                                shadowColor="#000000"
+                                shadowOffset={{ width: 0, height: 3 }}
+                                shadowOpacity={0.15}
+                                shadowRadius={4}
+                                elevation={4}
                             >
                                 <Price variant="list">
                                     {formatCentsToMoney(price)}

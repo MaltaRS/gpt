@@ -1,7 +1,6 @@
 import { createAvatar } from "@gluestack-ui/avatar";
-
 import { styled } from "@gluestack-style/react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, ViewStyle } from "react-native";
 const StyledRoot = styled(
     View,
     {
@@ -10,6 +9,12 @@ const StyledRoot = styled(
         alignItems: "center",
         position: "relative",
         bg: "$gray200",
+        shadowColor: "#000000",
+        shadowOffset: { width: 0, height: 3 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+        elevation: 4,
+
         variants: {
             size: {
                 xs: {

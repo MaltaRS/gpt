@@ -1154,7 +1154,7 @@ const SignUp = () => {
                         onPress={sendVerificationEmail}
                         disabled={resendCodeTiming !== 0}
                     >
-                        <Paragraph
+                        <Paragraph 
                             color={
                                 resendCodeTiming === 0
                                     ? "$primaryDefault"
@@ -1165,11 +1165,9 @@ const SignUp = () => {
                             textAlign="center"
                             disabled={resendCodeTiming !== 0}
                         >
-                            {t("signupFlow.resendCode")}{" "}
+                           {t("resetPassword.resendCode")}{" "}
                             {resendCodeTiming !== 0
-                                ? t("common.secondsShort", {
-                                      count: resendCodeTiming,
-                                  })
+                                ? `${resendCodeTiming}s`
                                 : ""}
                         </Paragraph>
                     </Pressable>

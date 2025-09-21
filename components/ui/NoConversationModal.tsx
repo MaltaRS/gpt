@@ -63,11 +63,11 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
 
                         <VStack gap="$2" alignItems="center">
                             <Heading size="lg" textAlign="center">
-                                {t("noConversationModal.titulo")}
+                                {t("noConversationModal.title")}
                             </Heading>
 
                             <Description textAlign="center">
-                                {t("noConversationModal.descricao")}
+                                {t("noConversationModal.description")}
                             </Description>
                         </VStack>
 
@@ -82,7 +82,7 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
                                 $pressed={{ bg: "$primary600" }}
                             >
                                 <ButtonText color="white" textAlign="center">
-                                    {t("noConversationModal.botaoEntendi")}
+                                    {t("noConversationModal.understoodButton")}
                                 </ButtonText>
                             </Button>
                         </VStack>
