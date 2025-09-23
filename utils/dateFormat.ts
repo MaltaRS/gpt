@@ -120,7 +120,6 @@ export const useDateFormatters = () => {
     formatLastAccess,
   };
 };
-// No final do arquivo dateFormatters.ts
 export const formatSuccessDate = (dateString: string) => {
     try {
         const date = parseISO(dateString);

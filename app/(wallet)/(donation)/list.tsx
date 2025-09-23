@@ -182,7 +182,7 @@ export default function ListInstitution() {
           <Image
             source={{ uri: institution.image }}
             alt={institution.name}
-            style={{ height: 72, width: 72, borderRadius: 10 }}
+            style={{ marginLeft: 1, height: 72, width: 72, borderRadius: 10, shadowColor: "#000000", shadowOpacity: 0.15, shadowRadius: 2, elevation: 2 }}
           />
 
           <VStack

@@ -1322,10 +1322,10 @@
                 "fee": "Sin tarifa"
             },
             "bank": {
-                "title": "Transferencia bancaria",
-                "subtitle": "TED/DOC",
+                "title": "TED/DOC",
+                "subtitle":"1 día",
                 "fee": "Tarifa: R$2,50",
-                "time": "1 día"
+                "time": ""
             }
         },
         "pix": {

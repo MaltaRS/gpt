@@ -268,7 +268,7 @@
     "countries": {
         "brazil": "Brasil",
         "spain": "Espanha",
-        "usa": "Estados Unidos",
+        "usa": "Estados Unidos da America",
         "france": "França",
         "italy": "Itália",
         "mexico": "México",
@@ -453,7 +453,7 @@
         "openProfileAlt": "Abrir perfil de {{name}}",
         "dimberLogoAlt": "Dimber Logo",
         "noCategories": "Sem categorias",
-        "likeUpdateError": "Falha ao atualizar status de curtida:"
+        "likeUpdateError": "Falha ao atualizar status de curtida."
     },
     "explorer": {
         "title": "Explore o Dimber",
@@ -635,7 +635,7 @@
         "shareError": "Erro ao compartilhar:",
         "mainTitle": "Compartilhe o Dimber com seus amigos",
         "description": "Convide seus amigos para uma nova forma de se comunicar.",
-        "descriptionBenefits": "Convide seus amigos e aproveite vantagens exclusivas (liste-as aqui )",
+        "descriptionBenefits": "Convide seus amigos para aproveitar o Dimber",
         "codeLabel": "Seu código de indicação:",
         "copiedTitle": "Copiado!",
         "copiedMessage": "Seu código de indicação foi copiado.",
@@ -780,9 +780,9 @@
         "responseTitle": "Direito de resposta",
         "allowResponse": "Permitir resposta",
         "attachmentsTitle": "Anexos",
-        "allowFiles": "Permitir arquivo",
-        "allowImages": "Permitir foto",
-        "allowVideos": "Permitir vídeo"
+        "allowFiles": "Permitir arquivos",
+        "allowImages": "Permitir fotos",
+        "allowVideos": "Permitir vídeos"
     },
     "policyPrivacy": {
         "title": "Política de Privacidade"
@@ -794,14 +794,14 @@
         "basePriceSubtitle": "Preço mínimo por mensagem",
         "dynamicLabel": "Preços dinâmicos ativados",
         "attachmentTitle": "Anexo",
-        "attachmentDescription": "Percentagem extra cobrada para anexo",
+        "attachmentDescription": "Porcentagem extra cobrada para anexo",
         "videoTitle": "Vídeo",
-        "videoDescription": "Percentagem extra cobrada para vídeo",
+        "videoDescription": "Porcentagem extra cobrada para vídeo",
         "imageTitle": "Imagem",
-        "imageDescription": "Percentagem extra cobrada para imagem",
+        "imageDescription": "Porcentagem extra cobrada para imagem",
         "dynamicNotice": {
             "title": "Preço Dinâmico!",
-            "description": "O preço é calculado dinamicamente conforme a oferta e a procura, com base no volume de mensagens lidas e recebidas."
+            "description": "O preço é calculado dinamicamente conforme a oferta e a demanda, com base no volume de mensagens lidas e recebidas."
         },
         "saveButton": "Salvar",
         "errorTitle": "Erro",
@@ -1274,14 +1274,14 @@
                 "fee": "Sem taxa"
             },
             "bank": {
-                "title": "Transferência",
-                "subtitle": "TED/DOC",
+                "title": "TED/DOC",
+                "subtitle": "1 dia",
                 "fee": "Taxa: R$ 2,50",
-                "time": "1 dia"
+                "time": ""
             }
         },
         "notice": {
-            "title": "Important",
+            "title": "Importante",
             "pix": "Use apenas chaves PIX vinculadas ao seu CPF.",
             "bank": "Use apenas contas bancárias vinculadas ao seu CPF."
         },
@@ -1367,6 +1367,11 @@
             "scamFraud": "Golpe ou Fraude"
         }
     },
+
+
+
+
+
     "chatsScreen": {
         "menu": {
             "refund": "Estorno",
@@ -1397,5 +1402,14 @@
         "noMessagesFound": "Nenhuma mensagem encontrada",
         "chatBackgroundAlt": "Imagem de fundo do chat",
         "messagePlaceholder": "Mensagem..."
+
+    },
+
+    "alertMessageProfileStatistic": {
+        "defaultTitle": "Voce possui Conta Profissional",
+        "defaultDescription": "Conclua seu cadastro completo para obter",
+        "clearFilters": "Limpar filtros"
     }
+
+
 }

@@ -1,269 +1,41 @@
 {
-    "welcome": {
-        "title": "Iniziamo!",
-        "emailOrUsernameLabel": "Email o nome utente",
-        "emailOrUsernamePlaceholder": "La tua email o nome utente",
-        "continueButton": "Continua",
-        "signupLink": "Non hai ancora un account? Creane uno",
-        "or": "oppure",
-        "continueWithGoogle": "Continua con Google",
-        "requiredField": "Email o nome utente è obbligatorio",
-        "invalidEmailOrUsername": "Inserisci un'email o un nome utente valido",
-        "userNotFound": "Non abbiamo trovato un utente con tali credenziali"
+    "/user/email/{{data}}": {
+        "emailOrUsername": "Endpoint dell'API"
     },
-    "password": {
-        "title": "Bentornato.",
-        "placeholder": "Inserisci la tua password",
-        "description": "Inserisci la tua password per continuare.",
-        "label": "Password",
-        "password": "Password",
-        "loginButton": "Accedi",
-        "forgotPassword": "Ho dimenticato la password",
-        "invalidCredentials": "Credenziali non valide. Riprova.",
-        "required": "La password è obbligatoria.",
-        "minLength": "La password deve contenere almeno 6 caratteri."
+    "/user/username/{{data}}": {
+        "emailOrUsername": "Endpoint dell'API"
     },
-    "signup": {
-        "welcome": {
-            "title": "Benvenuto su Dimber",
-            "cta": "Inizia"
-        },
-        "validation": {
-            "emailRequired": "L'email è obbligatoria",
-            "emailInvalid": "L'email non è valida",
-            "passwordRequired": "La password è obbligatoria",
-            "passwordMinLength": "La password deve contenere almeno 6 caratteri",
-            "confirmPasswordRequired": "La conferma della password è obbligatoria",
-            "nameRequired": "Il nome è obbligatorio",
-            "fullNameRequired": "Nome e cognome sono obbligatori",
-            "countryRequired": "Il paese è obbligatorio",
-            "birthDateRequired": "La data di nascita è obbligatoria",
-            "birthDateInvalid": "Data di nascita non valida",
-            "genderRequired": "Il genere è obbligatorio",
-            "usernameMinLength": "Il nome utente deve contenere almeno 3 caratteri",
-            "usernameFormat": "Il nome utente deve contenere solo lettere minuscole e trattini",
-            "usernameNoSpaces": "Il nome utente non deve contenere spazi",
-            "cpfRequired": "Il CPF è obbligatorio",
-            "cpfInvalid": "CPF non valido",
-            "categoryRequired": "Seleziona almeno una categoria",
-            "interestsRequired": "Seleziona almeno 3 interessi",
-            "inviteRequired": "Il codice invito è obbligatorio per gli account professionali",
-            "treatmentRequired": "Seleziona come desideri essere appellato"
-        },
-        "errors": {
-            "verificationCode": "Si è verificato un errore durante l'invio del codice di verifica",
-            "passwordMismatch": "Le password non coincidono"
-        },
-        "termsText": "Registrandoti, accetti i nostri",
-        "termsOfUse": "Termini di utilizzo",
-        "privacyPolicy": "Informativa sulla privacy"
-    },
-    "stepEmail": {
-        "title": "Qual è la tua email?",
-        "description": "Inserisci la tua email di contatto. Nessuno avrà accesso a queste informazioni.",
-        "placeholder": "La tua email",
-        "validation": {
-            "emailInUse": "Questa email è già in uso"
-        },
-        "console": {
-            "errorCheckingEmail": "Errore durante il controllo dell'email dell'utente"
-        }
-    },
-    "stepEmailCode": {
-        "title": "Conferma il tuo account",
-        "descriptionPrefix": "Abbiamo inviato un codice a 6 cifre all'email",
-        "descriptionSuffix": "Controlla la tua casella di posta",
-        "description": "Abbiamo inviato un codice a 6 cifre all'email {email}. Controlla la tua casella di posta.",
-        "successMessage": "Codice verificato con successo!",
-        "defaultError": "Errore di verifica, riprova!",
-        "codeError": "Errore nella verifica del codice, riprova!",
-        "console": {
-            "errorVerifyingCode": "Errore nella verifica del codice:"
-        }
-    },
-    "stepPassword": {
-        "title": "Crea una password",
-        "description": "Scegli una password sicura di almeno 6 caratteri, includendo numeri e lettere.",
-        "passwordPlaceholder": "La tua password",
-        "confirmPasswordPlaceholder": "Inserisci di nuovo la tua password"
-    },
-    "stepName": {
-        "title": "Come ti chiami?",
-        "description": "Sarà visibile affinché le altre persone possano trovarti.",
-        "namePlaceholder": "Il tuo nome",
-        "useNickname": "Usare un soprannome?",
-        "nicknamePlaceholder": "Il tuo soprannome"
-    },
-    "stepCountry": {
-        "title": "Qual è il tuo paese di residenza?",
-        "description": "Seleziona il paese in cui vivi; è essenziale per facilitare pagamenti, incassi e la verifica della registrazione.",
-        "countries": {
-            "brazil": "Brasile",
-            "usa": "Stati Uniti d'America",
-            "portugal": "Portogallo",
-            "spain": "Spagna",
-            "france": "Francia",
-            "italy": "Italia",
-            "argentina": "Argentina"
-        }
-    },
-    "stepBirthAndGender": {
-        "title": "Informazioni personali",
-        "description": "Abbiamo bisogno di alcune informazioni per completare il tuo profilo.",
-        "birthDateTitle": "Data di nascita",
-        "birthDatePlaceholder": "MM/GG/AAAA",
-        "calendarText": "Oppure tocca qui per selezionare dal calendario",
-        "genderTitle": "Genere",
-        "pronounTitle": "Come desideri essere appellato?",
-        "genders": {
-            "male": "Maschio",
-            "female": "Femmina",
-            "transMale": "Uomo trans",
-            "transFemale": "Donna trans",
-            "nonBinary": "Non binario"
-        },
-        "pronouns": {
-            "he": "Lui",
-            "she": "Lei"
-        },
-        "validation": {
-            "required": "La data di nascita è obbligatoria.",
-            "invalid": "Data di nascita non valida.",
-            "future": "Una data di nascita futura non è valida.",
-            "minAge": "Devi avere almeno 16 anni.",
-            "maxAge": "Devi avere meno di 102 anni."
-        }
-    },
-    "stepBasicFlowComplete": {
-        "title": "Tutto pronto!",
-        "successMessage": {
-            "part1": "Hai completato la",
-            "basicRegistration": "registrazione di base",
-            "part2": "con successo e sei pronto a usare"
-        },
-        "advancedQuestion": {
-            "part1": "Vuoi continuare e completare la",
-            "advancedRegistration": "registrazione avanzata"
-        },
-        "description": "Registrazioni complete facilitano le connessioni. Ideale per ricevere e inviare messaggi."
-    },
-    "signupFlow": {
-        "continueAdvanced": "Sì, voglio completare la registrazione",
-        "skipAdvanced": "No grazie! Lo farò più tardi.",
-        "finalize": "Finalizza",
-        "continue": "Continua",
-        "resendCode": "Reinvia codice",
-        "createUserError": "Si è verificato un errore durante la creazione dell'utente. errore:",
-        "faceValidationError": "Si è verificato un errore dopo la verifica facciale. errore:"
-    },
-    "stepAccountType": {
-        "title": "Che tipo di account vuoi?",
-        "subtitle": "Scegli il tipo di account più adatto al tuo utilizzo della piattaforma.",
-        "personal": {
-            "title": "Account personale",
-            "description": "Perfetto per connetterti e inviare messaggi. Il tuo profilo non apparirà nelle ricerche pubbliche."
-        },
-        "professional": {
-            "title": "Account professionale",
-            "description": "Ideale per personalità o fornitori di servizi. Consente di ricevere messaggi a pagamento e il tuo profilo apparirà nelle ricerche."
-        }
-    },
-    "stepUsername": {
-        "title": "Scegli un nome utente",
-        "description": "Scegli un nome utente che sarà usato per identificarti.",
-        "placeholder": "Nome utente",
-        "available": "Nome utente disponibile",
-        "validation": {
-            "inUse": "Il nome utente è già in uso",
-            "minLength": "Il nome utente deve contenere almeno 3 caratteri",
-            "format": "Il nome utente deve contenere solo lettere minuscole e trattini",
-            "noSpaces": "Il nome utente non deve contenere spazi"
-        },
-        "console": {
-            "checkError": "Errore durante il controllo del nome utente"
-        }
-    },
-    "stepCategories": {
-        "title": "Categorie e Sottocategorie",
-        "description": "Seleziona almeno una sottocategoria che ti rappresenti al meglio",
-        "filter": {
-            "all": "Tutte"
-        },
-        "searchPlaceholder": "Cerca sottocategoria...",
-        "loading": "Caricamento...",
-        "selectedSubcategories": "Sottocategorie selezionate",
-        "remove": "Rimuovi",
-        "limitAlert": {
-            "title": "Limite raggiunto",
-            "message": "Puoi selezionare al massimo 4 sottocategorie. Rimuovine una per aggiungerne un'altra.",
-            "ok": "OK"
-        }
-    },
-    "security": {
-        "title": "Sicurezza",
-        "changePassword": "Cambia password",
-        "activate2fa": "Attiva sicurezza 2FA",
-        "accountDeleted": "Account eliminato"
-    },
-    "security2fa": {
-        "activate2fa": "Attiva sicurezza 2FA"
-    },
-    "changePassword": {
-        "title": "Cambia password"
-    },
-    "privacySettings": {
-        "title": "Privacy",
-        "blocked": "Bloccati",
-        "showOnline": "Mostra online",
-        "showLastUpdate": "Mostra ultimo accesso",
-        "showStatistics": "Mostra statistiche",
-        "vacationMode": "Modalità vacanze",
-        "vacationPeriod": "Imposta periodo di vacanza",
-        "from": "Da",
-        "to": "A",
-        "startTime": "Ora di inizio",
-        "endTime": "Ora di fine",
-        "vacationWarning": "Durante il periodo di vacanza, il tuo profilo non verrà mostrato nelle schede Esplora",
-        "vacationPeriodTitle": "Periodo di vacanza"
-    },
-    "permissions": {
-        "title": "Permessi",
-        "responseTitle": "Diritto di replica",
-        "allowResponse": "Consenti risposta",
-        "attachmentsTitle": "Allegati",
-        "allowFiles": "Consenti file",
-        "allowImages": "Consenti foto",
-        "allowVideos": "Consenti video"
-    },
-    "notifications": {
-        "title": "Notifiche",
-        "sectionMessages": "Notifiche dei messaggi",
-        "sectionEmail": "Notifiche email",
-        "showNotifications": "Mostra notifiche",
-        "payments": "Pagamenti",
-        "support": "Supporto",
-        "solicitation": "Richiesta di messaggio"
+    "Política de Privacidade": "Informativa sulla Privacy",
+    "REGULAR": "Regolare",
+    "Russo": "Russo",
+    "Share Code": "Condividi codice",
+    "Termos de Serviço do Dimber": "Termini di Servizio di Dimber",
+    "Voltar ao topo": "Torna all'inizio",
+    "about": {
+        "title": "Informazioni",
+        "terms": "Termini d'Uso",
+        "privacy": "Informativa sulla Privacy"
     },
     "accountType": {
-        "title": "Tipo di account",
+        "title": "Tipo di Account",
         "subtitle": "Scegli il profilo migliore per la tua esperienza su Dimber",
         "save": "Salva",
         "saving": "Salvataggio...",
         "successTitle": "Tipo di account aggiornato",
-        "successMessage": "Il tuo tipo di account è stato aggiornato correttamente.",
+        "successMessage": "Il tuo tipo di account è stato aggiornato con successo.",
         "errorTitle": "Errore",
-        "errorMessage": "Impossibile aggiornare il tuo tipo di account. Riprova.",
+        "errorMessage": "Impossibile aggiornare il tipo di account. Riprova.",
         "professional": {
-            "title": "Account professionale",
-            "description": "Il tuo profilo verrà mostrato nella pagina Esplora e potrà ricevere messaggi a pagamento."
+            "title": "Account Professionale",
+            "description": "Il tuo profilo sarà mostrato nella pagina Esplora e potrà ricevere messaggi a pagamento."
         },
         "regular": {
-            "title": "Account standard",
-            "description": "Il tuo profilo sarà privato e nascosto per la ricezione di messaggi a pagamento."
+            "title": "Account Regolare",
+            "description": "Il tuo profilo sarà privato e non potrà ricevere messaggi a pagamento."
         },
         "personal": {
-            "title": "Account personale",
-            "description": "Il tuo profilo sarà privato e nascosto per la ricezione di messaggi a pagamento."
+            "title": "Account Personale",
+            "description": "Il tuo profilo sarà privato e non potrà ricevere messaggi a pagamento."
         },
         "placeholder": {
             "inviteCode": "Inserisci il codice invito"
@@ -275,19 +47,19 @@
             "title": "Aggiornato"
         },
         "approval": {
-            "body": "Corpo",
-            "note": "Nota",
-            "title": "Titolo"
+            "note": "Verrai avvisato quando sarà approvato.",
+            "body": "Il tuo account è in fase di revisione.",
+            "title": "Account in revisione"
         },
-        "updateDocumentError": "Errore durante l'aggiornamento del documento",
-        "updateError": "Errore durante l'aggiornamento del tipo di account",
+        "updateDocumentError": "Errore nell'aggiornare il documento",
+        "updateError": "Errore nell'aggiornare il tipo di account",
         "validate": {
-            "cpfExplainer": "Il CPF è richiesto per la verifica dell'account",
+            "cpfExplainer": "Il CPF è obbligatorio per la verifica dell'account",
             "cpfInvalid": "Formato CPF non valido",
             "haveInvite": "Hai un invito?",
             "inviteInvalid": "Codice invito non valido",
-            "invitePlaceholder": "Inserisci il codice invito",
-            "inviteSuccessInline": "Codice invito convalidato correttamente",
+            "invitePlaceholder": "Inserisci codice invito",
+            "inviteSuccessInline": "Codice invito validato con successo",
             "inviteValidMsg": "Codice invito valido",
             "inviteValidTitle": "Invito valido",
             "noInvite": "Nessun codice invito",
@@ -295,373 +67,10 @@
             "title": "Titolo"
         }
     },
-    "values": {
-        "error": {
-            "title": "Errore",
-            "minPrice": "Il prezzo base minimo è $0,50",
-            "saveValues": "Impossibile salvare i valori. Riprova."
-        }
-    },
-    "price": {
-        "title": "Imposta prezzi",
-        "description": "Definisci il prezzo che vuoi applicare per ogni interazione.",
-        "basePriceTitle": "Prezzo base",
-        "basePriceSubtitle": "Prezzo minimo per messaggio",
-        "dynamicLabel": "Prezzi dinamici attivati",
-        "attachmentTitle": "Allegato",
-        "attachmentDescription": "Percentuale extra addebitata per l'allegato",
-        "videoTitle": "Video",
-        "videoDescription": "Percentuale extra addebitata per il video",
-        "imageTitle": "Immagine",
-        "imageDescription": "Percentuale extra addebitata per l'immagine",
-        "dynamicNotice": {
-            "title": "Informazioni sui prezzi dinamici",
-            "description": "Il tuo prezzo base è il minimo addebitato per messaggio. Percentuali extra vengono aggiunte per allegati, video o immagini. I prezzi finali possono variare in base alla domanda e alla tua disponibilità."
-        },
-        "saveButton": "Salva",
-        "errorTitle": "Errore",
-        "errorMin": "Il prezzo base minimo è $0,50",
-        "errorGeneric": "Impossibile salvare i valori. Riprova."
-    },
-    "extract": {
-        "title": "Estratto conto",
-        "general": "Generale",
-        "received": "Ricevuto",
-        "sent": "Inviato",
-        "cancelled": "Annullato",
-        "withdrawals": "Prelievi",
-        "mediations": "Mediazioni",
-        "searchPlaceholder": "Cerca",
-        "search": {
-            "placeholder": "Segnaposto"
-        },
-        "from": "Da",
-        "to": "A",
-        "applyFilter": "Applica filtro manuale",
-        "period": {
-            "title": "Titolo",
-            "manual": "Manuale",
-            "applyManual": "ApplicaManuale",
-            "lastDays": "UltimiGiorni",
-            "from": "Da",
-            "to": "A",
-            "clear": "Pulisci"
-        },
-        "tabs": {
-            "all": "Tutti",
-            "refunds": "Rimborsi",
-            "receipt": "Incassi",
-            "payments": "Pagamenti",
-            "mediation": "Mediazione",
-            "withdraw": "Prelievo"
-        },
-        "filters": {
-            "period": "Periodo"
-        },
-        "header": "Intestazione"
-    },
-    "historicbalance": {
-        "title": "Saldo disponibile",
-        "balance": "Saldo",
-        "update": "Aggiorna",
-        "available": "Disponibile",
-        "toReceive": "Da ricevere",
-        "linked": "Vincolato",
-        "mediation": "Mediazione",
-        "processing": "Elaborazione",
-        "balanceToReceive": "Saldo da ricevere"
-    },
-    "totalbalance": {
-        "title": "Saldi",
-        "status": {
-            "available": "disponibile"
-        },
-        "available": {
-            "status": "Disponibile",
-            "description": "L'importo totale è stato rilasciato ed è pronto per l'uso.",
-            "amount": "$1,400.00"
-        },
-        "linked": {
-            "status": "Vincolato",
-            "description": "In attesa di rilascio. Questo importo sarà disponibile a breve.",
-            "amount": "$800.00"
-        },
-        "blocked": {
-            "status": "Bloccato",
-            "description": "Importo trattenuto a causa di analisi o questioni in sospeso.",
-            "amount": "$300.00"
-        },
-        "pending": {
-            "status": "In attesa",
-            "description": "Il pagamento è in elaborazione. Attendere la conferma.",
-            "amount": "$500.00"
-        },
-        "retained": {
-            "description": "Importo trattenuto a causa di analisi o questioni in sospeso."
-        },
-        "processing": {
-            "description": "Il pagamento è in elaborazione. Attendere la conferma."
-        }
-    },
-    "cards": {
-        "title": "Carte",
-        "cardType": {
-            "credit": "Credito",
-            "debit": "Debito"
-        }
-    },
-    "newcard": {
-        "title": "Carte",
-        "placeholder": {
-            "fullName": "Es.: Mario Rossi",
-            "nickname": "Es.: Carta principale"
-        },
-        "security": {
-            "title": "I tuoi dati sono al sicuro",
-            "description": "Utilizziamo la crittografia end-to-end per proteggere le tue informazioni finanziarie"
-        },
-        "button": {
-            "processing": "Elaborazione...",
-            "continue": "Continua"
-        },
-        "validation": {
-            "invalidCpfCnpj": "CPF/CNPJ non valido",
-            "nameMinLength": "Il nome deve contenere almeno 3 caratteri",
-            "nicknameMinLength": "Il soprannome deve contenere almeno 3 caratteri"
-        },
-        "error": {
-            "saveCard": "Errore durante il salvataggio della carta",
-            "processCard": "Errore durante l'elaborazione della carta"
-        }
-    },
-    "donation": {
-        "category": {
-            "children": "Bambini",
-            "education": "Istruzione",
-            "health": "Salute",
-            "donation": "Donazione"
-        }
-    },
-    "donationProfile": {
-        "title": "Istituzione",
-        "noDescription": "Nessuna descrizione disponibile.",
-        "noSocialReason": "Ragione sociale non fornita.",
-        "error": {
-            "openLink": "Impossibile aprire il link."
-        }
-    },
-    "transaction": {
-        "id": "ID transazione",
-        "type": {
-            "paidPresentation": "Presentazione a pagamento",
-            "autoDeposit": "Deposito automatico",
-            "deposit": "Deposito"
-        },
-        "status": {
-            "available": "Disponibile",
-            "underAnalysis": "In analisi"
-        },
-        "description": {
-            "title": "Descrizione:",
-            "empty": "Nessuna descrizione"
-        },
-        "donation": {
-            "description": "Puoi scegliere di donare l'importo del messaggio"
-        }
-    },
-    "withdraw": {
-        "defaultBalance": "$0.00",
-        "availableBalance": "SaldoDisponibile",
-        "processing": {
-            "title": "Titolo",
-            "steps": {
-                "validating": "Convalida",
-                "processing": "Elaborazione",
-                "confirming": "Conferma",
-                "connectingBank": "ConnessioneBanca"
-            },
-            "subtitle": "Sottotitolo",
-            "error": "Errore"
-        },
-        "history": "Storico",
-        "notice": {
-            "pix": "Pix",
-            "title": "Titolo",
-            "bank": "Banca"
-        },
-        "method": {
-            "label": "Etichetta",
-            "pix": {
-                "title": "Titolo",
-                "subtitle": "Sottotitolo",
-                "fee": "Commissione"
-            },
-            "bank": {
-                "fee": "Commissione",
-                "time": "Tempo",
-                "subtitle": "Sottotitolo",
-                "title": "Titolo"
-            }
-        },
-        "success": {
-            "pixTime": "TempoPix",
-            "bankTime": "TempoBanca",
-            "title": "Titolo"
-        },
-        "validation": {
-            "bankRequired": "BancaRichiesta",
-            "pixRequired": "PixRichiesto",
-            "invalidAmount": "ImportoNonValido"
-        },
-        "title": "Titolo",
-        "pix": {
-            "placeholder": "Segnaposto"
-        },
-        "cta": {
-            "withdraw": "Preleva"
-        },
-        "bank": {
-            "agencyPlaceholder": "FilialeSegnaposto",
-            "bankPlaceholder": "BancaSegnaposto",
-            "accountPlaceholder": "ContoSegnaposto"
-        },
-        "errorTitle": "TitoloErrore",
-        "amountLabel": "EtichettaImporto"
-    },
-    "comprovantpix": {
-        "date": "26 settembre 2024 alle 18:21",
-        "time": "19:00",
-        "institutionName": "Nome dell'istituzione",
-        "bankCode": "Codice banca",
-        "accountType": "Tipo di conto",
-        "agency": "Filiale",
-        "accountNumber": "Numero di conto",
-        "fullName": "Nome completo",
-        "paymentMethod": "Metodo di pagamento",
-        "amount": "Importo",
-        "thankYou": "Grazie per il tuo contributo!",
-        "confirmPayment": "Conferma pagamento"
-    },
-    "interests": {
-        "title": "Interessi",
-        "description": "Seleziona almeno 3 interessi che ti rappresentino",
-        "searchPlaceholder": "Cerca interessi...",
-        "selectedInterests": "Interessi selezionati",
-        "remove": "Rimuovi",
-        "limitAlert": {
-            "title": "Limite raggiunto",
-            "message": "Puoi selezionare al massimo 10 interessi. Rimuovine uno per aggiungerne un altro.",
-            "ok": "OK"
-        },
-        "errorMessage": "Errore nel caricamento degli interessi",
-        "errorTitle": "Errore di caricamento",
-        "instruction": "Seleziona almeno 3 interessi che ti rappresentino",
-        "toastSuccess": "Operazione completata con successo"
-    },
-    "editProfile": {
-        "title": "Modifica profilo",
-        "name": "Nome",
-        "bio": "Bio",
-        "location": "Località",
-        "website": "Sito web",
-        "save": "Salva",
-        "saving": "Salvataggio...",
-        "successTitle": "Profilo aggiornato",
-        "successMessage": "Il tuo profilo è stato aggiornato correttamente.",
-        "errorTitle": "Errore",
-        "errorMessage": "Impossibile aggiornare il profilo. Riprova.",
-        "validation": {
-            "nameRequired": "Il nome è obbligatorio",
-            "nameMinLength": "Il nome deve contenere almeno 2 caratteri",
-            "bioMaxLength": "La bio deve contenere meno di 500 caratteri",
-            "websiteInvalid": "Inserisci un URL di sito web valido"
-        }
-    },
-    "social": {
-        "title": "Social network",
-        "description": "Aggiungi i tuoi social network al profilo",
-        "instagram": "Instagram",
-        "twitter": "Twitter",
-        "facebook": "Facebook",
-        "tiktok": "TikTok",
-        "youtube": "YouTube",
-        "linkedin": "LinkedIn"
-    },
-    "chats": {
-        "title": "Chat",
-        "search": "Cerca",
-        "emptyMessage": "Invia un messaggio e attendi una nuova connessione.",
-        "viewProfile": "Vedi profilo",
-        "filter": {
-            "new": "Nuovi",
-            "all": "Tutti",
-            "read": "Letti",
-            "unread": "Non letti",
-            "expired": "Scaduti",
-            "finished": "Conclusi",
-            "archived": "Archiviati"
-        },
-        "notFound": "Profilo non trovato",
-        "blockedSuccess": "Utente bloccato con successo",
-        "unblockedSuccess": "Utente sbloccato con successo"
-    },
-    "error": {
-        "title": "Errore",
-        "createConversation": "Impossibile avviare la conversazione, riprova più tardi!"
-    },
-    "modal": {
-        "cancelMessageTitle": "Annullare il messaggio?",
-        "deleteConversationsButton": "Elimina conversazioni",
-        "cancelPaidMessageConfirmation": "Stai per annullare l'invio del messaggio a pagamento a Virginia Fonseca."
-    },
-    "report": {
-        "title": "Segnala utente",
-        "description": "Se questo utente si è comportato in modo inappropriato, seleziona il motivo della segnalazione. La tua identità non sarà rivelata.",
-        "reason": {
-            "improperBehavior": "Comportamento inappropriato",
-            "verbalAbuse": "Molestie o abuso verbale",
-            "offensiveContent": "Contenuti offensivi o inappropriati",
-            "identityTheft": "Furto d'identità",
-            "scamOrFraud": "Truffa o frode"
-        }
-    },
-    "common": {
-        "cancel": "Annulla",
-        "warning": "Avviso",
-        "success": "Successo",
-        "copied": "Copiato!",
-        "select": "Seleziona",
-        "age": "Età",
-        "category": "Categoria",
-        "subcategory": "Sottocategoria",
-        "backToTop": "Torna all'inizio",
-        "clearFilters": "Pulisci filtri",
-        "shareCode": "Condividi codice",
-        "index": "Indice",
-        "video": "Video",
-        "save": "Salva",
-        "saving": "Salvataggio...",
-        "verify": "Verifica",
-        "verifying": "Verifica in corso...",
-        "updated": "Aggiornato",
-        "error": "Errore",
-        "updateFailed": "Aggiornamento non riuscito.",
-        "country": "Paese",
-        "gender": "Genere",
-        "loading": "Caricamento...",
-        "checkConnection": "Controlla la tua connessione internet!",
-        "userNotFound": "Utente non trovato.",
-        "favoriteUsersSuggestion": "Aggiungi utenti ai preferiti per vederli in questa sezione.",
-        "endTime": "Ora di fine",
-        "from": "Da",
-        "startTime": "Ora di inizio",
-        "to": "A",
-        "search": "Cerca",
-        "loadingMore": "Caricamento in corso"
-    },
-    "searchInput": {
-        "placeholder": "Cerca",
-        "clearHistory": "Cancella cronologia"
+    "awaitingApproval": {
+        "title": "La tua registrazione professionale è in revisione",
+        "description": "A breve un amministratore esaminerà la tua registrazione. Puoi attendere qui o navigare come utente personale.",
+        "continueButton": "Continua a navigare"
     },
     "blocked": {
         "title": "Utenti bloccati",
@@ -675,214 +84,134 @@
         "errorTitle": "Errore",
         "errorMessage": "Impossibile sbloccare l'utente. Riprova."
     },
-    "transactionDetails": {
-        "title": "Dettagli transazione",
-        "menu": {
-            "receipt": "Ricevuta",
-            "mediation": "Mediazione",
-            "help": "Aiuto"
-        },
-        "senderInfo": "Informazioni sul mittente",
-        "transactionDetails": "Dettagli della transazione",
-        "type": "Tipo:",
-        "subject": "Oggetto:",
-        "types": {
-            "payment": "Pagamento",
-            "deposit": "Incasso",
-            "withdrawal": "Prelievo",
-            "refund": "Rimborso"
-        },
-        "intentions": {
-            "paidPresentation": "Presentazione a pagamento",
-            "automaticDeposit": "Deposito automatico",
-            "deposit": "Deposito"
-        },
-        "status": {
-            "available": "Disponibile",
-            "pending": "In attesa",
-            "waiting": "In attesa",
-            "underAnalysis": "In analisi",
-            "cancelled": "Annullato"
-        },
-        "sent": "Inviato",
-        "received": "Ricevuto",
-        "day": "il",
-        "paymentDetails": "Dettagli del pagamento",
-        "description": "Descrizione:",
-        "noDescription": "Nessuna descrizione",
-        "paymentMethod": "Metodo di pagamento",
-        "totalAmount": "Importo totale:",
-        "transactionId": "ID transazione",
-        "transactionNotFound": "Transazione non trovata",
-        "donateTitle": "Dona a una causa",
-        "donateDescription": "Puoi scegliere di donare l'importo del messaggio",
-        "notInformed": "Non indicato"
+    "card": {
+        "removeSuccess": "Carta rimossa con successo",
+        "removeError": "Errore nel rimuovere la carta",
+        "addNewCard": "Aggiungi nuova carta",
+        "default": "Predefinita",
+        "removeCard": "Rimuovi carta"
     },
-    "about": {
-        "title": "Informazioni",
-        "terms": "Termini di utilizzo",
-        "privacy": "Informativa sulla privacy"
+    "cards": {
+        "title": "Carte",
+        "cardType": {
+            "credit": "Credito",
+            "debit": "Debito"
+        }
+    },
+    "changePassword": {
+        "title": "Cambia password"
+    },
+    "changePasswordScreen": {
+        "button": {
+            "submit": "Invia",
+            "submitting": "Invio..."
+        },
+        "errors": {
+            "unexpected": "Si è verificato un errore imprevisto"
+        },
+        "fields": {
+            "confirm": {
+                "label": "Conferma nuova password",
+                "mismatch": "I valori non coincidono",
+                "required": "Questo campo è obbligatorio",
+                "placeholder": "Conferma la nuova password"
+            },
+            "current": {
+                "label": "Password attuale",
+                "required": "Questo campo è obbligatorio",
+                "placeholder": "Inserisci la tua password attuale"
+            },
+            "new": {
+                "label": "Nuova password",
+                "minLength": "Lunghezza minima obbligatoria",
+                "regex": "Formato non valido",
+                "placeholder": "Inserisci la nuova password"
+            }
+        },
+        "modal": {
+            "confirmText": "Conferma",
+            "title": "Confermare il cambio password",
+            "message": "La tua password è stata modificata con successo. Accedi di nuovo con la nuova password."
+        },
+        "notice": {
+            "description": "La tua password verrà modificata e dovrai accedere nuovamente",
+            "title": "Avviso importante"
+        },
+        "title": "Cambia password"
     },
     "chatOptions": {
-        "title": "Chat",
-        "export": "Esporta chat",
-        "archiveAll": "Archivia tutte le chat",
-        "deleteAll": "Elimina tutte le chat"
+        "title": "Conversazioni",
+        "export": "Esporta conversazioni",
+        "archiveAll": "Archivia tutte le conversazioni",
+        "deleteAll": "Elimina tutte le conversazioni"
     },
-    "deleteAccount": {
-        "title": "Elimina account",
-        "warningTitle": "Azione permanente",
-        "warningMessage": "Questa azione non può essere annullata. Tutti i tuoi dati verranno eliminati in modo permanente.",
-        "whatWillBeLost": "Cosa verrà perso:",
-        "connectionsTitle": "Tutte le connessioni",
-        "connectionsDesc": "La tua rete di contatti e connessioni professionali verrà rimossa definitivamente.",
-        "messagesTitle": "Tutti i messaggi",
-        "messagesDesc": "L'intera cronologia delle conversazioni e dei messaggi verrà eliminata per sempre.",
-        "paymentsTitle": "Storico dei pagamenti",
-        "paymentsDesc": "Tutti i registri delle transazioni, lo storico dei pagamenti e i dati finanziari verranno rimossi.",
-        "reviewsTitle": "Recensioni e valutazioni",
-        "reviewsDesc": "Tutte le recensioni che hai dato e ricevuto verranno eliminate definitivamente.",
-        "historyTitle": "Storico attività",
-        "historyDesc": "Il tuo registro completo delle attività e lo storico d'uso verranno cancellati.",
-        "importantNotes": "Note importanti",
-        "backupTitle": "Backup dei dati",
-        "backupDesc": "Assicurati di eseguire il backup dei dati importanti prima di procedere con l'eliminazione.",
-        "rejoinTitle": "Rientrare",
-        "rejoinDesc": "Se torni in seguito, ripartirai da zero senza dati o connessioni precedenti.",
-        "gdprTitle": "Conformità GDPR",
-        "gdprDesc": "Questa eliminazione è conforme al GDPR. Alcuni dati possono essere conservati per scopi legali come indicato nella nostra informativa sulla privacy.",
-        "finalWarning": "Questa azione è irreversibile. Valuta attentamente prima di procedere.",
-        "deleteButton": "Elimina il mio account",
-        "deleting": "Eliminazione account...",
-        "confirmTitle": "Conferma eliminazione account",
-        "confirmMessage": "Sei assolutamente sicuro di voler eliminare il tuo account? Questa azione non può essere annullata.",
-        "confirmDelete": "Sì, elimina per sempre",
-        "cancel": "Annulla",
-        "subtitle": "Questa azione non può essere annullata",
-        "warning": "Avviso: eliminando il tuo account rimuoverai permanentemente tutti i tuoi dati, inclusi messaggi, informazioni del profilo e storico delle transazioni.",
-        "confirmation": "Digita 'DELETE' per confermare",
-        "placeholder": "Digita DELETE qui",
-        "delete": "Elimina account",
-        "successTitle": "Account eliminato",
-        "successMessage": "Il tuo account è stato eliminato correttamente.",
-        "errorTitle": "Errore",
-        "errorMessage": "Impossibile eliminare il tuo account. Riprova.",
-        "invalidConfirmation": "Digita 'DELETE' per confermare"
-    },
-    "help": {
-        "title": "Aiuto"
-    },
-    "invite": {
-        "header": "Invita amici",
-        "title": "Condividi Dimber e ottieni vantaggi!",
-        "description": "Invita i tuoi amici e goditi vantaggi esclusivi (elencali qui)",
-        "codeLabel": "Il tuo codice di invito:",
-        "copiedTitle": "Copiato!",
-        "copiedMessage": "Il tuo codice di invito è stato copiato.",
-        "qrTitle": "Condividi con QR Code",
-        "saveQR": "Salva QR Code",
-        "haveQuestions": "Hai domande?",
-        "clickToRead": "Clicca qui e leggi i",
-        "termsLink": "termini e condizioni",
-        "shareButton": "Condividi codice",
-        "scanBadge": "Scansiona QR Code"
-    },
-    "language": {
-        "title": "Lingue",
-        "autoTranslate": "Traduci automaticamente",
-        "interfaceLanguage": "Lingua dell'interfaccia",
-        "autoActivatedTitle": "Lingua automatica attivata",
-        "autoActivatedDescription": "L'app ora segue la lingua di sistema.",
-        "changedTitle": "Lingua modificata",
-        "changedDescription": "Lingua dell'interfaccia aggiornata.",
-        "ptBR": "Portoghese BR",
-        "ptPT": "Portoghese PT",
-        "en": "Inglese",
-        "es": "Spagnolo",
-        "it": "Italiano",
-        "fr": "Francese"
-    },
-    "policyPrivacy": {
-        "title": "Informativa sulla privacy"
-    },
-    "terms": {
-        "title": "Termini di utilizzo"
-    },
-    "explorer": {
-        "title": "Esplora Dimber",
-        "highlights": "In evidenza",
-        "explore": "Esplora",
-        "news": "Novità",
-        "favorites": "Preferiti",
-        "weeklyTops": "Top della settimana",
-        "mostSearched": "Più cercati",
-        "trending": "Di tendenza su Dimber",
-        "trendingOnDimber": "Di tendenza su Dimber",
-        "dimberNews": "Notizie Dimber",
-        "myFavorites": "I miei preferiti",
-        "mostPopular": "Più popolari",
-        "noUsersFound": "Nessun utente trovato",
-        "noUsersWithFilter": "Nessun utente trovato con questo filtro",
-        "noUserFoundWithFilter": "Nessun utente trovato con questo filtro",
-        "noTrendingUsers": "Non ci sono ancora utenti di tendenza.",
-        "checkBackTrending": "Torna presto per vedere chi è di tendenza.",
-        "noNews": "Non ci sono ancora novità.",
-        "noNewsYet": "Non ci sono ancora novità.",
-        "checkBackNews": "Torna presto per gli aggiornamenti.",
-        "comeBackForUpdates": "Torna presto per gli aggiornamenti.",
-        "favoriteUsersToShow": "Aggiungi utenti ai preferiti per farli apparire in questa sezione.",
-        "favoriteUsersToAppear": "Aggiungi utenti ai preferiti per farli apparire in questa sezione.",
-        "checkConnection": "Controlla la tua connessione internet!",
-        "userNotFound": "Utente non trovato.",
-        "favoriteUsersToFind": "Aggiungi utenti ai preferiti per poterli trovare in questa sezione"
-    },
-    "countries": {
-        "brazil": "Brasile",
-        "spain": "Spagna",
-        "usa": "Stati Uniti",
-        "france": "Francia",
-        "italy": "Italia",
-        "mexico": "Messico",
-        "portugal": "Portogallo"
-    },
-    "genders": {
-        "male": "Maschio",
-        "female": "Femmina",
-        "transMale": "Uomo trans",
-        "transFemale": "Donna trans",
-        "nonBinary": "Non binario"
-    },
-    "wallet": {
-        "title": "Portafoglio",
-        "totalBalance": "Saldo totale",
-        "available": "Disponibile",
-        "toReceive": "Da ricevere",
-        "linked": "Vincolato",
-        "mediation": "Mediazione",
-        "processing": "Elaborazione",
-        "withdraw": "Preleva",
-        "cards": "Carte",
-        "donate": "Dona",
-        "statement": "Estratto conto",
-        "viewStatement": "Vedi estratto conto",
-        "noTransactions": "Nessuna transazione trovata",
-        "paidValue": "Importo pagato",
-        "sendTo": "Invia a {{name}}",
-        "paymentTo": "Pagamento a {{name}}",
-        "transaction": "Transazione",
-        "balance": "Saldo",
-        "transactions": "Ultime transazioni",
-        "addFunds": "Aggiungi fondi",
-        "viewAll": "Vedi tutto"
-    },
-    "profile": {
-        "title": "Profilo",
-        "about": "Informazioni",
-        "statistics": "Statistiche",
-        "notFound": "Profilo non trovato o disattivato per i messaggi.",
-        "sendMessage": "Invia messaggio",
+    "chats": {
+        "title": "Conversazioni",
+        "search": "Cerca",
+        "emptyMessage": "Invia un messaggio e attendi una nuova connessione.",
+        "viewProfile": "Vedi profilo",
+        "filter": {
+            "new": "Nuove",
+            "all": "Tutte",
+            "read": "Lette",
+            "unread": "Non lette",
+            "expired": "Scadute",
+            "finished": "Concluse",
+            "archived": "Archiviate"
+        },
+        "notFound": "Profilo non trovato",
         "blockedSuccess": "Utente bloccato con successo",
         "unblockedSuccess": "Utente sbloccato con successo"
+    },
+    "common": {
+        "age": "Età",
+        "backToTop": "Torna all'inizio",
+        "cancel": "Annulla",
+        "category": "Categoria",
+        "checkConnection": "Controlla la tua connessione internet!",
+        "clearFilters": "Cancella filtri",
+        "copied": "Copiato!",
+        "country": "Paese",
+        "endTime": "Ora di fine",
+        "error": "Errore",
+        "favoriteUsersSuggestion": "Aggiungi utenti ai preferiti per trovarli in questa sezione.",
+        "from": "Da",
+        "gender": "Genere",
+        "index": "Indice",
+        "loading": "Caricamento...",
+        "loadingMore": "Caricamento in corso",
+        "notInformed": "Non informato",
+        "save": "Salva",
+        "saving": "Salvataggio...",
+        "search": "Cerca",
+        "select": "Seleziona",
+        "shareCode": "Condividi codice",
+        "startTime": "Ora di inizio",
+        "subcategory": "Sottocategoria",
+        "success": "Successo",
+        "to": "A",
+        "tryAgain": "Riprova",
+        "updateFailed": "Aggiornamento non riuscito.",
+        "updated": "Aggiornato",
+        "userNotFound": "Utente non trovato.",
+        "verify": "Verifica",
+        "verifying": "Verifica in corso...",
+        "video": "Video",
+        "warning": "Avviso"
+    },
+    "comprovantpix": {
+        "date": "{{date}}",
+        "time": "{{time}}",
+        "institutionName": "Nome dell'Istituzione",
+        "bankCode": "Codice banca",
+        "accountType": "Tipo di conto",
+        "agency": "Agenzia",
+        "accountNumber": "Numero di conto",
+        "fullName": "Nome completo",
+        "paymentMethod": "Metodo di pagamento",
+        "amount": "{{amount}}",
+        "thankYou": "Grazie per il tuo contributo!",
+        "confirmPayment": "Conferma pagamento"
     },
     "config": {
         "title": "Impostazioni",
@@ -890,11 +219,11 @@
         "sections": {
             "messages": "Messaggi",
             "account": "Account",
-            "app": "App"
+            "app": "Applicazione"
         },
         "items": {
             "notifications": "Notifiche",
-            "setValues": "Imposta valori",
+            "setValues": "Definisci valori",
             "permissions": "Permessi",
             "conversations": "Conversazioni",
             "accountType": "Tipo di account",
@@ -915,16 +244,16 @@
         "resetPassword": {
             "validation": {
                 "emailRequired": "Email o nome utente è obbligatorio.",
-                "emailInvalid": "Inserisci un'email o un nome utente valido.",
+                "emailInvalid": "Inserisci un'email o nome utente valido.",
                 "passwordRequired": "La password è obbligatoria.",
-                "passwordMinLength": "La password deve contenere almeno 6 caratteri.",
-                "confirmPasswordRequired": "La conferma della password è obbligatoria.",
+                "passwordMinLength": "La password deve avere almeno 6 caratteri.",
+                "confirmPasswordRequired": "La conferma password è obbligatoria.",
                 "passwordMismatch": "Le password non coincidono.",
                 "userNotFound": "Nessun utente trovato con questa email o nome utente."
             },
             "confirmButton": "Conferma cambio password",
             "continueButton": "Continua",
-            "resendCode": "Reinvia codice",
+            "resendCode": "Invia di nuovo il codice",
             "resendTimer": "{{seconds}}s",
             "error": {
                 "title": "Errore",
@@ -932,61 +261,282 @@
             }
         }
     },
-    "/user/email/${data": {
-        "emailOrUsername}": "API Endpoint"
+    "confirm": {
+        "yes": "Sì",
+        "cancel": "Annulla"
     },
-    "/user/username/${data": {
-        "emailOrUsername}": "API Endpoint"
+    "countries": {
+        "brazil": "Brasile",
+        "spain": "Spagna",
+        "usa": "Stati Uniti",
+        "france": "Francia",
+        "italy": "Italia",
+        "mexico": "Messico",
+        "portugal": "Portogallo"
     },
-    "Política de Privacidade": "Informativa sulla privacy",
-    "REGULAR": "Standard",
-    "Russo": "Russo",
-    "Share Code": "Condividi codice",
-    "Termos de Serviço do Dimber": "Termini di servizio di Dimber",
-    "Voltar ao topo": "Torna all'inizio",
-    "Índice": "Indice",
-    "awaitingApproval": {
-        "continueButton": "Continua all'app",
-        "description": "Il tuo account è in revisione. Verrai avvisato una volta approvato.",
-        "title": "Account in revisione"
+    "deleteAccount": {
+        "title": "Elimina account",
+        "warningTitle": "Azione permanente",
+        "warningMessage": "Questa azione non può essere annullata. Tutti i tuoi dati saranno eliminati definitivamente.",
+        "whatWillBeLost": "Cosa verrà perso:",
+        "connectionsTitle": "Connessioni",
+        "connectionsDesc": "La tua rete di contatti e connessioni professionali sarà rimossa definitivamente.",
+        "messagesTitle": "Messaggi",
+        "messagesDesc": "La cronologia di chat e messaggi verrà eliminata per sempre.",
+        "paymentsTitle": "Storico pagamenti",
+        "paymentsDesc": "Registri di transazioni, storico dei pagamenti e dati finanziari verranno rimossi.",
+        "reviewsTitle": "Valutazioni e recensioni",
+        "reviewsDesc": "Le valutazioni che hai dato e ricevuto verranno eliminate definitivamente.",
+        "historyTitle": "Storico attività",
+        "historyDesc": "Il registro completo delle attività e dell'utilizzo verrà cancellato.",
+        "importantNotes": "Note importanti",
+        "backupTitle": "Backup dei dati",
+        "backupDesc": "Assicurati di eseguire il backup di eventuali dati importanti prima di procedere con l'eliminazione.",
+        "rejoinTitle": "Rientro",
+        "rejoinDesc": "Se tornerai in futuro, ripartirai da zero, senza dati o connessioni precedenti.",
+        "gdprTitle": "Conformità LGPD",
+        "gdprDesc": "Questa eliminazione è conforme alla LGPD. Alcuni dati possono essere conservati per motivi legali come descritto nella nostra informativa sulla privacy.",
+        "finalWarning": "Questa azione è irreversibile. Valuta attentamente prima di procedere.",
+        "deleteButton": "Elimina il mio account",
+        "deleting": "Eliminazione account...",
+        "confirmTitle": "Conferma eliminazione account",
+        "confirmMessage": "Sei assolutamente sicuro di voler eliminare il tuo account? Questa azione non può essere annullata.",
+        "confirmDelete": "Sì, elimina per sempre",
+        "cancel": "Annulla",
+        "subtitle": "Questa azione non può essere annullata",
+        "warning": "Avviso: eliminando il tuo account, rimuoverai definitivamente tutti i tuoi dati, inclusi messaggi, informazioni profilo e storico transazioni.",
+        "confirmation": "Digita 'ELIMINARE' per confermare",
+        "placeholder": "Digita ELIMINARE qui",
+        "delete": "Elimina account",
+        "successTitle": "Account eliminato",
+        "successMessage": "Il tuo account è stato eliminato con successo.",
+        "errorTitle": "Errore",
+        "errorMessage": "Impossibile eliminare il tuo account. Riprova.",
+        "invalidConfirmation": "Digita 'ELIMINARE' per confermare"
     },
-    "changePasswordScreen": {
-        "button": {
-            "submit": "Invia",
-            "submitting": "Invio..."
+    "donation": {
+        "title": "Donazione",
+        "suggestedAmounts": "Importi suggeriti:",
+        "chooseAmount": "Scegli l'importo che desideri donare.",
+        "orEnterAmount": "o inserisci un importo",
+        "availableBalance": "Saldo disponibile:",
+        "donateButton": "Dona",
+        "confirmationLog": "Donazione confermata:",
+        "institutionId": "ID dell'istituzione:",
+        "notice": {
+            "title": "Dona e aiuta a trasformare il nostro mondo.",
+            "description": "La tua donazione sarà accreditata al 100% sul conto dell'istituzione. L'intero processo è gestito dal nostro partner di pagamento Stripe."
+        },
+        "loading": {
+            "institution": "Caricamento dati dell'istituzione...",
+            "wait": "Attendi un momento, per favore."
+        },
+        "error": {
+            "title": "Ops! Qualcosa è andato storto",
+            "connectionMessage": "Impossibile caricare i dati dell'istituzione. Controlla la tua connessione internet.",
+            "notFoundMessage": "L'istituzione che cerchi non è stata trovata o potrebbe essere stata rimossa."
+        },
+        "confirmation": {
+            "title": "Conferma donazione",
+            "aboutToDonate": "Stai per donare",
+            "to": "a",
+            "confirmMessage": ". Confermi questa azione? Il tuo contributo farà la differenza!",
+            "confirmButton": "Conferma donazione"
+        },
+        "common": {
+            "loading": "Caricamento...",
+            "tryAgain": "Riprova",
+            "notInformed": "Non informato"
+        }
+    },
+    "donationProfile": {
+        "title": "Istituzione",
+        "noDescription": "Nessuna descrizione disponibile.",
+        "noSocialReason": "Ragione sociale non informata.",
+        "error": {
+            "openLink": "Apertura del link non riuscita."
+        }
+    },
+    "donations": {
+        "title": "Donazioni",
+        "searchPlaceholder": "Cerca",
+        "loading": {
+            "categories": "Caricamento categorie...",
+            "institutions": "Errore nel caricare le istituzioni",
+            "loadingMore": "Caricamento..."
         },
         "errors": {
-            "unexpected": "Si è verificato un errore imprevisto"
+            "categoriesError": "Errore nel caricare le categorie",
+            "institutionsError": "Errore nel caricare le istituzioni"
         },
-        "fields": {
-            "confirm": {
-                "label": "Conferma nuova password",
-                "mismatch": "I valori non coincidono",
-                "required": "Questo campo è obbligatorio",
-                "placeholder": "Conferma la tua nuova password"
-            },
-            "current": {
-                "label": "Password attuale",
-                "required": "Questo campo è obbligatorio",
-                "placeholder": "Inserisci la tua password attuale"
-            },
-            "new": {
-                "label": "Nuova password",
-                "minLength": "Lunghezza minima richiesta",
-                "regex": "Formato non valido",
-                "placeholder": "Inserisci la tua nuova password"
-            }
+        "categories": {
+            "children": "Bambini",
+            "animals": "Animali",
+            "education": "Istruzione",
+            "health": "Salute",
+            "environment": "Ambiente",
+            "other": "Altro"
+        }
+    },
+    "editProfile": {
+        "title": "Modifica profilo",
+        "name": "Nome",
+        "bio": "Bio",
+        "location": "Località",
+        "website": "Sito web",
+        "save": "Salva",
+        "saving": "Salvataggio...",
+        "successTitle": "Profilo aggiornato",
+        "successMessage": "Il tuo profilo è stato aggiornato con successo.",
+        "errorTitle": "Errore",
+        "errorMessage": "Impossibile aggiornare il profilo. Riprova.",
+        "validation": {
+            "nameRequired": "Il nome è obbligatorio",
+            "nameMinLength": "Il nome deve avere almeno 2 caratteri",
+            "bioMaxLength": "La bio deve avere meno di 500 caratteri",
+            "websiteInvalid": "Inserisci un URL valido"
         },
-        "modal": {
-            "confirmText": "Conferma",
-            "title": "Conferma cambio password",
-            "message": "La tua password è stata cambiata con successo. Accedi di nuovo con la nuova password."
+        "back": "Indietro",
+        "form": {
+            "fullName": "Nome completo",
+            "fullNameHelper": "Sarà usato nelle ricerche del profilo professionale e negli invii",
+            "namePlaceholder": "Nome...",
+            "username": "Username",
+            "about": "Informazioni",
+            "aboutPlaceholder": "Parlaci di te..."
         },
-        "notice": {
-            "description": "La tua password verrà modificata e dovrai accedere di nuovo",
-            "title": "Avviso importante"
+        "validationExtended": {
+            "usernameRequired": "Lo username è obbligatorio",
+            "bioMaxLengthShort": "La bio deve avere al massimo 90 caratteri",
+            "usernameInUse": "Username già in uso"
         },
-        "title": "Cambia password"
+        "professionalInfo": "Informazioni professionali",
+        "sections": {
+            "categories": "Categorie",
+            "interests": "Interessi",
+            "social": "Social",
+            "verifyAccount": "Verifica account"
+        },
+        "alerts": {
+            "imageSuccess": "Immagine profilo aggiornata con successo!",
+            "imageError": "Impossibile aggiornare l'immagine profilo a causa di:",
+            "profileSuccess": "Profilo aggiornato con successo!",
+            "profileError": "Impossibile aggiornare il profilo:",
+            "cameraPermission": "Abbiamo bisogno del permesso per accedere alla fotocamera.",
+            "galleryPermission": "Abbiamo bisogno del permesso per accedere alle foto.",
+            "imageTooLarge": "Scegli un'immagine fino a 5MB.",
+            "imageUploadError": "Impossibile caricare l'immagine.",
+            "imageSizeError": "Errore nel verificare la dimensione dell'immagine.",
+            "permissionRequired": "Permesso necessario",
+            "imageTooLargeTitle": "Immagine troppo grande"
+        },
+        "modals": {
+            "saveTitle": "Salvare le modifiche",
+            "saveMessage": "Vuoi salvare le modifiche apportate al profilo?",
+            "discardTitle": "Scartare le modifiche",
+            "discardMessage": "Sei sicuro di voler uscire? Tutte le modifiche non salvate andranno perse."
+        },
+        "comingSoon": {
+            "title": "Prossimamente",
+            "message": "Questa funzionalità non è ancora disponibile."
+        }
+    },
+    "error": {
+        "title": "Errore",
+        "createConversation": "Impossibile avviare la conversazione, riprova più tardi!"
+    },
+    "exploreCard": {
+        "addFavorite": "Aggiungi ai preferiti",
+        "removeFavorite": "Rimuovi dai preferiti",
+        "newBadge": "Nuovo",
+        "profilePhotoAlt": "Foto profilo di {{name}}",
+        "openProfileAlt": "Apri profilo di {{name}}",
+        "dimberLogoAlt": "Logo Dimber",
+        "noCategories": "Nessuna categoria",
+        "likeUpdateError": "Aggiornamento stato mi piace non riuscito:"
+    },
+    "explorer": {
+        "title": "Esplora Dimber",
+        "highlights": "In evidenza",
+        "explore": "Esplora",
+        "news": "Novità",
+        "favorites": "Preferiti",
+        "weeklyTops": "Top della settimana",
+        "mostSearched": "Più cercati",
+        "trending": "Di tendenza su Dimber",
+        "trendingOnDimber": "Di tendenza su Dimber",
+        "dimberNews": "Novità di Dimber",
+        "myFavorites": "I miei preferiti",
+        "mostPopular": "Più popolari",
+        "noUsersFound": "Nessun utente trovato",
+        "noUsersWithFilter": "Nessun utente trovato con questo filtro",
+        "noUserFoundWithFilter": "Nessun utente trovato con questo filtro",
+        "noTrendingUsers": "Non ci sono ancora utenti di tendenza.",
+        "checkBackTrending": "Torna presto per vedere chi è di tendenza.",
+        "noNews": "Non ci sono ancora novità.",
+        "noNewsYet": "Non ci sono ancora novità.",
+        "checkBackNews": "Torna presto per aggiornamenti.",
+        "comeBackForUpdates": "Torna presto per aggiornamenti.",
+        "favoriteUsersToShow": "Aggiungi utenti ai preferiti per farli apparire in questa sezione.",
+        "favoriteUsersToAppear": "Aggiungi utenti ai preferiti per farli apparire in questa sezione.",
+        "checkConnection": "Controlla la tua connessione internet!",
+        "userNotFound": "Utente non trovato.",
+        "favoriteUsersToFind": "Aggiungi utenti ai preferiti per trovarli in questa sezione"
+    },
+    "extract": {
+        "title": "Estratto conto",
+        "general": "Generale",
+        "received": "Ricevuto",
+        "sent": "Inviato",
+        "cancelled": "Annullate",
+        "withdrawals": "Prelievi",
+        "mediations": "Mediazioni",
+        "searchPlaceholder": "Cerca",
+        "search": {
+            "placeholder": "Cerca"
+        },
+        "from": "Da",
+        "to": "A",
+        "applyFilter": "Applica filtro manuale",
+        "period": {
+            "title": "Periodo",
+            "manual": "Manuale",
+            "applyManual": "Applica manuale",
+            "lastDays": "Ultimi giorni",
+            "from": "Da",
+            "to": "A",
+            "clear": "Pulisci"
+        },
+        "tabs": {
+            "all": "Tutti",
+            "refunds": "Rimborsi",
+            "receipt": "Ricevute",
+            "payments": "Pagamenti",
+            "mediation": "Mediazioni",
+            "withdraw": "Prelievi"
+        },
+        "filters": {
+            "period": "Periodo"
+        },
+        "header": "Estratto conto"
+    },
+    "extracts": {
+        "headerTitle": "Estratto conto",
+        "searchPlaceholder": "Cerca",
+        "generalTab": "Generale",
+        "receivedTab": "Ricevute",
+        "sentTab": "Inviate",
+        "cancelledTab": "Annullate",
+        "withdrawalsTab": "Prelievi",
+        "mediationsTab": "Mediazioni",
+        "periodLabel": "Periodo",
+        "filterByPeriod": "Filtra per periodo",
+        "lastDaysLabel": "Ultimi {{selectedPeriod}} giorni",
+        "selectPeriodManually": "Seleziona periodo manualmente",
+        "fromLabel": "Da",
+        "toLabel": "Fino a",
+        "applyManualFilter": "Applica filtro manuale",
+        "clearFilters": "Cancella filtri"
     },
     "facialVerification": {
         "errorMessage": "Verifica facciale non riuscita. Riprova.",
@@ -1001,29 +551,102 @@
         "subtitle": "Queste informazioni ci aiutano a personalizzare la tua esperienza",
         "title": "Seleziona il tuo genere",
         "toast": {
-            "error": "Errore nell'aggiornamento del genere",
+            "error": "Errore nell'aggiornare il genere",
             "success": "Genere aggiornato con successo"
         },
         "validation": {
             "required": "Questo campo è obbligatorio"
         }
     },
-    "resetPassword": {
-        "confirmButton": "Conferma",
-        "continueButton": "Continua",
-        "error": {
-            "title": "Errore di reimpostazione della password"
+    "genders": {
+        "male": "Maschile",
+        "female": "Femminile",
+        "transMale": "Trans maschile",
+        "transFemale": "Trans femminile",
+        "nonBinary": "Non binario"
+    },
+    "help": {
+        "title": "Aiuto"
+    },
+    "historicbalance": {
+        "title": "Saldo disponibile",
+        "balance": "Saldo",
+        "update": "Aggiorna",
+        "available": "Disponibile",
+        "toReceive": "Da ricevere",
+        "linked": "Vincolato",
+        "mediation": "Mediazione",
+        "processing": "Elaborazione",
+        "balanceToReceive": "Saldo da ricevere"
+    },
+    "institution": {
+        "title": "Istituzione",
+        "loading": {
+            "error": "Errore nel caricare i dati dell'istituzione o istituzione non trovata."
         },
-        "resendCode": "Reinvia codice",
-        "validation": {
-            "confirmPasswordRequired": "La conferma della password è obbligatoria",
-            "emailInvalid": "Inserisci un'email valida",
-            "emailRequired": "L'email è obbligatoria",
-            "passwordMinLength": "La password deve contenere almeno 6 caratteri",
-            "passwordMismatch": "Le password non coincidono",
-            "passwordRequired": "La password è obbligatoria",
-            "userNotFound": "Utente non trovato"
-        }
+        "alert": {
+            "warning": "Avviso",
+            "noLinkProvided": "Nessun link fornito.",
+            "error": "Errore",
+            "cannotOpenLink": "Impossibile aprire il link."
+        },
+        "tabs": {
+            "about": "Informazioni",
+            "information": "Dettagli"
+        },
+        "sections": {
+            "aboutUs": "Chi siamo",
+            "noDescription": "Nessuna descrizione disponibile.",
+            "socialReason": "Ragione sociale",
+            "socialReasonNotProvided": "Ragione sociale non informata.",
+            "cnpj": "CNPJ",
+            "cnpjNotProvided": "CNPJ non informato.",
+            "address": "Indirizzo",
+            "addressNotProvided": "Indirizzo non informato.",
+            "contacts": "Contatti",
+            "emailNotProvided": "Email non informata.",
+            "phoneNotProvided": "Telefono non informato",
+            "website": "Sito",
+            "noLinkProvided": "Nessun link fornito."
+        },
+        "donateButton": "Fai una donazione"
+    },
+    "interests": {
+        "title": "Interessi",
+        "description": "Seleziona almeno 3 interessi che ti rappresentano",
+        "searchPlaceholder": "Cerca interessi...",
+        "selectedInterests": "Interessi selezionati",
+        "remove": "Rimuovi",
+        "limitAlert": {
+            "title": "Limite raggiunto",
+            "message": "Puoi selezionare al massimo 10 interessi. Rimuovine uno per aggiungerne un altro.",
+            "ok": "OK"
+        },
+        "errorMessage": "Devi selezionare almeno 3 interessi per continuare.",
+        "errorTitle": "Seleziona più interessi",
+        "instruction": "Seleziona almeno 3 categorie per personalizzare la tua esperienza.",
+        "toastSuccess": "Interessi aggiornati con successo"
+    },
+    "invite": {
+        "header": "Invita amici",
+        "title": "Condividi Dimber e ottieni vantaggi!",
+        "loadCreateError": "Errore nel caricare/creare l'invito:",
+        "shareMessage": "Usa il mio codice di invito per ottenere vantaggi su Dimber: https://dimber.io/{{referralCode}}",
+        "shareError": "Errore nella condivisione:",
+        "mainTitle": "Condividi Dimber con i tuoi amici",
+        "description": "Invita i tuoi amici a un nuovo modo di comunicare.",
+        "descriptionBenefits": "Invita i tuoi amici e approfitta di vantaggi esclusivi (elencali qui)",
+        "codeLabel": "Il tuo codice di invito:",
+        "copiedTitle": "Copiato!",
+        "copiedMessage": "Il tuo codice di invito è stato copiato.",
+        "qrTitle": "Condividi con QR Code",
+        "scanText": "Scansiona",
+        "saveQR": "Salva QR Code",
+        "haveQuestions": "Hai qualche dubbio?",
+        "clickToRead": "Clicca qui e leggi i",
+        "termsLink": "termini e condizioni",
+        "shareCode": "Condividi codice",
+        "shareButton": "Condividi codice"
     },
     "invitePro": {
         "footer": {
@@ -1042,19 +665,737 @@
             "title": "Codice copiato"
         },
         "heroTitle": "Programma di Invito Professionale",
-        "header": "Inviti professionali",
+        "header": "Inviti Professionali",
         "cooldown": {
-            "alertTitle": "Per favore, attendi"
+            "alertTitle": "Attendi, per favore"
         }
     },
-    "donations": {
-        "list": {
-            "error": "Errore"
+    "language": {
+        "title": "Lingue",
+        "autoTranslate": "Traduci automaticamente",
+        "interfaceLanguage": "Lingua dell'interfaccia",
+        "autoActivatedTitle": "Lingua automatica attivata",
+        "autoActivatedDescription": "L'app ora segue la lingua del sistema.",
+        "changedTitle": "Lingua modificata",
+        "changedDescription": "Lingua dell'interfaccia aggiornata.",
+        "ptBR": "Portoghese (Brasile)",
+        "ptPT": "Portoghese (Portogallo)",
+        "en": "Inglese",
+        "es": "Spagnolo",
+        "it": "Italiano",
+        "fr": "Francese"
+    },
+    "modal": {
+        "cancelMessageTitle": "Annullare il messaggio?",
+        "deleteConversationsButton": "Elimina conversazioni",
+        "cancelPaidMessageConfirmation": "Stai per annullare l'invio del messaggio a pagamento a Virginia Fonseca."
+    },
+    "myCards": {
+        "headerTitle": "Le mie carte",
+        "credit": "credito",
+        "debit": "debito"
+    },
+    "newCard": {
+        "headerTitle": "Carte",
+        "title": "Aggiungi nuova carta",
+        "description": "Compila i dati qui sotto per registrare un nuovo metodo di pagamento in modo sicuro",
+        "cardDataLabel": "Dati della carta",
+        "cardNameLabel": "Nome stampato sulla carta",
+        "cardNamePlaceholder": "Es: João Silva Santos",
+        "documentLabel": "CPF/CNPJ del titolare",
+        "nicknameLabel": "Soprannome",
+        "nicknamePlaceholder": "Es: Carta Principale",
+        "securityTitle": "I tuoi dati sono al sicuro",
+        "securityDescription": "Utilizziamo crittografia avanzata per proteggere le tue informazioni finanziarie",
+        "processing": "Elaborazione...",
+        "continue": "Continua",
+        "invalidDocument": "CPF/CNPJ non valido",
+        "nameMinLength": "Il nome deve avere almeno 3 caratteri",
+        "nicknameMinLength": "Il soprannome deve avere almeno 3 caratteri",
+        "saveError": "Errore nel salvare la carta",
+        "processError": "Errore nell'elaborare la carta"
+    },
+    "newConversationsModal": {
+        "title": "Nuove conversazioni",
+        "description": "Per visualizzare e rispondere alle nuove conversazioni, tocca il pulsante blu nella parte inferiore dello schermo.",
+        "readButtonLabel": "Pulsante di lettura",
+        "footerInstruction": "Usa il pulsante nel piè di pagina della tua app.",
+        "understoodButton": "Ho capito",
+        "dontShowAgain": "Non mostrare più",
+        "closeButtonLog": "Pulsante chiusura modal premuto"
+    },
+    "newcard": {
+        "title": "Carte",
+        "placeholder": {
+            "fullName": "Es: João Silva",
+            "nickname": "Es: Carta Principale"
         },
-        "header": "Intestazione",
-        "categories": {
-            "error": "Errore",
-            "loading": "Caricamento"
+        "security": {
+            "title": "I tuoi dati sono al sicuro",
+            "description": "Usiamo crittografia end-to-end per proteggere le tue informazioni finanziarie"
+        },
+        "button": {
+            "processing": "Elaborazione...",
+            "continue": "Continua"
+        },
+        "validation": {
+            "invalidCpfCnpj": "CPF/CNPJ non valido",
+            "nameMinLength": "Il nome deve avere almeno 3 caratteri",
+            "nicknameMinLength": "Il soprannome deve avere almeno 3 caratteri"
+        },
+        "error": {
+            "saveCard": "Errore nel salvare la carta",
+            "processCard": "Errore nell'elaborare la carta"
         }
+    },
+    "noConversationModal": {
+        "title": "Nessuna conversazione disponibile",
+        "description": "Al momento hai conversazioni in sospeso da rispondere. Tocca il pulsante di lettura o \"Ho capito\" per chiudere questo avviso.",
+        "understoodButton": "Ho capito"
+    },
+    "notifications": {
+        "title": "Notifiche",
+        "sectionMessages": "Notifiche dei messaggi",
+        "sectionEmail": "Notifiche via email",
+        "showNotifications": "Mostra notifiche",
+        "payments": "Pagamenti",
+        "support": "Supporto",
+        "solicitation": "Richiesta di messaggio",
+        "headerTitle": "Notifiche"
+    },
+    "password": {
+        "title": "Bentornato.",
+        "placeholder": "Inserisci la tua password",
+        "description": "Inserisci la tua password per continuare.",
+        "label": "Password",
+        "password": "Password",
+        "loginButton": "Accedi",
+        "forgotPassword": "Ho dimenticato la password",
+        "invalidCredentials": "Credenziali non valide. Riprova.",
+        "required": "La password è obbligatoria.",
+        "minLength": "La password deve avere almeno 6 caratteri."
+    },
+    "permissions": {
+        "title": "Permessi",
+        "responseTitle": "Diritto di risposta",
+        "allowResponse": "Consenti risposta",
+        "attachmentsTitle": "Allegati",
+        "allowFiles": "Consenti file",
+        "allowImages": "Consenti foto",
+        "allowVideos": "Consenti video"
+    },
+    "policyPrivacy": {
+        "title": "Informativa sulla Privacy"
+    },
+    "price": {
+        "title": "Imposta i prezzi",
+        "description": "Definisci il prezzo che vuoi addebitare per ogni interazione.",
+        "basePriceTitle": "Prezzo base",
+        "basePriceSubtitle": "Prezzo minimo per messaggio",
+        "dynamicLabel": "Prezzi dinamici attivati",
+        "attachmentTitle": "Allegato",
+        "attachmentDescription": "Percentuale extra addebitata per allegato",
+        "videoTitle": "Video",
+        "videoDescription": "Percentuale extra addebitata per video",
+        "imageTitle": "Immagine",
+        "imageDescription": "Percentuale extra addebitata per immagine",
+        "dynamicNotice": {
+            "title": "Prezzo dinamico!",
+            "description": "Il prezzo è calcolato dinamicamente in base a domanda e offerta, considerando il volume di messaggi letti e ricevuti."
+        },
+        "saveButton": "Salva",
+        "errorTitle": "Errore",
+        "errorMin": "Il prezzo base minimo è $0,50",
+        "errorGeneric": "Impossibile salvare i valori. Riprova."
+    },
+    "privacySettings": {
+        "title": "Privacy",
+        "blocked": "Bloccati",
+        "showOnline": "Mostra online",
+        "showLastUpdate": "Mostra ultima visualizzazione",
+        "showStatistics": "Mostra statistiche",
+        "vacationMode": "Modalità Vacanze",
+        "vacationPeriod": "Imposta periodo di vacanza",
+        "from": "Da",
+        "to": "A",
+        "startTime": "Ora di inizio",
+        "endTime": "Ora di fine",
+        "vacationWarning": "Durante il periodo di vacanza, il tuo profilo non verrà mostrato nelle schede di Esplora",
+        "vacationPeriodTitle": "Periodo di vacanza"
+    },
+    "profile": {
+        "title": "Profilo",
+        "about": "Informazioni",
+        "statistics": "Statistiche",
+        "notFound": "Profilo non trovato o disabilitato per i messaggi.",
+        "sendMessage": "Invia messaggio",
+        "blockedSuccess": "Utente bloccato con successo",
+        "unblockedSuccess": "Utente sbloccato con successo",
+        "aboutSection": {
+            "title": "Su di me",
+            "noDescription": "Nessuna descrizione",
+            "seeMore": "Vedi altro",
+            "seeLess": "Vedi meno",
+            "categoriesTitle": "Categorie"
+        },
+        "noProfessionalAccount": {
+            "title": "Non hai un Account Professionale",
+            "description": "Completa la tua registrazione per accedere alle tue statistiche",
+            "upgradeLink": "Passa ad Account Professionale"
+        }
+    },
+    "profileHeader": {
+        "newBadge": "Nuovo",
+        "lastConnection": "Ultima connessione"
+    },
+    "rating": {
+        "singleReview": "valutazione",
+        "multipleReviews": "valutazioni"
+    },
+    "report": {
+        "success": "Segnalazione inviata con successo!",
+        "title": "Segnala utente",
+        "description": "Se questo utente si è comportato in modo inappropriato, seleziona il motivo della segnalazione. La tua identità non sarà rivelata.",
+        "reason": {
+            "improperBehavior": "Comportamento inappropriato",
+            "verbalAbuse": "Molestie o abuso verbale",
+            "offensiveContent": "Contenuto offensivo o inappropriato",
+            "identityTheft": "Furto d'identità",
+            "scamOrFraud": "Truffa o frode"
+        }
+    },
+    "resetPassword": {
+        "confirmButton": "Conferma",
+        "continueButton": "Continua",
+        "error": {
+            "title": "Errore di reimpostazione password"
+        },
+        "resendCode": "Invia di nuovo il codice",
+        "validation": {
+            "confirmPasswordRequired": "La conferma password è obbligatoria",
+            "emailInvalid": "Inserisci un'email valida",
+            "emailRequired": "L'email è obbligatoria",
+            "passwordMinLength": "La password deve avere almeno 6 caratteri",
+            "passwordMismatch": "Le password non coincidono",
+            "passwordRequired": "La password è obbligatoria",
+            "userNotFound": "Utente non trovato"
+        }
+    },
+    "savedSearchCard": {
+        "profilePhotoAlt": "Foto profilo di {{name}}",
+        "noCategories": "Nessuna categoria",
+        "viewProfile": "Vedi profilo"
+    },
+    "search": {
+        "clearHistoryTitle": "Cancella cronologia",
+        "clearHistoryMessage": "Vuoi davvero cancellare la cronologia delle ricerche?",
+        "placeholder": "Cerca",
+        "recentTitle": "Recenti",
+        "clearHistoryButton": "Cancella cronologia",
+        "searchResultTitle": "Risultato della ricerca",
+        "searchHint": "Prova a cercare per username, nome completo o soprannome.",
+        "noResultsFound": "Nessun risultato trovato, prova con altre parole chiave."
+    },
+    "searchInput": {
+        "placeholder": "Cerca",
+        "clearHistory": "Cancella cronologia"
+    },
+    "security": {
+        "title": "Sicurezza",
+        "changePassword": "Cambia password",
+        "activate2fa": "Attiva 2FA",
+        "accountDeleted": "Elimina account"
+    },
+    "security2fa": {
+        "activate2fa": "Attiva 2FA"
+    },
+    "sharedDimber": {
+        "generateCodeError": "Errore nel generare il codice:",
+        "waitTitle": "Attendere",
+        "waitMessage": "Puoi generare un altro codice tra {{cooldown}}s.",
+        "copiedTitle": "Copiato!",
+        "copiedMessage": "Il tuo codice di invito è stato copiato.",
+        "shareMessage": "Usa il mio codice di invito per ottenere vantaggi: https://dimber.io/{{referralCode}}",
+        "shareError": "Errore nella condivisione:",
+        "headerTitle": "Invita personalità",
+        "mainTitle": "Condividi Dimber con i tuoi amici",
+        "generateDescription": "Genera il tuo codice di invito per iniziare a condividere",
+        "generateButton": "Genera il mio codice",
+        "codeDescription": "Codice univoco per ogni invito.",
+        "cooldownMessage": "Attendi {{cooldown}}s per generare un nuovo codice",
+        "generateNewCode": "Genera nuovo codice",
+        "questionsText": "Hai qualche dubbio?",
+        "termsText": "Leggi i nostri termini e condizioni"
+    },
+    "signup": {
+        "welcome": {
+            "title": "Benvenuto su Dimber",
+            "cta": "Inizia"
+        },
+        "validation": {
+            "emailRequired": "L'email è obbligatoria",
+            "emailInvalid": "Email non valida",
+            "passwordRequired": "La password è obbligatoria",
+            "passwordMinLength": "La password deve avere almeno 6 caratteri",
+            "confirmPasswordRequired": "La conferma password è obbligatoria",
+            "nameRequired": "Il nome è obbligatorio",
+            "fullNameRequired": "Nome e cognome sono obbligatori",
+            "countryRequired": "Il paese è obbligatorio",
+            "birthDateRequired": "La data di nascita è obbligatoria",
+            "birthDateInvalid": "Data di nascita non valida",
+            "genderRequired": "Il genere è obbligatorio",
+            "usernameMinLength": "Lo username deve avere almeno 3 caratteri",
+            "usernameFormat": "Lo username deve contenere solo lettere minuscole e trattini",
+            "usernameNoSpaces": "Lo username non deve contenere spazi",
+            "cpfRequired": "Il CPF è obbligatorio",
+            "cpfInvalid": "CPF non valido",
+            "categoryRequired": "Seleziona almeno una categoria",
+            "interestsRequired": "Seleziona almeno 3 interessi",
+            "inviteRequired": "Il codice invito è obbligatorio per gli account professionali",
+            "treatmentRequired": "Seleziona come preferisci essere trattato"
+        },
+        "errors": {
+            "verificationCode": "Si è verificato un errore nell'invio del codice di verifica",
+            "passwordMismatch": "Le password non coincidono"
+        },
+        "termsText": "Registrandoti, accetti i nostri",
+        "termsOfUse": "Termini d'Uso",
+        "privacyPolicy": "Informativa sulla Privacy"
+    },
+    "signupFlow": {
+        "continueAdvanced": "Sì, voglio completare la registrazione",
+        "skipAdvanced": "No, grazie! Lo farò dopo.",
+        "finalize": "Finalizza",
+        "continue": "Continua",
+        "resendCode": "Invia di nuovo il codice",
+        "createUserError": "Si è verificato un errore durante la creazione dell'utente. Errore:",
+        "faceValidationError": "Si è verificato un errore dopo la verifica facciale. Errore:"
+    },
+    "social": {
+        "title": "Social network",
+        "description": "Mostra i tuoi social nel profilo",
+        "instagram": "Instagram",
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
+    },
+    "stepAccountType": {
+        "title": "Che tipo di account vuoi?",
+        "subtitle": "Scegli il tipo di account più adatto al tuo uso della piattaforma.",
+        "personal": {
+            "title": "Account Personale",
+            "description": "Perfetto per connettersi e inviare messaggi. Il tuo profilo non apparirà nelle ricerche pubbliche."
+        },
+        "professional": {
+            "title": "Account Professionale",
+            "description": "Ideale per personalità o fornitori di servizi. Consente di ricevere messaggi a pagamento e il tuo profilo apparirà nelle ricerche."
+        }
+    },
+    "stepBasicFlowComplete": {
+        "title": "Tutto pronto!",
+        "successMessage": {
+            "part1": "Hai completato la",
+            "basicRegistration": "registrazione di base",
+            "part2": "con successo ed è tutto pronto per usare"
+        },
+        "advancedQuestion": {
+            "part1": "Vuoi continuare e completare la",
+            "advancedRegistration": "registrazione avanzata"
+        },
+        "description": "Registrazioni complete facilitano le connessioni. Ideale per ricevere e inviare messaggi."
+    },
+    "stepBirthAndGender": {
+        "title": "Informazioni personali",
+        "description": "Abbiamo bisogno di alcune informazioni per completare il tuo profilo.",
+        "birthDateTitle": "Data di nascita",
+        "birthDatePlaceholder": "GG/MM/AAAA",
+        "calendarText": "Oppure tocca qui per selezionare dal calendario",
+        "genderTitle": "Genere",
+        "pronounTitle": "Come preferisci essere trattato?",
+        "genders": {
+            "male": "Maschile",
+            "female": "Femminile",
+            "transMale": "Trans maschile",
+            "transFemale": "Trans femminile",
+            "nonBinary": "Non binario"
+        },
+        "pronouns": {
+            "he": "Lui",
+            "she": "Lei"
+        },
+        "validation": {
+            "required": "La data di nascita è obbligatoria.",
+            "invalid": "Data di nascita non valida.",
+            "future": "Una data di nascita futura non è valida.",
+            "minAge": "Devi avere almeno 16 anni.",
+            "maxAge": "Devi avere meno di 102 anni."
+        }
+    },
+    "stepCategories": {
+        "title": "Categorie e sottocategorie",
+        "description": "Seleziona almeno una sottocategoria che ti rappresenti",
+        "filter": {
+            "all": "Tutti"
+        },
+        "searchPlaceholder": "Cerca sottocategoria...",
+        "loading": "Caricamento...",
+        "selectedSubcategories": "Sottocategorie selezionate",
+        "remove": "Rimuovi",
+        "limitAlert": {
+            "title": "Limite raggiunto",
+            "message": "Puoi selezionare al massimo 4 sottocategorie. Rimuovine una per aggiungerne un'altra.",
+            "ok": "OK"
+        }
+    },
+    "stepCountry": {
+        "title": "Qual è il tuo paese di residenza?",
+        "description": "Seleziona il paese in cui vivi; è essenziale per agevolare pagamenti, ricevute e verifica della registrazione.",
+        "countries": {
+            "brazil": "Brasile",
+            "usa": "Stati Uniti d'America",
+            "portugal": "Portogallo",
+            "spain": "Spagna",
+            "france": "Francia",
+            "italy": "Italia",
+            "argentina": "Argentina"
+        }
+    },
+    "stepEmail": {
+        "title": "Qual è la tua email?",
+        "description": "Inserisci la tua email di contatto. Nessuno avrà accesso a questa informazione.",
+        "placeholder": "La tua email",
+        "validation": {
+            "emailInUse": "Questa email è già in uso"
+        },
+        "console": {
+            "errorCheckingEmail": "Errore nel verificare l'email dell'utente"
+        }
+    },
+    "stepEmailCode": {
+        "title": "Conferma il tuo account",
+        "descriptionPrefix": "Abbiamo inviato un codice di 6 cifre all'email",
+        "descriptionSuffix": "Controlla la tua casella di posta",
+        "description": "Abbiamo inviato un codice di 6 cifre all'email {{email}}. Controlla la tua casella di posta.",
+        "successMessage": "Codice verificato con successo!",
+        "defaultError": "Errore di verifica, riprova!",
+        "codeError": "Errore nella verifica del codice, riprova!",
+        "console": {
+            "errorVerifyingCode": "Errore nella verifica del codice:"
+        }
+    },
+    "stepName": {
+        "title": "Qual è il tuo nome?",
+        "description": "Sarà visibile alle altre persone per trovarti.",
+        "namePlaceholder": "Il tuo nome",
+        "useNickname": "Usare un soprannome?",
+        "nicknamePlaceholder": "Il tuo soprannome"
+    },
+    "stepPassword": {
+        "title": "Crea una password",
+        "description": "Scegli una password forte con almeno 6 caratteri, inclusi numeri e lettere.",
+        "passwordPlaceholder": "La tua password",
+        "confirmPasswordPlaceholder": "Inserisci di nuovo la tua password"
+    },
+    "stepUsername": {
+        "title": "Scegli uno username",
+        "description": "Scegli uno username che verrà usato per identificarti.",
+        "placeholder": "Username",
+        "available": "Username disponibile",
+        "validation": {
+            "inUse": "Username già in uso",
+            "minLength": "Lo username deve avere almeno 3 caratteri",
+            "format": "Lo username deve contenere solo lettere minuscole e trattini",
+            "noSpaces": "Lo username non deve contenere spazi"
+        },
+        "console": {
+            "checkError": "Errore nel verificare lo username"
+        }
+    },
+    "terms": {
+        "title": "Termini d'Uso"
+    },
+    "totalbalance": {
+        "title": "Saldi",
+        "status": {
+            "available": "Disponibile"
+        },
+        "available": {
+            "status": "Disponibile",
+            "description": "L'importo totale è stato liberato ed è pronto all'uso.",
+            "amount": "{{amount}}"
+        },
+        "linked": {
+            "status": "Vincolato",
+            "description": "In attesa di liberazione. Questo importo sarà disponibile a breve.",
+            "amount": "{{amount}}"
+        },
+        "blocked": {
+            "status": "Bloccato",
+            "description": "Importo trattenuto per analisi o questioni in sospeso.",
+            "amount": "{{amount}}"
+        },
+        "pending": {
+            "status": "In sospeso",
+            "description": "Pagamento in elaborazione. Attendi la conferma.",
+            "amount": "{{amount}}"
+        },
+        "retained": {
+            "description": "Importo trattenuto per analisi o questioni in sospeso."
+        },
+        "processing": {
+            "description": "Pagamento in elaborazione. Attendi la conferma."
+        }
+    },
+    "transaction": {
+        "id": "ID della transazione",
+        "type": {
+            "paidPresentation": "Presentazione a pagamento",
+            "autoDeposit": "Deposito automatico",
+            "deposit": "Deposito"
+        },
+        "status": {
+            "available": "Disponibile",
+            "underAnalysis": "In analisi"
+        },
+        "description": {
+            "title": "Descrizione:",
+            "empty": "Nessuna descrizione"
+        },
+        "donation": {
+            "description": "Puoi scegliere di donare l'importo del messaggio"
+        }
+    },
+    "transactionDetails": {
+        "title": "Dettagli della transazione",
+        "menu": {
+            "receipt": "Ricevuta",
+            "mediation": "Mediazione",
+            "help": "Aiuto"
+        },
+        "senderInfo": "Informazioni del mittente",
+        "transactionDetails": "Dettagli della transazione",
+        "type": "Tipo:",
+        "subject": "Oggetto:",
+        "types": {
+            "payment": "Pagamento",
+            "deposit": "Entrata",
+            "withdrawal": "Prelievo",
+            "refund": "Rimborso"
+        },
+        "intentions": {
+            "paidPresentation": "Presentazione a pagamento",
+            "automaticDeposit": "Deposito automatico",
+            "deposit": "Deposito"
+        },
+        "status": {
+            "available": "Disponibile",
+            "pending": "In sospeso",
+            "waiting": "In attesa",
+            "underAnalysis": "In analisi",
+            "cancelled": "Annullata"
+        },
+        "sent": "Inviato",
+        "received": "Ricevuto",
+        "day": "il",
+        "paymentDetails": "Dettagli del pagamento",
+        "description": "Descrizione:",
+        "noDescription": "Nessuna descrizione",
+        "paymentMethod": "Metodo di pagamento",
+        "totalAmount": "Importo totale:",
+        "transactionId": "ID della transazione",
+        "transactionNotFound": "Transazione non trovata",
+        "donateTitle": "Dona a una causa",
+        "donateDescription": "Puoi scegliere di donare l'importo del messaggio",
+        "notInformed": "Non informato"
+    },
+    "values": {
+        "error": {
+            "title": "Errore",
+            "minPrice": "Il prezzo base minimo è R$ 2,50",
+            "saveValues": "Salvataggio dei valori non riuscito. Riprova."
+        }
+    },
+    "wallet": {
+        "title": "Portafoglio",
+        "totalBalance": "Saldo totale",
+        "available": "Disponibile",
+        "toReceive": "Da ricevere",
+        "linked": "Vincolato",
+        "mediation": "Mediazione",
+        "processing": "Elaborazione",
+        "withdraw": "Preleva",
+        "cards": "Carte",
+        "donate": "Dona",
+        "statement": "Estratto conto",
+        "viewStatement": "Vedi estratto",
+        "noTransactions": "Nessuna transazione trovata",
+        "paidValue": "Importo pagato",
+        "sendTo": "Invia a {{name}}",
+        "paymentTo": "Pagamento a {{name}}",
+        "transaction": "Transazione",
+        "balance": "Saldo",
+        "transactions": "Ultime transazioni",
+        "addFunds": "Aggiungi fondi",
+        "viewAll": "Vedi tutto"
+    },
+    "welcome": {
+        "title": "Cominciamo!",
+        "emailOrUsernameLabel": "Email o nome utente",
+        "emailOrUsernamePlaceholder": "La tua email o nome utente",
+        "continueButton": "Continua",
+        "signupLink": "Non hai ancora un account? Creane uno",
+        "or": "oppure",
+        "continueWithGoogle": "Continua con Google",
+        "requiredField": "Email o nome utente è obbligatorio",
+        "invalidEmailOrUsername": "Inserisci un'email o nome utente valido",
+        "userNotFound": "Non siamo riusciti a trovare un utente con queste credenziali"
+    },
+    "withdraw": {
+        "amountLabel": "Importo da prelevare",
+        "availableBalance": "Saldo disponibile",
+        "bank": {
+            "bankPlaceholder": "Nome banca",
+            "agencyPlaceholder": "Agenzia",
+            "accountPlaceholder": "Conto"
+        },
+        "cta": {
+            "withdraw": "Preleva"
+        },
+        "defaultBalance": "{{defaultBalance}}",
+        "errorTitle": "Errore",
+        "history": "Storico",
+        "method": {
+            "label": "Metodo di prelievo",
+            "pix": {
+                "title": "PIX",
+                "subtitle": "Immediato",
+                "fee": "Senza commissioni"
+            },
+            "bank": {
+                "title": "TED/DOC",
+                "subtitle": "1 giorno",
+                "fee": "Commissione: R$ 2,50",
+                "time": ""
+            }
+        },
+        "notice": {
+            "title": "Importante",
+            "pix": "Usa solo chiavi PIX collegate al tuo CPF.",
+            "bank": "Usa solo conti bancari collegati al tuo CPF."
+        },
+        "pix": {
+            "placeholder": "Inserisci la tua chiave PIX"
+        },
+        "processing": {
+            "title": "Elaborazione del prelievo",
+            "subtitle": "Attendi mentre elaboriamo la tua richiesta",
+            "error": "Errore nell'elaborazione del prelievo. Riprova.",
+            "steps": {
+                "validating": "Validazione dei dati",
+                "connectingBank": "Connessione con la banca",
+                "processing": "Elaborazione transazione",
+                "confirming": "Conferma dell'operazione"
+            }
+        },
+        "title": "Prelievo",
+        "validation": {
+            "invalidAmount": "Inserisci un importo valido",
+            "pixRequired": "Inserisci una chiave PIX",
+            "bankRequired": "Compila tutti i dati bancari"
+        }
+    },
+    "Índice": "Indice",
+    "dateFormat": {
+        "today": "oggi alle",
+        "yesterday": "ieri alle",
+        "timeAgo": {
+            "day": "giorno",
+            "days": "giorni",
+            "week": "settimana",
+            "weeks": "settimane",
+            "month": "mese",
+            "months": "mesi",
+            "prefix": "fa"
+        },
+        "errors": {
+            "invalidDate": "Data non valida",
+            "formatError": "Errore durante la formattazione della data:",
+            "successFormatError": "Errore durante la formattazione della data di successo:",
+            "lastAccessFormatError": "Errore nel formattare la data dell'ultimo accesso:"
+        }
+    },
+    "transactionCard": {
+        "sendTo": "Invio a {{name}}",
+        "receiveFrom": "Ricezione da {{name}}",
+        "receivedFrom": "Ricevuto da {{name}}",
+        "provisionedBalance": "Saldo accantonato",
+        "transaction": "Transazione",
+        "descriptions": {
+            "messageReceived": "ricezione di messaggio",
+            "automaticDeposit": "deposito automatico per pagamento"
+        }
+    },
+    "payments": {
+        "descriptions": {
+            "messagePayment": "Invio di messaggio",
+            "default": "Transazione"
+        }
+    },
+    "profileStatistics": {
+        "last7Days": "Ultimi 7 giorni",
+        "general": "Generale",
+        "favorited": "Preferito",
+        "messages": "Messaggi",
+        "rating": "Voto",
+        "views": "Visualizzazioni",
+        "metricsSince": "Metriche dal {{date}}"
+    },
+    "modalScreen": {
+        "cancelMessage": "Annullare il messaggio?",
+        "deleteConversations": "Elimina conversazioni",
+        "cancel": "Annulla",
+        "reportUser": "Segnala utente",
+        "reportDescription": "Se questo utente ha tenuto un comportamento inappropriato, seleziona il motivo della segnalazione. La tua identità non sarà rivelata.",
+        "cancelConfirmation": "Stai per annullare l'invio del messaggio a pagamento a {{userName}}.",
+        "reportOptions": {
+            "inappropriateBehavior": "Comportamento inappropriato",
+            "harassment": "Molestie o abuso verbale",
+            "offensiveContent": "Contenuto offensivo o inappropriato",
+            "identityFraud": "Falsificazione d'identità",
+            "scamFraud": "Truffa o frode"
+        }
+    },
+    "chatsScreen": {
+        "menu": {
+            "refund": "Rimborso",
+            "report": "Segnala",
+            "mediation": "Mediazione"
+        },
+        "facetec": {
+            "verificationComplete": "Verifica completata",
+            "mandatoryResponseSent": "Risposta obbligatoria inviata con successo",
+            "sendError": "Errore nell'invio",
+            "tryAgain": "Riprova",
+            "identityValidationError": "Errore nella validazione della tua identità, riprova!"
+        },
+        "payment": {
+            "answer": "Risposta",
+            "message": "Messaggio",
+            "document": "Documento",
+            "image": "Immagine",
+            "video": "Video"
+        },
+        "errors": {
+            "accessDenied": "Accesso alla conversazione negato, ritorno...",
+            "conversationAccessDenied": "Accesso alla conversazione negato",
+            "conversationUnavailable": "Questa conversazione non è disponibile al momento."
+        },
+        "profilePhotoAlt": "Foto profilo di {{name}}",
+        "onlineStatus": "• Online",
+        "noMessagesFound": "Nessun messaggio trovato",
+        "chatBackgroundAlt": "Immagine di sfondo della chat",
+        "messagePlaceholder": "Messaggio..."
     }
 }

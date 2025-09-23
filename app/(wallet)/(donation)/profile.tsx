@@ -35,6 +35,25 @@ export default function ProfileInstitution() {
     Array.isArray(id) ? id[0] : typeof id === "string" ? id : undefined;
 
   const [activeTab, setActiveTab] = useState<"sobre" | "informacoes">("sobre");
+  
+    const formatTagForDisplay = (tag: string): string => {
+      switch (tag) {
+        case "CHILDREN":
+          return t("donations.categories.children");
+        case "ANIMALS":
+          return t("donations.categories.animals");
+        case "EDUCATION":
+          return t("donations.categories.education");
+        case "HEALTH":
+          return t("donations.categories.health");
+        case "ENVIRONMENT":
+          return t("donations.categories.environment");
+        case "OTHER":
+          return t("donations.categories.other");
+        default:
+          return tag.charAt(0) + tag.slice(1).toLowerCase();
+      }
+    };
 
   const {
     data: institutionData,
@@ -173,6 +192,7 @@ export default function ProfileInstitution() {
             justifyContent="center"
             alignSelf="center"
             width="$full"
+            marginTop="$4"
           >
             <TabButton
               title={t("institution.tabs.about")}
@@ -205,7 +225,7 @@ export default function ProfileInstitution() {
           }}
           disabled={false}
         >
-          <ButtonText size="lg">{t("institution.donateButton")}</ButtonText>
+          <ButtonText >{t("institution.donateButton")}</ButtonText>
         </Button>
       </VStack>
     </BaseContainer>
