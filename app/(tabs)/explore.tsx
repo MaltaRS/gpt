@@ -673,7 +673,7 @@ const ExploreScreen = () => {
                                             justifyContent="space-between"
                                         >
                                             <Title>
-                                                {t("explorer.mostSearched")}git add .
+                                                {t("explorer.mostSearched")}
                                             </Title>
                                             <TouchableOpacity 
                                                    onPress={() => {
