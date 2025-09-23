@@ -4,6 +4,9 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { Text, Paragraph, Title } from "@/components/typography";
+import { Button } from "@/components/ui/Button";
+import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -14,6 +17,7 @@ import {
     Box,
     Pressable,
     Spinner,
+    ButtonText,
 } from "@/gluestackComponents";
 
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
@@ -351,14 +355,9 @@ export default function ProfileScreen() {
                         borderTopColor="$gray200"
                         pb="$6"
                     >
-                        <Pressable
+                        <Button s
                             onPress={handleCreateConversation}
-                            bg="$primaryDefault"
-                            width="100%"
-                            borderRadius="$full"
-                            flexDirection="row"
-                            alignItems="center"
-                            p="$3"
+                       
                             justifyContent={
                                 creatingConversation
                                     ? "center"
@@ -374,31 +373,26 @@ export default function ProfileScreen() {
                                 </VStack>
                             ) : (
                                 <Fragment>
-                                    <Text
-                                        color="$white"
-                                        fontSize={16}
-                                        fontFamily="$Inter_600SemiBold"
-                                        fontWeight="$medium"
-                                        paddingLeft={10}
+                                <HStack justifyContent="center" alignItems="center">
+                                <DimberLogoWhite width={22} height={20}  marginLeft={-8}  marginBottom={-2} />
+                                    <ButtonText
+                                        paddingLeft={12}
                                     >
                                         {t("profile.sendMessage")}
-                                    </Text>
-                                    <Text
-                                        color="$white"
-                                        fontSize={16}
-                                        fontFamily="$Inter_600SemiBold"
-                                        fontWeight="$medium"
-                                        paddingRight={10}
+                                    </ButtonText>
+                                    </HStack>
+                                    <ButtonText 
+                                  
                                     >
                                         {validatedUser?.price == null
                                             ? "R$ 60,00"
                                             : formatCentsToMoney(
                                                   Number(validatedUser.price),
                                               )}
-                                    </Text>
+                                    </ButtonText>
                                 </Fragment>
                             )}
-                        </Pressable>
+                        </Button>
                     </Box>
                 )}
             </VStack>

@@ -6,7 +6,7 @@ type ButtonProps = React.ComponentProps<typeof ThemedButton> & {};
 
 export const Button = ({
     rounded = "$full",
-    size = "xl",
+    size = "2xl",
     alignItems = "center",
     justifyContent = "center",
     marginBottom = "$0",

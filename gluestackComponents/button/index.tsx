@@ -12,7 +12,7 @@ const StyledRoot = styled(
     alignItems: "center",
     _text: {
       color: "$text0",
-      fontWeight: "$semibold",
+      fontFamily: "Inter_600SemiBold"
     },
     _icon: {
       color: "$text0",
@@ -351,6 +351,20 @@ const StyledRoot = styled(
             },
           },
         },
+          "2xl": {
+             px: "$8",
+             h: "56",
+             _icon: {
+               props: {
+                 size: "2xl",
+               },
+             },
+             _text: {
+               props: {
+                 size: "md",
+               },
+             },
+           }, 
       },
     },
     compoundVariants: [
@@ -790,6 +804,15 @@ const StyledGroup = styled(
             },
           },
         },
+       "2xl": {
+        _button: {
+          _button: {
+            props: {
+              size: "2xl",
+            },
+          },
+        },
+       },  
       },
       space: {
         xs: {
