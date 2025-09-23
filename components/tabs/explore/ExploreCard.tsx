@@ -6,6 +6,7 @@ import { Colors } from "@/constants/Colors";
 import { ProfileName, Tag, Caption, Price } from "@/components/typography";
 import RatingStars from "@/components/ui/RatingStars";
 import { useTranslation } from "react-i18next";
+import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import {
     HStack,
@@ -63,7 +64,11 @@ const RatingLikeButton = ({
         rounded="$full"
         p="$1.5"
         bgColor="$gray50"
-        elevation={0}
+                shadowColor="$gray600"
+                shadowOffset={{ width: 0, height: 3 }}
+                shadowOpacity={0.15}
+                shadowRadius={4}
+                elevation={4}
         accessibilityRole="button"
         accessibilityLabel={
             liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
@@ -73,6 +78,7 @@ const RatingLikeButton = ({
             size={15}
             color={liked ? "#ea5f82" : "#D1D5DB"}
             fill={liked ? "#ea5f82" : "none"}
+            
         />
     </Pressable>
 );
@@ -163,14 +169,10 @@ const PricePill = ({
             alignItems="center"
             justifyContent="space-between"
             gap="$4"
-            paddingLeft={8}
+            paddingLeft={12}
             paddingRight={12}
         >
-            <Image
-                source={DimberLogo}
-                style={{ width: 30, height: 20 }}
-                alt={t("exploreCard.dimberLogoAlt")}
-            />
+            <DimberLogoWhite width={22} height={20}   marginBottom={-2} />
             <HStack>
                 <Price>{formatCentsToMoney(Number(price))}</Price>
             </HStack>
@@ -223,7 +225,11 @@ export const ExploreCard = ({
                 borderColor="$gray200"
                 borderWidth={0.8}
                 rounded={14}
-                elevation={0}
+                       shadowColor="$gray400"
+                        shadowOffset={{ width: 0, height: 3 }}
+                        shadowOpacity={0.15}
+                        shadowRadius={8}
+                        elevation={5}
                 overflow="hidden"
                 position="relative"
             >

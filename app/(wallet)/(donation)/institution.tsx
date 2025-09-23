@@ -197,7 +197,7 @@ export default function DonationInstitutionValueScreen() {
   );
 
   const AmountSection = () => (
-    <VStack width="100%" space="md">
+    <VStack width="100%" gap="$4">
       <Title size="md">{t("donation.chooseAmount")}</Title>
 
       <PredefinedAmountPills />
@@ -209,19 +209,17 @@ export default function DonationInstitutionValueScreen() {
         </Paragraph>
         <Box flex={1} height={1} backgroundColor="$gray200" />
       </HStack>
-
-      <MoneyInput
-        name="amount"
-        onMaxPress={handleMaxPress}
-        onChangeText={() => setSelectedAmount(null)}
-      />
-
       <HStack alignItems="center">
         <Paragraph size="sm">{t("donation.availableBalance")}&nbsp;</Paragraph>
         <Paragraph fontSize="$sm" weight="semibold">
           {isBalanceLoading ? t("common.loading") : formattedBalance}
         </Paragraph>
-      </HStack>
+      </HStack >
+      <MoneyInput
+        name="amount"
+        onMaxPress={handleMaxPress}
+        onChangeText={() => setSelectedAmount(null)}
+      />
 
       <Notice
         title={t("donation.notice.title")}
@@ -288,7 +286,7 @@ export default function DonationInstitutionValueScreen() {
 
         <Box mb="$6">
           <Button onPress={() => setShowModal(true)} disabled={!methods.watch("amount")}>
-            <ButtonText size="lg">{t("donation.donateButton")}</ButtonText>
+            <ButtonText >{t("donation.donateButton")}</ButtonText>
           </Button>
         </Box>
       </FormProvider>

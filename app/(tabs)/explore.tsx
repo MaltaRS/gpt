@@ -665,15 +665,15 @@ const ExploreScreen = () => {
                                     ) : null}
                                 </VStack>
 
-                                <VStack gap="$4" mt="$3">
+                                <VStack mt="$3">
                                 
-                                        <HStack
+                                        <HStack mb="$4"
                                             w="$full"
                                             alignItems="center"
                                             justifyContent="space-between"
                                         >
                                             <Title>
-                                                {t("explorer.mostSearched")}
+                                                {t("explorer.mostSearched")}git add .
                                             </Title>
                                             <TouchableOpacity 
                                                    onPress={() => {
@@ -740,13 +740,13 @@ const ExploreScreen = () => {
                                                 );
 
                                             return (
-                                                <Box mr="$3" key={index}>
+                                                <Box mr="$3" key={index} >
                                                     {isLoadingPopularUsers &&
                                                     popularUsers.length ===
                                                         0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
-                                                                width: CARD_WIDTH,
+                                                                width: CARD_WIDTH, marginLeft : 4
                                                             }}
                                                         />
                                                     ) : (
@@ -793,7 +793,7 @@ const ExploreScreen = () => {
                                                                 );
                                                             }}
                                                             style={{
-                                                                width: CARD_WIDTH, marginLeft : 4
+                                                                width: CARD_WIDTH, marginLeft : 4, marginBottom : 16
                                                             }}
                                                         />
                                                     )}
@@ -802,7 +802,7 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                        <HStack
+                                        <HStack mb="$4"
                                             w="$full"
                                             alignItems="center"
                                             justifyContent="space-between"
