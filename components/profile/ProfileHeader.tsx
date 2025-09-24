@@ -161,8 +161,14 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             alignItems="center"
             justifyContent="center"
             borderWidth={1}
+            bg="$white"
             borderColor="$gray200"
             mx="$10"
+            shadowColor="$gray400"
+            shadowOffset={{ width: 0, height: 3 }}
+            shadowOpacity={0.15}
+            shadowRadius={4}
+            elevation={4}
           >
             <Heart
               size={18}

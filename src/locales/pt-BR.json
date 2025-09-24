@@ -838,6 +838,12 @@
             "seeLess": "Ver menos",
             "categoriesTitle": "Categorias"
         },
+        "menu": {
+            "payments": "Pagamentos",
+            "report": "Denunciar",
+            "block": "Bloquear",
+            "unblock": "Desbloquear"
+        },
         "noProfessionalAccount": {
             "title": "Você não possui Conta Profissional",
             "description": "Conclua seu cadastro completo para obter acesso às suas estatísticas",
@@ -1409,7 +1415,44 @@
         "defaultTitle": "Voce possui Conta Profissional",
         "defaultDescription": "Conclua seu cadastro completo para obter",
         "clearFilters": "Limpar filtros"
+    },
+    
+    "reports": {
+        "errorLoadingReasons": "Erro ao carregar motivos de denúncia. Tente novamente.",
+        "validationErrorTitle": "Erro de Validação",
+        "validationErrorMessage": "Por favor, selecione um motivo e preencha a descrição.",
+        "invalidTarget": "Usuário inválido para denúncia.",
+        "sendError": "Erro ao enviar denúncia. Tente novamente.",
+        "title": "Denunciar",
+        "details": "Detalhes da denúncia",
+        "success": "Denúncia enviada",
+        "reasonTitle": "Por que você está denunciando {{reportedName}}?",
+        "reasonSubtitle": "Sua denúncia é muito importante para manter nosso app seguro e agradável de usar. Ela é totalmente anônima.",
+        "loadingReasons": "Carregando motivos...",
+        "description": "Por favor, descreva o ocorrido. Assim podemos analisar melhor a denúncia.",
+        "placeholder": "Descreva o que aconteceu, quando ocorreu, contexto...",
+        "send": "Enviar denúncia",
+        "thanksTitle": "Obrigado pela denúncia!",
+        "thanksMessage": "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas cabíveis. Agradecemos sua colaboração para manter nossa comunidade segura.",
+        "close": "Fechar"
+    },
+    "blockUser": {
+        "trigger": {
+            "block": "Bloquear",
+            "unblock": "Desbloquear"
+        },
+        "title": {
+            "block": "Deseja bloquear {{name}}?",
+            "unblock": "Deseja desbloquear {{name}}?"
+        },
+        "description": {
+            "block": "Você e este usuário não poderão mais se comunicar por mensagens.",
+            "unblock": "Você e este usuário podem voltar a trocar mensagens."
+        },
+        "action": {
+            "block": "Bloquear",
+            "unblock": "Desbloquear"
+        },
+        "cancel": "Cancelar"
     }
-
-
 }

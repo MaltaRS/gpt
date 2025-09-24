@@ -24,7 +24,7 @@ import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
 import {
   complaintsService,
-  ComplaintReason, // { code, name, description, (id?) }
+  ComplaintReason,
 } from "@/connection/complaints/ComplaintsService";
 
 /** Ordem fallback quando a API não mandar id */
@@ -38,11 +38,10 @@ const REASON_ORDER_BY_CODE: Record<string, number> = {
 };
 
 type ReportUserProps = {
-  reportedId: string; // id do usuário a ser denunciado (string; converteremos p/ number)
+  reportedId: string;
   reportedName: string;
   isOpen: boolean;
   onClose: () => void;
-  /** Opcional: será chamado após sucesso, para o pai reagir se quiser */
   onReport?: (reason: string, description: string) => void;
 };
 
@@ -55,7 +54,6 @@ export const ReportUser = ({
 }: ReportUserProps) => {
   const { t } = useTranslation();
 
-  // steps: 1 = selecionar motivo, 2 = detalhes, 3 = sucesso
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [availableReasons, setAvailableReasons] = useState<ComplaintReason[]>([]);
   const [loadingReasons, setLoadingReasons] = useState<boolean>(false);
@@ -66,19 +64,16 @@ export const ReportUser = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    // reset a cada abertura
     setStep(1);
     setSelectedReason(null);
     setDescription("");
     setIsSubmitting(false);
 
-    // carrega motivos do backend
     (async () => {
       try {
         setLoadingReasons(true);
         const reasons = await complaintsService.getReasons();
 
-        // chave de ordenação: usa id numérico se existir; senão usa ordem por code
         const getSortKey = (r: ComplaintReason) => {
           const maybeId: any = (r as any)?.id;
           const numericId =
@@ -98,10 +93,7 @@ export const ReportUser = ({
         console.error("Erro ao carregar motivos de denúncia:", err);
         Alert.alert(
           t("error.title"),
-          t(
-            "report.errorLoadingReasons",
-            "Erro ao carregar motivos de denúncia. Tente novamente."
-          )
+          t("reports.errorLoadingReasons")
         );
       } finally {
         setLoadingReasons(false);
@@ -111,7 +103,6 @@ export const ReportUser = ({
 
   const handleClose = () => {
     onClose();
-    // opcional: limpar estado depois de fechar
     setTimeout(() => {
       setStep(1);
       setSelectedReason(null);
@@ -128,18 +119,15 @@ export const ReportUser = ({
   const handleSubmitReport = async () => {
     if (!selectedReason || description.trim().length === 0) {
       Alert.alert(
-        t("report.validationErrorTitle", "Erro de Validação"),
-        t(
-          "report.validationErrorMessage",
-          "Por favor, selecione um motivo e preencha a descrição."
-        )
+        t("reports.validationErrorTitle"),
+        t("reports.validationErrorMessage")
       );
       return;
     }
 
     const targetId = Number(reportedId);
     if (!Number.isFinite(targetId)) {
-      Alert.alert(t("error.title"), t("report.invalidTarget", "Usuário inválido para denúncia."));
+      Alert.alert(t("error.title"), t("reports.invalidTarget"));
       return;
     }
 
@@ -147,19 +135,18 @@ export const ReportUser = ({
     try {
       await complaintsService.createComplaint({
         targetId,
-        reason: selectedReason.code, // usa o code vindo da API
+        reason: selectedReason.code,
         description: description.trim(),
       });
 
-      // notifica o pai (opcional, compat c/ implementações antigas)
       onReport?.(selectedReason.code, description.trim());
 
-      setStep(3); // sucesso
+      setStep(3);
     } catch (err: any) {
       console.error("Erro ao enviar denúncia:", err);
       Alert.alert(
         t("error.title"),
-        err?.message ?? t("report.sendError", "Erro ao enviar denúncia. Tente novamente.")
+        err?.message ?? t("reports.sendError")
       );
     } finally {
       setIsSubmitting(false);
@@ -212,7 +199,6 @@ export const ReportUser = ({
           <ActionsheetDragIndicator bgColor="#E5E5E5" />
         </ActionsheetDragIndicatorWrapper>
 
-        {/* Header */}
         <HStack w="100%" justifyContent="space-between" alignItems="center" px={12} mt="$1">
           {step === 2 ? (
             <Pressable
@@ -242,10 +228,10 @@ export const ReportUser = ({
             flex={1}
           >
             {step === 1
-              ? t("report.title", "Denunciar")
+              ? t("reports.title")
               : step === 2
-              ? t("report.details", "Detalhes da denúncia")
-              : t("report.success", "Denúncia enviada")}
+              ? t("reports.details")
+              : t("reports.success")}
           </Text>
 
           {step === 3 ? (
@@ -269,18 +255,14 @@ export const ReportUser = ({
           )}
         </HStack>
 
-        {/* STEP 1: escolher motivo */}
         {step === 1 && (
           <VStack w="100%" px={0}>
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
               <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800">
-                {t("report.reasonTitle", `Por que você está denunciando ${reportedName}?`)}
+                {t("reports.reasonTitle", { reportedName })}
               </Text>
               <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
-                {t(
-                  "report.reasonSubtitle",
-                  "Sua denúncia é muito importante para manter nosso app seguro e agradável de usar. Ela é totalmente anônima."
-                )}
+                {t("reports.reasonSubtitle")}
               </Text>
             </VStack>
 
@@ -288,7 +270,7 @@ export const ReportUser = ({
               <VStack alignItems="center" justifyContent="center" py="$8">
                 <Spinner size="large" color={Colors.primaryDefault} />
                 <Text mt="$3" color="$gray500">
-                  {t("report.loadingReasons", "Carregando motivos...")}
+                  {t("reports.loadingReasons")}
                 </Text>
               </VStack>
             ) : (
@@ -350,7 +332,6 @@ export const ReportUser = ({
           </VStack>
         )}
 
-        {/* STEP 2: detalhes */}
         {step === 2 && selectedReason && (
           <VStack w="100%" px={18} pt={3} gap="$4">
             <HStack alignItems="center" gap="$3" mb={2} mt={16}>
@@ -379,10 +360,7 @@ export const ReportUser = ({
             </HStack>
 
             <Text fontSize={14} color="$gray600" mb={3}>
-              {t(
-                "report.description",
-                "Por favor, descreva o ocorrido. Assim podemos analisar melhor a denúncia."
-              )}
+              {t("reports.description")}
             </Text>
 
             <Textarea
@@ -399,10 +377,7 @@ export const ReportUser = ({
               <TextareaInput
                 value={description}
                 onChangeText={setDescription}
-                placeholder={t(
-                  "report.placeholder",
-                  "Descreva o que aconteceu, quando ocorreu, contexto..."
-                )}
+                placeholder={t("reports.placeholder")}
                 role="textbox"
                 style={{ color: "#222", fontSize: 16, backgroundColor: "transparent" }}
                 maxLength={400}
@@ -411,7 +386,6 @@ export const ReportUser = ({
               />
             </Textarea>
 
-            {/* contador */}
             <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
               {description.length}/400
             </Text>
@@ -433,14 +407,13 @@ export const ReportUser = ({
                 </ButtonIcon>
               ) : (
                 <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
-                  {t("report.send", "Enviar denúncia")}
+                  {t("reports.send")}
                 </ButtonText>
               )}
             </Button>
           </VStack>
         )}
 
-        {/* STEP 3: sucesso */}
         {step === 3 && (
           <VStack
             w="100%"
@@ -463,7 +436,7 @@ export const ReportUser = ({
               <Octicons name="check-circle" size={48} color={Colors.primaryDefault} />
             </Box>
             <Text fontSize={19} fontWeight="bold" color="#222" mb={1} textAlign="center">
-              {t("report.thanksTitle", "Obrigado pela denúncia!")}
+              {t("reports.thanksTitle")}
             </Text>
             <Text
               fontSize="$sm"
@@ -472,14 +445,11 @@ export const ReportUser = ({
               textAlign="center"
               lineHeight={20}
             >
-              {t(
-                "report.thanksMessage",
-                "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas cabíveis. Agradecemos sua colaboração para manter nossa comunidade segura."
-              )}
+              {t("reports.thanksMessage")}
             </Text>
             <Button mt={1} py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
               <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
-                {t("report.close", "Fechar")}
+                {t("reports.close")}
               </ButtonText>
             </Button>
           </VStack>

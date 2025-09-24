@@ -374,7 +374,7 @@ export default function ProfileScreen() {
                             ) : (
                                 <Fragment>
                                 <HStack justifyContent="center" alignItems="center">
-                                <DimberLogoWhite width={22} height={20}  marginLeft={-8}  marginBottom={-2} />
+                                <DimberLogoWhite width={30} height={28}  marginLeft={-8}  marginBottom={-2} />
                                     <ButtonText
                                         paddingLeft={12}
                                     >

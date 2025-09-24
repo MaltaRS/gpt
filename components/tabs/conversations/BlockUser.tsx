@@ -17,6 +17,8 @@ import {
 } from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
+import { useTranslation } from "react-i18next";
+
 
 import  { 
     Caption, 
@@ -54,6 +56,7 @@ export const BlockUser = ({
     showTrigger = true,
     isOpen: controlledIsOpen,
 }: BlockUserProps) => {
+    const { t } = useTranslation();
     const queryClient = useQueryClient();
 
     const [isOpen, setIsOpen] = useState(false);
@@ -122,7 +125,7 @@ export const BlockUser = ({
                         </Box>
                         <Paragraph color={isBlocked ? "#007BFF" : "$negative"  }
                         >
-                            {isBlocked ? "Desbloquear" : "Bloquear"}
+                             {isBlocked ? t("blockUser.trigger.unblock") : t("blockUser.trigger.block")}
                         </Paragraph>
                     </HStack>
                 </Pressable>
@@ -143,19 +146,19 @@ export const BlockUser = ({
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
 
-                    <VStack p="$4">
+                    <VStack p="$4" w="$full" >
                         <Title
                             size="lg"
                             mb="$2"
                         >
                             {isBlocked
-                                ? `Deseja desbloquear ${blockedName}?`
-                                : `Deseja bloquear ${blockedName}?`}
+                               ? t("blockUser.title.unblock", { name: blockedName })
+                              : t("blockUser.title.block", { name: blockedName })}
                         </Title>
                         <Paragraph size="sm">
                             {isBlocked
-                                ? "Você e este usuário podem voltar a trocar mensagens."
-                                : "Você e este usuário não poderão mais se comunicar por mensagens."}
+                                 ? t("blockUser.description.unblock")
+                                 : t("blockUser.description.block")}
                         </Paragraph>
                         <VStack mt="$5">
                             <Button
@@ -174,7 +177,7 @@ export const BlockUser = ({
                                 ) : (
                                     <ButtonText
                                     >   
-                                        {isBlocked ? "Desbloquear" : "Bloquear"}
+                                        {isBlocked ? t("blockUser.action.unblock") : t("blockUser.action.block")}
                                     </ButtonText>
                                 )}
                             </Button>
@@ -189,14 +192,10 @@ export const BlockUser = ({
                                     onClose();
                                 }}
                             >
-                                <Text
-                                    color="$gray700"
-                                    textAlign="center"
-                                    fontFamily="$Inter_600SemiBold"
-                                    fontSize="$md"
-                                >
-                                    Cancelar
-                                </Text>
+                                    <ButtonText alignSelf="center" >
+                                        {t("blockUser.cancel")}
+                                    </ButtonText>
+
                             </Pressable>
                         </VStack>
                     </VStack>

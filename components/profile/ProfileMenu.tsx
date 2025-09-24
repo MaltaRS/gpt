@@ -5,11 +5,13 @@ import { MoreVertical } from "lucide-react-native";
 import AddCard from "@/assets/icons/appIcons/newCard.svg";
 import Report from "@/assets/icons/appIcons/report.svg";
 import { Octicons } from "@expo/vector-icons";
+import { useTranslation } from "react-i18next";
 
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { ActionMenu, ActionMenuItem } from "@/components/ui/ActionMenu";
 
 type ProfileMenuProps = {
+  
   userId: string;
   isBlocked?: boolean;
   onBlock: () => void;
@@ -24,6 +26,7 @@ export const ProfileMenu = ({
   onPayments,
   onReport,
 }: ProfileMenuProps) => {
+  const { t } = useTranslation();
   const { data: blockedUsers = [] } = useBlockedUsers();
 
   const isBlocked =
@@ -32,20 +35,20 @@ export const ProfileMenu = ({
   const items: ActionMenuItem[] = [
     {
       key: "payments",
-      label: "Pagamentos",
+      label:t("profile.menu.payments"),
       icon: <AddCard width={16} height={16} />,
       onPress: onPayments,
     },
     {
       key: "report",
-      label: "Denunciar",
+      label: t("profile.menu.report"),
       icon: <Report width={17} height={17} />,
       onPress: onReport,
       danger: true,
     },
     {
       key: "block",
-      label: isBlocked ? "Desbloquear" : "Bloquear",
+      label: isBlocked ? t("profile.menu.unblock") : t("profile.menu.block"),
       icon: (
         <Octicons
           name="circle-slash"

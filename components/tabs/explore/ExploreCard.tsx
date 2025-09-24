@@ -100,7 +100,7 @@ const NewUserBadge = ({ t }: { t: (key: string) => string }) => (
             size="2xs"
             weight="semibold"
             color="$white"
-            textTransform="uppercase"
+            textAlign="center"
         >
             {t("exploreCard.newBadge")}
         </Caption>
