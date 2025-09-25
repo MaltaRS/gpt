@@ -72,6 +72,25 @@
         "description": "An administrator will review your registration soon. You can wait here or browse as a personal user.",
         "continueButton": "Continue browsing"
     },
+    "blockUser": {
+        "trigger": {
+            "block": "Block",
+            "unblock": "Unblock"
+        },
+        "title": {
+            "block": "Do you want to block {{name}}?",
+            "unblock": "Do you want to unblock {{name}}?"
+        },
+        "description": {
+            "block": "You and this user will no longer be able to communicate via messages.",
+            "unblock": "You and this user can resume messaging."
+        },
+        "action": {
+            "block": "Block",
+            "unblock": "Unblock"
+        },
+        "cancel": "Cancel"
+    },
     "blocked": {
         "title": "Blocked Users",
         "searchPlaceholder": "Search blocked user",
@@ -186,7 +205,25 @@
         "onlineStatus": "• Online",
         "noMessagesFound": "No messages found",
         "chatBackgroundAlt": "Chat background image",
-        "messagePlaceholder": "Message..."
+        "messagePlaceholder": "Message...",
+        "title": "Chats",
+        "searchPlaceholder": "Search by name...",
+        "categories": {
+            "new": "New",
+            "read": "Read",
+            "unread": "Unread",
+            "expired": "Expired",
+            "finished": "Finished",
+            "archived": "Archived"
+        },
+        "emptyMessage": "No conversations found.",
+        "viewProfile": "View profile",
+        "close": "Close"
+    },
+    "clearConversation": {
+        "action": "Clear conversation",
+        "confirmMessage": "Do you want to clear the conversation with {{conversationName}}?",
+        "cancel": "Cancel"
     },
     "common": {
         "cancel": "Cancel",
@@ -907,6 +944,25 @@
             "scamOrFraud": "Scam or Fraud"
         }
     },
+    "reports": {
+        "errorLoadingReasons": "Error loading report reasons. Please try again.",
+        "validationErrorTitle": "Validation Error",
+        "validationErrorMessage": "Please select a reason and fill in the description.",
+        "invalidTarget": "Invalid user for reporting.",
+        "sendError": "Error sending report. Please try again.",
+        "title": "Report",
+        "details": "Report details",
+        "success": "Report sent",
+        "reasonTitle": "Why are you reporting {{reportedName}}?",
+        "reasonSubtitle": "Your report is very important to keep our app safe and pleasant to use. It is completely anonymous.",
+        "loadingReasons": "Loading reasons...",
+        "description": "Please describe what happened. This way we can better analyze the report.",
+        "placeholder": "Describe what happened, when it occurred, context...",
+        "send": "Send report",
+        "thanksTitle": "Thank you for the report!",
+        "thanksMessage": "We have received your report. Our team will analyze the case and take appropriate measures. We appreciate your collaboration in keeping our community safe.",
+        "close": "Close"
+    },
     "resetPassword": {
         "confirmButton": "Confirm",
         "continueButton": "Continue",
@@ -1368,49 +1424,8 @@
             "pix": "Use only PIX keys linked to your CPF.",
             "bank": "Use only bank accounts linked to your CPF."
         },
-
         "defaultBalance": "{{defaultBalance}}"
     },
-    "Índice": "Index",
-    
-    "reports": {
-        "errorLoadingReasons": "Error loading report reasons. Please try again.",
-        "validationErrorTitle": "Validation Error",
-        "validationErrorMessage": "Please select a reason and fill in the description.",
-        "invalidTarget": "Invalid user for reporting.",
-        "sendError": "Error sending report. Please try again.",
-        "title": "Report",
-        "details": "Report details",
-        "success": "Report sent",
-        "reasonTitle": "Why are you reporting {{reportedName}}?",
-        "reasonSubtitle": "Your report is very important to keep our app safe and pleasant to use. It is completely anonymous.",
-        "loadingReasons": "Loading reasons...",
-        "description": "Please describe what happened. This way we can better analyze the report.",
-        "placeholder": "Describe what happened, when it occurred, context...",
-        "send": "Send report",
-        "thanksTitle": "Thank you for the report!",
-        "thanksMessage": "We have received your report. Our team will analyze the case and take appropriate measures. We appreciate your collaboration in keeping our community safe.",
-        "close": "Close"
-    },
-
-    "blockUser": {
-        "trigger": {
-            "block": "Block",
-            "unblock": "Unblock"
-        },
-        "title": {
-            "block": "Do you want to block {{name}}?",
-            "unblock": "Do you want to unblock {{name}}?"
-        },
-        "description": {
-            "block": "You and this user will no longer be able to communicate via messages.",
-            "unblock": "You and this user can resume messaging."
-        },
-        "action": {
-            "block": "Block",
-            "unblock": "Unblock"
-        },
-        "cancel": "Cancel"
-    }
+    "Índice": "Index"
 }
 

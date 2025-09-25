@@ -6,8 +6,11 @@ import { MessagesPayload } from "@/connection/conversations/ConversationConnecti
 
 import {
     Actionsheet,
+    ActionsheetDragIndicatorWrapper,
+    ActionsheetDragIndicator,
     ActionsheetBackdrop,
     ActionsheetContent,
+    
     ActionsheetItem,
     ButtonText,
     Divider,
@@ -320,9 +323,9 @@ export const InternalMessages = ({
         ) {
             msgs.push({
                 text: {
-                    title: `${contactName?.split(" ")[0]} pode te responder até 3 vezes.`,
+                    title: `Conceder réplica para ${contactName?.split(" ")[0]}?`,
                     content:
-                        "Deseja conceder 1 direito de resposta, ou encerrar a conversa?",
+                        `Deseja conceder 1 direito de resposta, ou encerrar a conversa? ${contactName?.split(" ")[0]} pode ter até 3 réplicas grátis.`,
                     color: "$gray900",
                     fontSize: 17,
                 },
@@ -361,8 +364,8 @@ export const InternalMessages = ({
         } else if (!isCreator && priority === "LOW") {
             msgs.push({
                 text: {
-                    title: "Qual a prioridade dessa resposta na sua fila de leitura",
-                    content: "",
+                    title: "Prioridade na fila de leitura.",
+                    content: "Qual a prioridade na sua fila de leitura quando receber a réplica dessa resposta?" ,
                     color: "$gray900",
                     fontSize: 17,
                 },
@@ -487,6 +490,7 @@ export const InternalMessages = ({
                                 {msg.items && (
                                     <Fragment>
                                         <VStack gap="$1">
+                                               
                                             {msg.items
                                                 .filter(
                                                     (item) => item.value > 0,
@@ -513,7 +517,7 @@ export const InternalMessages = ({
                                                     </HStack>
                                                 ))}
                                         </VStack>
-                                        <Divider bgColor="$gray200" mt="$2" />
+                                        <Divider mt="$2" />
                                         <HStack
                                             justifyContent="space-between"
                                             mt="$2"
@@ -593,14 +597,16 @@ export const InternalMessages = ({
                             closeOnOverlayClick={false}
                             zIndex={999}
                         >
-                            <ActionsheetBackdrop pointerEvents="none" />
-                            <ActionsheetContent zIndex={999} bgColor="white">
+                            <ActionsheetBackdrop />
+                            <ActionsheetContent>
+                                    <ActionsheetDragIndicatorWrapper>
+                                      <ActionsheetDragIndicator />
+                                    </ActionsheetDragIndicatorWrapper>
                                 <ActionsheetItem>
-                                    <VStack gap="$2" w="$full">
+                                    <VStack gap="$4" w="$full">
                                         {msg.text.title && (
                                             <Text
                                                 fontFamily="$Inter_600SemiBold"
-                                                mb="$4"
                                                 color="$gray800"
                                                 fontSize="$lg"
                                             >
@@ -657,7 +663,6 @@ export const InternalMessages = ({
                                                         ))}
                                                 </VStack>
                                                 <Divider
-                                                    bgColor="$gray200"
                                                     mt="$2"
                                                 />
                                                 <HStack

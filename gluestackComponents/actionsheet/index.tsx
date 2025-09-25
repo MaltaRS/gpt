@@ -32,10 +32,10 @@ const StyledContent = styled(
     borderTopRightRadius: '$3xl',
     h: '$full',
     p: '$2',
-    bg: '$background0',
+    bg: '$white',
 
     _sectionHeaderBackground: {
-      bg: '$background0',
+      bg: '$white',
     },
 
     defaultProps: {
@@ -309,7 +309,7 @@ const StyledItemText = styled(
 const StyledDragIndicator = styled(View, {
   w: '$16',
   h: '$1',
-  bg: '$background400',
+  bg: "$gray200",
   rounded: '$full',
 });
 
@@ -337,7 +337,7 @@ const StyledBackdrop = styled(AnimatedPressable, {
   'top': 0,
   'right': 0,
   'bottom': 0,
-  'bg': '$background950',
+  'bg': '$black',
 
   '_web': {
     cursor: 'default',
@@ -402,48 +402,48 @@ const StyledSectionHeaderText = styled(H4, {
       '5xl': {
         //@ts-ignore
         props: { as: H1 },
-        fontSize: '$6xl',
-      },
-      '4xl': {
-        //@ts-ignore
-        props: { as: H1 },
         fontSize: '$5xl',
       },
-
-      '3xl': {
+      '4xl': {
         //@ts-ignore
         props: { as: H1 },
         fontSize: '$4xl',
       },
 
+      '3xl': {
+        //@ts-ignore
+        props: { as: H1 },
+        fontSize: '$3xl',
+      },
+
       '2xl': {
         //@ts-ignore
         props: { as: H2 },
-        fontSize: '$3xl',
+        fontSize: '$2xl',
       },
 
       'xl': {
         //@ts-ignore
         props: { as: H3 },
-        fontSize: '$2xl',
+        fontSize: '$xl',
       },
 
       'lg': {
         //@ts-ignore
         props: { as: H4 },
-        fontSize: '$xl',
+        fontSize: '$lg',
       },
 
       'md': {
         //@ts-ignore
         props: { as: H5 },
-        fontSize: '$lg',
+        fontSize: '$md',
       },
 
       'sm': {
         //@ts-ignore
         props: { as: H6 },
-        fontSize: '$md',
+        fontSize: '$sm',
       },
 
       'xs': {

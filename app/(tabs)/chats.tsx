@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Paragraph } from "@/components/typography";
+import { Paragraph, ProfileName } from "@/components/typography";
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
+import { useTranslation } from "react-i18next";
 
 import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
@@ -58,22 +59,19 @@ const ChatsScreen = () => {
     const { notificationsCount } = useNotifications();
     const { user } = useAuth();
     const queryClient = useQueryClient();
-
-    let { category } = useLocalSearchParams<{
-        category: string;
-    }>();
+    const { t } = useTranslation();
+    let { category } = useLocalSearchParams<{ category: string }>();
 
     const categories: Category[] = [
-        { name: "Novas", filterName: "new" },
-        { name: "Lidas", filterName: "read" },
-        { name: "Não lidas", filterName: "unread" },
-        { name: "Expiradas", filterName: "expired" },
-        { name: "Finalizadas", filterName: "finished" },
-        { name: "Arquivadas", filterName: "archived" },
+        { name: t("chatsScreen.categories.new"), filterName: "new" },
+        { name: t("chatsScreen.categories.read"), filterName: "read" },
+        { name: t("chatsScreen.categories.unread"), filterName: "unread" },
+        { name: t("chatsScreen.categories.expired"), filterName: "expired" },
+        { name: t("chatsScreen.categories.finished"), filterName: "finished" },
+        { name: t("chatsScreen.categories.archived"), filterName: "archived" },
     ];
 
     const fallbackCategory = categories[0].filterName;
-
     const activeCategory = category ?? fallbackCategory;
 
     const [selectedCategory, setSelectedCategory] =
@@ -120,22 +118,18 @@ const ChatsScreen = () => {
         }
 
         setSelectedCategory(
-            categories.find((category) => category.filterName === filterName)
-                ?.filterName ?? "",
+            categories.find((c) => c.filterName === filterName)?.filterName ??
+                "",
         );
     };
 
     const fetchMoreConversations = async () => {
         if (!hasMore) return;
-
         fetchNextChats();
     };
 
     const handleCloseNewConversationsModal = () => {
         setShowNewConversationsModal(false);
-        if (showNewConversationsModal) {
-            setShowNewConversationsModal(false);
-        }
     };
 
     const handleDontShowNewConversationsModalAgain = () => {
@@ -183,11 +177,12 @@ const ChatsScreen = () => {
     return (
         <BaseContainer gap="$2" disableBottomSafePadding={true}>
             <MainTitle
-                title="Conversas"
+                title={t("chatsScreen.title")}
                 onPressNotifications={() => router.push("/notifications")}
                 notificationsCount={notificationsCount}
                 hide={true}
             />
+
             <Input
                 mt="$2"
                 mb="$2"
@@ -204,12 +199,13 @@ const ChatsScreen = () => {
                 <InputField
                     pl="$3"
                     bgColor="$gray100"
-                    placeholder="Pesquisar"
+                    placeholder={t("chatsScreen.searchPlaceholder")}
                     placeholderTextColor={Colors.gray400}
                     size="md"
                     onChangeText={(text) => handleSearch(text)}
                 />
             </Input>
+
             <VStack gap="$2" flex={1}>
                 <CategoryTabs
                     categories={categories}
@@ -217,6 +213,7 @@ const ChatsScreen = () => {
                     onSelectCategory={handleCategorySelect}
                     type="lightBlue"
                 />
+
                 <Box flex={1}>
                     {filteredChats.length === 0 && !isLoading ? (
                         <VStack alignItems="center" flex={1} mt="$4">
@@ -227,8 +224,7 @@ const ChatsScreen = () => {
                                     textAlign="center"
                                     weight="medium"
                                 >
-                                    Envie uma mensagem e aguarde o início de uma
-                                    nova conexão.
+                                    {t("chatsScreen.emptyMessage")}
                                 </Paragraph>
                             </Box>
                         </VStack>
@@ -279,15 +275,17 @@ const ChatsScreen = () => {
                     )}
                 </Box>
             </VStack>
+
             <Actionsheet
                 isOpen={idSelectedChat !== null}
                 onClose={() => setIdSelectedChat(null)}
             >
-                <ActionsheetBackdrop backgroundColor="#000" />
+                <ActionsheetBackdrop />
                 <ActionsheetContent bgColor="$gray200">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator bgColor="#000" />
                     </ActionsheetDragIndicatorWrapper>
+
                     <ActionsheetItem>
                         <HStack
                             gap="$2"
@@ -296,22 +294,30 @@ const ChatsScreen = () => {
                             w="$full"
                         >
                             <HStack
-                                gap="$2"
+                                gap="$4"
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Avatar width={80} height={40} ml="$2">
-                                    <AvatarFallbackText rounded="$lg">
+                                <Avatar ml="$2">
+                                    <AvatarFallbackText>
                                         {selectedChat?.participant.name}
                                     </AvatarFallbackText>
+
                                     {selectedChat?.participant.icon && (
                                         <AvatarImage
-                                            rounded="$full"
                                             source={{
                                                 uri: selectedChat?.participant
                                                     .icon,
                                             }}
-                                            alt={`Foto de perfil de ${selectedChat?.participant.name}`}
+                                            accessibilityLabel={t(
+                                                "chatsScreen.profilePhotoAlt",
+                                                {
+                                                    name:
+                                                        selectedChat
+                                                            ?.participant
+                                                            .name ?? "",
+                                                },
+                                            )}
                                         />
                                     )}
                                 </Avatar>
@@ -324,11 +330,20 @@ const ChatsScreen = () => {
                                     {selectedChat?.participant.name}
                                 </Text>
                             </HStack>
-                            <Pressable onPress={() => setIdSelectedChat(null)}>
+
+                            <Pressable
+                                bg="$gray100"
+                                p="$2"
+                                rounded="$full"
+                                onPress={() => setIdSelectedChat(null)}
+                                accessibilityRole="button"
+                                accessibilityLabel={t("chatsScreen.close")}
+                            >
                                 <X size={20} color="#000" />
                             </Pressable>
                         </HStack>
                     </ActionsheetItem>
+
                     <ActionsheetItem px="$3" mt="-$2" mb="$2">
                         <VStack p="$2" w="$full" rounded={20} bgColor="$gray50">
                             <HStack
@@ -338,15 +353,13 @@ const ChatsScreen = () => {
                                 gap="$3"
                             >
                                 <CircleUserRound size={20} color="#000" />
-                                <Text
-                                    fontFamily="$arialBody"
-                                    color="$black"
-                                    size="lg"
-                                >
-                                    Ver Perfil
-                                </Text>
+                                <Paragraph>
+                                    {t("chatsScreen.viewProfile")}
+                                </Paragraph>
                             </HStack>
+
                             <Divider bgColor="$gray300" />
+
                             <ClearConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -354,7 +367,9 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
+
                             <Divider bgColor="$gray300" />
+
                             <DeleteConversation
                                 conversationId={selectedChat?.id ?? ""}
                                 conversationName={
@@ -362,7 +377,9 @@ const ChatsScreen = () => {
                                 }
                                 onClose={() => setIdSelectedChat(null)}
                             />
+
                             <Divider bgColor="$gray300" />
+
                             <BlockUser
                                 blockedId={selectedChat?.participant.id ?? ""}
                                 blockedName={
