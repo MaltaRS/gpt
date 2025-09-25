@@ -98,7 +98,10 @@ const RootLayout = () => {
     return (
       <GluestackUIProvider>
         <SafeAreaProvider>
-          <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
+          <SafeAreaView
+            style={{ flex: 1, backgroundColor: 'white' }}
+            edges={['right', 'left', 'bottom']}
+          >
             <Box flex={1} bg="white">
               {loading ? (
                 <Fragment></Fragment>
@@ -117,7 +120,10 @@ const RootLayout = () => {
   return (
     <GluestackUIProvider>
       <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1, backgroundColor: 'white' }}>
+        <SafeAreaView
+          style={{ flex: 1, backgroundColor: 'white' }}
+          edges={['right', 'left', 'bottom']}
+        >
           <Stack
             screenOptions={{
               headerShown: false,
