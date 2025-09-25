@@ -104,7 +104,7 @@ const ConfigScreen = () => {
                           name="verified"
                           size={12} // mesmo do card base
                           color={Colors.primaryDefault}
-                          style={{ marginLeft: 4, marginTop: 2 }} // mesmo detalhe visual do base
+                          style={{ marginTop: 2 }} // mesmo detalhe visual do base
                         />
                       )}
                     </HStack>

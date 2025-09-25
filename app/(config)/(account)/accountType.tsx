@@ -201,7 +201,7 @@ const AccountType = () => {
             onPress={onSelect}
             borderWidth={1.5}
             borderColor={isSelected ? "$primaryDefault" : "$gray200"}
-            borderRadius="$2xl"
+            borderRadius="$xl"
             p="$4"
             bg={isSelected ? "$white" : "$white"}
         >

@@ -140,10 +140,10 @@ export const BlockUser = ({
                     onClose();
                 }}
             >
-                <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="#fff">
+                <ActionsheetBackdrop/>
+                <ActionsheetContent>
                     <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator bgColor="#000" />
+                        <ActionsheetDragIndicator/>
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4" w="$full" >

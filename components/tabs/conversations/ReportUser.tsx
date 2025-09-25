@@ -180,13 +180,8 @@ export const ReportUser = ({
 
   return (
     <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
-      <ActionsheetBackdrop backgroundColor="#0006" />
+      <ActionsheetBackdrop/>
       <ActionsheetContent
-        bgColor="#FFF"
-        borderTopLeftRadius={18}
-        borderTopRightRadius={18}
-        px={0}
-        pt={0}
         style={{
           minHeight: step === 3 ? 400 : 380,
           borderTopWidth: 0,
@@ -196,7 +191,7 @@ export const ReportUser = ({
         }}
       >
         <ActionsheetDragIndicatorWrapper>
-          <ActionsheetDragIndicator bgColor="#E5E5E5" />
+          <ActionsheetDragIndicator />
         </ActionsheetDragIndicatorWrapper>
 
         <HStack w="100%" justifyContent="space-between" alignItems="center" px={12} mt="$1">

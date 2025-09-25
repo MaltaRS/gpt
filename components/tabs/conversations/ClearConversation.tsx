@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import  { 
     Caption, 
@@ -43,6 +44,7 @@ export const ClearConversation = ({
     onClose,
 }: ClearConversationProps) => {
     const queryClient = useQueryClient();
+    const { t } = useTranslation();
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -76,16 +78,16 @@ export const ClearConversation = ({
                     <XCircle size={20} color="#000" />
                         <Paragraph
                         >
-                           Limpar conversa
+                          {t("clearConversation.action")}
                         </Paragraph>
                 </HStack>
             </Pressable>
 
             <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
-                <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$white">
+                <ActionsheetBackdrop/>
+                <ActionsheetContent>
                     <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator bgColor="#000" />
+                        <ActionsheetDragIndicator/>
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">
@@ -93,8 +95,7 @@ export const ClearConversation = ({
 
                             mb="$2"
                         >
-                            Deseja limpar a conversa com{" "}
-                            {conversationName}?
+                           {t("clearConversation.confirmMessage", { conversationName })}
                         </Title>
                         <VStack mt="$5">
                             <Button
@@ -109,7 +110,7 @@ export const ClearConversation = ({
                                 ) : (
                                     <ButtonText
                                     >
-                                        Limpar conversa
+                                       {t("clearConversation.action")}
                                     </ButtonText>
                                 )}
                             </Button>
@@ -122,7 +123,7 @@ export const ClearConversation = ({
                                 <Title size="md"
                                     textAlign="center"
                                 >
-                                    Cancelar
+                                    {t("clearConversation.cancel")}
                                 </Title>
                             </Pressable>
                         </VStack>

@@ -73,16 +73,16 @@
         "continueButton": "Continuar navegando"
     },
     "blocked": {
-        "title": "Usuários Bloqueados",
-        "searchPlaceholder": "Buscar usuário bloqueado",
-        "noSearchResults": "Nenhum usuário bloqueado encontrado para esta busca.",
-        "noBlockedUsers": "Você não tem usuários bloqueados.",
-        "unblock": "Desbloquear",
-        "unblocking": "Desbloqueando...",
-        "successTitle": "Usuário desbloqueado",
-        "successMessage": "O usuário foi desbloqueado com sucesso.",
+        "errorMessage": "Não foi possível desbloquear o usuário. Tente novamente.",
         "errorTitle": "Erro",
-        "errorMessage": "Não foi possível desbloquear o usuário. Tente novamente."
+        "noBlockedUsers": "Você não tem usuários bloqueados.",
+        "noSearchResults": "Nenhum usuário bloqueado encontrado para esta busca.",
+        "searchPlaceholder": "Buscar usuário bloqueado",
+        "successMessage": "O usuário foi desbloqueado com sucesso.",
+        "successTitle": "Usuário desbloqueado",
+        "title": "Usuários Bloqueados",
+        "unblock": "Desbloquear",
+        "unblocking": "Desbloqueando..."
     },
     "card": {
         "removeSuccess": "Cartão removido com sucesso",
@@ -1407,7 +1407,20 @@
         "onlineStatus": "• Online",
         "noMessagesFound": "Nenhuma mensagem encontrada",
         "chatBackgroundAlt": "Imagem de fundo do chat",
-        "messagePlaceholder": "Mensagem..."
+        "messagePlaceholder": "Mensagem...",
+        "title": "Chats",
+        "searchPlaceholder": "Pesquisar por nome...",
+        "categories": {
+            "new": "Novas",
+            "read": "Lidas",
+            "unread": "Não lidas",
+            "expired": "Expiradas",
+            "finished": "Finalizadas",
+            "archived": "Arquivadas"
+        },
+        "emptyMessage": "Nenhuma conversa encontrada.",
+        "viewProfile": "Ver perfil",
+        "close": "Fechar"
 
     },
 
@@ -1454,5 +1467,11 @@
             "unblock": "Desbloquear"
         },
         "cancel": "Cancelar"
+    },
+    "clearConversation": {
+        "action": "Limpar conversa",
+        "confirmMessage": "Deseja limpar a conversa com {{conversationName}}?",
+        "cancel": "Cancelar"
     }
+
 }
