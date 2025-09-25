@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo } from "react";
-import { View, TouchableOpacity, StyleSheet, Pressable } from "react-native";
+import { TouchableOpacity, StyleSheet, Pressable } from "react-native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useNotifications } from "@/hooks/NotificationHook";
 import { Feather } from "@expo/vector-icons";
@@ -17,8 +17,6 @@ import {
 import { Colors } from "@/constants/Colors";
 import { findTransactions } from "@/connection/transactions/TransactionConnection";
 import { useTranslation } from "react-i18next";
-import LogoDimber from "@/assets/icons/LogoDimber.svg";
-import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
 
 import {
     TransactionCard,
@@ -29,7 +27,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 
-import { ProfileName, Paragraph, Title, Heading } from "@/components/typography";
+import { Title, Heading } from "@/components/typography";
 
 import Available from "@/assets/icons/appIcons/available.svg";
 import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
@@ -59,17 +57,15 @@ const MainTitle = React.memo(
     }) => {
         const { t } = useTranslation();
         return (
-        <HStack justifyContent="space-between" alignItems="center" zIndex={3}>
-         
-            
+            <HStack
+                justifyContent="space-between"
+                alignItems="center"
+                zIndex={3}
+            >
                 <HStack alignItems="center" gap="$2">
-                    <Heading
-                         size="2xl"
-                    >
-                       {t("wallet.title")}
-                    </Heading>
+                    <Heading size="2xl">{t("wallet.title")}</Heading>
                 </HStack>
-                            
+
                 <HStack gap="$4" mr={6}>
                     <Pressable onPress={onToggleBalance} hitSlop={10} mr={12}>
                         <Feather
@@ -78,8 +74,8 @@ const MainTitle = React.memo(
                             color={Colors.gray800}
                         />
                     </Pressable>
-              
-                    <Pressable onPress={onPressNotifications} pr={6} >
+
+                    <Pressable onPress={onPressNotifications} pr={6}>
                         <Box position="relative">
                             <Bell size={24} color={Colors.gray800} />
                             {notificationsCount > 0 && (
@@ -275,7 +271,7 @@ const SaldoContainer = React.memo(
                                     fontFamily="$Inter_300Light"
                                     color="$gray700"
                                 >
-                                    {t("wallet.donate")} 
+                                    {t("wallet.donate")}
                                 </Text>
                             </VStack>
                         </TouchableOpacity>
@@ -308,22 +304,28 @@ const TabButton = React.memo(
                 activeOpacity={0.7}
             >
                 <VStack alignItems="center" space="xs">
-                  <Box
-                    width={44}
-                    height={44}
-                    borderRadius={22}
-                    alignItems="center"
-                    justifyContent="center"
-                    backgroundColor={isActive ? "rgba(0,168,255,0.12)" : "$gray100"}
-                  >
-                    {icon && (
-                      <icon.type
-                        {...icon.props}
-                        color={isActive ? Colors.primaryDefault : Colors.gray700}
-                        size={22}
-                      />
-                    )}
-                  </Box>
+                    <Box
+                        width={44}
+                        height={44}
+                        borderRadius={22}
+                        alignItems="center"
+                        justifyContent="center"
+                        backgroundColor={
+                            isActive ? "rgba(0,168,255,0.12)" : "$gray100"
+                        }
+                    >
+                        {icon && (
+                            <icon.type
+                                {...icon.props}
+                                color={
+                                    isActive
+                                        ? Colors.primaryDefault
+                                        : Colors.gray700
+                                }
+                                size={22}
+                            />
+                        )}
+                    </Box>
 
                     <Text
                         fontSize={11}
@@ -382,17 +384,20 @@ export default function WalletScreen() {
         [activeTab, balanceByCategory],
     );
 
-    const getCategoryTitle = useCallback((tab: string) => {
-        const titles: { [key: string]: string } = {
-            all: t("wallet.available"),
-            receipt: t("wallet.toReceive"),
-            refunds: t("wallet.linked"),
-            payments: t("wallet.mediation"),
-            processing: t("wallet.processing"),
-        };
+    const getCategoryTitle = useCallback(
+        (tab: string) => {
+            const titles: { [key: string]: string } = {
+                all: t("wallet.available"),
+                receipt: t("wallet.toReceive"),
+                refunds: t("wallet.linked"),
+                payments: t("wallet.mediation"),
+                processing: t("wallet.processing"),
+            };
 
-        return titles[tab] || t("wallet.available");
-    }, [t]);
+            return titles[tab] || t("wallet.available");
+        },
+        [t],
+    );
 
     const {
         data: queryTransactions,
@@ -473,7 +478,7 @@ export default function WalletScreen() {
                 title: t("wallet.mediation"),
                 Icon: (p: { color: string }) => (
                     <Mediation width={23} height={23} {...p} />
-                ), 
+                ),
             },
             {
                 key: "processing",
@@ -481,21 +486,22 @@ export default function WalletScreen() {
                 Icon: (p: { color: string }) => (
                     <Processing width={23} height={23} {...p} />
                 ),
-            }, 
+            },
         ],
-       [t],
+        [t],
     );
 
     return (
-        <BaseContainer>
+        <BaseContainer disableBottomSafePadding={true}>
             <MainTitle
                 onPressNotifications={() => router.push("/notifications")}
-s                notificationsCount={notificationsCount}
+                s
+                notificationsCount={notificationsCount}
                 isBalanceVisible={isBalanceVisible}
                 onToggleBalance={() => setIsBalanceVisible((v) => !v)}
             />
 
-            <VStack 
+            <VStack
                 borderWidth={1}
                 bg="$white"
                 borderColor="$gray200"
@@ -528,11 +534,7 @@ s                notificationsCount={notificationsCount}
                             <TabButton
                                 key={key}
                                 title={title}
-                                icon={
-                                    <Icon
-                                        color={Colors.gray700}
-                                    />
-                                }
+                                icon={<Icon color={Colors.gray700} />}
                                 isActive={activeTab === key}
                                 onPress={handleTabPress}
                                 tabKey={key}
@@ -550,11 +552,7 @@ s                notificationsCount={notificationsCount}
                     marginTop={24}
                     marginBottom={2}
                 >
-                    <Title
-
-                    >
-                       {t("wallet.transactions")}
-                    </Title>
+                    <Title>{t("wallet.transactions")}</Title>
                     <TouchableOpacity
                         onPress={() => router.push("/(wallet)/extract")}
                         style={styles.pillButton}
@@ -602,7 +600,6 @@ s                notificationsCount={notificationsCount}
     );
 }
 
-
 const styles = StyleSheet.create({
     pillButton: {
         alignItems: "center",
@@ -626,5 +623,3 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
 });
-
-

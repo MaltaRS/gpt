@@ -128,16 +128,10 @@
                 "placeholder": "Enter your new password"
             }
         },
-        "modal": {
-            "confirmText": "Confirm",
-            "title": "Confirm Password Change",
-            "message": "Your password has been changed successfully. Please log in again with your new password."
-        },
-        "notice": {
-            "description": "Your password will be changed and you'll need to log in again",
-            "title": "Important Notice"
-        },
-        "title": "Change Password"
+        "error": {
+            "saveCard": "Error saving card",
+            "processCard": "Error processing card"
+        }
     },
     "chatOptions": {
         "title": "Chats",
@@ -393,6 +387,20 @@
             "loading": "Loading...",
             "tryAgain": "Try again",
             "notInformed": "Not informed"
+        },
+        "category": {
+            "children": "Children",
+            "education": "Education",
+            "health": "Health",
+            "donation": "Donation"
+        },
+        "confirm": "Confirm Donation",
+        "processing": "Processing...",
+        "insufficientBalance": {
+            "title": "Insufficient Balance",
+            "message": "You don't have enough balance to make this donation. Your current balance is {{balance}} and the required amount is {{amount}}.",
+            "cancel": "Cancel",
+            "ok": "Understood"
         }
     },
     "donationProfile": {
@@ -1200,7 +1208,17 @@
         },
         "donation": {
             "description": "You can choose to donate the message amount"
-        }
+        },
+        "modal": {
+            "confirmText": "Confirm",
+            "title": "Confirm Password Change",
+            "message": "Your password has been changed successfully. Please log in again with your new password."
+        },
+        "notice": {
+            "description": "Your password will be changed and you'll need to log in again",
+            "title": "Important Notice"
+        },
+        "title": "Change Password"
     },
     "transactionCard": {
         "sendTo": "Send to {{name}}",

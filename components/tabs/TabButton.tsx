@@ -5,11 +5,14 @@ import { Pressable } from "react-native";
 import { TabTriggerSlotProps } from "expo-router/ui";
 import { User } from "@/Context/AuthProvider";
 
-import { House, Settings, WalletMinimal, MessageSquareMore } from "lucide-react-native";
-
+import {
+    House,
+    Settings,
+    WalletMinimal,
+    MessageSquareMore,
+} from "lucide-react-native";
 
 import { Box } from "@/gluestackComponents";
-
 
 import { Colors } from "@/constants/Colors";
 
@@ -63,8 +66,8 @@ export const TabButton = forwardRef(
         };
 
         return (
-            <Pressable {...props}>
-                <Box alignItems="center" p="$2">
+            <Pressable {...props} hitSlop={16}>
+                <Box alignItems="center" py="$2" px="$2">
                     {icons[icon] || null}
                     {isFocused && (
                         <Box

@@ -34,7 +34,6 @@ import { z } from "zod";
 import { Button } from "../ui/Button";
 
 import { ImagePreviewForm } from "./ImagePreviewForm";
-import { VideoPreviewForm } from "./VideoPreviewForm";
 import { DocumentPreviewForm } from "./DocumentPreviewForm";
 
 import { SendMessageParams } from "@/Context/ChatProvider";
@@ -183,7 +182,9 @@ export const SendMessageForm = ({
     };
 
     const OpenImageSelector = async () => {
-        const resultImage = await OpenImageSelectorAttachment();
+        const resultImage = await OpenImageSelectorAttachment({
+            allowEditing: false,
+        });
 
         if (!resultImage) {
             alert("Desculpe, precisamos da permissão para acessar suas fotos.");
@@ -284,7 +285,7 @@ export const SendMessageForm = ({
     const handleApplyRevisedText = () => {
         const newContent = applyRevisedText();
         setValue("content", newContent);
-        
+
         // Desativar a IA após aplicar o texto
         setIsAIEnabled(false);
     };
@@ -311,7 +312,7 @@ export const SendMessageForm = ({
     const toggleAI = () => {
         const newState = !isAIEnabled;
         setIsAIEnabled(newState);
-        
+
         // Se desativando a IA, limpar o estado
         if (!newState) {
             clearState();
@@ -536,10 +537,9 @@ export const SendMessageForm = ({
                     </ActionsheetItem>
                 </ActionsheetContent>
             </Actionsheet>
-            <ScrollView 
+            <ScrollView
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1 }}
-
             >
                 <VStack gap="$4" px="$3" flex={1}>
                     <HStack gap="$2" alignItems="center">
@@ -591,14 +591,11 @@ export const SendMessageForm = ({
                             </Textarea>
                         )}
                     />
-                    <HStack justifyContent="space-between" alignItems="center" >
-                        <Paragraph
-                            size="sm"
-                            color="$gray500"
-                        >
+                    <HStack justifyContent="space-between" alignItems="center">
+                        <Paragraph size="sm" color="$gray500">
                             {(watch("content") ?? "").length}/999
                         </Paragraph>
-                        
+
                         {/* Botão para ativar/desativar IA - só aparece se ainda não aplicou todas as revisões */}
                         {revisionsUsed < maxRevisions ? (
                             <Pressable
@@ -607,19 +604,25 @@ export const SendMessageForm = ({
                                 px="$4"
                                 borderRadius="$full"
                                 borderWidth={isAIEnabled ? 0.7 : 0.7}
-                                borderColor={isAIEnabled ? "$primaryDefault" : "$gray200"}
+                                borderColor={
+                                    isAIEnabled ? "$primaryDefault" : "$gray200"
+                                }
                             >
                                 <HStack alignItems="center" gap="$2">
-                                    <AIIcon 
-                                        width={20} 
-                                        height={20} 
+                                    <AIIcon
+                                        width={20}
+                                        height={20}
                                         isActive={isAIEnabled}
                                     />
                                     <Text
                                         fontSize="$xs"
-                                        color={isAIEnabled ? "$gray9§00" : "$gray400"}
+                                        color={
+                                            isAIEnabled
+                                                ? "$gray9§00"
+                                                : "$gray400"
+                                        }
                                     >
-                                        Revise com Dimber IA 
+                                        Revise com Dimber IA
                                     </Text>
                                 </HStack>
                             </Pressable>
@@ -629,7 +632,8 @@ export const SendMessageForm = ({
                                 color="$textLight500"
                                 fontStyle="italic"
                             >
-                                Revisões IA esgotadas ({revisionsUsed}/{maxRevisions})
+                                Revisões IA esgotadas ({revisionsUsed}/
+                                {maxRevisions})
                             </Text>
                         )}
                     </HStack>
@@ -637,7 +641,7 @@ export const SendMessageForm = ({
                     {/* Componente de revisão da IA simplificado */}
                     {isAIEnabled && (
                         <SimpleAITextReview
-                            contentContainerStyle={{ paddingBottom: 120}}
+                            contentContainerStyle={{ paddingBottom: 120 }}
                             isLoading={aiIsLoading}
                             error={aiError}
                             overallScore={overallScore}
@@ -668,17 +672,9 @@ export const SendMessageForm = ({
                             setPreviewDocuments={setPreviewDocumentsToSend}
                         />
                     ))}
-                    {previewVideosToSend.map((video, index) => (
-                        <VideoPreviewForm
-                            key={video.name}
-                            video={video}
-                            index={index}
-                            setPreviewVideos={setPreviewVideosToSend}
-                        />
-                    ))}
                 </VStack>
             </ScrollView>
-            <HStack 
+            <HStack
                 mt="$4"
                 py="$4"
                 px="$2"
@@ -742,4 +738,3 @@ export const SendMessageForm = ({
         </VStack>
     );
 };
-

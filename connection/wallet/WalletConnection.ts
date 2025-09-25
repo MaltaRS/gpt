@@ -68,3 +68,18 @@ export const removePaymentMethod = async ({
 
     return response.data;
 };
+
+export const makeDonation = async ({
+    institutionId,
+    amount,
+}: {
+    institutionId: string;
+    amount: number;
+}) => {
+    const response = await api.post("/donations", {
+        institutionId,
+        amount,
+    });
+
+    return response.data;
+};

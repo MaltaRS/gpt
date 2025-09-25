@@ -1,24 +1,26 @@
 import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
 
-export const OpenImageSelectorAttachment =
-    async (): Promise<ImagePicker.ImagePickerResult | null> => {
-        const { status } =
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-        if (status !== "granted") {
-            alert("Desculpe, precisamos da permissão para acessar suas fotos.");
-            return null;
-        }
+export const OpenImageSelectorAttachment = async ({
+    allowEditing = true,
+}: {
+    allowEditing?: boolean;
+}): Promise<ImagePicker.ImagePickerResult | null> => {
+    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (status !== "granted") {
+        alert("Desculpe, precisamos da permissão para acessar suas fotos.");
+        return null;
+    }
 
-        const result = await ImagePicker.launchImageLibraryAsync({
-            mediaTypes: ["images", "livePhotos", "videos"],
-            allowsEditing: true,
-            aspect: [1, 1],
-            quality: 1,
-        });
+    const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images", "livePhotos", "videos"],
+        allowsEditing: allowEditing,
+        aspect: [1, 1],
+        quality: 1,
+    });
 
-        return result;
-    };
+    return result;
+};
 
 export const OpenDocumentPickerAttachment =
     async (): Promise<DocumentPicker.DocumentPickerResult> => {

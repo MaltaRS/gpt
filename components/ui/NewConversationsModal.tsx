@@ -17,7 +17,7 @@ import { useTranslation } from "react-i18next";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
-import  {Caption, Heading, Label, Paragraph, Description  } from "@/components/typography";
+import { Heading, Description } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -62,20 +62,18 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                             p="$3"
                             mt="$6"
                         >
-                            <MessageCircleWarning size={32} color={Colors.orange600} />
+                            <MessageCircleWarning
+                                size={32}
+                                color={Colors.orange600}
+                            />
                         </Box>
 
                         <VStack gap="$2" alignItems="center">
-                            <Heading size="lg"
-                                textAlign="center"
-                            >
+                            <Heading size="lg" textAlign="center">
                                 {t("newConversationsModal.title")}
                             </Heading>
 
-                            <Description
-                             
-                                textAlign="center"
-                            >
+                            <Description textAlign="center">
                                 {t("newConversationsModal.description")}
                             </Description>
 
@@ -113,25 +111,26 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                     mt="$2"
                                     textAlign="center"
                                 >
-                                    {t("newConversationsModal.footerInstruction")}
+                                    {t(
+                                        "newConversationsModal.footerInstruction",
+                                    )}
                                 </Text>
                             </Box>
                         </VStack>
 
                         <VStack gap="$1" w="$full" mt="$2">
-                            <Button size="lg" 
+                            <Button
+                                size="lg"
                                 mb="$2"
                                 onPress={() => {
-                                    console.log("Modal close button pressed");
                                     onClose();
                                 }}
                                 $pressed={{ bg: "$primary600" }}
                             >
-                                <ButtonText
-                                    color="white"
-                                    textAlign="center"
-                                >
-                                    {t("newConversationsModal.understoodButton")}
+                                <ButtonText color="white" textAlign="center">
+                                    {t(
+                                        "newConversationsModal.understoodButton",
+                                    )}
                                 </ButtonText>
                             </Button>
 
@@ -142,10 +141,11 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                                 mb="$2"
                             >
                                 <Text
-                                  fontSize="$sm"
-                                  fontFamily="$Inter_400Regular"
-                                  color="$primaryDefault"
-                                  textAlign="center">
+                                    fontSize="$sm"
+                                    fontFamily="$Inter_400Regular"
+                                    color="$primaryDefault"
+                                    textAlign="center"
+                                >
                                     {t("newConversationsModal.dontShowAgain")}
                                 </Text>
                             </Pressable>

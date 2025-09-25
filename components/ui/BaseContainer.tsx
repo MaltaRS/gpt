@@ -11,22 +11,27 @@ type BaseContainerProps = React.ComponentProps<typeof VStack> & {
     children: ReactNode;
     statusBarColor?: string;
     statusBarStyle?: "light" | "auto" | "dark";
+    disableBottomSafePadding?: boolean;
 };
 
 export const BaseContainer = ({
     children,
     statusBarColor = Colors.white,
     statusBarStyle = "dark",
+    disableBottomSafePadding = false,
     ...props
 }: BaseContainerProps) => {
     const insets = useSafeAreaInsets();
 
     const topPadding = insets.top + 8;
+    const bottomPadding = disableBottomSafePadding ? 0 : insets.bottom;
+    const horizontalPadding = Math.max(12, insets.left, insets.right);
 
     return (
         <VStack
             pt={topPadding}
-            px={12}
+            pb={bottomPadding}
+            px={horizontalPadding}
             flex={1}
             bgColor="#fff"
             zIndex={1}

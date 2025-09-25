@@ -16,8 +16,6 @@ import {
     ImageBackground,
 } from "@/gluestackComponents";
 
-import { ResizeMode, Video } from "expo-av";
-
 import { SelectedFile } from "./attachmentsMenu";
 
 import { GoBack } from "../ui/GoBack";
@@ -115,16 +113,6 @@ export const AttachmentModal = ({
                                     resizeMode="contain"
                                     w="100%"
                                     h="100%"
-                                />
-                            )}
-                            {selectedFileDetails.type === "video" && (
-                                <Video
-                                    source={{
-                                        uri: selectedFileDetails.uri,
-                                    }}
-                                    resizeMode={ResizeMode.CONTAIN}
-                                    style={{ width: "100%", height: "100%" }}
-                                    useNativeControls
                                 />
                             )}
                             {selectedFileDetails.type === "document" && (

@@ -115,29 +115,12 @@
                 "mismatch": "Os valores não coincidem",
                 "required": "Este campo é obrigatório",
                 "placeholder": "Confirme sua nova senha"
-            },
-            "current": {
-                "label": "Senha Atual",
-                "required": "Este campo é obrigatório",
-                "placeholder": "Digite sua senha atual"
-            },
-            "new": {
-                "label": "Nova Senha",
-                "minLength": "Tamanho mínimo obrigatório",
-                "regex": "Formato inválido",
-                "placeholder": "Digite sua nova senha"
             }
         },
-        "modal": {
-            "confirmText": "Confirmar",
-            "title": "Confirmar Mudança de Senha",
-            "message": "Sua senha foi alterada com sucesso. Faça login novamente com sua nova senha."
-        },
-        "notice": {
-            "description": "Sua senha será alterada e você precisará fazer login novamente",
-            "title": "Aviso Importante"
-        },
-        "title": "Alterar Senha"
+        "error": {
+            "saveCard": "Erro ao salvar cartão",
+            "processCard": "Erro ao processar cartão"
+        }
     },
     "chatOptions": {
         "title": "Conversas",
@@ -347,6 +330,20 @@
             "loading": "Carregando...",
             "tryAgain": "Tentar novamente",
             "notInformed": "Não informado"
+        },
+        "category": {
+            "children": "Crianças",
+            "education": "Educação",
+            "health": "Saúde",
+            "donation": "Doação"
+        },
+        "confirm": "Confirmar Doação",
+        "processing": "Processando...",
+        "insufficientBalance": {
+            "title": "Saldo Insuficiente",
+            "message": "Você não possui saldo suficiente para realizar esta doação. Seu saldo atual é {{balance}} e o valor necessário é {{amount}}.",
+            "cancel": "Cancelar",
+            "ok": "Entendi"
         }
     },
     "donationProfile": {

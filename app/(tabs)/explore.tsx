@@ -1,12 +1,16 @@
 import { Fragment, useState, useCallback } from "react";
 import { AlertCircle } from "lucide-react-native";
-import { Keyboard, useWindowDimensions, TouchableOpacity , StyleSheet} from "react-native";
+import {
+    Keyboard,
+    useWindowDimensions,
+    TouchableOpacity,
+    StyleSheet,
+} from "react-native";
 import { Colors } from "@/constants/Colors";
-import { Title, TabText, Tag } from "@/components/typography";
+import { Title, TabText } from "@/components/typography";
 import { useRouter } from "expo-router";
-import { Trophy, Compass, Megaphone, Heart, WifiOff,  } from "lucide-react-native";
-import EmptyList from "../../components/ui/EmptyList.tsx";
-
+import { Trophy, Compass, Megaphone, Heart } from "lucide-react-native";
+import EmptyList from "../../components/ui/EmptyList";
 
 import {
     HStack,
@@ -96,8 +100,6 @@ const ExploreScreen = () => {
 
     const { notificationsCount } = useNotifications();
 
-    const [activeFiltersCount, setActiveFiltersCount] = useState(1);
-
     const [currentFilters, setCurrentFilters] = useState<FilterState>({
         country: "BR",
         category: "",
@@ -170,7 +172,6 @@ const ExploreScreen = () => {
     const handleFiltersChange = useCallback(
         (filters: FilterState, activeCount: number) => {
             setCurrentFilters(filters);
-            setActiveFiltersCount(activeCount);
         },
         [],
     );
@@ -580,7 +581,9 @@ const ExploreScreen = () => {
                                     rankingUsers?.length !== 0 &&
                                     !isLoadingRanking ? (
                                         <Fragment>
-                                            <Title>{t("explorer.weeklyTops")}</Title>
+                                            <Title>
+                                                {t("explorer.weeklyTops")}
+                                            </Title>
                                             <FlatList
                                                 key={"rankingUsers"}
                                                 data={rankingUsers || []}
@@ -642,7 +645,9 @@ const ExploreScreen = () => {
                                         </Fragment>
                                     ) : isLoadingRanking ? (
                                         <Fragment>
-                                            <Title>{t("explorer.weeklyTops")}</Title>
+                                            <Title>
+                                                {t("explorer.weeklyTops")}
+                                            </Title>
                                             <FlatList
                                                 data={Array.from({ length: 6 })}
                                                 horizontal
@@ -665,32 +670,29 @@ const ExploreScreen = () => {
                                     ) : null}
                                 </VStack>
 
-                                <VStack mt="$3">
-                                
-                                        <HStack mb="$4"
-                                            w="$full"
-                                            alignItems="center"
-                                            justifyContent="space-between"
+                                <VStack gap="$4" mt="$3">
+                                    <HStack
+                                        w="$full"
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                    >
+                                        <Title>
+                                            {t("explorer.mostSearched")}
+                                        </Title>
+                                        <TouchableOpacity
+                                            onPress={() => {
+                                                setActiveNavTab("explore");
+                                                setIsSearching(false);
+                                                setIsSearchIconActive(false);
+                                            }}
+                                            accessibilityRole="button"
+                                            style={styles.pillButton}
                                         >
-                                            <Title>
-                                                {t("explorer.mostSearched")}
-                                            </Title>
-                                            <TouchableOpacity 
-                                                   onPress={() => {
-                                                    setActiveNavTab("explore");
-                                                    setIsSearching(false);
-                                                    setIsSearchIconActive(false);
-                                                    }}
-                                                    accessibilityRole="button"
-                                                    style={styles.pillButton}>
-                                                    <TabText
-                                                        px="$1"
-
-                                                    >
-                                                        {t("wallet.viewAll")}
-                                                    </TabText>
-                                            </TouchableOpacity>
-                                        </HStack>
+                                            <TabText px="$1">
+                                                {t("wallet.viewAll")}
+                                            </TabText>
+                                        </TouchableOpacity>
+                                    </HStack>
 
                                     <FlatList
                                         key={"mostPopularUsers"}
@@ -708,10 +710,12 @@ const ExploreScreen = () => {
                                         ListEmptyComponent={
                                             !isLoadingPopularUsers &&
                                             popularUsers.length === 0 ? (
-                                                  <EmptyList
-                                                    message={t("explorer.noUserFoundWithFilter")}
+                                                <EmptyList
+                                                    message={t(
+                                                        "explorer.noUserFoundWithFilter",
+                                                    )}
                                                     // onPress={() => { /* abrir filtros ou refazer busca */ }}
-                                                    />
+                                                />
                                             ) : null
                                         }
                                         refreshing={
@@ -740,13 +744,14 @@ const ExploreScreen = () => {
                                                 );
 
                                             return (
-                                                <Box mr="$3" key={index} >
+                                                <Box mr="$3" key={index}>
                                                     {isLoadingPopularUsers &&
                                                     popularUsers.length ===
                                                         0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
-                                                                width: CARD_WIDTH, marginLeft : 4
+                                                                width: CARD_WIDTH,
+                                                                marginLeft: 4,
                                                             }}
                                                         />
                                                     ) : (
@@ -793,7 +798,8 @@ const ExploreScreen = () => {
                                                                 );
                                                             }}
                                                             style={{
-                                                                width: CARD_WIDTH, marginLeft : 4, marginBottom : 16
+                                                                width: CARD_WIDTH,
+                                                                marginLeft: 4,
                                                             }}
                                                         />
                                                     )}
@@ -802,30 +808,28 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                        <HStack mb="$4"
-                                            w="$full"
-                                            alignItems="center"
-                                            justifyContent="space-between"
+                                    <HStack
+                                        w="$full"
+                                        alignItems="center"
+                                        justifyContent="space-between"
+                                    >
+                                        <Title>
+                                            {t("explorer.trendingOnDimber")}
+                                        </Title>
+                                        <TouchableOpacity
+                                            onPress={() => {
+                                                setActiveNavTab("explore");
+                                                setIsSearching(false);
+                                                setIsSearchIconActive(false);
+                                            }}
+                                            accessibilityRole="button"
+                                            style={styles.pillButton}
                                         >
-                                            <Title>
-                                                {t("explorer.trendingOnDimber")}
-                                            </Title>
-                                            <TouchableOpacity 
-                                                   onPress={() => {
-                                                    setActiveNavTab("explore");
-                                                    setIsSearching(false);
-                                                    setIsSearchIconActive(false);
-                                                    }}
-                                                    accessibilityRole="button"
-                                                    style={styles.pillButton}>
-                                                    <TabText
-                                                        px="$1"
-
-                                                    >
-                                                        {t("wallet.viewAll")}
-                                                    </TabText>
-                                            </TouchableOpacity>
-                                        </HStack>
+                                            <TabText px="$1">
+                                                {t("wallet.viewAll")}
+                                            </TabText>
+                                        </TouchableOpacity>
+                                    </HStack>
 
                                     <FlatList
                                         key={"trendingUsers"}
@@ -845,9 +849,10 @@ const ExploreScreen = () => {
                                             !isLoadingTrendingUsers &&
                                             trendingUsers.length === 0 ? (
                                                 <EmptyListComponent
-                                                    message={t("explorer.noUserFoundWithFilter")}
-                                                    onPress={() => {
-                                                    }}
+                                                    message={t(
+                                                        "explorer.noUserFoundWithFilter",
+                                                    )}
+                                                    onPress={() => {}}
                                                 />
                                             ) : null
                                         }
@@ -880,7 +885,8 @@ const ExploreScreen = () => {
                                                         0 ? (
                                                         <ExploreCardSkeleton
                                                             style={{
-                                                                width: CARD_WIDTH, marginLeft : 4
+                                                                width: CARD_WIDTH,
+                                                                marginLeft: 4,
                                                             }}
                                                         />
                                                     ) : (
@@ -927,7 +933,8 @@ const ExploreScreen = () => {
                                                                 )
                                                             }
                                                             style={{
-                                                                width: CARD_WIDTH, marginLeft : 4,
+                                                                width: CARD_WIDTH,
+                                                                marginLeft: 4,
                                                             }}
                                                         />
                                                     )}
@@ -947,10 +954,11 @@ const ExploreScreen = () => {
                                 <ViewModeSelector />
                                 {!isLoadingPopularUsers &&
                                 popularUsers.length === 0 ? (
-                                     <EmptyList
-                                       message={t("explorer.noUserFoundWithFilter")}
-
-                                        />
+                                    <EmptyList
+                                        message={t(
+                                            "explorer.noUserFoundWithFilter",
+                                        )}
+                                    />
                                 ) : viewMode === "grid" ? (
                                     <ExploreGrid
                                         users={popularUsers.map((user) => ({
@@ -1017,12 +1025,16 @@ const ExploreScreen = () => {
                                     ListEmptyComponent={
                                         !isLoadingRecentUsers &&
                                         recentUsers.length === 0 ? (
-                                          <EmptyList
-                                            title={t("explorer.dimberNews")}
-                                            message={t("explorer.noNewsYet")}
-                                            suggestion={t("explorer.comeBackForUpdates")}
-                                            iconComponent={Megaphone}
-                                        />
+                                            <EmptyList
+                                                title={t("explorer.dimberNews")}
+                                                message={t(
+                                                    "explorer.noNewsYet",
+                                                )}
+                                                suggestion={t(
+                                                    "explorer.comeBackForUpdates",
+                                                )}
+                                                iconComponent={Megaphone}
+                                            />
                                         ) : null
                                     }
                                     refreshing={
@@ -1095,7 +1107,7 @@ const ExploreScreen = () => {
                                                             )
                                                         }
                                                         style={{
-                                                            width: CARD_WIDTH, 
+                                                            width: CARD_WIDTH,
                                                         }}
                                                     />
                                                 )}
@@ -1124,11 +1136,15 @@ const ExploreScreen = () => {
                                     ListEmptyComponent={
                                         !isLoadingFavorites &&
                                         favoriteUsers.length === 0 ? (
-                                          <EmptyList
-                                            title={t("explorer.userNotFound")}
-                                            suggestion={t("explorer.favoriteUsersToAppear")}
-                                            iconComponent={AlertCircle}
-                                        />
+                                            <EmptyList
+                                                title={t(
+                                                    "explorer.userNotFound",
+                                                )}
+                                                suggestion={t(
+                                                    "explorer.favoriteUsersToAppear",
+                                                )}
+                                                iconComponent={AlertCircle}
+                                            />
                                         ) : null
                                     }
                                     refreshing={
@@ -1207,7 +1223,7 @@ const ExploreScreen = () => {
                                                             )
                                                         }
                                                         style={{
-                                                            width: CARD_WIDTH, 
+                                                            width: CARD_WIDTH,
                                                         }}
                                                     />
                                                 )}
@@ -1225,7 +1241,7 @@ const ExploreScreen = () => {
     };
 
     return (
-        <BaseContainer gap="$4">
+        <BaseContainer gap="$4" disableBottomSafePadding={true}>
             <MainTitle
                 onPressNotifications={() => router.push("/notifications")}
                 onPressSearch={() => {

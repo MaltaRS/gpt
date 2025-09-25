@@ -7,12 +7,11 @@ import {
     AlertDialogContent,
     VStack,
     Box,
-    Text,
 } from "@/gluestackComponents";
 
 import { AlertCircle } from "lucide-react-native";
 
-import { Heading, Paragraph, Description } from "@/components/typography";
+import { Heading, Description } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -72,11 +71,10 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
                         </VStack>
 
                         <VStack gap="$1" w="$full" mt="$2">
-                            <Button 
-                                size="lg" 
+                            <Button
+                                size="lg"
                                 mb="$2"
                                 onPress={() => {
-                                    console.log("Modal close button pressed");
                                     onClose();
                                 }}
                                 $pressed={{ bg: "$primary600" }}

@@ -61,7 +61,7 @@ const ConfigScreen = () => {
   };
 
   return (
-    <BaseContainer>
+    <BaseContainer disableBottomSafePadding={true}>
       <VStack flex={1} gap="$2">
         <MainTitle
           title={t("config.title")}

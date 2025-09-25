@@ -9,9 +9,11 @@ import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 import { findFirstEligibleConversation } from "@/connection/conversations/ConversationConnection";
 
 import { NoConversationModal } from "@/components/ui/NoConversationModal";
+import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
 
 export const FakeTabs = () => {
     const router = useRouter();
+    const { playMessageAudio } = useAudioPlayerHook();
 
     const [isLoading, setIsLoading] = useState(false);
     const [showNoConversationModal, setShowNoConversationModal] =
@@ -22,6 +24,10 @@ export const FakeTabs = () => {
 
         try {
             setIsLoading(true);
+
+            // Tocar áudio da mensagem
+            await playMessageAudio();
+
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {

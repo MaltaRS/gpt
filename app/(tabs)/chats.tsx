@@ -181,7 +181,7 @@ const ChatsScreen = () => {
     );
 
     return (
-        <BaseContainer gap="$2">
+        <BaseContainer gap="$2" disableBottomSafePadding={true}>
             <MainTitle
                 title="Conversas"
                 onPressNotifications={() => router.push("/notifications")}
@@ -315,7 +315,7 @@ const ChatsScreen = () => {
                                         />
                                     )}
                                 </Avatar>
-                                
+
                                 <Text
                                     size="lg"
                                     fontFamily="$heading"

@@ -11,6 +11,7 @@ import {
 import { useRouter } from "expo-router";
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
@@ -22,6 +23,7 @@ import { findFirstEligibleConversation } from "@/connection/conversations/Conver
 
 import { TabButton } from "@/components/tabs/TabButton";
 import { NoConversationModal } from "@/components/ui/NoConversationModal";
+import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
 
 export type TabName = "chats" | "explore" | "wallet" | "config";
 
@@ -34,9 +36,14 @@ export default function TabLayout() {
     const router = useRouter();
     const { user } = useAuth();
     const isKeyboardVisible = useKeyboardVisibility();
+    const insets = useSafeAreaInsets();
     const [isLoading, setIsLoading] = useState(false);
     const [showNoConversationModal, setShowNoConversationModal] =
         useState(false);
+    const { playMessageAudio } = useAudioPlayerHook();
+
+    // Garantir que as tabs não fiquem atrás da navigation bar do Android
+    const bottomPadding = Math.max(8, insets.bottom);
 
     const tabs: TabProps[] = [
         {
@@ -66,6 +73,10 @@ export default function TabLayout() {
 
         try {
             setIsLoading(true);
+
+            // Tocar áudio da mensagem
+            await playMessageAudio();
+
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
@@ -88,6 +99,7 @@ export default function TabLayout() {
                 <HStack
                     py="$2"
                     px="$8"
+                    pb={bottomPadding}
                     borderTopStartRadius={16}
                     borderTopEndRadius={16}
                     bg="$white"
