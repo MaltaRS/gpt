@@ -85,11 +85,11 @@ export const DeleteConversation = ({
                 </HStack>
             </Pressable>
 
-            <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
-                <ActionsheetBackdrop backgroundColor="#000" />
-                <ActionsheetContent bgColor="$white">
+            <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)} zIndex={999}>
+                <ActionsheetBackdrop />
+                <ActionsheetContent >
                     <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator bgColor="#000" />
+                        <ActionsheetDragIndicator />
                     </ActionsheetDragIndicatorWrapper>
 
                     <VStack p="$4">

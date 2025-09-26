@@ -23,6 +23,7 @@ import {
 } from "lucide-react-native";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { Notice } from "@/components/ui/Notice";
 
 import { useSocket } from "@/Context/SocketProvider";
 import { useSettings } from "@/hooks/SettingsHook";
@@ -216,7 +217,7 @@ const PrivacyScreen = () => {
             
             {localSettings.vacationMode && (
               <VStack style={styles.dateInputContainer} space="md">
-                <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">{t("privacySettings.vacationPeriodTitle")}</Text>
+                <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">{t("privacySettings.vacationPeriod")}</Text>
                 
                 <HStack justifyContent="space-between">
                   <DateTimeSelector label={t("common.from")} value={localSettings.vacationStartDate.toLocaleDateString('pt-BR')} onPress={() => handleDateTimePress('date', 'start')} icon={Calendar} />
@@ -227,11 +228,11 @@ const PrivacyScreen = () => {
                   <DateTimeSelector label={t("common.startTime")} value={localSettings.vacationStartTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'start')} icon={Clock} />
                   <DateTimeSelector label={t("common.endTime")} value={localSettings.vacationEndTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} onPress={() => handleDateTimePress('time', 'end')} icon={Clock} />
                 </HStack>
-
-                <HStack alignItems="center" space="sm" mt="$2" style={styles.warningContainer}>
-                  <Info size={16} color={Colors.gray500} />
-                  <Text size="xs" color="$gray500" flex={1}>{t("privacySettings.vacationWarning")}</Text>
-                </HStack>
+                  <Notice
+                    title={t("privacySettings.vacationPeriodTitle")}
+                    description={t("privacySettings.vacationWarning")}
+                    iconName="alert-circle"
+                  />
               </VStack>
             )}
           </VStack>

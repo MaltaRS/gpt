@@ -181,14 +181,21 @@ const WelcomeScreen = () => {
           </VStack >
           <Button
               mt="$4"
-              onPress={handleSubmit(HandleLogin)}
-              isDisabled={!watch("emailOrUsername")}
+              isDisabled={
+                  isLoading ||
+                  watch("emailOrUsername") === "" ||
+                  watch("emailOrUsername") == null
+              }
+              onPress={handleSubmit(HandleLogin)} 
           >
-              <ButtonText
-
-              >
-                  {t("welcome.continueButton")}
-              </ButtonText>
+              {isLoading && (
+                  <ButtonIcon>
+                      <Spinner />
+                  </ButtonIcon>
+              )}
+              {!isLoading && (
+                  <ButtonText > {t("welcome.continueButton")}</ButtonText>
+              )}
           </Button>
           <Link href="/(auth)/signup" asChild>
             <Text

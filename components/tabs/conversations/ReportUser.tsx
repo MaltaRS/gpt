@@ -26,6 +26,8 @@ import {
   complaintsService,
   ComplaintReason,
 } from "@/connection/complaints/ComplaintsService";
+import { Title } from "@/components/typography";
+import { HeaderModal } from "@/components/ui/HeaderModal";
 
 /** Ordem fallback quando a API não mandar id */
 const REASON_ORDER_BY_CODE: Record<string, number> = {
@@ -190,72 +192,32 @@ export const ReportUser = ({
           elevation: 5,
         }}
       >
-        <ActionsheetDragIndicatorWrapper>
-          <ActionsheetDragIndicator />
-        </ActionsheetDragIndicatorWrapper>
 
-        <HStack w="100%" justifyContent="space-between" alignItems="center" px={12} mt="$1">
-          {step === 2 ? (
-            <Pressable
-              onPress={handleGoBack}
-              hitSlop={12}
-              py={0}
-              px={0}
-              borderRadius={99}
-              overflow="hidden"
-              bg="$gray100"
-              alignItems="center"
-              justifyContent="center"
-              w={36}
-              h={36}
-            >
-              <Octicons name="arrow-left" size={20} color="#222" />
-            </Pressable>
-          ) : (
-            <Box w={36} />
-          )}
 
-          <Text
-            fontSize="$md"
-            fontFamily="$Inter_600SemiBold"
-            color="$gray800"
-            textAlign="center"
-            flex={1}
-          >
-            {step === 1
+        <HeaderModal
+          title={
+            step === 1
               ? t("reports.title")
               : step === 2
               ? t("reports.details")
-              : t("reports.success")}
-          </Text>
+              : t("reports.success")
+          }
+          showBack={step === 2}
+          onBack={handleGoBack}
+          showClose={step !== 3}
+          onClose={handleClose}
+        />
 
-          {step === 3 ? (
-            <Box w={36} />
-          ) : (
-            <Pressable
-              onPress={handleClose}
-              hitSlop={12}
-              py={0}
-              px={0}
-              borderRadius={99}
-              overflow="hidden"
-              bg="$gray100"
-              alignItems="center"
-              justifyContent="center"
-              w={36}
-              h={36}
-            >
-              <Octicons name="x" size={22} color="#222" />
-            </Pressable>
-          )}
-        </HStack>
+       
 
+
+        
         {step === 1 && (
           <VStack w="100%" px={0}>
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
-              <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800">
+              <Title>
                 {t("reports.reasonTitle", { reportedName })}
-              </Text>
+              </Title>
               <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
                 {t("reports.reasonSubtitle")}
               </Text>

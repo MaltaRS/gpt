@@ -276,7 +276,7 @@ const ChatsScreen = () => {
                 </Box>
             </VStack>
 
-            <Actionsheet
+            <Actionsheet 
                 isOpen={idSelectedChat !== null}
                 onClose={() => setIdSelectedChat(null)}
             >

@@ -751,7 +751,8 @@ const ExploreScreen = () => {
                                                         <ExploreCardSkeleton
                                                             style={{
                                                                 width: CARD_WIDTH,
-                                                                marginLeft: 4,
+                                                                marginLeft: 4, marginBottom: 16
+                                                                 
                                                             }}
                                                         />
                                                     ) : (
@@ -799,7 +800,7 @@ const ExploreScreen = () => {
                                                             }}
                                                             style={{
                                                                 width: CARD_WIDTH,
-                                                                marginLeft: 4,
+                                                                marginLeft: 4,  marginBottom: 16,
                                                             }}
                                                         />
                                                     )}
@@ -808,12 +809,13 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                    <HStack
+                                    <HStack 
+                                        mt="-$4"
                                         w="$full"
                                         alignItems="center"
                                         justifyContent="space-between"
                                     >
-                                        <Title>
+                                        <Title >
                                             {t("explorer.trendingOnDimber")}
                                         </Title>
                                         <TouchableOpacity

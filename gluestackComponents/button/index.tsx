@@ -353,7 +353,7 @@ const StyledRoot = styled(
         },
           "2xl": {
              px: "$8",
-             h: "56",
+             h: "54",
              _icon: {
                props: {
                  size: "2xl",

@@ -7,11 +7,11 @@ import { Colors } from "@/constants/Colors";
 import { TouchableOpacity } from "react-native";
 import { Eye, EyeOff } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/Button";
 import {
   VStack,
   HStack,
   Text,
-  Button,
   ButtonText,
   Spinner,
   Input,
@@ -260,9 +260,6 @@ export default function ChangePasswordScreen() {
           pb="$6"
         >
           <Button
-            size="lg"
-            variant="solid"
-            action="primary"
             onPress={handleSubmit(onSubmit)}
             isDisabled={isLoading}
           >

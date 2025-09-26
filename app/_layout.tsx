@@ -179,9 +179,11 @@ const RootLayout = () => {
             <Stack.Screen name="(wallet)/(donation)/profile" />
             {/* card */}
             <Stack.Screen name="(wallet)/(card)/cards" />
-            <Stack.Screen name="(wallet)/(card)/newcard" />
-            {/* withdraw */}
-            <Stack.Screen name="(wallet)/(withdraw)/index" />
+           
+            <Stack.Screen
+            name="(wallet)/(card)/newcard"
+            options={{ presentation: "modal", headerTitle: "New card" }}
+            />
 
             {/* Profile */}
             <Stack.Screen name="(profile)/(screens)/categories" />

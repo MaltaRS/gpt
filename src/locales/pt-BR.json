@@ -64,13 +64,37 @@
             "inviteValidTitle": "Convite válido",
             "noInvite": "Sem código de convite",
             "requestInvite": "Solicitar convite",
-            "title": "Título"
+            "title": "Validar conta"
         }
+    },
+    "alertMessageProfileStatistic": {
+        "defaultTitle": "Voce possui Conta Profissional",
+        "defaultDescription": "Conclua seu cadastro completo para obter",
+        "clearFilters": "Limpar filtros"
     },
     "awaitingApproval": {
         "title": "Seu cadastro profissional está em análise",
         "description": "Em breve um administrador revisará seu cadastro. Você pode aguardar aqui ou navegar como usuário pessoal.",
         "continueButton": "Continuar navegando"
+    },
+    "blockUser": {
+        "trigger": {
+            "block": "Bloquear",
+            "unblock": "Desbloquear"
+        },
+        "title": {
+            "block": "Deseja bloquear {{name}}?",
+            "unblock": "Deseja desbloquear {{name}}?"
+        },
+        "description": {
+            "block": "Você e este usuário não poderão mais se comunicar por mensagens.",
+            "unblock": "Você e este usuário podem voltar a trocar mensagens."
+        },
+        "action": {
+            "block": "Bloquear",
+            "unblock": "Desbloquear"
+        },
+        "cancel": "Cancelar"
     },
     "blocked": {
         "errorMessage": "Não foi possível desbloquear o usuário. Tente novamente.",
@@ -102,6 +126,7 @@
         "title": "Alterar Senha"
     },
     "changePasswordScreen": {
+        "title": "Alterar senha",
         "button": {
             "submit": "Enviar",
             "submitting": "Enviando..."
@@ -110,12 +135,32 @@
             "unexpected": "Ocorreu um erro inesperado"
         },
         "fields": {
+            "current": {
+                "label": "Senha atual",
+                "required": "Este campo é obrigatório",
+                "placeholder": "Digite sua senha atual"
+            },
+            "new": {
+                "label": "Nova senha",
+                "placeholder": "Digite sua nova senha",
+                "minLength": "A senha deve ter no mínimo 6 caracteres",
+                "regex": "A nova senha deve conter pelo menos 1 letra maiúscula, 1 letra minúscula e 1 número"
+            },
             "confirm": {
-                "label": "Confirmar Nova Senha",
+                "label": "Confirmar nova senha",
                 "mismatch": "Os valores não coincidem",
                 "required": "Este campo é obrigatório",
                 "placeholder": "Confirme sua nova senha"
             }
+        },
+        "notice": {
+            "title": "Dica de segurança",
+            "description": "Use uma senha forte e exclusiva, com no mínimo 6 caracteres, incluindo letras maiúsculas, minúsculas e números."
+        },
+        "modal": {
+            "title": "Verifique seu e-mail",
+            "message": "Enviamos um e-mail para {{email}} para confirmar a alteração de senha.",
+            "confirmText": "Continuar"
         },
         "error": {
             "saveCard": "Erro ao salvar cartão",
@@ -145,6 +190,55 @@
         "notFound": "Perfil não encontrado",
         "blockedSuccess": "Usuário bloqueado com sucesso",
         "unblockedSuccess": "Usuário desbloqueado com sucesso"
+    },
+    "chatsScreen": {
+        "menu": {
+            "refund": "Estorno",
+            "report": "Denunciar",
+            "mediation": "Mediação"
+        },
+        "facetec": {
+            "verificationComplete": "Verificação concluída",
+            "mandatoryResponseSent": "Resposta obrigatória enviada com sucesso",
+            "sendError": "Erro ao enviar",
+            "tryAgain": "Tente novamente",
+            "identityValidationError": "Erro ao validar sua identidade, tente novamente!"
+        },
+        "payment": {
+            "answer": "Resposta",
+            "message": "Mensagem",
+            "document": "Documento",
+            "image": "Imagem",
+            "video": "Vídeo"
+        },
+        "errors": {
+            "accessDenied": "Acesso negado à conversa, voltando...",
+            "conversationAccessDenied": "Acesso negado à conversa",
+            "conversationUnavailable": "Esta conversa não está disponível no momento."
+        },
+        "profilePhotoAlt": "Foto de perfil de {{name}}",
+        "onlineStatus": "• Online",
+        "noMessagesFound": "Nenhuma mensagem encontrada",
+        "chatBackgroundAlt": "Imagem de fundo do chat",
+        "messagePlaceholder": "Mensagem...",
+        "title": "Chats",
+        "searchPlaceholder": "Pesquisar por nome...",
+        "categories": {
+            "new": "Novas",
+            "read": "Lidas",
+            "unread": "Não lidas",
+            "expired": "Expiradas",
+            "finished": "Finalizadas",
+            "archived": "Arquivadas"
+        },
+        "emptyMessage": "Nenhuma conversa encontrada.",
+        "viewProfile": "Ver perfil",
+        "close": "Fechar"
+    },
+    "clearConversation": {
+        "action": "Limpar conversa",
+        "confirmMessage": "Deseja limpar a conversa com {{conversationName}}?",
+        "cancel": "Cancelar"
     },
     "common": {
         "age": "Idade",
@@ -256,6 +350,25 @@
         "italy": "Itália",
         "mexico": "México",
         "portugal": "Portugal"
+    },
+    "dateFormat": {
+        "today": "hoje às",
+        "yesterday": "ontem às",
+        "timeAgo": {
+            "day": "dia",
+            "days": "dias",
+            "week": "semana",
+            "weeks": "semanas",
+            "month": "mês",
+            "months": "meses",
+            "prefix": "há"
+        },
+        "errors": {
+            "invalidDate": "Data inválida",
+            "formatError": "Erro ao formatar a data:",
+            "successFormatError": "Erro ao formatar a data de sucesso:",
+            "lastAccessFormatError": "Erro ao formatar data de último acesso:"
+        }
     },
     "deleteAccount": {
         "title": "Excluir Conta",
@@ -682,10 +795,52 @@
         "it": "Italiano",
         "fr": "Francês"
     },
+    "mediation": {
+        "title": "Mediação",
+        "details": "Detalhes da mediação",
+        "success": "Solicitação enviada",
+        "reasonTitle": "Qual o motivo da mediação?",
+        "reasonSubtitle": "Explique o que aconteceu para que nossa equipe possa avaliar seu pedido.",
+        "reason": {
+            "gaveUp": "Desisti da mensagem",
+            "gaveUp.desc": "Você desistiu de continuar a conversa e quer solicitar mediação.",
+            "expired": "Prazo esgotado",
+            "expired.desc": "O prazo de leitura/resposta expirou e você quer rever o pagamento.",
+            "fraud": "Fraude/Golpe",
+            "fraud.desc": "Suspeita de comportamento fraudulento ou golpe na transação.",
+            "other": "Outros motivos",
+            "other.desc": "Outro motivo não listado acima. Descreva o ocorrido."
+        },
+        "description": "Descreva o ocorrido com detalhes. Isso ajuda a agilizar a análise.",
+        "placeholder": "Ex.: Enviei a mensagem em 12/08, não foi lida dentro do prazo...",
+        "send": "Enviar solicitação",
+        "thanksTitle": "Solicitação de mediação enviada!",
+        "thanksMessage": "Recebemos seu pedido. Nossa equipe analisará o caso e retornará com a decisão.",
+        "close": "Fechar",
+        "validationErrorTitle": "Erro de Validação",
+        "validationErrorMessage": "Por favor, descreva o ocorrido para prosseguir.",
+        "invalidTransaction": "Transação inválida.",
+        "sendError": "Não foi possível enviar a solicitação de mediação. Tente novamente."
+    },
     "modal": {
         "cancelMessageTitle": "Cancelar Mensagem?",
         "deleteConversationsButton": "Excluir Conversas",
         "cancelPaidMessageConfirmation": "Você está prestes a cancelar o envio da mensagem paga para Virginia Fonseca."
+    },
+    "modalScreen": {
+        "cancelMessage": "Cancelar Mensagem?",
+        "deleteConversations": "Apagar Conversas",
+        "cancel": "Cancelar",
+        "reportUser": "Denunciar Usuário",
+        "reportDescription": "Se este usuário teve um comportamento inadequado, selecione o motivo da denúncia. Sua identidade não será revelada.",
+        "cancelConfirmation": "Você está prestes a cancelar o envio da mensagem paga para {{userName}}.",
+        "reportOptions": {
+            "inappropriateBehavior": "Comportamento impróprio",
+            "harassment": "Assédio ou abuso verbal",
+            "offensiveContent": "Conteúdo ofensivo ou inapropriado",
+            "identityFraud": "Falsificação de identidade",
+            "scamFraud": "Golpe ou Fraude"
+        }
     },
     "myCards": {
         "headerTitle": "Meus Cartões",
@@ -772,6 +927,12 @@
         "required": "Senha é obrigatória.",
         "minLength": "A senha deve ter pelo menos 6 caracteres."
     },
+    "payments": {
+        "descriptions": {
+            "messagePayment": "Envio de mensagem",
+            "default": "Transação"
+        }
+    },
     "permissions": {
         "title": "Permissões",
         "responseTitle": "Direito de resposta",
@@ -851,6 +1012,15 @@
         "newBadge": "Novo",
         "lastConnection": "Última conexão"
     },
+    "profileStatistics": {
+        "last7Days": "Últimos 7 dias",
+        "general": "Geral",
+        "favorited": "Favoritado",
+        "messages": "Mensagens",
+        "rating": "Nota",
+        "views": "Visualizações",
+        "metricsSince": "Métricas desde {{date}}"
+    },
     "rating": {
         "singleReview": "avaliação",
         "multipleReviews": "avaliações"
@@ -866,6 +1036,25 @@
             "identityTheft": "Roubo de identidade",
             "scamOrFraud": "Golpe ou Fraude"
         }
+    },
+    "reports": {
+        "errorLoadingReasons": "Erro ao carregar motivos de denúncia. Tente novamente.",
+        "validationErrorTitle": "Erro de Validação",
+        "validationErrorMessage": "Por favor, selecione um motivo e preencha a descrição.",
+        "invalidTarget": "Usuário inválido para denúncia.",
+        "sendError": "Erro ao enviar denúncia. Tente novamente.",
+        "title": "Denunciar",
+        "details": "Detalhes da denúncia",
+        "success": "Denúncia enviada",
+        "reasonTitle": "Por que você está denunciando {{reportedName}}?",
+        "reasonSubtitle": "Sua denúncia é muito importante para manter nosso app seguro e agradável de usar. Ela é totalmente anônima.",
+        "loadingReasons": "Carregando motivos...",
+        "description": "Por favor, descreva o ocorrido. Assim podemos analisar melhor a denúncia.",
+        "placeholder": "Descreva o que aconteceu, quando ocorreu, contexto...",
+        "send": "Enviar denúncia",
+        "thanksTitle": "Obrigado pela denúncia!",
+        "thanksMessage": "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas cabíveis. Agradecemos sua colaboração para manter nossa comunidade segura.",
+        "close": "Fechar"
     },
     "resetPassword": {
         "confirmButton": "Confirmar",
@@ -1170,6 +1359,17 @@
             "description": "Você pode escolher doar o valor da mensagem"
         }
     },
+    "transactionCard": {
+        "sendTo": "Envio para {{name}}",
+        "receiveFrom": "Recebimento de {{name}}",
+        "receivedFrom": "Recebido de {{name}}",
+        "provisionedBalance": "Saldo provisionado",
+        "transaction": "Transação",
+        "descriptions": {
+            "messageReceived": "recebimento de mensagem",
+            "automaticDeposit": "depósito automático para pagamento"
+        }
+    },
     "transactionDetails": {
         "title": "Detalhes da Transação",
         "menu": {
@@ -1309,166 +1509,5 @@
             "bankRequired": "Por favor, preencha todos os dados bancários"
         }
     },
-    "Índice": "Índice",
-    "dateFormat": {
-        "today": "hoje às",
-        "yesterday": "ontem às",
-        "timeAgo": {
-            "day": "dia",
-            "days": "dias",
-            "week": "semana",
-            "weeks": "semanas",
-            "month": "mês",
-            "months": "meses",
-            "prefix": "há"
-        },
-        "errors": {
-            "invalidDate": "Data inválida",
-            "formatError": "Erro ao formatar a data:",
-            "successFormatError": "Erro ao formatar a data de sucesso:",
-            "lastAccessFormatError": "Erro ao formatar data de último acesso:"
-        }
-    },
-    "transactionCard": {
-        "sendTo": "Envio para {{name}}",
-        "receiveFrom": "Recebimento de {{name}}",
-        "receivedFrom": "Recebido de {{name}}",
-        "provisionedBalance": "Saldo provisionado",
-        "transaction": "Transação",
-        "descriptions": {
-            "messageReceived": "recebimento de mensagem",
-            "automaticDeposit": "depósito automático para pagamento"
-        }
-    },
-    "payments": {
-        "descriptions": {
-            "messagePayment": "Envio de mensagem",
-            "default": "Transação"
-        }
-    },
-    "profileStatistics": {
-        "last7Days": "Últimos 7 dias",
-        "general": "Geral",
-        "favorited": "Favoritado",
-        "messages": "Mensagens",
-        "rating": "Nota",
-        "views": "Visualizações",
-        "metricsSince": "Métricas desde {{date}}"
-    },
-    "modalScreen": {
-        "cancelMessage": "Cancelar Mensagem?",
-        "deleteConversations": "Apagar Conversas",
-        "cancel": "Cancelar",
-        "reportUser": "Denunciar Usuário",
-        "reportDescription": "Se este usuário teve um comportamento inadequado, selecione o motivo da denúncia. Sua identidade não será revelada.",
-        "cancelConfirmation": "Você está prestes a cancelar o envio da mensagem paga para {{userName}}.",
-        "reportOptions": {
-            "inappropriateBehavior": "Comportamento impróprio",
-            "harassment": "Assédio ou abuso verbal",
-            "offensiveContent": "Conteúdo ofensivo ou inapropriado",
-            "identityFraud": "Falsificação de identidade",
-            "scamFraud": "Golpe ou Fraude"
-        }
-    },
-
-
-
-
-
-    "chatsScreen": {
-        "menu": {
-            "refund": "Estorno",
-            "report": "Denunciar",
-            "mediation": "Mediação"
-        },
-        "facetec": {
-            "verificationComplete": "Verificação concluída",
-            "mandatoryResponseSent": "Resposta obrigatória enviada com sucesso",
-            "sendError": "Erro ao enviar",
-            "tryAgain": "Tente novamente",
-            "identityValidationError": "Erro ao validar sua identidade, tente novamente!"
-        },
-        "payment": {
-            "answer": "Resposta",
-            "message": "Mensagem",
-            "document": "Documento",
-            "image": "Imagem",
-            "video": "Vídeo"
-        },
-        "errors": {
-            "accessDenied": "Acesso negado à conversa, voltando...",
-            "conversationAccessDenied": "Acesso negado à conversa",
-            "conversationUnavailable": "Esta conversa não está disponível no momento."
-        },
-        "profilePhotoAlt": "Foto de perfil de {{name}}",
-        "onlineStatus": "• Online",
-        "noMessagesFound": "Nenhuma mensagem encontrada",
-        "chatBackgroundAlt": "Imagem de fundo do chat",
-        "messagePlaceholder": "Mensagem...",
-        "title": "Chats",
-        "searchPlaceholder": "Pesquisar por nome...",
-        "categories": {
-            "new": "Novas",
-            "read": "Lidas",
-            "unread": "Não lidas",
-            "expired": "Expiradas",
-            "finished": "Finalizadas",
-            "archived": "Arquivadas"
-        },
-        "emptyMessage": "Nenhuma conversa encontrada.",
-        "viewProfile": "Ver perfil",
-        "close": "Fechar"
-
-    },
-
-    "alertMessageProfileStatistic": {
-        "defaultTitle": "Voce possui Conta Profissional",
-        "defaultDescription": "Conclua seu cadastro completo para obter",
-        "clearFilters": "Limpar filtros"
-    },
-    
-    "reports": {
-        "errorLoadingReasons": "Erro ao carregar motivos de denúncia. Tente novamente.",
-        "validationErrorTitle": "Erro de Validação",
-        "validationErrorMessage": "Por favor, selecione um motivo e preencha a descrição.",
-        "invalidTarget": "Usuário inválido para denúncia.",
-        "sendError": "Erro ao enviar denúncia. Tente novamente.",
-        "title": "Denunciar",
-        "details": "Detalhes da denúncia",
-        "success": "Denúncia enviada",
-        "reasonTitle": "Por que você está denunciando {{reportedName}}?",
-        "reasonSubtitle": "Sua denúncia é muito importante para manter nosso app seguro e agradável de usar. Ela é totalmente anônima.",
-        "loadingReasons": "Carregando motivos...",
-        "description": "Por favor, descreva o ocorrido. Assim podemos analisar melhor a denúncia.",
-        "placeholder": "Descreva o que aconteceu, quando ocorreu, contexto...",
-        "send": "Enviar denúncia",
-        "thanksTitle": "Obrigado pela denúncia!",
-        "thanksMessage": "Recebemos sua denúncia. Nossa equipe vai analisar o caso e tomar as medidas cabíveis. Agradecemos sua colaboração para manter nossa comunidade segura.",
-        "close": "Fechar"
-    },
-    "blockUser": {
-        "trigger": {
-            "block": "Bloquear",
-            "unblock": "Desbloquear"
-        },
-        "title": {
-            "block": "Deseja bloquear {{name}}?",
-            "unblock": "Deseja desbloquear {{name}}?"
-        },
-        "description": {
-            "block": "Você e este usuário não poderão mais se comunicar por mensagens.",
-            "unblock": "Você e este usuário podem voltar a trocar mensagens."
-        },
-        "action": {
-            "block": "Bloquear",
-            "unblock": "Desbloquear"
-        },
-        "cancel": "Cancelar"
-    },
-    "clearConversation": {
-        "action": "Limpar conversa",
-        "confirmMessage": "Deseja limpar a conversa com {{conversationName}}?",
-        "cancel": "Cancelar"
-    }
-
+    "Índice": "Índice"
 }

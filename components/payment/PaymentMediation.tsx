@@ -54,35 +54,23 @@ export const PaymentMediation = ({
     () => [
       {
         code: "gave_up",
-        name: t("mediation.reason.gaveUp", "Desisti da mensagem"),
-        description: t(
-          "mediation.reason.gaveUp.desc",
-          "Você desistiu de continuar a conversa e quer solicitar mediação."
-        ),
+        name: t("mediation.reason.gaveUp"),
+        description: t("mediation.reason.gaveUp.desc"),
       },
       {
         code: "expired",
-        name: t("mediation.reason.expired", "Prazo esgotado"),
-        description: t(
-          "mediation.reason.expired.desc",
-          "O prazo de leitura/resposta expirou e você quer rever o pagamento."
-        ),
+        name: t("mediation.reason.expired"),
+        description: t("mediation.reason.expired.desc"),
       },
       {
         code: "fraud_scam",
-        name: t("mediation.reason.fraud", "Fraude/Golpe"),
-        description: t(
-          "mediation.reason.fraud.desc",
-          "Suspeita de comportamento fraudulento ou golpe na transação."
-        ),
+        name: t("mediation.reason.fraud"),
+        description: t("mediation.reason.fraud.desc"),
       },
       {
         code: "other",
-        name: t("mediation.reason.other", "Outros motivos"),
-        description: t(
-          "mediation.reason.other.desc",
-          "Outro motivo não listado acima. Descreva o ocorrido."
-        ),
+        name: t("mediation.reason.other"),
+        description: t("mediation.reason.other.desc"),
       },
     ],
     [t]
@@ -141,21 +129,15 @@ export const PaymentMediation = ({
     // regra: descrição é obrigatória (mantém consistência e ajuda análise)
     if (description.trim().length === 0) {
       Alert.alert(
-        t("mediation.validationErrorTitle", "Erro de Validação"),
-        t(
-          "mediation.validationErrorMessage",
-          "Por favor, descreva o ocorrido para prosseguir."
-        )
+        t("mediation.validationErrorTitle"),
+        t("mediation.validationErrorMessage")
       );
       return;
     }
 
     const idNum = Number(transactionId);
     if (!Number.isFinite(idNum)) {
-      Alert.alert(
-        t("error.title", "Erro"),
-        t("mediation.invalidTransaction", "Transação inválida.")
-      );
+      Alert.alert(t("error.title"), t("mediation.invalidTransaction"));
       return;
     }
 
@@ -172,12 +154,8 @@ export const PaymentMediation = ({
     } catch (err: any) {
       console.error("Erro ao solicitar mediação:", err);
       Alert.alert(
-        t("error.title", "Erro"),
-        err?.message ??
-          t(
-            "mediation.sendError",
-            "Não foi possível enviar a solicitação de mediação. Tente novamente."
-          )
+        t("error.title"),
+        err?.message ?? t("mediation.sendError")
       );
     } finally {
       setIsSubmitting(false);
@@ -202,7 +180,7 @@ export const PaymentMediation = ({
         }}
       >
         <ActionsheetDragIndicatorWrapper>
-          <ActionsheetDragIndicator bgColor="#E5E5E5" />
+          <ActionsheetDragIndicator />
         </ActionsheetDragIndicatorWrapper>
 
         {/* Header */}
@@ -235,10 +213,10 @@ export const PaymentMediation = ({
             flex={1}
           >
             {step === 1
-              ? t("mediation.title", "Mediação")
+              ? t("mediation.title")
               : step === 2
-              ? t("mediation.details", "Detalhes da mediação")
-              : t("mediation.success", "Solicitação enviada")}
+              ? t("mediation.details")
+              : t("mediation.success")}
           </Text>
 
           {step === 3 ? (
@@ -267,13 +245,10 @@ export const PaymentMediation = ({
           <VStack w="100%" px={0}>
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
               <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800">
-                {t("mediation.reasonTitle", "Qual o motivo da mediação?")}
+                {t("mediation.reasonTitle")}
               </Text>
               <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
-                {t(
-                  "mediation.reasonSubtitle",
-                  "Explique o que aconteceu para que nossa equipe possa avaliar seu pedido."
-                )}
+                {t("mediation.reasonSubtitle")}
               </Text>
             </VStack>
 
@@ -363,10 +338,7 @@ export const PaymentMediation = ({
             </HStack>
 
             <Text fontSize={14} color="$gray600" mb={3}>
-              {t(
-                "mediation.description",
-                "Descreva o ocorrido com detalhes. Isso ajuda a agilizar a análise."
-              )}
+              {t("mediation.description")}
             </Text>
 
             <Textarea
@@ -383,10 +355,7 @@ export const PaymentMediation = ({
               <TextareaInput
                 value={description}
                 onChangeText={setDescription}
-                placeholder={t(
-                  "mediation.placeholder",
-                  "Ex.: Enviei a mensagem em 12/08, não foi lida dentro do prazo..."
-                )}
+                placeholder={t("mediation.placeholder")}
                 style={{ color: "#222", fontSize: 16, backgroundColor: "transparent" }}
                 maxLength={500}
                 autoFocus
@@ -413,7 +382,7 @@ export const PaymentMediation = ({
                 </ButtonIcon>
               ) : (
                 <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
-                  {t("mediation.send", "Enviar solicitação")}
+                  {t("mediation.send")}
                 </ButtonText>
               )}
             </Button>
@@ -443,7 +412,7 @@ export const PaymentMediation = ({
               <Octicons name="check-circle" size={48} color={Colors.primaryDefault} />
             </Box>
             <Text fontSize={19} fontWeight="bold" color="#222" mb={1} textAlign="center">
-              {t("mediation.thanksTitle", "Solicitação de mediação enviada!")}
+              {t("mediation.thanksTitle")}
             </Text>
             <Text
               fontSize="$sm"
@@ -452,14 +421,11 @@ export const PaymentMediation = ({
               textAlign="center"
               lineHeight={20}
             >
-              {t(
-                "mediation.thanksMessage",
-                "Recebemos seu pedido. Nossa equipe analisará o caso e retornará com a decisão."
-              )}
+              {t("mediation.thanksMessage")}
             </Text>
             <Button mt={1} py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
               <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
-                {t("mediation.close", "Fechar")}
+                {t("mediation.close")}
               </ButtonText>
             </Button>
           </VStack>

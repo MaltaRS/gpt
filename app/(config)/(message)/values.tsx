@@ -212,7 +212,7 @@ export default function ConfigDefinedValueMsgScreen() {
                 <GlueBox px="$1" pb="$4">
                     
                     <Button onPress={handleSave}>
-                        <ButtonText size="lg">{t("price.saveButton")}</ButtonText>
+                        <ButtonText>{t("price.saveButton")}</ButtonText>
                     </Button>
 
                 </GlueBox>

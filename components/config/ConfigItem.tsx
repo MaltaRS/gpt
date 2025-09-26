@@ -31,7 +31,7 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
           </GlueBox>
         ) : null}
 
-        <Paragraph 
+        <Paragraph color={color} 
           flex={1} >
           {title}
         </Paragraph>

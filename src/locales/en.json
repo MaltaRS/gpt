@@ -64,7 +64,8 @@
             "inviteValidTitle": "Valid Invite",
             "noInvite": "No invite code",
             "requestInvite": "Request invite",
-            "title": "Title"
+            "title": "Validate account"
+
         }
     },
     "awaitingApproval": {
@@ -120,7 +121,9 @@
     "changePassword": {
         "title": "Change Password"
     },
+
     "changePasswordScreen": {
+        "title": "Change Password",
         "button": {
             "submit": "Submit",
             "submitting": "Submitting..."
@@ -129,12 +132,6 @@
             "unexpected": "An unexpected error occurred"
         },
         "fields": {
-            "confirm": {
-                "label": "Confirm New Password",
-                "mismatch": "Values do not match",
-                "required": "This field is required",
-                "placeholder": "Confirm your new password"
-            },
             "current": {
                 "label": "Current Password",
                 "required": "This field is required",
@@ -142,17 +139,34 @@
             },
             "new": {
                 "label": "New Password",
-                "minLength": "Minimum length required",
-                "regex": "Invalid format",
-                "placeholder": "Enter your new password"
+                "placeholder": "Enter your new password",
+                "minLength": "The password must be at least 6 characters long",
+                "regex": "The new password must include at least 1 uppercase letter, 1 lowercase letter, and 1 number"
+            },
+            "confirm": {
+                "label": "Confirm New Password",
+                "mismatch": "The values do not match",
+                "required": "This field is required",
+                "placeholder": "Confirm your new password"
             }
+        },
+        "notice": {
+            "title": "Security tip",
+            "description": "Use a strong, unique password with at least 6 characters, including uppercase and lowercase letters and numbers."
+        },
+        "modal": {
+            "title": "Check your email",
+            "message": "We’ve sent an email to {{email}} to confirm your password change.",
+            "confirmText": "Continue"
         },
         "error": {
             "saveCard": "Error saving card",
             "processCard": "Error processing card"
         }
     },
-    "chatOptions": {
+
+
+"chatOptions": {
         "title": "Chats",
         "export": "Export chats",
         "archiveAll": "Archive all chats",
@@ -887,6 +901,7 @@
         "endTime": "End time",
         "vacationWarning": "During the vacation period, your profile will not be displayed in Explorer tabs",
         "vacationPeriodTitle": "Vacation Period"
+       
     },
     "profile": {
         "title": "Profile",
@@ -1426,6 +1441,37 @@
         },
         "defaultBalance": "{{defaultBalance}}"
     },
-    "Índice": "Index"
+    "Índice": "Index",
+
+    "mediation": {
+        "title": "Mediation",
+        "details": "Mediation details",
+        "success": "Request sent",
+        "reasonTitle": "What is the reason for the mediation?",
+        "reasonSubtitle": "Explain what happened so our team can review your request.",
+        "reason": {
+            "gaveUp": "I gave up on the message",
+            "gaveUp.desc": "You gave up continuing the conversation and want to request mediation.",
+            "expired": "Time expired",
+            "expired.desc": "The reading/response time has expired and you want to review the payment.",
+            "fraud": "Fraud/Scam",
+            "fraud.desc": "Suspicion of fraudulent behavior or scam in the transaction.",
+            "other": "Other reasons",
+            "other.desc": "Another reason not listed above. Please describe what happened."
+        },
+        "description": "Describe what happened in detail. This helps speed up the review process.",
+        "placeholder": "E.g.: I sent the message on 08/12, it was not read within the time limit...",
+        "send": "Send request",
+        "thanksTitle": "Mediation request sent!",
+        "thanksMessage": "We have received your request. Our team will review the case and return with a decision.",
+        "close": "Close",
+        "validationErrorTitle": "Validation Error",
+        "validationErrorMessage": "Please describe what happened to proceed.",
+        "invalidTransaction": "Invalid transaction.",
+        "sendError": "Unable to send the mediation request. Please try again."
+    }
+
+
+
 }
 

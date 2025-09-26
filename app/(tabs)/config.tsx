@@ -210,6 +210,7 @@ const ConfigScreen = () => {
                   title={t("config.items.signOut")}
                   icon={LogOut}
                   color="#FF3B30"
+                  textColor="#FF3B30"
                   onPress={() => setModalVisible(true)}
                 />
               </VStack>
