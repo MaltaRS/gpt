@@ -754,11 +754,14 @@
         "title": "Notificações",
         "sectionMessages": "Notificações de mensagem",
         "sectionEmail": "Notificações por email",
+        "sectionSounds": "Sons",
         "showNotifications": "Mostrar notificações",
         "payments": "Pagamentos",
         "support": "Suporte",
         "solicitation": "Solicitação de mensagem",
-        "headerTitle": "Notificações"
+        "headerTitle": "Notificações",
+        "messageSound": "Som ao receber mensagem",
+        "notificationReadSound": "Som ao continuar fila de mensagens"
     },
     "password": {
         "title": "Bem-vindo de volta.",

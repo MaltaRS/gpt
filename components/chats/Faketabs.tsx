@@ -10,10 +10,12 @@ import { findFirstEligibleConversation } from "@/connection/conversations/Conver
 
 import { NoConversationModal } from "@/components/ui/NoConversationModal";
 import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
+import { useSettings } from "@/hooks/SettingsHook";
 
 export const FakeTabs = () => {
     const router = useRouter();
     const { playMessageAudio } = useAudioPlayerHook();
+    const { settings } = useSettings();
 
     const [isLoading, setIsLoading] = useState(false);
     const [showNoConversationModal, setShowNoConversationModal] =
@@ -25,8 +27,12 @@ export const FakeTabs = () => {
         try {
             setIsLoading(true);
 
-            // Tocar áudio da mensagem
-            await playMessageAudio();
+            // Tocar áudio da mensagem apenas se a configuração estiver habilitada
+            if (
+                settings?.customSettings?.sound?.notificationReadSound !== false
+            ) {
+                await playMessageAudio();
+            }
 
             const firstConversation = await findFirstEligibleConversation();
 

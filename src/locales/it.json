@@ -757,11 +757,14 @@
         "title": "Notifiche",
         "sectionMessages": "Notifiche dei messaggi",
         "sectionEmail": "Notifiche via email",
+        "sectionSounds": "Suoni",
         "showNotifications": "Mostra notifiche",
         "payments": "Pagamenti",
         "support": "Supporto",
         "solicitation": "Richiesta di messaggio",
-        "headerTitle": "Notifiche"
+        "headerTitle": "Notifiche",
+        "messageSound": "Suono alla ricezione del messaggio",
+        "notificationReadSound": "Suono quando si continua la coda dei messaggi"
     },
     "password": {
         "title": "Bentornato.",

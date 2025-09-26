@@ -4,9 +4,13 @@ import {
     getNotificationCount,
     readNotification,
 } from "@/connection/notifications/NotificationConnection";
+import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
+import { useSettings } from "./SettingsHook";
 
 export const useNotifications = () => {
     const queryClient = useQueryClient();
+    const { playMessageAudio } = useAudioPlayerHook();
+    const { settings } = useSettings();
 
     const { data: paginatedNotifications, isLoading: isLoadingNotifications } =
         useQuery({
@@ -24,6 +28,11 @@ export const useNotifications = () => {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
             queryClient.invalidateQueries({ queryKey: ["notificationsCount"] });
+
+            // Tocar som se a configuração estiver habilitada
+            if (settings?.customSettings?.sound?.notificationReadSound !== false) {
+                playMessageAudio();
+            }
         },
     });
 

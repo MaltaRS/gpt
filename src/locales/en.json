@@ -817,11 +817,14 @@
         "title": "Notifications",
         "sectionMessages": "Message notifications",
         "sectionEmail": "Email notifications",
+        "sectionSounds": "Sounds",
         "showNotifications": "Show notifications",
         "payments": "Payments",
         "support": "Support",
         "solicitation": "Message request",
-        "headerTitle": "Notifications"
+        "headerTitle": "Notifications",
+        "messageSound": "Sound when receiving message",
+        "notificationReadSound": "Sound when continuing message queue"
     },
     "password": {
         "title": "Welcome back.",

@@ -11,6 +11,8 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { useAuth } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
+import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
+import { useSettings } from "@/hooks/SettingsHook";
 
 export type SendMessageParams = {
     conversationId: string;
@@ -46,11 +48,18 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const { user } = useAuth();
     const { socket } = useSocket();
     const queryClient = useQueryClient();
+    const { playMessageAudio } = useAudioPlayerHook();
+    const { settings } = useSettings();
 
     useEffect(() => {
         if (!socket || !user) return;
 
         function handleNewMessage(newMessage: any) {
+            // Tocar som da mensagem apenas se não for do usuário logado e se o som estiver habilitado
+            if (newMessage.senderId !== user?.id && settings?.customSettings?.sound?.messageSound !== false) {
+                playMessageAudio();
+            }
+
             queryClient.setQueryData(
                 ["conversations"],
                 (oldConversations: any) => {
@@ -283,7 +292,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             socket.off("markedAsRead", handleMarkedAsRead);
             socket.off("priorityChanged", handlePriorityChanged);
         };
-    }, [socket, user, queryClient]);
+    }, [socket, user, queryClient, playMessageAudio, settings]);
 
     const joinConversation = useCallback(
         ({ conversationId }: { conversationId: string }) => {

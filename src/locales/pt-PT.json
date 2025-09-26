@@ -239,10 +239,14 @@
         "title": "Notificações",
         "sectionMessages": "Notificações de mensagens",
         "sectionEmail": "Notificações por e-mail",
+        "sectionSounds": "Sons",
         "showNotifications": "Mostrar notificações",
         "payments": "Pagamentos",
         "support": "Suporte",
-        "solicitation": "Pedido de mensagem"
+        "solicitation": "Pedido de mensagem",
+        "headerTitle": "Notificações",
+        "messageSound": "Som ao receber mensagem",
+        "notificationReadSound": "Som ao continuar fila de mensagens"
     },
     "accountType": {
         "title": "Tipo de Conta",

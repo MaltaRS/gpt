@@ -772,11 +772,14 @@
         "title": "Notificaciones",
         "sectionMessages": "Notificaciones de mensajes",
         "sectionEmail": "Notificaciones por correo",
+        "sectionSounds": "Sonidos",
         "showNotifications": "Mostrar notificaciones",
         "payments": "Pagos",
         "support": "Soporte",
         "solicitation": "Solicitud de mensaje",
-        "headerTitle": "Notificaciones"
+        "headerTitle": "Notificaciones",
+        "messageSound": "Sonido al recibir mensaje",
+        "notificationReadSound": "Sonido al continuar cola de mensajes"
     },
     "password": {
         "title": "Bienvenido de nuevo.",

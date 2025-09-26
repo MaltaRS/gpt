@@ -757,11 +757,14 @@
         "title": "Уведомления",
         "sectionMessages": "Уведомления о сообщениях",
         "sectionEmail": "Уведомления по email",
+        "sectionSounds": "Звуки",
         "showNotifications": "Показывать уведомления",
         "payments": "Платежи",
         "support": "Поддержка",
         "solicitation": "Запрос сообщения",
-        "headerTitle": "Уведомления"
+        "headerTitle": "Уведомления",
+        "messageSound": "Звук при получении сообщения",
+        "notificationReadSound": "Звук при продолжении очереди сообщений"
     },
     "password": {
         "title": "С возвращением.",
