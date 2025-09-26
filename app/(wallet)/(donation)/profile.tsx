@@ -151,146 +151,147 @@ export default function ProfileInstitution() {
                 );
             }
         });
-
-        const AboutSection = () => (
-            <View style={{ flex: 1 }}>
-                <ScrollView
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ paddingVertical: 16 }}
-                >
-                    <VStack gap="$2">
-                        <Title>{t("institution.sections.aboutUs")}</Title>
-                        <Paragraph textAlign="justify" size="sm" flex={1}>
-                            {institutionData.description ||
-                                t("institution.sections.noDescription")}
-                        </Paragraph>
-                    </VStack>
-                </ScrollView>
-            </View>
-        );
-
-        const DonationsSection = () => (
-            <VStack mt="$4" gap="$4">
-                <VStack gap="$2">
-                    <Title>{t("institution.sections.socialReason")}</Title>
-                    <Paragraph size="sm">
-                        {institutionData.socialReason ||
-                            t("institution.sections.socialReasonNotProvided")}
-                    </Paragraph>
-                </VStack>
-
-                <VStack gap="$2">
-                    <Title>{t("institution.sections.cnpj")}</Title>
-                    <Paragraph size="sm">
-                        {institutionData.document ||
-                            t("institution.sections.cnpjNotProvided")}
-                    </Paragraph>
-                </VStack>
-
-                <VStack gap="$2">
-                    <Title>{t("institution.sections.address")}</Title>
-                    <Paragraph size="sm">
-                        {institutionData.address ||
-                            t("institution.sections.addressNotProvided")}
-                    </Paragraph>
-                </VStack>
-
-                <VStack gap="$2">
-                    <Title>{t("institution.sections.contacts")}</Title>
-                    <Paragraph size="sm">
-                        {institutionData.email ||
-                            t("institution.sections.emailNotProvided")}
-                    </Paragraph>
-                    <Paragraph size="sm">
-                        {institutionData.phone ||
-                            t("institution.sections.phoneNotProvided")}
-                    </Paragraph>
-                </VStack>
-
-                <VStack gap="$2">
-                    <Title>{t("institution.sections.website")}</Title>
-                    <Pressable
-                        onPress={() => handleOpenLink(institutionData.link)}
-                    >
-                        <Paragraph color="#0097E6" size="sm">
-                            {institutionData.link ||
-                                t("institution.sections.noLinkProvided")}
-                        </Paragraph>
-                    </Pressable>
-                </VStack>
-            </VStack>
-        );
-
-        return (
-            <BaseContainer>
-                <VStack gap="$4">
-                    <HeaderContainer title={t("institution.title")} />
-
-                    <ScrollView
-                        mt="$2"
-                        showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{ paddingBottom: 10 }}
-                    >
-                        <ProfileHeader
-                            name={institutionData.name}
-                            image={institutionData.image}
-                            bio={institutionData.bio}
-                            categories={institutionData.tags}
-                            city={institutionData.city}
-                            state={institutionData.state}
-                        />
-
-                        <HStack
-                            backgroundColor="$gray100"
-                            p="$1"
-                            borderRadius="$full"
-                            alignItems="center"
-                            justifyContent="center"
-                            alignSelf="center"
-                            width="$full"
-                            marginTop="$4"
-                        >
-                            <TabButton
-                                title={t("institution.tabs.about")}
-                                isActive={activeTab === "sobre"}
-                                onPress={() => setActiveTab("sobre")}
-                            />
-                            <TabButton
-                                title={t("institution.tabs.information")}
-                                isActive={activeTab === "informacoes"} // 🔧 FIX
-                                onPress={() => setActiveTab("informacoes")} // 🔧 FIX
-                            />
-                        </HStack>
-
-                        {activeTab === "sobre" ? (
-                            <AboutSection />
-                        ) : (
-                            <DonationsSection />
-                        )}
-                    </ScrollView>
-                </VStack>
-
-                <VStack
-                    position="absolute"
-                    bottom={0}
-                    left={0}
-                    right={0}
-                    backgroundColor="$white"
-                    p="$3"
-                    pb="$6"
-                >
-                    <Button
-                        onPress={() => {
-                            router.push(
-                                `/(wallet)/(donation)/institution?id=${institutionId}`,
-                            );
-                        }}
-                        disabled={false}
-                    >
-                        <ButtonText>{t("institution.donateButton")}</ButtonText>
-                    </Button>
-                </VStack>
-            </BaseContainer>
-        );
     };
+
+    const AboutSection = () => (
+        <View style={{ flex: 1 }}>
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={{
+                    paddingVertical: 16,
+                    flex: 1,
+                }}
+            >
+                <VStack gap="$2" flex={1}>
+                    <Title>{t("institution.sections.aboutUs")}</Title>
+                    <Paragraph textAlign="left" size="sm">
+                        {institutionData.description ||
+                            t("institution.sections.noDescription")}
+                    </Paragraph>
+                </VStack>
+            </ScrollView>
+        </View>
+    );
+
+    const DonationsSection = () => (
+        <VStack mt="$4" gap="$4">
+            <VStack gap="$2">
+                <Title>{t("institution.sections.socialReason")}</Title>
+                <Paragraph size="sm">
+                    {institutionData.socialReason ||
+                        t("institution.sections.socialReasonNotProvided")}
+                </Paragraph>
+            </VStack>
+
+            <VStack gap="$2">
+                <Title>{t("institution.sections.cnpj")}</Title>
+                <Paragraph size="sm">
+                    {institutionData.document ||
+                        t("institution.sections.cnpjNotProvided")}
+                </Paragraph>
+            </VStack>
+
+            <VStack gap="$2">
+                <Title>{t("institution.sections.address")}</Title>
+                <Paragraph size="sm">
+                    {institutionData.address ||
+                        t("institution.sections.addressNotProvided")}
+                </Paragraph>
+            </VStack>
+
+            <VStack gap="$2">
+                <Title>{t("institution.sections.contacts")}</Title>
+                <Paragraph size="sm">
+                    {institutionData.email ||
+                        t("institution.sections.emailNotProvided")}
+                </Paragraph>
+                <Paragraph size="sm">
+                    {institutionData.phone ||
+                        t("institution.sections.phoneNotProvided")}
+                </Paragraph>
+            </VStack>
+
+            <VStack gap="$2">
+                <Title>{t("institution.sections.website")}</Title>
+                <Pressable onPress={() => handleOpenLink(institutionData.link)}>
+                    <Paragraph color="#0097E6" size="sm">
+                        {institutionData.link ||
+                            t("institution.sections.noLinkProvided")}
+                    </Paragraph>
+                </Pressable>
+            </VStack>
+        </VStack>
+    );
+
+    return (
+        <BaseContainer>
+            <VStack gap="$4">
+                <HeaderContainer title={t("institution.title")} />
+
+                <ScrollView
+                    mt="$2"
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ paddingBottom: 10 }}
+                >
+                    <ProfileHeader
+                        name={institutionData.name}
+                        image={institutionData.image}
+                        bio={institutionData.bio}
+                        categories={institutionData.tags}
+                        city={institutionData.city}
+                        state={institutionData.state}
+                    />
+
+                    <HStack
+                        backgroundColor="$gray100"
+                        p="$1"
+                        borderRadius="$full"
+                        alignItems="center"
+                        justifyContent="center"
+                        alignSelf="center"
+                        width="$full"
+                        marginTop="$4"
+                    >
+                        <TabButton
+                            title={t("institution.tabs.about")}
+                            isActive={activeTab === "sobre"}
+                            onPress={() => setActiveTab("sobre")}
+                        />
+                        <TabButton
+                            title={t("institution.tabs.information")}
+                            isActive={activeTab === "informacoes"} // 🔧 FIX
+                            onPress={() => setActiveTab("informacoes")} // 🔧 FIX
+                        />
+                    </HStack>
+
+                    {activeTab === "sobre" ? (
+                        <AboutSection />
+                    ) : (
+                        <DonationsSection />
+                    )}
+                </ScrollView>
+            </VStack>
+
+            <VStack
+                position="absolute"
+                bottom={0}
+                left={0}
+                right={0}
+                backgroundColor="$white"
+                p="$3"
+                pb="$6"
+            >
+                <Button
+                    onPress={() => {
+                        router.push(
+                            `/(wallet)/(donation)/institution?id=${institutionId}`,
+                        );
+                    }}
+                    disabled={false}
+                >
+                    <ButtonText>{t("institution.donateButton")}</ButtonText>
+                </Button>
+            </VStack>
+        </BaseContainer>
+    );
 }

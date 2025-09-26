@@ -47,9 +47,6 @@ export default function TabLayout() {
         useState(false);
     const { playMessageAudio } = useAudioPlayerHook();
 
-    // Garantir que as tabs não fiquem atrás da navigation bar do Android
-    const bottomPadding = Math.max(8, insets.bottom);
-
     const tabs: TabProps[] = [
         {
             name: "explore",
@@ -109,7 +106,6 @@ export default function TabLayout() {
                 <HStack
                     py="$2"
                     px="$8"
-                    pb={bottomPadding}
                     borderTopStartRadius={16}
                     borderTopEndRadius={16}
                     bg="$white"
