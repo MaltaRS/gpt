@@ -8,7 +8,7 @@ import {
     TabTriggerProps,
 } from "expo-router/ui";
 
-import { useRouter } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -24,6 +24,7 @@ import { findFirstEligibleConversation } from "@/connection/conversations/Conver
 import { TabButton } from "@/components/tabs/TabButton";
 import { NoConversationModal } from "@/components/ui/NoConversationModal";
 import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
+import { useSettings } from "@/hooks/SettingsHook";
 
 export type TabName = "chats" | "explore" | "wallet" | "config";
 
@@ -35,9 +36,13 @@ export type TabProps = {
 export default function TabLayout() {
     const router = useRouter();
     const { user } = useAuth();
+    const pathname = usePathname();
     const isKeyboardVisible = useKeyboardVisibility();
     const insets = useSafeAreaInsets();
+    const { settings } = useSettings();
+
     const [isLoading, setIsLoading] = useState(false);
+
     const [showNoConversationModal, setShowNoConversationModal] =
         useState(false);
     const { playMessageAudio } = useAudioPlayerHook();
@@ -74,13 +79,18 @@ export default function TabLayout() {
         try {
             setIsLoading(true);
 
-            // Tocar áudio da mensagem
-            await playMessageAudio();
+            if (
+                settings?.customSettings?.sound?.notificationReadSound !== false
+            ) {
+                await playMessageAudio();
+            }
 
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
-                router.push(`/(conversations)/${firstConversation.id}`);
+                if (!pathname.includes("/(conversations)")) {
+                    router.push(`/(conversations)/${firstConversation.id}`);
+                }
             } else {
                 setShowNoConversationModal(true);
             }

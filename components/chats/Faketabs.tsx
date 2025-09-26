@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useRouter } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
 
@@ -10,9 +10,12 @@ import { findFirstEligibleConversation } from "@/connection/conversations/Conver
 
 import { NoConversationModal } from "@/components/ui/NoConversationModal";
 import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
+import { useSettings } from "@/hooks/SettingsHook";
 
 export const FakeTabs = () => {
+    const pathname = usePathname();
     const router = useRouter();
+    const { settings } = useSettings();
     const { playMessageAudio } = useAudioPlayerHook();
 
     const [isLoading, setIsLoading] = useState(false);
@@ -25,13 +28,18 @@ export const FakeTabs = () => {
         try {
             setIsLoading(true);
 
-            // Tocar áudio da mensagem
-            await playMessageAudio();
+            if (
+                settings?.customSettings?.sound?.notificationReadSound !== false
+            ) {
+                await playMessageAudio();
+            }
 
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
-                router.push(`/(conversations)/${firstConversation.id}`);
+                if (!pathname.includes("/(conversations)")) {
+                    router.push(`/(conversations)/${firstConversation.id}`);
+                }
             } else {
                 setShowNoConversationModal(true);
             }

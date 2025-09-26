@@ -39,10 +39,6 @@ import { ProfessionalOnboardingFlow } from "@/components/signup/ProfessionalOnbo
 const AccountType = () => {
     const { user } = useAuth();
     const { t } = useTranslation();
-
-
-    console.log(user);
-    
     const router = useRouter();
     const queryClient = useQueryClient();
 

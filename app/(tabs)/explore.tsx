@@ -517,9 +517,9 @@ const ExploreScreen = () => {
     };
 
     const EmptyListComponent = ({
-        message = message,
-        title = title,
-        suggestion = suggestion,
+        message = "",
+        title = "",
+        suggestion = "",
         onPress,
     }: EmptyListComponentProps) => (
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
@@ -553,10 +553,39 @@ const ExploreScreen = () => {
         </Box>
     );
 
+    const handleMainRefresh = useCallback(async () => {
+        await Promise.all([
+            queryClient.invalidateQueries({
+                queryKey: ["popularUsers", currentFilters],
+            }),
+            queryClient.invalidateQueries({
+                queryKey: ["recentUsers"],
+            }),
+            queryClient.invalidateQueries({
+                queryKey: ["trendingUsers"],
+            }),
+            queryClient.invalidateQueries({
+                queryKey: ["favoritesUsers"],
+            }),
+            queryClient.invalidateQueries({
+                queryKey: ["rankingTop10"],
+            }),
+        ]);
+    }, [currentFilters, queryClient]);
+
+    const isMainRefreshing =
+        isLoadingPopularUsers ||
+        isLoadingRecentUsers ||
+        isLoadingTrendingUsers ||
+        isLoadingFavorites ||
+        isLoadingRanking;
+
     const renderContent = (): React.ReactElement => {
         return (
             <FlatList
                 data={[{ key: "content" }]}
+                refreshing={isMainRefreshing}
+                onRefresh={handleMainRefresh}
                 renderItem={() => (
                     <Fragment>
                         {isSearching ? (
