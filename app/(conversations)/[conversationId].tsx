@@ -1,11 +1,10 @@
-import { Fragment, useEffect, useRef, useState, useMemo } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import { ScrollView } from "react-native";
 
 import { ProfileName, Label, Tag } from "@/components/typography";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
-import Report from "@/assets/icons/appIcons/report.svg";
 
 // ✅ ADICIONAR: Import do modal FaceTec
 import { FaceTecVerificationModal } from "@/components/facetec/FaceTecVerificationModal";
@@ -37,6 +36,7 @@ import { User } from "@/Context/AuthProvider";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
 import { ConversationHeaderSkeleton } from "@/components/chats/ConversationHeaderSkeleton";
+import { useUserActions } from "@/hooks/useUserActions";
 import { findConversationById } from "@/connection/conversations/ConversationConnection";
 import { ConversationSkeleton } from "@/components/chats/ConversationSkeleton";
 import { InternalMessages } from "@/components/chats/InternalMessages";
@@ -46,8 +46,9 @@ import { Message } from "@/components/tabs/conversations/Message";
 import { Confirmation } from "@/components/payment/Confirmation";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
-import { ActionMenu, ActionMenuItem } from "@/components/ui/ActionMenu";
 import { ProfileMenu } from "@/components/profile/ProfileMenu";
+import { BlockUser } from "@/components/tabs/conversations/BlockUser";
+import { ReportUser } from "@/components/tabs/conversations/ReportUser";
 
 import { FakeTabs } from "@/components/chats/Faketabs";
 import { GoBack } from "@/components/ui/GoBack";
@@ -84,41 +85,13 @@ const ChatsScreen = () => {
     const [showFaceTecModal, setShowFaceTecModal] = useState(false);
     const [pendingMessage, setPendingMessage] = useState("");
 
+    const [showBlockModal, setShowBlockModal] = useState(false);
+    const [showReportModal, setShowReportModal] = useState(false);
+
     const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
     const [showReviewModal, setShowReviewModal] = useState(false);
 
-    const handleBlock = () => {}; // depois pluga seu modal de bloqueio
     const handlePayments = () => {}; // depois abre seu fluxo de pagamento
-    const handleReport = () => {};
-
-    const chatMenuItems: ActionMenuItem[] = [
-        {
-            key: "refund",
-            label: "Estorno",
-            // icon: <Refund width={16} height={16} />, // use seu SVG se existir
-            icon: (
-                <MaterialIcons name="undo" size={18} color={Colors.gray700} />
-            ), // fallback
-        },
-        {
-            key: "report",
-            label: "Denunciar",
-            icon: <Report width={17} height={17} />,
-            danger: true,
-        },
-        {
-            key: "mediation",
-            label: "Mediação",
-            // icon: <Mediation width={16} height={16} />, // use seu SVG se existir
-            icon: (
-                <MaterialIcons
-                    name="handshake"
-                    size={18}
-                    color={Colors.gray700}
-                />
-            ), // fallback
-        },
-    ];
 
     const { conversationId } = useLocalSearchParams<{
         conversationId: string;
@@ -463,6 +436,16 @@ const ChatsScreen = () => {
 
     const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
     const isOnline = onlineUsers.includes(Number(contact?.id));
+
+    const { handleBlock, handleReport, submitBlock, submitReport } =
+        useUserActions({
+            userId: String(contact?.id || ""),
+            userUuid: contact?.uuid || "",
+            userName: contact?.name || "",
+            isBlocked: false, // We'll handle this in the ProfileMenu
+            onBlockModalOpen: () => setShowBlockModal(true),
+            onReportModalOpen: () => setShowReportModal(true),
+        });
 
     if (error && !isLoading) {
         return (
@@ -863,6 +846,27 @@ const ChatsScreen = () => {
                             router.back();
                         }}
                     />
+                )}
+
+                {contact && (
+                    <>
+                        <BlockUser
+                            blockedId={String(contact.id)}
+                            blockedName={contact.name}
+                            onClose={() => setShowBlockModal(false)}
+                            onBlock={submitBlock}
+                            isBlocked={false}
+                            showTrigger={false}
+                            isOpen={showBlockModal}
+                        />
+                        <ReportUser
+                            reportedId={String(contact.id)}
+                            reportedName={contact.name}
+                            isOpen={showReportModal}
+                            onClose={() => setShowReportModal(false)}
+                            onReport={submitReport}
+                        />
+                    </>
                 )}
             </>
         </BaseContainer>

@@ -7,7 +7,6 @@ import { Text, Paragraph, Title } from "@/components/typography";
 import { Button } from "@/components/ui/Button";
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
-
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import {
@@ -36,7 +35,7 @@ import { AlertMessage } from "@/components/ui/AlertMessage";
 
 import { useAuth, User } from "@/Context/AuthProvider";
 import { useSocket } from "@/Context/SocketProvider";
-import { useBlockUser } from "@/hooks/BlockUser";
+import { useUserActions } from "@/hooks/useUserActions";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
     GetUserProfile,
@@ -46,7 +45,6 @@ import {
 } from "@/connection/auth/UserConnection";
 import { formatCentsToMoney } from "@/utils/money";
 import { handleFavorite } from "@/utils/favorites";
-import { toast } from "burnt";
 
 type ExtendedUser = User & {
     isFavorited?: boolean;
@@ -68,7 +66,6 @@ export default function ProfileScreen() {
     const queryClient = useQueryClient();
     const { userUuid, search } = useLocalSearchParams<SearchParams>();
     const { user } = useAuth();
-    const { block, unblock } = useBlockUser();
     const { socket } = useSocket();
 
     const [creatingConversation, setCreatingConversation] = useState(false);
@@ -112,6 +109,15 @@ export default function ProfileScreen() {
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
 
+    const { submitBlock, submitReport } = useUserActions({
+        userId: String(validatedUser.id || ""),
+        userUuid: validatedUser.uuid || "",
+        userName: validatedUser.name,
+        isBlocked: !!validatedUser.isBlocked,
+        onBlockModalOpen: () => setShowBlockModal(true),
+        onReportModalOpen: () => setShowReportModal(true),
+    });
+
     function handleCreateConversation() {
         if (!socket || !validatedUser || creatingConversation) return;
         setCreatingConversation(true);
@@ -133,38 +139,6 @@ export default function ProfileScreen() {
                 setCreatingConversation(false);
             },
         );
-    }
-
-    function handleBlock() {
-        if (!validatedUser.id) return;
-        const id = validatedUser.id.toString();
-        const onSuccess = () => {
-            queryClient.setQueryData(
-                ["isBlocked", userUuid],
-                !validatedUser.isBlocked,
-            );
-            setShowBlockModal(false);
-            toast({
-                title: validatedUser.isBlocked
-                    ? t("profile.unblockedSuccess")
-                    : t("profile.blockedSuccess"),
-                haptic: "success",
-            });
-        };
-        validatedUser.isBlocked
-            ? unblock.mutate(id, { onSuccess })
-            : block.mutate(id, { onSuccess });
-    }
-
-    function handleReport(reason: string, description: string) {
-        if (!validatedUser.id) return;
-        setTimeout(() => {
-            toast({
-                title: t("report.success", "Denúncia enviada com sucesso!"),
-                haptic: "success",
-            });
-            setShowReportModal(false);
-        }, 1000);
     }
 
     function Header() {
@@ -316,9 +290,12 @@ export default function ProfileScreen() {
                                                     color={Colors.gray400}
                                                 />
                                             }
-                                            title={t("profile.noProfessionalAccount.title")}
-                                            description={t("profile.noProfessionalAccount.description")}
-
+                                            title={t(
+                                                "profile.noProfessionalAccount.title",
+                                            )}
+                                            description={t(
+                                                "profile.noProfessionalAccount.description",
+                                            )}
                                         />
                                         <Pressable
                                             onPress={() =>
@@ -328,9 +305,10 @@ export default function ProfileScreen() {
                                             }
                                         >
                                             <Text color="#00A8FF" fontSize={14}>
-                                                {t("profile.noProfessionalAccount.upgradeLink")}
+                                                {t(
+                                                    "profile.noProfessionalAccount.upgradeLink",
+                                                )}
                                             </Text>
-
                                         </Pressable>
                                     </VStack>
                                 ) : (
@@ -355,9 +333,8 @@ export default function ProfileScreen() {
                         borderTopColor="$gray200"
                         pb="$6"
                     >
-                        <Button s
+                        <Button
                             onPress={handleCreateConversation}
-                       
                             justifyContent={
                                 creatingConversation
                                     ? "center"
@@ -373,17 +350,21 @@ export default function ProfileScreen() {
                                 </VStack>
                             ) : (
                                 <Fragment>
-                                <HStack justifyContent="center" alignItems="center">
-                                <DimberLogoWhite width={30} height={28}  marginLeft={-8}  marginBottom={-2} />
-                                    <ButtonText
-                                        paddingLeft={12}
+                                    <HStack
+                                        justifyContent="center"
+                                        alignItems="center"
                                     >
-                                        {t("profile.sendMessage")}
-                                    </ButtonText>
+                                        <Box marginLeft={-8} marginBottom={-2}>
+                                            <DimberLogoWhite
+                                                width={30}
+                                                height={28}
+                                            />
+                                        </Box>
+                                        <ButtonText paddingLeft={12}>
+                                            {t("profile.sendMessage")}
+                                        </ButtonText>
                                     </HStack>
-                                    <ButtonText 
-                                  
-                                    >
+                                    <ButtonText>
                                         {validatedUser?.price == null
                                             ? "R$ 60,00"
                                             : formatCentsToMoney(
@@ -403,7 +384,7 @@ export default function ProfileScreen() {
                         blockedId={validatedUser.id.toString()}
                         blockedName={validatedUser.name}
                         onClose={() => setShowBlockModal(false)}
-                        onBlock={handleBlock}
+                        onBlock={submitBlock}
                         isBlocked={validatedUser.isBlocked}
                         showTrigger={false}
                         isOpen={showBlockModal}
@@ -413,7 +394,7 @@ export default function ProfileScreen() {
                         reportedName={validatedUser.name}
                         isOpen={showReportModal}
                         onClose={() => setShowReportModal(false)}
-                        onReport={handleReport}
+                        onReport={submitReport}
                     />
                 </Fragment>
             )}

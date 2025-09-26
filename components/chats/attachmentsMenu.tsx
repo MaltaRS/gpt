@@ -45,7 +45,9 @@ export const AttachmentsMenu = ({
             let result;
             switch (type) {
                 case "image":
-                    result = await OpenImageSelectorAttachment();
+                    result = await OpenImageSelectorAttachment({
+                        allowEditing: false,
+                    });
                     break;
                 case "video":
                     result = await OpenCameraAttachment();
