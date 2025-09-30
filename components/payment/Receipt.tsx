@@ -29,6 +29,8 @@ import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 import { formatSuccessDate } from "@/utils/dateFormat";
 import { GoBack } from "../ui/GoBack";
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
+import { HeaderModal } from "../ui/HeaderModal";
+import { Description, Label, Title,  } from "../typography";
 
 type ReceiptProps = {
     showReceipt: boolean;
@@ -63,45 +65,34 @@ export const Receipt = ({
             onClose={handleCloseReceipt}
             zIndex={999}
         >
-            <ActionsheetBackdrop bgColor="#000" />
-            <ActionsheetContent zIndex={999} bgColor="white">
-                <ActionsheetDragIndicatorWrapper>
-                    <ActionsheetDragIndicator bgColor="#000" />
-                </ActionsheetDragIndicatorWrapper>
+
+        <ActionsheetBackdrop  />
+        <ActionsheetContent zIndex={999} >
+
+
+                 
+            <HeaderModal
+            title="Comprovante"
+            leftIcon="x"
+            onLeftPress={handleCloseReceipt}
+            rightSlot={
+                <Pressable
+                p="$2"
+                alignItems="center"
+                justifyContent="center"
+                rounded="$full"
+                onPress={() => {}}
+                >
+                <Download size={20} color={Colors.gray700} />
+                </Pressable>
+            }
+            />
+    
                 <ActionsheetItem>
-                    <VStack pt="$2" gap="$2" w="$full">
-                        <HStack
-                            gap="$2"
-                            h={22}
-                            alignItems="center"
-                            justifyContent="space-between"
-                        >
-                            <GoBack
-                                onPress={handleCloseReceipt}
-                                transparent
-                                iconSize={22}
-                                icon="close"
-                            />
-                            <Text
-                                fontSize={19}
-                                color="#000"
-                                fontFamily="$Inter_600SemiBold"
-                                lineHeight={20}
-                                textAlign="center"
-                            >
-                                Comprovante
-                            </Text>
-                            <Pressable
-                                p="$2"
-                                alignItems="center"
-                                justifyContent="center"
-                                rounded="$full"
-                                onPress={() => {}}
-                            >
-                                <Download size={20} color={Colors.gray700} />
-                            </Pressable>
-                        </HStack>
-                        <VStack gap="$4" pt="$7" pb="$6">
+                <VStack gap="$4" w="$full">
+                  
+                        <VStack gap="$4" >
+
                             <HStack gap="$2" alignItems="center">
                                 <DimberGrayLogo
                                     height={28}
@@ -112,43 +103,32 @@ export const Receipt = ({
                                     fontFamily="$Inter_600SemiBold"
                                     fontSize={28}
                                     color="$gray500"
-                                    lineHeight={40}
                                     pb="$1"
                                 >
                                     dimber
                                 </Text>
                             </HStack>
+
                             <VStack pt="$1">
-                                <Text
-                                    size="lg"
-                                    fontFamily="$Inter_600SemiBold"
-                                    color="$black"
-                                >
+                                <Title>
                                     Sua mensagem foi enviada para{" "}
                                     {contact?.name}!
-                                </Text>
-                                <Text
-                                    size="sm"
-                                    fontFamily="$Inter_600SemiBold"
-                                    color="$gray500"
-                                    pt={2}
-                                >
+                                </Title>
+                                <Description
+                                    size="sm" >
                                     {successfullAt
                                         ? formatSuccessDate(successfullAt)
                                         : ""}
-                                </Text>
+                                </Description>
                             </VStack>
+
+                             <Divider/>
+
                         </VStack>
-                        <Divider mb="$2" bgColor="$gray200" />
                         <VStack gap="$4">
-                            <Text
-                                fontFamily="$Inter_700Bold"
-                                color="$black"
-                                size="lg"
-                                lineHeight={20}
-                            >
+                            <Label>
                                 Informações do Serviço
-                            </Text>
+                            </Label>
                             <VStack gap="$2">
                                 {paymentItems
                                     .filter(
@@ -162,17 +142,11 @@ export const Receipt = ({
                                             key={index}
                                             justifyContent="space-between"
                                         >
-                                            <Text
-                                                color="$gray700"
-                                                fontSize={17}
-                                            >
-                                                {item.name}
-                                            </Text>
-                                            <Text
-                                                color="$gray700"
-                                                fontSize={18}
-                                                fontFamily="$Inter_600Regular"
-                                            >
+                                            <Description>
+                                                {item.name}:
+                                            </Description>
+                                            <Description
+                                               weight="semibold" >
                                                 R${" "}
                                                 {(
                                                     (item.amount *
@@ -181,27 +155,12 @@ export const Receipt = ({
                                                 )
                                                     .toFixed(2)
                                                     .replace(".", ",")}
-                                            </Text>
+                                            </Description>
                                         </HStack>
-                                    ))}
-                                <HStack
-                                    key={String(paymentItems.length + 1)}
-                                    justifyContent="space-between"
-                                    mt="$1"
-                                >
-                                    <Text color="$gray700" fontSize={17}>
-                                        Valor total
-                                    </Text>
-                                    <Text
-                                        fontFamily="$Inter_600SemiBold"
-                                        color="#000"
-                                        fontSize={18}
-                                    >
-                                        R$ {totalAmount}
-                                    </Text>
-                                </HStack>
+                                    ))}                              
                             </VStack>
-                            <Divider mb="$2" bgColor="$gray200" />
+                            <Divider  />
+
                             <VStack gap="$4">
                                 <PaymentMethodsDetails
                                     totalAmount={totalAmount}
@@ -212,25 +171,34 @@ export const Receipt = ({
                                         selectedPaymentMethods
                                     }
                                 />
+                                <Divider  />
                             </VStack>
-                            <Divider mb="$2" bgColor="$gray200" />
-                            <VStack gap="$2">
-                                <Text
-                                    fontFamily="$Inter_600SemiBold"
-                                    color="$black"
-                                    size="xl"
-                                    lineHeight={20}
+
+                            <VStack gap="$4">
+
+                              <HStack
+                                    key={String(paymentItems.length + 1)}
+                                    justifyContent="space-between"
                                 >
+                                    <Title size="md" >
+                                        Valor total:
+                                    </Title>
+                                    <Title size="md" >
+                                        R$ {totalAmount}
+                                    </Title>
+                                </HStack>
+                                                            </VStack>
+
+
+                            <VStack gap="$4">
+                                                            <Divider  />
+
+                                <Label >
                                     ID da transação
-                                </Text>
-                                <Text
-                                    color="$gray900"
-                                    fontSize={14}
-                                    fontFamily="$Inter_400Regular"
-                                    lineHeight={20}
-                                >
+                                </Label>
+                                <Description>
                                     {transactionId}
-                                </Text>
+                                </Description>
                             </VStack>
                         </VStack>
                     </VStack>

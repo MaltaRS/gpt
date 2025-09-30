@@ -30,6 +30,7 @@ import  {
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { HeaderModal } from "@/components/ui/HeaderModal";
 
 type DeleteConversationProps = {
     conversationId: string;
@@ -85,21 +86,22 @@ export const DeleteConversation = ({
                 </HStack>
             </Pressable>
 
-            <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)} zIndex={999}>
+            <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ActionsheetBackdrop />
-                <ActionsheetContent >
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator />
-                    </ActionsheetDragIndicatorWrapper>
+                <ActionsheetContent>
+                    
 
-                    <VStack p="$4">
-                        <Title
-                            size="lg"
-                            mb="$2"
-                        >
-                            Deseja excluir a conversa com {conversationName}?
-                        </Title>
-                        <VStack mt="$5">
+                   <HeaderModal
+                        title={`Deseja excluir a conversa com ${conversationName}?`}
+                        titleAlign="left"
+                        reserveLeftSpace={false}
+                        reserveRightSpace={false}
+                        titleSize="lg"
+                    />
+
+                    <VStack p="$4" w="$full">
+                       
+                        <VStack   >
                             <Button
                                 onPress={handleDelete}
                                 isDisabled={isLoading}
@@ -123,11 +125,9 @@ export const DeleteConversation = ({
                                 p="$2"
                                 onPress={() => setIsOpen(false)}
                             >
-                                <Title size="md"
-                                    textAlign="center"
-                                >
+                                <ButtonText>
                                     Cancelar
-                                </Title>
+                                </ButtonText>
                             </Pressable>
                         </VStack>
                     </VStack>

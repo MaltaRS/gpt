@@ -26,6 +26,7 @@ import { formatMoney } from "@/utils/money";
 
 // IMPORTA A TELA PARA REUTILIZAR NO MODAL
 import NewCard from "@/app/(wallet)/(card)/newcard";
+import { Description, Paragraph, Title } from "../typography";
 
 type InternalMessagesProps = {
   isLoading: boolean;
@@ -376,7 +377,7 @@ export const InternalMessages = ({
 
                 {msg.items && (
                   <Fragment>
-                    <VStack gap="$1">
+                    <VStack gap="$2">
                       {msg.items
                         .filter((item) => item.value > 0)
                         .map((item, i) => (
@@ -392,9 +393,9 @@ export const InternalMessages = ({
                     </VStack>
                     <Divider mt="$2" />
                     <HStack justifyContent="space-between" mt="$2" mb="$3">
-                      <Text color="$black" fontSize={17} fontWeight="$bold">
+                      <Title size="md">
                         Total
-                      </Text>
+                      </Title>
                       <Text color="$black" fontSize={17} fontWeight="$bold">
                         {formatMoney(msg.items.reduce((acc, item) => acc + Number(item.value), 0))}
                       </Text>
@@ -442,48 +443,43 @@ export const InternalMessages = ({
                   <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>
                 <ActionsheetItem>
-                  <VStack gap="$4" w="$full">
+                  <VStack gap="$2" w="$full">
                     {msg.text.title && (
-                      <Text fontFamily="$Inter_600SemiBold" color="$gray800" fontSize="$lg">
+                      <Title>
                         {msg.text.title}
-                      </Text>
+                      </Title>
                     )}
                     {msg.text.content && (
-                      <Text
-                        fontSize="$md"
-                        color="$gray800"
-                        fontFamily="$Inter_400Regular"
-                        lineHeight={22}
-                        mb={msg.buttons.length > 0 ? "$4" : "$0"}
-                      >
+                      <Paragraph
+                        mb={msg.buttons.length > 0 ? "$4" : "$0"}  >
                         {msg.text.content}
-                      </Text>
+                      </Paragraph>
                     )}
 
                     {msg.items && (
                       <Fragment>
-                        <VStack gap="$1">
+                        <VStack gap="$2">
                           {msg.items
                             .filter((item) => item.value > 0)
                             .map((item, i) => (
-                              <HStack key={i} justifyContent="space-between">
-                                <Text color="$gray600" fontSize={14}>
-                                  {item.name}
-                                </Text>
-                                <Text color="$gray600" fontSize={14}>
+                              <HStack key={i} justifyContent="space-between" >
+                                <Description >
+                                  {item.name}:
+                                </Description>
+                                <Description weight="semibold" >
                                   {formatMoney(item.value)}
-                                </Text>
+                                </Description>
                               </HStack>
                             ))}
                         </VStack>
                         <Divider mt="$2" />
                         <HStack justifyContent="space-between" mt="$2" mb="$3">
-                          <Text color="$black" fontSize={17} fontWeight="$bold">
+                          <Title size="md">
                             Total
-                          </Text>
-                          <Text color="$black" fontSize={17} fontWeight="$bold">
+                          </Title>
+                          <Title size="md">
                             {formatMoney(msg.items.reduce((acc, item) => acc + Number(item.value), 0))}
-                          </Text>
+                          </Title>
                         </HStack>
                       </Fragment>
                     )}

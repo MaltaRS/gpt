@@ -1,12 +1,11 @@
 import { Fragment } from "react";
-
-import { Text, HStack, VStack } from "@/gluestackComponents";
-
-import { Paragraph, ProfileName, Tag, Title, Label } from "@/components/typography";
+import { Divider, HStack, VStack } from "@/gluestackComponents";
 
 import { PaymentMethods } from "./PaymentMethodSelection";
-
 import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
+
+import { Paragraph,  Tag, Label, Description, Title } from "@/components/typography";
+
 
 export const PaymentMethodsDetails = ({
     showTitle = true,
@@ -28,92 +27,103 @@ export const PaymentMethodsDetails = ({
     );
 
     return (
-        <Fragment>
+        <VStack gap="$4" >
             {showTitle && (
                 <Label
-                    size="sm"
-                >
+                    size="sm"  >
                     Forma de pagamento
                 </Label>
             )}
             <VStack>
+
                 {selectedPaymentMethods.balance && (
-                    <HStack justifyContent="space-between">
-                        <Paragraph
-                            size="sm"
-                        >
-                            Saldo da carteira:
-                        </Paragraph>
-                        <Paragraph 
-                            weight="semibold"
-                            size="sm"
-                        >
-                            R${" "}
-                            {formattedBalance > totalAmount
-                                ? formattedBalance
-                                : totalAmount}
-                        </Paragraph>
-                    </HStack>
+                   <VStack>                                           
+                        <VStack gap="$2">
+                            <HStack justifyContent="space-between">
+                                <Description>
+                                    Saldo na carteira:
+                                </Description>
+                                <Description                                 
+                                    weight="semibold" >
+                                    R${" "}
+                                    {formattedBalance > totalAmount
+                                    ? formattedBalance
+                                    : totalAmount}
+                                </Description>
+                            </HStack>
+                        </VStack>
+                    </VStack>
+
                 )}
+                
                 {selectedPaymentMethods.useCard && (
-                    <HStack justifyContent="space-between">
-                        <Paragraph
-                            size="sm"
-                        >
-                            Cartão de crédito:
-                        </Paragraph>
-                        <Paragraph 
-                            weight="semibold"
-                            size="sm"
-                        >
-                            R$ {totalAmount}
-                        </Paragraph>
-                    </HStack>
+                    <VStack>
+                        <HStack justifyContent="space-between" >
+                            <Description>
+                                Cartão de crédito:
+                            </Description>
+                            <Description 
+                                weight="semibold"
+                            >
+                                R$ {totalAmount}
+                            </Description>
+                        </HStack>
+                    </VStack>
+
                 )}
                 {selectedPaymentMethods.cardId && (
-                    <HStack justifyContent="space-between">
-                        <Text
-                            fontFamily="novaBody"
-                            lineHeight={22}
-                            color="$gray400"
-                            fontSize={16}
-                        >
-                            {card?.cardBrand} ••••
-                            {card?.last4}
-                        </Text>
-                        <Text
-                            fontFamily="novaBody"
-                            lineHeight={22}
-                            color="$gray400"
-                            fontSize={14}
-                        >
-                            {selectedInstallments}x de R${" "}
-                            {(
-                                parseFloat(totalAmount.replace(",", ".")) /
-                                selectedInstallments
-                            )
-                                .toFixed(2)
-                                .replace(".", ",")}{" "}
-                            sem juros
-                        </Text>
-                    </HStack>
+                       <VStack gap="$4" marginTop="$1" >
+                            <HStack justifyContent="space-between" >
+                                <Tag                                  
+                                    size="sm"
+                                >
+                                    {card?.cardBrand} ••••
+                                    {card?.last4}
+                                </Tag>
+                                <Tag size="sm" >
+                                    {selectedInstallments}x de R${" "}
+                                    {(
+                                        parseFloat(totalAmount.replace(",", ".")) /
+                                        selectedInstallments
+                                    )
+                                        .toFixed(2)
+                                        .replace(".", ",")}{" "}
+                                    sem juros
+                                </Tag>
+                            </HStack>
+
+
+                        <Divider />
+                        <HStack justifyContent="space-between" >
+                            <Title
+                                size="md" >
+                                Valor total:
+                            </Title>
+                            <Title 
+                                weight="semibold"
+                                size="md"
+                            >
+                                R$ {totalAmount}
+                            </Title>
+                        </HStack>
+
+                        </VStack>
+
+
                 )}
                 {selectedPaymentMethods.pix && (
                     <HStack justifyContent="space-between">
-                        <Paragraph
-                            size="sm"
-                        >
+                        <Description>
                             Pix:
-                        </Paragraph>
-                        <Paragraph
-                            size="sm"
-                            weight="semibold"
-                        >
+                        </Description>
+                        <Description                          
+                            weight="semibold" >
                             R$ {totalAmount}
-                        </Paragraph>
+                        </Description>
                     </HStack>
                 )}
+                
             </VStack>
-        </Fragment>
+        </VStack>
     );
 };

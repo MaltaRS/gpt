@@ -26,7 +26,7 @@ import {
   complaintsService,
   ComplaintReason,
 } from "@/connection/complaints/ComplaintsService";
-import { Title } from "@/components/typography";
+import { Description, Paragraph, Title } from "@/components/typography";
 import { HeaderModal } from "@/components/ui/HeaderModal";
 
 /** Ordem fallback quando a API não mandar id */
@@ -194,23 +194,24 @@ export const ReportUser = ({
       >
 
 
-        <HeaderModal
-          title={
-            step === 1
-              ? t("reports.title")
-              : step === 2
-              ? t("reports.details")
-              : t("reports.success")
-          }
-          showBack={step === 2}
-          onBack={handleGoBack}
-          showClose={step !== 3}
-          onClose={handleClose}
-        />
+      <HeaderModal
+        title={
+          step === 1
+            ? t("reports.title")
+            : step === 2
+            ? t("reports.details")
+            : t("reports.success")
+        }
+        // Ícone de voltar apenas no step 2 (dentro do modal que aparece depois de selecionar uma opcao)
+        leftIcon={step === 2 ? "arrow-left" as const : undefined}
+        onLeftPress={step === 2 ? handleGoBack : undefined}
+
+        // Ícone de fechar em todos os steps, exceto no 3
+        rightIcon={step !== 3 ? "x" as const : undefined}
+        onRightPress={step !== 3 ? handleClose : undefined}
+      />
 
        
-
-
         
         {step === 1 && (
           <VStack w="100%" px={0}>
@@ -218,9 +219,9 @@ export const ReportUser = ({
               <Title>
                 {t("reports.reasonTitle", { reportedName })}
               </Title>
-              <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
+              <Description>
                 {t("reports.reasonSubtitle")}
-              </Text>
+              </Description>
             </VStack>
 
             {loadingReasons ? (
@@ -289,87 +290,86 @@ export const ReportUser = ({
           </VStack>
         )}
 
-        {step === 2 && selectedReason && (
-          <VStack w="100%" px={18} pt={3} gap="$4">
-            <HStack alignItems="center" gap="$3" mb={2} mt={16}>
-              <Box
-                bg="$red50"
-                borderRadius={20}
-                alignItems="center"
-                justifyContent="center"
-                w={40}
-                h={40}
-              >
-                <Octicons
-                  name={getIconForReason(selectedReason.code) as any}
-                  size={20}
-                  color="#DC2626"
-                />
-              </Box>
-              <VStack flex={1}>
-                <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
-                  {selectedReason.name}
-                </Text>
-                <Text fontSize="$sm" color="$gray500" fontFamily="Inter_400Regular">
-                  {selectedReason.description}
-                </Text>
-              </VStack>
-            </HStack>
-
-            <Text fontSize={14} color="$gray600" mb={3}>
-              {t("reports.description")}
-            </Text>
-
-            <Textarea
-              size="md"
-              w="100%"
-              minH={100}
-              bg="$gray100"
-              borderRadius={10}
-              borderWidth={0}
-              py={2}
-              px={3}
-              mb={3}
+       {step === 2 && selectedReason && (
+        <VStack w="100%" px="$4" pt="$2" pb="$2" gap="$4">
+          <HStack alignItems="center" gap="$3" mb={2}>
+            <Box
+              bg="$red50"
+              borderRadius={20}
+              alignItems="center"
+              justifyContent="center"
+              w={40}
+              h={40}
             >
-              <TextareaInput
-                value={description}
-                onChangeText={setDescription}
-                placeholder={t("reports.placeholder")}
-                role="textbox"
-                style={{ color: "#222", fontSize: 16, backgroundColor: "transparent" }}
-                maxLength={400}
-                autoFocus
-                multiline
+              <Octicons
+                name={getIconForReason(selectedReason.code) as any}
+                size={20}
+                color="#DC2626"
               />
-            </Textarea>
+            </Box>
+            <VStack flex={1}>
+              <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
+                {selectedReason.name}
+              </Text>
+              <Text fontSize="$sm" color="$gray500" fontFamily="Inter_400Regular">
+                {selectedReason.description}
+              </Text>
+            </VStack>
+          </HStack>
 
-            <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
-              {description.length}/400
-            </Text>
+          <Text fontSize={14} color="$gray600" mb={3}>
+            {t("reports.description")}
+          </Text>
 
-            <Button
-              mt={1}
-              py={3}
-              px={2}
-              bgColor={
-                description.trim().length > 0 ? Colors.primaryDefault : "#B2D4F7"
-              }
-              onPress={handleSubmitReport}
-              isDisabled={isSubmitting || description.trim().length === 0}
-              w="100%"
-            >
-              {isSubmitting ? (
-                <ButtonIcon>
-                  <Spinner color="#FFF" />
-                </ButtonIcon>
-              ) : (
-                <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
-                  {t("reports.send")}
-                </ButtonText>
-              )}
-            </Button>
-          </VStack>
-        )}
+          <Textarea
+            size="md"
+            w="100%"
+            minH={100}
+            bg="$gray100"
+            borderRadius={10}
+            borderWidth={0}
+            py={2}
+            px={3}
+            mb={3}
+          >
+            <TextareaInput
+              value={description}
+              onChangeText={setDescription}
+              placeholder={t("reports.placeholder")}
+              role="textbox"
+              style={{ color: "#222", fontSize: 16, backgroundColor: "transparent" }}
+              maxLength={400}
+              autoFocus
+              multiline
+            />
+          </Textarea>
+
+          <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
+            {description.length}/400
+          </Text>
+
+          <Button
+            mt={1}
+            py={3}
+            px={2}
+            bgColor={description.trim().length > 0 ? Colors.primaryDefault : "#B2D4F7"}
+            onPress={handleSubmitReport}
+            isDisabled={isSubmitting || description.trim().length === 0}
+            w="100%"
+          >
+            {isSubmitting ? (
+              <ButtonIcon>
+                <Spinner color="#FFF" />
+              </ButtonIcon>
+            ) : (
+              <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
+                {t("reports.send")}
+              </ButtonText>
+            )}
+          </Button>
+        </VStack>
+      )}
+
 
         {step === 3 && (
           <VStack

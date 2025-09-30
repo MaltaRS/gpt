@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { VStack, HStack, Text, Switch, Pressable } from "@/gluestackComponents";
+import { VStack, HStack, Text, Switch, Pressable,  } from "@/gluestackComponents";
 
 import { useBalance } from "@/providers/BalanceProvider";
 
@@ -9,6 +9,8 @@ import Card from "@/assets/icons/appIcons/newCard.svg";
 import Pix from "@/assets/icons/appIcons/pix.svg";
 
 import { toast } from "burnt";
+import { Paragraph, Title, Tag, Description } from "../typography";
+import { HeaderModal } from "../ui/HeaderModal";
 
 type PaymentMethodSelectionProps = {
     totalAmount: string;
@@ -114,14 +116,10 @@ export const PaymentMethodSelection = ({
 
     return (
         <VStack py="$4" gap="$4">
-            <Text
-                fontSize={16}
-                lineHeight={24}
-                color="$black"
-                fontFamily="$body"
-            >
+
+             <Paragraph>
                 Selecione a melhor opção que deseja realizar o pagamento.
-            </Text>
+            </Paragraph>
 
             <VStack gap="$3" mt="$2">
                 <Pressable
@@ -141,20 +139,16 @@ export const PaymentMethodSelection = ({
                         <Wallet width={26} height={26} stroke="#000" />
                         <HStack flex={1} justifyContent="space-between">
                             <VStack gap="$1">
-                                <Text fontSize={15} color="#000">
+                                <Paragraph size="sm"  >
                                     Saldo da carteira
-                                </Text>
-                                <Text
-                                    fontSize={18}
-                                    fontWeight="bold"
-                                    color="#000"
-                                >
+                                </Paragraph>
+                                <Title size="md" >
                                     R$ {formattedBalance}
-                                </Text>
+                                </Title>
                                 {isBalanceEnough ? (
-                                    <Text fontSize={14} color="$primaryDefault">
+                                    <Tag size="sm" color="$primaryDefault" >
                                         Saldo suficiente para pagamento
-                                    </Text>
+                                    </Tag>
                                 ) : (
                                     <></>
                                 )}
@@ -186,15 +180,9 @@ export const PaymentMethodSelection = ({
                 >
                     <HStack alignItems="center" height={50} gap="$3">
                         <Card width={22} height={22} />
-                        <Text
-                            fontSize={17}
-                            fontFamily="$heading"
-                            color="#000"
-                            lineHeight={24}
-                            bold
-                        >
+                        <Title size="md" >
                             Cartão de crédito
-                        </Text>
+                        </Title>
                     </HStack>
                 </Pressable>
 
@@ -212,14 +200,9 @@ export const PaymentMethodSelection = ({
                 >
                     <HStack alignItems="center" height={50} gap="$3">
                         <Pix width={22} height={22} />
-                        <Text
-                            fontSize={17}
-                            color="#000"
-                            lineHeight={24}
-                            bold
-                        >
+                        <Description size="md" >
                             Pix
-                        </Text>
+                        </Description>
                     </HStack>
                 </Pressable>
             </VStack>

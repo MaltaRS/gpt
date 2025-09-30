@@ -9,9 +9,12 @@ import {
     ActionsheetDragIndicator,
     ActionsheetDragIndicatorWrapper,
     HStack,
+    Divider,
 } from "@/gluestackComponents";
 
 import { Camera, ImagePlus, Trash2 } from "lucide-react-native";
+import { HeaderModal } from "./HeaderModal";
+import { Paragraph } from "../typography";
 
 type ProfilePhotoSheetProps = {
     isOpen: boolean;
@@ -32,20 +35,12 @@ export const ProfilePhotoSheet = ({
 }: ProfilePhotoSheetProps) => {
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose} zIndex={999}>
-            <ActionsheetBackdrop bg="rgba(0, 0, 0, 0.7)" />
-            <ActionsheetContent borderRadius={20} bg="$white" zIndex={999}>
-                <ActionsheetDragIndicatorWrapper>
-                    <ActionsheetDragIndicator />
-                </ActionsheetDragIndicatorWrapper>
-                <VStack space="lg" py="$2" px="$4">
-                    <Text
-                        fontSize={21}
-                        fontWeight="bold"
-                        color="$black"
-                        mb="$2"
-                    >
-                        Editar foto de perfil
-                    </Text>
+            <ActionsheetBackdrop  />
+            <ActionsheetContent borderRadius={20} bg="$white" zIndex={999} >
+
+                <HeaderModal title="Editar foto de perfil" />          
+
+                <VStack space="lg" py="$2" px="$4" mt={20}  alignItems="center" >              
 
                     <Button
                         variant="outline"
@@ -56,14 +51,11 @@ export const ProfilePhotoSheet = ({
                         bg="transparent"
                         $pressed={{ bg: "$gray100" }}
                     >
-                        <HStack gap="$3" alignItems="center">
+                        <HStack gap="$3" alignItems="center "> 
                             <Camera size={24} color="black" />
                             <ButtonText
-                                height="100%"
                                 color="$black"
-                                fontSize={17}
-                                textAlign="left"
-                            >
+                                height="100%">
                                 Tirar foto
                             </ButtonText>
                         </HStack>

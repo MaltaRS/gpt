@@ -5,6 +5,7 @@ import { ScrollView } from "react-native";
 
 // @ts-ignore
 import PixLogo from "@/assets/images/PixLogo.png";
+import { Description, Title } from "../typography";
 
 interface PixPaymentCardProps {
     pixKey: string;
@@ -45,15 +46,9 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                         style={{ marginRight: 8 }}
                     />
                 </HStack>
-                <Text
-                    fontFamily="$heading"
-                    color="#00B686"
-                    fontSize={22}
-                    textAlign="center"
-                    fontWeight="bold"
-                >
+                <Title>
                     Pagamento realizado com sucesso!
-                </Text>
+                </Title>
             </VStack>
         );
     }
@@ -79,14 +74,9 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                     alt="Pix Logo"
                 />
             </HStack>
-            <Text
-                fontFamily="$heading"
-                color="#000"
-                fontSize={19}
-                textAlign="center"
-            >
+            <Title>
                 Aguardando pagamento
-            </Text>
+            </Title>
             <Text color="$black" size="md" textAlign="center" px="$2">
                 Copie o código Pix abaixo e cole no seu aplicativo bancário para
                 concluir o pagamento.
@@ -136,10 +126,10 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                     />
                 )}
             </HStack>
-            <Text color="$black" fontSize={15} textAlign="center" mt="$2">
+            <Description textAlign="center" mt="$2">
                 Finalize o pagamento em até 30 minutos para garantir o envio da
                 mensagem.
-            </Text>
+            </Description>
         </VStack>
     );
 };

@@ -12,29 +12,110 @@ import { Title } from "@/components/typography";
 
 type HeaderModalProps = {
   title: React.ReactNode;
-  showBack?: boolean;
-  onBack?: (e: GestureResponderEvent) => void;
-  showClose?: boolean;
-  onClose?: (e: GestureResponderEvent) => void;
+
+  leftIcon?: keyof typeof Octicons.glyphMap;
+  onLeftPress?: (e: GestureResponderEvent) => void;
+
+  rightIcon?: keyof typeof Octicons.glyphMap;
+  onRightPress?: (e: GestureResponderEvent) => void;
+
+  leftSlot?: React.ReactNode;
+  rightSlot?: React.ReactNode;
+
   showDragIndicator?: boolean;
   px?: number;
   mt?: any;
+
+  iconBg?: string;
+  iconColor?: string;
+  leftIconSize?: number;
+  rightIconSize?: number;
+
+  /** alinhamento do título (default: center) */
+  titleAlign?: "left" | "center";
+
+  /** tamanho do título (default: md) */
+  titleSize?: "xs" | "sm" | "md" | "lg" | "xl";
+
+  /** mantém espaçador quando não há ícone/slot (default: true) */
+  reserveLeftSpace?: boolean;
+  reserveRightSpace?: boolean;
 };
 
 export function HeaderModal({
   title,
-  showBack = false,
-  onBack,
-  showClose = true,
-  onClose,
+  leftIcon,
+  onLeftPress,
+  rightIcon,
+  onRightPress,
+  leftSlot,
+  rightSlot,
   showDragIndicator = true,
   px = 12,
-  mt = "$1",
+  mt = "$3",
+  iconBg = "$gray100",
+  iconColor = "#222",
+  leftIconSize = 20,
+  rightIconSize = 22,
+  titleAlign = "center",
+  titleSize = "md",
+  reserveLeftSpace = true,
+  reserveRightSpace = true,
 }: HeaderModalProps) {
+  const BTN = 36;
+
+  const Left = () => {
+    if (leftSlot) return <>{leftSlot}</>;
+    if (leftIcon) {
+      return (
+        <Pressable
+          onPress={onLeftPress}
+          hitSlop={12}
+          py={0}
+          px={0}
+          borderRadius={99}
+          overflow="hidden"
+          bg={iconBg}
+          alignItems="center"
+          justifyContent="center"
+          w={BTN}
+          h={BTN}
+        >
+          <Octicons name={leftIcon} size={leftIconSize} color={iconColor} />
+        </Pressable>
+      );
+    }
+    return <Box w={reserveLeftSpace ? BTN : 0} />;
+  };
+
+  const Right = () => {
+    if (rightSlot) return <>{rightSlot}</>;
+    if (rightIcon) {
+      return (
+        <Pressable
+          onPress={onRightPress}
+          hitSlop={12}
+          py={0}
+          px={0}
+          borderRadius={99}
+          overflow="hidden"
+          bg={iconBg}
+          alignItems="center"
+          justifyContent="center"
+          w={BTN}
+          h={BTN}
+        >
+          <Octicons name={rightIcon} size={rightIconSize} color={iconColor} />
+        </Pressable>
+      );
+    }
+    return <Box w={reserveRightSpace ? BTN : 0} />;
+  };
+
   return (
     <>
       {showDragIndicator && (
-        <ActionsheetDragIndicatorWrapper>
+        <ActionsheetDragIndicatorWrapper >
           <ActionsheetDragIndicator />
         </ActionsheetDragIndicatorWrapper>
       )}
@@ -46,47 +127,13 @@ export function HeaderModal({
         px={px}
         mt={mt}
       >
-        {showBack ? (
-          <Pressable
-            onPress={onBack}
-            hitSlop={12}
-            py={0}
-            px={0}
-            borderRadius={99}
-            overflow="hidden"
-            bg="$gray100"
-            alignItems="center"
-            justifyContent="center"
-            w={36}
-            h={36}
-          >
-            <Octicons name="arrow-left" size={20} color="#222" />
-          </Pressable>
-        ) : (
-          <Box w={36} />
-        )}
+        <Left />
 
-        <Title size="md">{title}</Title>
+        <Box flex={1} alignItems={titleAlign === "left" ? "flex-start" : "center"}  >
+          <Title size={titleSize}>{title}</Title>
+        </Box>
 
-        {showClose ? (
-          <Pressable
-            onPress={onClose}
-            hitSlop={12}
-            py={0}
-            px={0}
-            borderRadius={99}
-            overflow="hidden"
-            bg="$gray100"
-            alignItems="center"
-            justifyContent="center"
-            w={36}
-            h={36}
-          >
-            <Octicons name="x" size={22} color="#222" />
-          </Pressable>
-        ) : (
-          <Box w={36} />
-        )}
+        <Right />
       </HStack>
     </>
   );
