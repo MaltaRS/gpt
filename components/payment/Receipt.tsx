@@ -29,8 +29,8 @@ import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 import { formatSuccessDate } from "@/utils/dateFormat";
 import { GoBack } from "../ui/GoBack";
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
+import { Title, Description, Tag, Label } from "../typography";
 import { HeaderModal } from "../ui/HeaderModal";
-import { Description, Label, Title,  } from "../typography";
 
 type ReceiptProps = {
     showReceipt: boolean;
@@ -65,12 +65,10 @@ export const Receipt = ({
             onClose={handleCloseReceipt}
             zIndex={999}
         >
-
-        <ActionsheetBackdrop  />
-        <ActionsheetContent zIndex={999} >
-
-
-                 
+            <ActionsheetBackdrop  />
+            <ActionsheetContent zIndex={999}>
+               
+       
             <HeaderModal
             title="Comprovante"
             leftIcon="x"
@@ -88,11 +86,11 @@ export const Receipt = ({
             }
             />
     
+
                 <ActionsheetItem>
                 <VStack gap="$4" w="$full">
-                  
+                        
                         <VStack gap="$4" >
-
                             <HStack gap="$2" alignItems="center">
                                 <DimberGrayLogo
                                     height={28}
@@ -103,26 +101,29 @@ export const Receipt = ({
                                     fontFamily="$Inter_600SemiBold"
                                     fontSize={28}
                                     color="$gray500"
+                                    lineHeight={40}
                                     pb="$1"
                                 >
                                     dimber
                                 </Text>
                             </HStack>
-
-                            <VStack pt="$1">
-                                <Title>
+                            
+                            <VStack>
+                                <Title >
                                     Sua mensagem foi enviada para{" "}
                                     {contact?.name}!
                                 </Title>
-                                <Description
-                                    size="sm" >
+                                <Description 
+                                    size="sm"
+                                    pt={2}
+                                >
                                     {successfullAt
                                         ? formatSuccessDate(successfullAt)
                                         : ""}
                                 </Description>
                             </VStack>
 
-                             <Divider/>
+                             <Divider />
 
                         </VStack>
                         <VStack gap="$4">
@@ -146,7 +147,8 @@ export const Receipt = ({
                                                 {item.name}:
                                             </Description>
                                             <Description
-                                               weight="semibold" >
+                                                weight="semibold"
+                                            >
                                                 R${" "}
                                                 {(
                                                     (item.amount *
@@ -157,10 +159,24 @@ export const Receipt = ({
                                                     .replace(".", ",")}
                                             </Description>
                                         </HStack>
-                                    ))}                              
+                                    ))}
+                                <HStack
+                                    key={String(paymentItems.length + 1)}
+                                    justifyContent="space-between"
+                                    mt="$1"
+                                >
+                                    <Title size="md" >
+                                        Valor total
+                                    </Title>
+                                    <Title
+                                       size="md" >
+                                        R$ {totalAmount}
+                                    </Title>
+                                </HStack>
                             </VStack>
-                            <Divider  />
 
+                            <Divider />
+                            
                             <VStack gap="$4">
                                 <PaymentMethodsDetails
                                     totalAmount={totalAmount}
@@ -171,28 +187,9 @@ export const Receipt = ({
                                         selectedPaymentMethods
                                     }
                                 />
-                                <Divider  />
                             </VStack>
-
+                            <Divider />
                             <VStack gap="$4">
-
-                              <HStack
-                                    key={String(paymentItems.length + 1)}
-                                    justifyContent="space-between"
-                                >
-                                    <Title size="md" >
-                                        Valor total:
-                                    </Title>
-                                    <Title size="md" >
-                                        R$ {totalAmount}
-                                    </Title>
-                                </HStack>
-                                                            </VStack>
-
-
-                            <VStack gap="$4">
-                                                            <Divider  />
-
                                 <Label >
                                     ID da transação
                                 </Label>
