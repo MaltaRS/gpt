@@ -108,12 +108,12 @@ const StyledRoot = styled(
                 },
 
                 "2xl": {
-                    w: "$24",
-                    h: "$24",
+                    w: "$32",
+                    h: "$32",
 
                     _badge: {
-                        w: "$4",
-                        h: "$4",
+                        w: "$5",
+                        h: "$5",
                     },
                     _image: {
                         w: "$full",
