@@ -24,10 +24,6 @@ public class FaceTec_Customization {
         // Frame Corner Radius Customization
         int frameCornerRadius = 20;
 
-        // Cancel Button Customization
-        int cancelButtonImage = R.drawable.facetec_cancel;
-        FaceTecCancelButtonCustomization.ButtonLocation cancelButtonLocation = FaceTecCancelButtonCustomization.ButtonLocation.TOP_LEFT;
-
         // Image Customization
         int yourAppLogoImage = R.drawable.dimber_logo;
         FaceTecSecurityWatermarkImage securityWatermarkImage = FaceTecSecurityWatermarkImage.FACETEC;
@@ -64,10 +60,6 @@ public class FaceTec_Customization {
         // Set Feedback Customization
         defaultCustomization.getFeedbackCustomization().backgroundColors = buttonAndFeedbackBarColor;
         defaultCustomization.getFeedbackCustomization().textColor = buttonAndFeedbackBarTextColor;
-
-        // Set Cancel Customization
-        defaultCustomization.getCancelButtonCustomization().customImage = cancelButtonImage;
-        defaultCustomization.getCancelButtonCustomization().setLocation(cancelButtonLocation);
 
         // Set Result Screen Customization
         defaultCustomization.getResultScreenCustomization().backgroundColors = frameColor;

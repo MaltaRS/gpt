@@ -918,7 +918,10 @@
         "payments": "Pagamentos",
         "support": "Suporte",
         "solicitation": "Solicitação de mensagem",
-        "headerTitle": "Notificações"
+        "headerTitle": "Notificações",
+        "sectionSounds": "Sons",
+        "messageSound": "Som ao receber mensagem",
+        "notificationReadSound": "Som ao continuar fila de mensagens"
     },
     "password": {
         "title": "Bem-vindo de volta.",

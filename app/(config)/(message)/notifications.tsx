@@ -13,6 +13,7 @@ import {
     MessageCircle,
     CircleDollarSign,
     ShieldQuestion,
+    Volume2,
 } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 
@@ -23,7 +24,7 @@ const ConfigItem = ({
     onToggle,
 }: {
     title: string;
-    Icon: React.ComponentType<{ size: number; color: string }>;
+    Icon: any;
     value: boolean;
     onToggle: (v: boolean) => void;
 }) => (
@@ -56,35 +57,56 @@ const ConfigItem = ({
 
 const LoadingSkeleton = () => (
     <VStack gap="$6">
-        {[0, 1].map((section) => (
+        {[0, 1, 2].map((section) => (
             <VStack key={section} gap="$2">
                 <SkeletonBox width={200} height={28} />
                 <VStack
                     bgColor="$white"
                     pl="$4"
-                    borderRadius={20}
+                    borderRadius="$lg"
                     elevation={2}
                 >
-                    {[1, 2].map((idx) => (
-                        <View key={idx}>
-                            <HStack
-                                py="$4"
-                                pr="$4"
-                                alignItems="center"
-                                justifyContent="space-between"
-                            >
-                                <SkeletonBox width={180} height={24} />
-                                <SkeletonBox
-                                    width={40}
-                                    height={24}
-                                    borderRadius="$full"
-                                />
-                            </HStack>
-                            {idx === 1 && <Divider bg="#F0F0F0" h={1} />}
-                        </View>
-                    ))}
+                    {section === 2
+                        ? // Para a seção de sons, apenas 2 itens
+                          [1, 2].map((idx) => (
+                              <View key={idx}>
+                                  <HStack
+                                      py="$4"
+                                      pr="$4"
+                                      alignItems="center"
+                                      justifyContent="space-between"
+                                  >
+                                      <SkeletonBox width={180} height={24} />
+                                      <SkeletonBox
+                                          width={40}
+                                          height={24}
+                                          borderRadius="$full"
+                                      />
+                                  </HStack>
+                                  {idx === 1 && <Divider bg="#F0F0F0" h={1} />}
+                              </View>
+                          ))
+                        : // Para as outras seções, mantém 2 itens
+                          [1, 2].map((idx) => (
+                              <View key={idx}>
+                                  <HStack
+                                      py="$4"
+                                      pr="$4"
+                                      alignItems="center"
+                                      justifyContent="space-between"
+                                  >
+                                      <SkeletonBox width={180} height={24} />
+                                      <SkeletonBox
+                                          width={40}
+                                          height={24}
+                                          borderRadius="$full"
+                                      />
+                                  </HStack>
+                                  {idx === 1 && <Divider bg="#F0F0F0" h={1} />}
+                              </View>
+                          ))}
                 </VStack>
-                {section === 0 && <Divider />}
+                {section < 2 && <Divider />}
             </VStack>
         ))}
     </VStack>
@@ -100,6 +122,8 @@ const ConfigNotifications = () => {
         messageSolicitationNotifications: true,
         paymentNotifications: true,
         supportNotifications: true,
+        messageSoundEnabled: true,
+        notificationReadSoundEnabled: true,
     });
 
     useEffect(() => {
@@ -114,6 +138,11 @@ const ConfigNotifications = () => {
                     settings.customSettings?.notifications?.payments ?? true,
                 supportNotifications:
                     settings.customSettings?.notifications?.support ?? true,
+                messageSoundEnabled:
+                    settings.customSettings?.sound?.messageSound ?? true,
+                notificationReadSoundEnabled:
+                    settings.customSettings?.sound?.notificationReadSound ??
+                    true,
             });
             setLoading(false);
             hasInit.current = true;
@@ -135,6 +164,12 @@ const ConfigNotifications = () => {
                             updated.messageSolicitationNotifications,
                         payments: updated.paymentNotifications,
                         support: updated.supportNotifications,
+                    },
+                    sound: {
+                        ...settings?.customSettings?.sound,
+                        messageSound: updated.messageSoundEnabled,
+                        notificationReadSound:
+                            updated.notificationReadSoundEnabled,
                     },
                 },
             });
@@ -190,6 +225,29 @@ const ConfigNotifications = () => {
                                 value={local.supportNotifications}
                                 onToggle={(v) =>
                                     handleToggle("supportNotifications", v)
+                                }
+                            />
+                            <Divider />
+                        </VStack>
+                        <VStack gap="$4" mt="$0">
+                            <Title>{t("notifications.sectionSounds")} </Title>
+                            <ConfigItem
+                                title={t("notifications.messageSound")}
+                                Icon={Volume2}
+                                value={local.messageSoundEnabled}
+                                onToggle={(v) =>
+                                    handleToggle("messageSoundEnabled", v)
+                                }
+                            />
+                            <ConfigItem
+                                title={t("notifications.notificationReadSound")}
+                                Icon={Volume2}
+                                value={local.notificationReadSoundEnabled}
+                                onToggle={(v) =>
+                                    handleToggle(
+                                        "notificationReadSoundEnabled",
+                                        v,
+                                    )
                                 }
                             />
                         </VStack>

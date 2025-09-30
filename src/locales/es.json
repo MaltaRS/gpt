@@ -776,7 +776,10 @@
         "payments": "Pagos",
         "support": "Soporte",
         "solicitation": "Solicitud de mensaje",
-        "headerTitle": "Notificaciones"
+        "headerTitle": "Notificaciones",
+        "sectionSounds": "Sonidos",
+        "messageSound": "Sonido al recibir mensaje",
+        "notificationReadSound": "Sonido al continuar cola de mensajes"
     },
     "password": {
         "title": "Bienvenido de nuevo.",

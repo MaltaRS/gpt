@@ -761,7 +761,10 @@
         "payments": "Платежи",
         "support": "Поддержка",
         "solicitation": "Запрос сообщения",
-        "headerTitle": "Уведомления"
+        "headerTitle": "Уведомления",
+        "sectionSounds": "Звуки",
+        "messageSound": "Звук при получении сообщения",
+        "notificationReadSound": "Звук при продолжении очереди сообщений"
     },
     "password": {
         "title": "С возвращением.",

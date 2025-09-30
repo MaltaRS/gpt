@@ -840,7 +840,10 @@
         "payments": "Payments",
         "support": "Support",
         "solicitation": "Message request",
-        "headerTitle": "Notifications"
+        "headerTitle": "Notifications",
+        "sectionSounds": "Sounds",
+        "messageSound": "Sound when receiving message",
+        "notificationReadSound": "Sound when continuing message queue"
     },
     "password": {
         "title": "Welcome back.",

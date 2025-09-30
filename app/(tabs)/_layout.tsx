@@ -8,10 +8,9 @@ import {
     TabTriggerProps,
 } from "expo-router/ui";
 
-import { usePathname, useRouter } from "expo-router";
+import { useRouter, useSegments } from "expo-router";
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
@@ -36,9 +35,8 @@ export type TabProps = {
 export default function TabLayout() {
     const router = useRouter();
     const { user } = useAuth();
-    const pathname = usePathname();
+    const segments = useSegments();
     const isKeyboardVisible = useKeyboardVisibility();
-    const insets = useSafeAreaInsets();
     const { settings } = useSettings();
 
     const [isLoading, setIsLoading] = useState(false);
@@ -84,8 +82,17 @@ export default function TabLayout() {
 
             const firstConversation = await findFirstEligibleConversation();
 
+            console.log(segments);
+
             if (firstConversation) {
-                if (!pathname.includes("/(conversations)")) {
+                const segmentsArray = segments as string[];
+                const currentConversationId =
+                    segmentsArray[segmentsArray.length - 1];
+                const isInSameConversation =
+                    segmentsArray.includes("(conversations)") &&
+                    currentConversationId === String(firstConversation.id);
+
+                if (!isInSameConversation) {
                     router.push(`/(conversations)/${firstConversation.id}`);
                 }
             } else {
@@ -150,7 +157,6 @@ export default function TabLayout() {
                                 shadowOffset={{ width: 0, height: 3 }}
                                 shadowOpacity={0.15}
                                 shadowRadius={4}
-                                elevation={4}
                             >
                                 <DimberLogoWhite width={32} height={32} />
                             </Pressable>
