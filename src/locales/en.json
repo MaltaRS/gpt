@@ -485,6 +485,7 @@
     },
     "editProfile": {
         "title": "Edit Profile",
+        "dataTitle": "Profile data",
         "name": "Name",
         "bio": "Bio",
         "location": "Location",
@@ -503,11 +504,11 @@
         },
         "back": "Back",
         "form": {
-            "fullName": "Full name",
-            "fullNameHelper": "Will be used in professional profile searches and submissions",
+            "fullName": "Stage, social, or shortened name.",
+            "fullNameHelper": "This information is public and will be used in professional profile searches along with your real name, and will also be displayed as the sender in paid messages.",
             "namePlaceholder": "Name...",
             "username": "Username",
-            "about": "About",
+            "about": "About me",
             "aboutPlaceholder": "Tell us more about yourself..."
         },
         "validationExtended": {
@@ -516,6 +517,7 @@
             "usernameInUse": "Username is already in use"
         },
         "professionalInfo": "Professional information",
+        "verifyAccount": "Account verification",
         "sections": {
             "categories": "Categories",
             "interests": "Interests",
@@ -749,6 +751,7 @@
         "deleteConversationsButton": "Delete Conversations",
         "cancelPaidMessageConfirmation": "You are about to cancel sending the paid message to Virginia Fonseca."
     },
+    "confirm.yes": "Confirm",
     "modalScreen": {
         "cancelMessage": "Cancel Message?",
         "deleteConversations": "Delete Conversations",
@@ -1469,7 +1472,46 @@
         "validationErrorMessage": "Please describe what happened to proceed.",
         "invalidTransaction": "Invalid transaction.",
         "sendError": "Unable to send the mediation request. Please try again."
+    },
+
+    "personalData": {
+        "title": "Personal Data",
+        "form": {
+            "fullName": "Full Name",
+            "cpf": "CPF",
+            "cpfPlaceholder": "000.000.000-00",
+            "dateOfBirth": "Date of Birth",
+            "dateOfBirthPlaceholder": "MM/DD/YYYY",
+            "gender": "Gender",
+            "genderPlaceholder": "Select gender"
+        },
+        "validation": {
+            "cpfRequired": "CPF is required",
+            "cpfInvalid": "Invalid CPF"
+        },
+        "genderOptions": {
+            "male": "Male",
+            "female": "Female",
+            "other": "Other"
+        },
+        "successTitle": "Success",
+        "alerts": {
+            "success": "Personal data updated successfully!",
+            "error": "Error updating personal data:"
+        },
+        "modals": {
+            "saveTitle": "Save Changes",
+            "saveMessage": "Do you want to save changes to your personal data?",
+            "discardTitle": "Discard Changes",
+            "discardMessage": "You have unsaved changes. Do you want to discard them?"
+        },
+        "comingSoon": {
+            "title": "Coming Soon",
+            "message": "This feature will be available soon!"
+        }
     }
+
+
 
 
 

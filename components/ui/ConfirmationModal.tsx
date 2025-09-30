@@ -158,7 +158,7 @@ export const ConfirmationModal = ({
                                             color="white"
                                             textAlign="center"
                                         >
-                                            {confirmText}
+                                             {t(confirmText)}
                                         </ButtonText>
                                     </Button>
                                     {showCloseButton && (

@@ -221,7 +221,7 @@
         "noMessagesFound": "Nenhuma mensagem encontrada",
         "chatBackgroundAlt": "Imagem de fundo do chat",
         "messagePlaceholder": "Mensagem...",
-        "title": "Chats",
+        "title": "Conversas",
         "searchPlaceholder": "Pesquisar por nome...",
         "categories": {
             "new": "Novas",
@@ -490,6 +490,7 @@
     },
     "editProfile": {
         "title": "Editar Perfil",
+        "dataTitle": "Dados do perfil",
         "name": "Nome",
         "bio": "Bio",
         "location": "Localização",
@@ -508,11 +509,11 @@
         },
         "back": "Voltar",
         "form": {
-            "fullName": "Nome completo",
-            "fullNameHelper": "Será usado nas buscas do perfil profissional e nos envios",
+            "fullName": "Nome artístico, social ou abreviado. ",
+            "fullNameHelper": "Essa informação é pública e será usada nas buscas do perfil profissional junto ao nome verdadeiro, além de ser exibida como remetente nos envios de mensagens pagas.",
             "namePlaceholder": "Nome...",
             "username": "Usuário",
-            "about": "Sobre",
+            "about": "Sobre mim",
             "aboutPlaceholder": "Conte mais sobre você..."
         },
         "validationExtended": {
@@ -521,6 +522,7 @@
             "usernameInUse": "Username já está em uso"
         },
         "professionalInfo": "Informações profissionais",
+        "verifyAccount": "Verificação de conta",
         "sections": {
             "categories": "Categorias",
             "interests": "Interesses",
@@ -551,6 +553,7 @@
             "message": "Esta funcionalidade ainda não está disponível."
         }
     },
+    "confirm.yes": "Confirma",
     "error": {
         "title": "Erro",
         "createConversation": "Falha ao iniciar conversa, tente novamente mais tarde!"

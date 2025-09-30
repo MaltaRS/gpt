@@ -190,6 +190,8 @@ const RootLayout = () => {
             <Stack.Screen name="(profile)/(screens)/interests" />
             <Stack.Screen name="(profile)/(screens)/editprofile" />
             <Stack.Screen name="(profile)/(screens)/social" />
+            <Stack.Screen name="(profile)/(screens)/ProfileDataScreen" />
+            <Stack.Screen name="(profile)/(screens)/PersonalDataScreen" />
           </Stack>
         </SafeAreaView>
       </SafeAreaProvider>
