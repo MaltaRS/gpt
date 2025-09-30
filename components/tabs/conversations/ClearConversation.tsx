@@ -31,6 +31,7 @@ import { XCircle } from "lucide-react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { clearConversation } from "@/connection/conversations/ConversationConnection";
+import { HeaderModal } from "@/components/ui/HeaderModal";
 
 type ClearConversationProps = {
     conversationId: string;
@@ -86,18 +87,17 @@ export const ClearConversation = ({
             <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ActionsheetBackdrop/>
                 <ActionsheetContent>
-                    <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator/>
-                    </ActionsheetDragIndicatorWrapper>
+                 
 
-                    <VStack p="$4">
-                        <Title
-
-                            mb="$2"
-                        >
-                           {t("clearConversation.confirmMessage", { conversationName })}
-                        </Title>
-                        <VStack mt="$5">
+                    <HeaderModal
+                    title={t("clearConversation.confirmMessage", { conversationName })}
+                    titleAlign="left"
+                    reserveLeftSpace={false}
+                    reserveRightSpace={false}
+                    titleSize="lg"
+                    />
+                   
+                        <VStack p="$4" >
                             <Button
                                 onPress={handleClear}
                                 isDisabled={isLoading}
@@ -127,7 +127,6 @@ export const ClearConversation = ({
                                 </Title>
                             </Pressable>
                         </VStack>
-                    </VStack>
                 </ActionsheetContent>
             </Actionsheet>
         </Fragment>

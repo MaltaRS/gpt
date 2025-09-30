@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
 import { mediationService, MediationReasonCode } from "@/connection/transactions/MediationService";
+import { HeaderModal } from "../ui/HeaderModal";
+import { Description, Tag, Title } from "../typography";
 
 type PaymentMediationProps = {
   transactionId: string | number;
@@ -164,92 +166,43 @@ export const PaymentMediation = ({
 
   return (
     <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
-      <ActionsheetBackdrop backgroundColor="#0006" />
-      <ActionsheetContent
-        bgColor="#FFF"
-        borderTopLeftRadius={18}
-        borderTopRightRadius={18}
-        px={0}
-        pt={0}
-        style={{
-          minHeight: step === 3 ? 400 : 380,
-          borderTopWidth: 0,
-          shadowColor: "#000",
-          shadowOpacity: 0.03,
-          elevation: 5,
-        }}
-      >
-        <ActionsheetDragIndicatorWrapper>
-          <ActionsheetDragIndicator />
-        </ActionsheetDragIndicatorWrapper>
-
-        {/* Header */}
-        <HStack w="100%" justifyContent="space-between" alignItems="center" px={12} mt="$1">
-          {step === 2 ? (
-            <Pressable
-              onPress={handleGoBack}
-              hitSlop={12}
-              py={0}
-              px={0}
-              borderRadius={99}
-              overflow="hidden"
-              bg="$gray100"
-              alignItems="center"
-              justifyContent="center"
-              w={36}
-              h={36}
-            >
-              <Octicons name="arrow-left" size={20} color="#222" />
-            </Pressable>
-          ) : (
-            <Box w={36} />
-          )}
-
-          <Text
-            fontSize="$md"
-            fontFamily="$Inter_600SemiBold"
-            color="$gray800"
-            textAlign="center"
-            flex={1}
-          >
-            {step === 1
+        <ActionsheetBackdrop  />
+        <ActionsheetContent
+          style={{
+            minHeight: step === 3 ? 400 : 380,
+            borderTopWidth: 0,
+            shadowColor: "#000",
+            shadowOpacity: 0.03,
+            elevation: 5,
+          }}
+        >
+   
+      <HeaderModal
+          title={
+            step === 1
               ? t("mediation.title")
               : step === 2
               ? t("mediation.details")
-              : t("mediation.success")}
-          </Text>
+              : t("mediation.success")
+          }
+          leftIcon={step === 2 ? "arrow-left" : undefined}
+          onLeftPress={step === 2 ? handleGoBack : undefined}
+          rightIcon={step !== 3 ? "x" : undefined}
+          onRightPress={step !== 3 ? handleClose : undefined}
+        />
 
-          {step === 3 ? (
-            <Box w={36} />
-          ) : (
-            <Pressable
-              onPress={handleClose}
-              hitSlop={12}
-              py={0}
-              px={0}
-              borderRadius={99}
-              overflow="hidden"
-              bg="$gray100"
-              alignItems="center"
-              justifyContent="center"
-              w={36}
-              h={36}
-            >
-              <Octicons name="x" size={22} color="#222" />
-            </Pressable>
-          )}
-        </HStack>
 
-        {/* STEP 1 */}
+        {/* STEP 1 - Abre o Modal as 4 opcoes */}
         {step === 1 && (
           <VStack w="100%" px={0}>
+            
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
-              <Text fontSize="$lg" fontFamily="Inter_600SemiBold" color="$gray800">
+              <Title>
                 {t("mediation.reasonTitle")}
-              </Text>
-              <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
+              </Title>
+              <Description>
                 {t("mediation.reasonSubtitle")}
-              </Text>
+              </Description>
             </VStack>
 
             {reasons.map((option, i) => (
@@ -283,23 +236,16 @@ export const PaymentMediation = ({
                         color={Colors.blue600}
                       />
                     </Box>
+
                     <VStack flex={1}>
-                      <Text
-                        fontSize="$md"
-                        color="$gray700"
-                        fontFamily="Inter_500Medium"
-                      >
-                        {option.name}
-                      </Text>
-                      <Text
-                        fontSize="$xs"
-                        color="$gray500"
-                        fontFamily="Inter_400Regular"
-                        mt="$1"
-                      >
-                        {option.description}
-                      </Text>
+                        <Title size="md">
+                          {option.name}
+                        </Title>
+                        <Description>
+                          {option.description}
+                        </Description>
                     </VStack>
+
                   </HStack>
                   <Octicons name="chevron-right" size={20} color={Colors.gray500} />
                 </Pressable>
@@ -309,7 +255,7 @@ export const PaymentMediation = ({
           </VStack>
         )}
 
-        {/* STEP 2 */}
+        {/* STEP 2 - o Modal que abre depois se selecionar, pra Detalhes da Denuncia  */}
         {step === 2 && selectedReason && (
           <VStack w="100%" px={18} pt={3} gap="$4">
             <HStack alignItems="center" gap="$3" mb={2} mt={16}>
@@ -328,18 +274,20 @@ export const PaymentMediation = ({
                 />
               </Box>
               <VStack flex={1}>
-                <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
+                <Title>
                   {selectedReason.name}
-                </Text>
-                <Text fontSize="$sm" color="$gray500" fontFamily="Inter_400Regular">
+                </Title>
+                <Description>
                   {selectedReason.description}
-                </Text>
+                </Description>
               </VStack>
             </HStack>
 
-            <Text fontSize={14} color="$gray600" mb={3}>
+            <Divider />
+
+            <Tag size="sm">
               {t("mediation.description")}
-            </Text>
+            </Tag>
 
             <Textarea
               size="md"
@@ -363,9 +311,9 @@ export const PaymentMediation = ({
               />
             </Textarea>
 
-            <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
+            <Tag color="$gray500" textAlign="right" >
               {description.length}/500
-            </Text>
+            </Tag>
 
             <Button
               mt={1}
@@ -389,7 +337,7 @@ export const PaymentMediation = ({
           </VStack>
         )}
 
-        {/* STEP 3 */}
+        {/* STEP 3 Sucesso / Confirma -  */}
         {step === 3 && (
           <VStack
             w="100%"
@@ -411,23 +359,21 @@ export const PaymentMediation = ({
             >
               <Octicons name="check-circle" size={48} color={Colors.primaryDefault} />
             </Box>
-            <Text fontSize={19} fontWeight="bold" color="#222" mb={1} textAlign="center">
+
+            <Text fontSize={19} fontWeight="bold" color="red" mb={1} textAlign="center">
               {t("mediation.thanksTitle")}
             </Text>
-            <Text
-              fontSize="$sm"
-              color="$gray600"
-              mb={3}
-              textAlign="center"
-              lineHeight={20}
-            >
+
+            <Tag>
               {t("mediation.thanksMessage")}
-            </Text>
-            <Button mt={1} py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
-              <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
+            </Tag>
+
+            <Button py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
+              <ButtonText  color="#FFF">
                 {t("mediation.close")}
               </ButtonText>
             </Button>
+
           </VStack>
         )}
       </ActionsheetContent>

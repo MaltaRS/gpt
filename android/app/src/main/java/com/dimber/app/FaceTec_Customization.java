@@ -9,35 +9,42 @@ public class FaceTec_Customization {
 
     public static FaceTecCustomization retrieveConfigurationWizardCustomization() {
 
-        // --- Cores do app de exemplo FaceTec ---
+        // Color Customization
         int outerBackgroundColor = Color.parseColor("#ffffff");
         int frameColor = Color.parseColor("#ffffff");
-        int borderColor = Color.parseColor("#ffffff");
-        int ovalColor = Color.parseColor("#00a8ff");
+        int borderColor = Color.parseColor("#e4e4e4");
+        int ovalColor = Color.parseColor("#e4e4e4");
         int dualSpinnerColor = Color.parseColor("#00a8ff");
-        int textColor = Color.parseColor("#00a8ff");
-        int buttonAndFeedbackBarColor = Color.parseColor("#00a8ff");
-        int buttonAndFeedbackBarTextColor = Color.parseColor("#ffffff");
-        int buttonColorHighlight = Color.parseColor("#91deff");
-        int buttonColorDisabled = Color.parseColor("#e5f7ff");
+        int textColor = Color.parseColor("#1a1a1a");
+        int buttonAndFeedbackBarColor = Color.parseColor("#00aaff");
+        int buttonAndFeedbackBarTextColor = Color.parseColor("#fcfcfc");
+        int buttonColorHighlight = Color.parseColor("#7accff");
+        int buttonColorDisabled = Color.parseColor("#396e99");
 
-        // --- Raio dos cantos ---
+        // Frame Corner Radius Customization
         int frameCornerRadius = 20;
-        
-        // Inicia a customização padrão
+
+        // Cancel Button Customization
+        int cancelButtonImage = R.drawable.facetec_cancel;
+        FaceTecCancelButtonCustomization.ButtonLocation cancelButtonLocation = FaceTecCancelButtonCustomization.ButtonLocation.TOP_LEFT;
+
+        // Image Customization
+        int yourAppLogoImage = R.drawable.dimber_logo;
+        FaceTecSecurityWatermarkImage securityWatermarkImage = FaceTecSecurityWatermarkImage.FACETEC;
+
+        // Set Default Customization
         FaceTecCustomization defaultCustomization = new FaceTecCustomization();
 
-        int yourAppLogoImage = R.drawable.dimber_logo;
-        // --- Customização dos Frames e Fundo ---
+        // Set Frame Customization
         defaultCustomization.getFrameCustomization().cornerRadius = frameCornerRadius;
         defaultCustomization.getFrameCustomization().backgroundColor = frameColor;
         defaultCustomization.getFrameCustomization().borderColor = borderColor;
 
-        // --- Customização do Overlay (área externa ao frame) ---
-        defaultCustomization.getOverlayCustomization().backgroundColor = outerBackgroundColor;
+        // Set Overlay Customization
         defaultCustomization.getOverlayCustomization().brandingImage = yourAppLogoImage;
+        defaultCustomization.getOverlayCustomization().backgroundColor = outerBackgroundColor;
 
-        // --- Customização das Telas de Orientação ---
+        // Set Guidance Customization
         defaultCustomization.getGuidanceCustomization().backgroundColors = frameColor;
         defaultCustomization.getGuidanceCustomization().foregroundColor = textColor;
         defaultCustomization.getGuidanceCustomization().buttonBackgroundNormalColor = buttonAndFeedbackBarColor;
@@ -49,20 +56,20 @@ public class FaceTec_Customization {
         defaultCustomization.getGuidanceCustomization().retryScreenImageBorderColor = borderColor;
         defaultCustomization.getGuidanceCustomization().retryScreenOvalStrokeColor = borderColor;
 
-        // --- Customização do Oval ---
+        // Set Oval Customization
         defaultCustomization.getOvalCustomization().strokeColor = ovalColor;
         defaultCustomization.getOvalCustomization().progressColor1 = dualSpinnerColor;
         defaultCustomization.getOvalCustomization().progressColor2 = dualSpinnerColor;
 
-        // --- Customização do Feedback (barra de texto) ---
+        // Set Feedback Customization
         defaultCustomization.getFeedbackCustomization().backgroundColors = buttonAndFeedbackBarColor;
         defaultCustomization.getFeedbackCustomization().textColor = buttonAndFeedbackBarTextColor;
 
-        // --- Customização do Botão de Cancelar ---
-        // defaultCustomization.getCancelButtonCustomization().customImage = R.drawable.facetec_cancel;
-        defaultCustomization.getCancelButtonCustomization().setLocation(FaceTecCancelButtonCustomization.ButtonLocation.TOP_LEFT);
+        // Set Cancel Customization
+        defaultCustomization.getCancelButtonCustomization().customImage = cancelButtonImage;
+        defaultCustomization.getCancelButtonCustomization().setLocation(cancelButtonLocation);
 
-        // --- Customização da Tela de Resultado ---
+        // Set Result Screen Customization
         defaultCustomization.getResultScreenCustomization().backgroundColors = frameColor;
         defaultCustomization.getResultScreenCustomization().foregroundColor = textColor;
         defaultCustomization.getResultScreenCustomization().activityIndicatorColor = buttonAndFeedbackBarColor;
@@ -70,8 +77,25 @@ public class FaceTec_Customization {
         defaultCustomization.getResultScreenCustomization().resultAnimationForegroundColor = buttonAndFeedbackBarTextColor;
         defaultCustomization.getResultScreenCustomization().uploadProgressFillColor = buttonAndFeedbackBarColor;
 
-        // --- Marca d'água de Segurança ---
-        defaultCustomization.securityWatermarkImage = FaceTecSecurityWatermarkImage.FACETEC;
+        // Set Security Watermark Customization
+        defaultCustomization.securityWatermarkImage = securityWatermarkImage;
+
+        // Set ID Scan Customization
+        defaultCustomization.getIdScanCustomization().selectionScreenBackgroundColors = frameColor;
+        defaultCustomization.getIdScanCustomization().selectionScreenForegroundColor = textColor;
+        defaultCustomization.getIdScanCustomization().reviewScreenBackgroundColors = frameColor;
+        defaultCustomization.getIdScanCustomization().reviewScreenForegroundColor = buttonAndFeedbackBarTextColor;
+        defaultCustomization.getIdScanCustomization().reviewScreenTextBackgroundColor = buttonAndFeedbackBarColor;
+        defaultCustomization.getIdScanCustomization().captureScreenForegroundColor = buttonAndFeedbackBarTextColor;
+        defaultCustomization.getIdScanCustomization().captureScreenTextBackgroundColor = buttonAndFeedbackBarColor;
+        defaultCustomization.getIdScanCustomization().buttonBackgroundNormalColor = buttonAndFeedbackBarColor;
+        defaultCustomization.getIdScanCustomization().buttonBackgroundDisabledColor = buttonColorDisabled;
+        defaultCustomization.getIdScanCustomization().buttonBackgroundHighlightColor = buttonColorHighlight;
+        defaultCustomization.getIdScanCustomization().buttonTextNormalColor = buttonAndFeedbackBarTextColor;
+        defaultCustomization.getIdScanCustomization().buttonTextDisabledColor = buttonAndFeedbackBarTextColor;
+        defaultCustomization.getIdScanCustomization().buttonTextHighlightColor = buttonAndFeedbackBarTextColor;
+        defaultCustomization.getIdScanCustomization().captureScreenBackgroundColor = frameColor;
+        defaultCustomization.getIdScanCustomization().captureFrameStrokeColor = borderColor;
 
         return defaultCustomization;
     }
