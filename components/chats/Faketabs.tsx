@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { usePathname, useRouter } from "expo-router";
+import { useRouter, useSegments } from "expo-router";
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
 
@@ -13,8 +13,8 @@ import { useAudioPlayerHook } from "@/utils/useAudioPlayer";
 import { useSettings } from "@/hooks/SettingsHook";
 
 export const FakeTabs = () => {
-    const pathname = usePathname();
     const router = useRouter();
+    const segments = useSegments();
     const { settings } = useSettings();
     const { playMessageAudio } = useAudioPlayerHook();
 
@@ -37,7 +37,14 @@ export const FakeTabs = () => {
             const firstConversation = await findFirstEligibleConversation();
 
             if (firstConversation) {
-                if (!pathname.includes("/(conversations)")) {
+                const segmentsArray = segments as string[];
+                const currentConversationId =
+                    segmentsArray[segmentsArray.length - 1];
+                const isInSameConversation =
+                    segmentsArray.includes("(conversations)") &&
+                    currentConversationId === String(firstConversation.id);
+
+                if (!isInSameConversation) {
                     router.push(`/(conversations)/${firstConversation.id}`);
                 }
             } else {

@@ -46,7 +46,7 @@ import { Message } from "@/components/tabs/conversations/Message";
 import { Confirmation } from "@/components/payment/Confirmation";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
-import { ActionMenu, ActionMenuItem } from "@/components/ui/ActionMenu";
+import { ActionMenuItem } from "@/components/ui/ActionMenu";
 import { ProfileMenu } from "@/components/profile/ProfileMenu";
 
 import { FakeTabs } from "@/components/chats/Faketabs";
