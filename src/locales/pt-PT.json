@@ -242,7 +242,11 @@
         "showNotifications": "Mostrar notificações",
         "payments": "Pagamentos",
         "support": "Suporte",
-        "solicitation": "Pedido de mensagem"
+        "solicitation": "Pedido de mensagem",
+        "headerTitle": "Notificações",
+        "sectionSounds": "Sons",
+        "messageSound": "Som ao receber mensagem",
+        "notificationReadSound": "Som ao continuar fila de mensagens"
     },
     "accountType": {
         "title": "Tipo de Conta",

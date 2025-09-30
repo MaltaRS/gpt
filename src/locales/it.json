@@ -761,7 +761,10 @@
         "payments": "Pagamenti",
         "support": "Supporto",
         "solicitation": "Richiesta di messaggio",
-        "headerTitle": "Notifiche"
+        "headerTitle": "Notifiche",
+        "sectionSounds": "Suoni",
+        "messageSound": "Suono alla ricezione del messaggio",
+        "notificationReadSound": "Suono alla continuazione della coda messaggi"
     },
     "password": {
         "title": "Bentornato.",
