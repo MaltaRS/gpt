@@ -185,15 +185,15 @@ const ProfileDataScreen = () => {
                      
                         <VStack gap="$4">
                             <FormControl>
-                                <FormControlLabel>
+                                <FormControlLabel mb="-$1">
                                     <Label size="md">{t("editProfile.form.fullName")}</Label>
                                 </FormControlLabel >
                                 <FormControlHelper>
                                     <FormControlLabelText
                                         color="$gray600"
-                                        size="sm"
+                                        size="xs"
                                         fontFamily="$Inter_400Regular"
-                                        lineHeight="$sm"
+                                        lineHeight="$xs"
                                     >
                                         {t("editProfile.form.fullNameHelper")}
                                     </FormControlLabelText>
@@ -205,7 +205,7 @@ const ProfileDataScreen = () => {
                                         field: { onChange, value },
                                     }) => (
                                         <Input
-                                            mt="$1"
+                                            mt="$2"
                                             isInvalid={!!errors.name}
                                         >
                                             <InputField

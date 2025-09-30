@@ -102,9 +102,9 @@ const ConfigScreen = () => {
                       {isVerified && (
                         <MaterialIcons
                           name="verified"
-                          size={12} // mesmo do card base
+                          size={12} 
                           color={Colors.primaryDefault}
-                          style={{ marginTop: 2 }} // mesmo detalhe visual do base
+                          style={{ marginTop: 2 }} 
                         />
                       )}
                     </HStack>

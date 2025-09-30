@@ -491,6 +491,8 @@
     "editProfile": {
         "title": "Editar Perfil",
         "dataTitle": "Dados do perfil",
+        "personalInfo": "Informações pessoais",
+        "personalData": "Dados pessoais",
         "name": "Nome",
         "bio": "Bio",
         "location": "Localização",
@@ -1512,5 +1514,44 @@
             "bankRequired": "Por favor, preencha todos os dados bancários"
         }
     },
-    "Índice": "Índice"
+    "Índice": "Índice",
+    
+    "personalData": {
+        "title": "Dados pessoais",
+        "form": {
+            "fullName": "Nome completo (No documento)",
+            "cpf": "CPF",
+            "cpfPlaceholder": "000.000.000-00",
+            "dateOfBirth": "Data de nascimento",
+            "dateOfBirthPlaceholder": "DD/MM/AAAA",
+            "gender": "Gênero",
+            "genderPlaceholder": "Selecione o gênero"
+        },
+        "validation": {
+            "cpfRequired": "O CPF é obrigatório",
+            "cpfInvalid": "CPF inválido"
+        },
+        "genderOptions": {
+            "male": "Masculino",
+            "female": "Feminino",
+            "other": "Outro"
+        },
+        "successTitle": "Sucesso",
+        "alerts": {
+            "success": "Dados pessoais atualizados com sucesso!",
+            "error": "Erro ao atualizar os dados pessoais:"
+        },
+        "modals": {
+            "saveTitle": "Salvar alterações",
+            "saveMessage": "Você deseja salvar as alterações nos seus dados pessoais?",
+            "discardTitle": "Descartar alterações",
+            "discardMessage": "Você tem alterações não salvas. Deseja descartá-las?"
+        },
+        "comingSoon": {
+            "title": "Em breve",
+            "message": "Este recurso estará disponível em breve!"
+        }
+    }
+
+
 }

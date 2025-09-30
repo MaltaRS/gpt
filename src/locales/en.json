@@ -486,6 +486,8 @@
     "editProfile": {
         "title": "Edit Profile",
         "dataTitle": "Profile data",
+        "personalInfo": "Personal information",
+        "personalData": "Personal information",
         "name": "Name",
         "bio": "Bio",
         "location": "Location",
@@ -1475,12 +1477,12 @@
     },
 
     "personalData": {
-        "title": "Personal Data",
+        "title": "Personal information",
         "form": {
-            "fullName": "Full Name",
+            "fullName": "Full name",
             "cpf": "CPF",
             "cpfPlaceholder": "000.000.000-00",
-            "dateOfBirth": "Date of Birth",
+            "dateOfBirth": "Date of birth",
             "dateOfBirthPlaceholder": "MM/DD/YYYY",
             "gender": "Gender",
             "genderPlaceholder": "Select gender"

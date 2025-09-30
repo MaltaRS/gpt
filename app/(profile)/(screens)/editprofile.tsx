@@ -364,17 +364,17 @@ const EditProfileScreen = () => {
 
             <VStack space="xl">
               <VStack gap="$4">
-                <Title>Informaçoes pessoais</Title>
+                <Title>{t("editProfile.personalInfo")}</Title>
 
                 <ConfigItem
-                  title="Dados do perfil"
+                  title={t("editProfile.dataTitle")}
                   icon={UserPen}
                   onPress={() =>
                     router.push("/(profile)/(screens)/ProfileDataScreen")
                   }
                 />
                 <ConfigItem
-                  title="Dados pessoais"
+                  title={t("editProfile.personalData")}
                   icon={ContactRound}
                   onPress={() =>
                     router.push("/(profile)/(screens)/PersonalDataScreen")

@@ -218,7 +218,7 @@ const UserProfileForm = () => {
                                         value={value}
                                         onChangeText={(masked) => onChange(masked)}
                                         mask={[/\d/,/\d/,'/',/\d/,/\d/,'/',/\d/,/\d/,/\d/,/\d/]}
-                                        placeholder="DD/MM/AAAA"
+                                        placeholder="dd/mm/aaaa"
                                         keyboardType="numeric"
                                     />
                                     <Pressable onPress={() => setShowDatePicker(true)} style={styles.calendarIcon}>
@@ -299,7 +299,7 @@ const UserProfileForm = () => {
                 
                  
                  <Divider />
-                 <Title>{t("editProfile.professionalInfo")}</Title>
+                 <Title>{t("editProfile.verifyAccount")}</Title>
                 <ConfigItem
                                   title={t("editProfile.sections.verifyAccount")}
                                   color="#FF3B30"
