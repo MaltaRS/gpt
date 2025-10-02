@@ -9,6 +9,8 @@ import {
 } from "react";
 
 import { Dimensions, Modal, InteractionManager } from "react-native";
+import { useTranslation } from "react-i18next";
+
 
 import * as Clipboard from "expo-clipboard";
 
@@ -81,6 +83,8 @@ export const Confirmation = ({
     const queryClient = useQueryClient();
     const { socket } = useSocket();
     const router = useRouter();
+    const { t } = useTranslation();
+
 
     const { data: paymentMethodsData } = useQuery({
         queryKey: ["paymentMethods"],
@@ -490,7 +494,7 @@ export const Confirmation = ({
                 <ActionsheetContent zIndex={999}>
                    
                    <HeaderModal
-                    title="Pagamento"
+                    title={t("confirmation.payment")}
                     leftIcon="arrow-left"
                     onLeftPress={() => handleCloseSummary({ success: false })}
                     />
@@ -505,7 +509,7 @@ export const Confirmation = ({
                             <Button mt="$4" onPress={handleProceedToSummary}>
                                 <ButtonText
                                     textAlign="center">
-                                    Continuar
+                                    {t("common.continue")}
                                 </ButtonText>
                             </Button>
 
@@ -528,7 +532,7 @@ export const Confirmation = ({
                    
 
                     <HeaderModal
-                        title="Pagamento"
+                        title={t("confirmation.title")}
                         leftIcon="arrow-left"
                         onLeftPress={() => {
                             setShowCardSelection(false);
@@ -558,7 +562,7 @@ export const Confirmation = ({
                                 <ButtonText
                                     textAlign="center"
                                 >
-                                    {hasNoCards ? "Cadastrar" : "Continuar"}
+                                       {hasNoCards ? t("confirmation.register") : t("common.continue")}
                                 </ButtonText>
                             </Button>
 
@@ -579,7 +583,7 @@ export const Confirmation = ({
                 <ActionsheetContent zIndex={999} bgColor="white" px="$0">
         
                 <HeaderModal
-                  title="Resumo do pagamento"
+                  title={t("confirmation.paymentSummary")}
                   leftIcon="arrow-left"
                   onLeftPress={() => {
                     setShowMethodSelection(true);
@@ -594,12 +598,9 @@ export const Confirmation = ({
                             keyboardShouldPersistTaps="handled"
                         >
                             <VStack pt="$2" px="$4" gap="$2" w="$full" >
-                                
-                                <Title                               
-                                 pt="$4"
-                                 pb="$4"
-                                >
-                                    Enviando mensagem para {contact?.name}
+                            
+                                <Title pt="$4" pb="$4" >
+                                     {t("confirmation.sendingTo", { name: contact?.name })}
                                 </Title>
 
 
@@ -617,7 +618,7 @@ export const Confirmation = ({
                                             justifyContent="space-between"
                                         >
                                             <Label>
-                                                Detalhes do envio
+                                                 {t("confirmation.sendDetails")}
                                             </Label>
                                             {showDetailsExpanded ? (
                                                 <ChevronUp
@@ -651,8 +652,8 @@ export const Confirmation = ({
                                                             key={index}
                                                             justifyContent="space-between"
                                                         >
-                                                            <Description  >
-                                                                {item.name}:
+                                                            <Description >
+                                                                 {t("confirmation.itemName", { name: item.name })}:
                                                             </Description>
                                                             <Description
                                                                 weight="semibold"
@@ -706,7 +707,7 @@ export const Confirmation = ({
                                                         pixData.pixKey,
                                                     );
                                                     toast({
-                                                        title: "Código Pix copiado!",
+                                                        title: t("confirmation.pix.copied"),
                                                         haptic: "success",
                                                     });
                                                 }
@@ -725,7 +726,7 @@ export const Confirmation = ({
                                                           pixData.pixKey,
                                                       );
                                                       toast({
-                                                          title: "Código Pix copiado!",
+                                                          title: t("confirmation.pix.copied"),
                                                           haptic: "success",
                                                       });
                                                   }
@@ -752,9 +753,8 @@ export const Confirmation = ({
                                                     : "white"
                                             }
                                         >
-                                            {pixData
-                                                ? "Copiar código Pix"
-                                                : "Confirmar pagamento"}
+                                             {pixData ? t("confirmation.pix.copy") : t("confirmation.pix.confirm")}
+
                                         </ButtonText>
                                     )}
                                 </Button>
@@ -820,7 +820,7 @@ export const Confirmation = ({
                         <HStack alignItems="center" gap="$3">
                             <Spinner size="large" />
                             <Paragraph textAlign="center" >
-                                Redirecionando...
+                                  {t("confirmation.redirecting")}
                             </Paragraph>
                         </HStack>
                     </VStack>

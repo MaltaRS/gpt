@@ -240,36 +240,39 @@
         "cancel": "Cancel"
     },
     "common": {
-        "cancel": "Cancel",
-        "warning": "Warning",
-        "success": "Success",
-        "copied": "Copied!",
-        "select": "Select",
         "age": "Age",
-        "category": "Category",
-        "subcategory": "Subcategory",
         "backToTop": "Back to Top",
+        "cancel": "Cancel",
+        "category": "Category",
+        "checkConnection": "Check your internet connection!",
         "clearFilters": "Clear Filters",
-        "shareCode": "Share Code",
+        "continue": "Continue",
+        "copied": "Copied!",
+        "country": "Country",
+        "endTime": "End Time",
+        "error": "Error",
+        "favoriteUsersSuggestion": "Favorite users so they can be found in this section.",
+        "from": "From",
+        "gender": "Gender",
         "index": "Index",
-        "video": "Video",
+        "loading": "Loading...",
         "save": "Save",
         "saving": "Saving...",
+        "select": "Select",
+        "shareCode": "Share Code",
+        "startTime": "Start Time",
+        "subcategory": "Subcategory",
+        "success": "Success",
+        "to": "To",
+        "updateFailed": "Update failed.",
+        "updated": "Updated",
+        "userNotFound": "User not found.",
         "verify": "Verify",
         "verifying": "Verifying...",
-        "updated": "Updated",
-        "error": "Error",
-        "updateFailed": "Update failed.",
-        "country": "Country",
-        "gender": "Gender",
-        "loading": "Loading...",
-        "checkConnection": "Check your internet connection!",
-        "userNotFound": "User not found.",
-        "favoriteUsersSuggestion": "Favorite users so they can be found in this section.",
-        "endTime": "End Time",
-        "from": "From",
-        "startTime": "Start Time",
-        "to": "To"
+        "video": "Video",
+        "warning": "Warning",
+        "exit": "Exit",
+        "total": "Total"
     },
     "comprovantpix": {
         "date": "{{date}}",
@@ -495,6 +498,8 @@
         "save": "Save",
         "saving": "Saving...",
         "successTitle": "Profile updated",
+        "documentData": "Document data",
+        "documentDataDescription": "The data saved in this category cannot be edited. If there is any error, please contact support to request a correction.",
         "successMessage": "Your profile has been updated successfully.",
         "errorTitle": "Error",
         "errorMessage": "Could not update your profile. Please try again.",
@@ -698,7 +703,7 @@
     },
     "interests": {
         "title": "Interests",
-        "description": "Select at least 3 interests that represent you",
+        "description": "Select at least 3 categories of interest.",
         "searchPlaceholder": "Search interests...",
         "selectedInterests": "Selected interests",
         "remove": "Remove",
@@ -1208,11 +1213,12 @@
         }
     },
     "stepName": {
-        "title": "What's your name?",
-        "description": "It will be visible so other people can find you.",
+        "title": "What is your name?",
+        "description": "Enter your full name as it appears on your identification document. It will be visible so that others can find you. Use this option even if you have a stage name or nickname.",
         "namePlaceholder": "Your name",
-        "useNickname": "Use nickname?",
-        "nicknamePlaceholder": "Your nickname"
+        "useNickname": "Use stage, social, or nickname?",
+        "nicknamePlaceholder": "Your stage or social name",
+        "NicknameDescription": "If this option is selected, it will be shown as the sender in paid messages and in professional searches. You can change it later in the app settings."
     },
     "stepPassword": {
         "title": "Create a password",
@@ -1514,11 +1520,138 @@
             "title": "Coming Soon",
             "message": "This feature will be available soon!"
         }
+    },
+    "receipt": {
+        "title": "Receipt",
+        "sentTo": "Your message has been sent to {{name}}!",
+        "serviceInfo": "Service Information",
+        "totalAmount": "Total amount",
+        "transactionId": "Transaction ID",
+        "messageSent": "Receipt message sent"
+    },
+    "cardSelection": {
+        "credit": "Credit",
+        "brandMasked": "{{brand}} credit ••••{{last4}}",
+        "installments": "Installments",
+        "addNewCard": "Add new card"
+    },
+    "confirmation": {
+        "title": "Payment",
+        "continue": "Continue",
+        "register": "Register",
+        "summaryTitle": "Payment summary",
+        "sendTo": "Sending message to {{name}}",
+        "details": "Delivery details",
+        "itemName": "{{name}}",
+        
+
+        "pix": {
+            "copied": "Pix code copied!",
+            "copy": "Copy Pix code",
+            "confirm": "Confirm payment"
+        },
+        "errors": {
+            "selectMethod": "Select a payment method",
+            "selectCard": "Select a card",
+            "paymentError": "Error processing payment. Please try again.",
+            "createIntentError": "Unable to create payment!",
+            "userNotFound": "User not found!"
+        },
+        "payment": "Payment",
+        "paymentSummary": "Payment summary",
+        "redirecting": "Redirecting",
+        "sendDetails": "Delivery details",
+        "sendingTo": "Sending message to {{name}}"
+    },
+    "paymentMethodsDetails": {
+        "title": "Payment method",
+        "balance": "Wallet balance",
+        "creditCard": "Credit card",
+        "pix": "Pix",
+        "installments": "{{count}}x de R$ {{value}} sem juros",
+        "total": "Total amount",
+        "methodTitle": "Payment method",
+        "totalAmount": "Total amount"
+    },
+    "paymentMethods": {
+        "intro": "Select the best option to make the payment.",
+        "balance": {
+            "label": "Wallet balance",
+            "sufficient": "Sufficient balance for payment",
+            "toastSufficient": "Wallet balance is sufficient"
+        },
+        "card": {
+            "label": "Credit card"
+        },
+        "pix": {
+            "label": "Pix"
+        }
+    },
+    
+   
+    "paymentDetails": {
+        "methodTitle": "Payment method",
+        "totalAmount": "Total amount",
+        "installmentTag": "{{count}}x of $ {{amount}} no interest",
+        "message": "Message:",
+        "interest": "interest free"
+
+    },
+
+    "internalMessages": {
+        "paymentSummary": {
+            "content": "Here is the summary of the amounts for sending the message to {{firstName}}:",
+            "payNow": "Make payment"
+        },
+        "finished": {
+            "archivedForUser": "Conversation ended and archived",
+            "conversationEnded": "Conversation ended",
+            "askToSendPaid": "Would you like to send a paid message to the professional?",
+            "sendNewPaid": "Send new paid message"
+        },
+        "dev": {
+            "toastTitle": "In development (flow not yet defined)"
+        },
+        "waiting": {
+            "presentation": "Waiting for presentation",
+            "reply": "Waiting for reply"
+        },
+        "requiredReply": {
+            "required": "Message requires a mandatory reply"
+        },
+        "optionalReply": {
+            "title": "Message without mandatory reply",
+            "ask": "The reply is optional, would you like to respond to this message?",
+            "replicasAsk": "Replica replies are not mandatory. What would you like to do?"
+        },
+        "actions": {
+            "reply": "Reply",
+            "closeAndArchive": "Close and archive"
+        },
+        "grantReplica": {
+            "title": "Grant replica to {{firstName}}?",
+            "content": "Would you like to grant 1 reply right, or end the conversation? {{firstName}} can have up to 3 free replicas.",
+            "yesGrant": "Yes, grant"
+        },
+        "replicasLimitReached": {
+            "content": "{{firstName}} has already had 3 reply rights. Do you want to end the conversation?"
+        },
+        "priority": {
+            "title": "Priority in the reading queue.",
+            "question": "What priority should this reply have in your reading queue?",
+            "normal": "Normal",
+            "high": "High priority"
+        },
+        "askGuarantee": {
+            "title": "Do you want to guarantee a reply?",
+            "content": "By confirming, a 10% fee (R$10.00) will be added and the recipient will be required to reply. If you don’t pay, the response will be at the recipient’s discretion.",
+            "buttons": {
+                "guarantee": "Guarantee reply",
+                "noGuarantee": "Send without guarantee"
+            }
+        }
     }
-
-
-
-
-
+ 
+   
 }
 

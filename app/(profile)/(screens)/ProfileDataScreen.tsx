@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 
 import { useRouter } from "expo-router";
-import { Title, Label, Paragraph } from "@/components/typography";
+import { Title, Label, Paragraph, Description } from "@/components/typography";
 
 import { Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 
@@ -57,15 +57,9 @@ const EditProfileHeader = ({
             <Pressable onPress={onBack}>
                 <Paragraph color="$primaryDefault">{t("editProfile.back")}</Paragraph>
             </Pressable>
-            <Text
-                flex={1}
-                textAlign="center"
-                fontFamily="$Inter_500Medium"
-                size="md"
-                color="$gray800"
-            >
+            <Title flex={1} textAlign="center" size="md" >
                 {t("editProfile.dataTitle")}
-            </Text>
+            </Title>
             <Pressable onPress={onSave} disabled={isLoading}>
                 <Paragraph color={isLoading ? "$gray400" : "$primaryDefault"}>
                     {t("editProfile.save")}
@@ -79,12 +73,12 @@ const ProfileDataScreen = () => {
     const { t } = useTranslation();
     
     const EditProfileSchema = useMemo(() => z.object({
-        name: z.string().min(1, t("editProfile.validationExtended.nameRequired")),
+        nickname: z.string().optional(),
         username: z.string().min(1, t("editProfile.validationExtended.usernameRequired")),
         bio: z.string().max(90, t("editProfile.validationExtended.bioMaxLengthShort")).optional(),
         about: z.string().optional(),
     }).transform((data) => ({
-        name: data.name,
+        nickname: data.nickname,
         username: data.username.trim().toLocaleLowerCase(),
         bio: data.bio,
         about: data.about,
@@ -109,7 +103,7 @@ const ProfileDataScreen = () => {
     } = useForm<EditProfileData>({
         resolver: zodResolver(EditProfileSchema),
         defaultValues: {
-            name: user?.name || "",
+            nickname: user?.nickname || "",
             username: user?.username || "",
             bio: user?.bio || "",
             about: user?.about || "",
@@ -150,7 +144,7 @@ const ProfileDataScreen = () => {
 
     const handleSave = (data: EditProfileData) => {
         updateUserProfile({
-            name: data.name,
+            nickname: data.nickname,
             username: data.username.trim().toLocaleLowerCase(),
             bio: data.bio,
             about: data.about,
@@ -181,32 +175,18 @@ const ProfileDataScreen = () => {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingBottom: 36 }}
                 >
-                    <VStack mt="$2">
-                     
+                    <VStack mt="$2" gap="$4">
+                        <Title >{t("editProfile.form.fullName")}</Title>
+                        <Description>{t("editProfile.form.fullNameHelper")}</Description>
                         <VStack gap="$4">
                             <FormControl>
-                                <FormControlLabel mb="-$1">
-                                    <Label size="md">{t("editProfile.form.fullName")}</Label>
-                                </FormControlLabel >
-                                <FormControlHelper>
-                                    <FormControlLabelText
-                                        color="$gray600"
-                                        size="xs"
-                                        fontFamily="$Inter_400Regular"
-                                        lineHeight="$xs"
-                                    >
-                                        {t("editProfile.form.fullNameHelper")}
-                                    </FormControlLabelText>
-                                </FormControlHelper>
                                 <Controller
                                     control={control}
-                                    name="name"
+                                    name="nickname"
                                     render={({
                                         field: { onChange, value },
                                     }) => (
                                         <Input
-                                            mt="$2"
-                                            isInvalid={!!errors.name}
                                         >
                                             <InputField
                                                 placeholder={t("editProfile.form.namePlaceholder")}
@@ -219,11 +199,6 @@ const ProfileDataScreen = () => {
                                         </Input>
                                     )}
                                 />
-                                {errors.name?.message && (
-                                    <Text color="$negative" size="md" mt="$1">
-                                        {errors.name.message}
-                                    </Text>
-                                )}
                             </FormControl>
 
                             <FormControl>
@@ -236,7 +211,7 @@ const ProfileDataScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Input
+                                        <Input mt="$1"
                                             isInvalid={!!errors.username}
                                             $invalid-borderColor="$negative"
                                         >
@@ -287,7 +262,7 @@ const ProfileDataScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Input isInvalid={!!errors.bio}>
+                                        <Input  mt="$1" isInvalid={!!errors.bio}>
                                             <InputField
                                                 placeholder="Bio..."
                                                 size="md"
@@ -333,7 +308,7 @@ const ProfileDataScreen = () => {
                                     render={({
                                         field: { onChange, value },
                                     }) => (
-                                        <Input
+                                        <Input mt="$1"
                                             minHeight={200}
                                             isInvalid={!!errors.about}
                                             style={{ height: "auto" }}

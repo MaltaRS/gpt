@@ -13,8 +13,12 @@ import {
 } from "@/gluestackComponents";
 
 import { Download } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
+
 
 import DimberGrayLogo from "@/assets/icons/DimberLogoGray.svg";
+
+import LogoDimber from "@/assets/icons/LogoDimber.svg";
 
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
 
@@ -47,6 +51,7 @@ type ReceiptProps = {
 };
 
 export const Receipt = ({
+    
     showReceipt,
     handleCloseReceipt,
     contact,
@@ -59,18 +64,20 @@ export const Receipt = ({
     selectedInstallments,
     successfullAt,
 }: ReceiptProps) => {
+    const { t } = useTranslation();
+
     return (
         <Actionsheet
             isOpen={showReceipt}
             onClose={handleCloseReceipt}
             zIndex={999}
         >
-            <ActionsheetBackdrop  />
-            <ActionsheetContent zIndex={999}>
+            <ActionsheetBackdrop/>
+            <ActionsheetContent>
                
        
             <HeaderModal
-            title="Comprovante"
+            title= {t("receipt.title")}
             leftIcon="x"
             onLeftPress={handleCloseReceipt}
             rightSlot={
@@ -90,28 +97,26 @@ export const Receipt = ({
                 <ActionsheetItem>
                 <VStack gap="$4" w="$full">
                         
-                        <VStack gap="$4" >
+                        <VStack gap="$4" mt="$2">
                             <HStack gap="$2" alignItems="center">
                                 <DimberGrayLogo
                                     height={28}
                                     width={28}
-                                    style={{ marginBottom: 6 }}
+                                    style={{ marginBottom: -4 }}
                                 />
-                                <Text
-                                    fontFamily="$Inter_600SemiBold"
-                                    fontSize={28}
-                                    color="$gray500"
-                                    lineHeight={40}
-                                    pb="$1"
-                                >
-                                    dimber
-                                </Text>
+                                <LogoDimber
+                                    height={24}
+                                    width={98}
+                                    style={{ color: '#7D8697' }} 
+                                />
                             </HStack>
                             
                             <VStack>
                                 <Title >
-                                    Sua mensagem foi enviada para{" "}
-                                    {contact?.name}!
+                                    <Title>
+                                       {t("receipt.messageSent", { name: contact?.name })}
+                                    </Title>
+
                                 </Title>
                                 <Description 
                                     size="sm"
@@ -128,7 +133,7 @@ export const Receipt = ({
                         </VStack>
                         <VStack gap="$4">
                             <Label>
-                                Informações do Serviço
+                                 {t("receipt.serviceInfo")}
                             </Label>
                             <VStack gap="$2">
                                 {paymentItems
@@ -166,7 +171,7 @@ export const Receipt = ({
                                     mt="$1"
                                 >
                                     <Title size="md" >
-                                        Valor total
+                                          {t("receipt.totalAmount")}
                                     </Title>
                                     <Title
                                        size="md" >
@@ -191,7 +196,7 @@ export const Receipt = ({
                             <Divider />
                             <VStack gap="$4">
                                 <Label >
-                                    ID da transação
+                                     {t("receipt.transactionId")}
                                 </Label>
                                 <Description>
                                     {transactionId}

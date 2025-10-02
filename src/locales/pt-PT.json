@@ -88,11 +88,12 @@
         "confirmPasswordPlaceholder": "Introduza novamente a sua palavra-passe"
     },
     "stepName": {
-        "title": "Como se chama?",
-        "description": "Será visível para que outras pessoas o possam encontrar.",
-        "namePlaceholder": "O seu nome",
-        "useNickname": "Usar alcunha?",
-        "nicknamePlaceholder": "A sua alcunha"
+        "title": "Qual é o seu nome?",
+        "description": "Indique o seu nome completo conforme o documento de identificação. Ficará visível para que outras pessoas possam encontrá-lo. Utilize esta opção mesmo que possua um nome artístico ou apelido.",
+        "namePlaceholder": "O seu nome completo",
+        "useNickname": "Usar nome artístico, social ou apelido?",
+        "nicknamePlaceholder": "O seu nome artístico ou social",
+        "NicknameDescription": "Se esta opção for selecionada, será exibida como remetente nas mensagens pagas e nas pesquisas profissionais. Poderá alterá-la mais tarde nas definições da aplicação."
     },
     "stepCountry": {
         "title": "Qual é o seu país de residência?",
@@ -548,7 +549,7 @@
     },
     "interests": {
         "title": "Interesses",
-        "description": "Selecione pelo menos 3 interesses que o representem",
+        "description": "Selecione pelo menos 3 categorias de interesse.",
         "searchPlaceholder": "Procurar interesses...",
         "selectedInterests": "Interesses selecionados",
         "remove": "Remover",

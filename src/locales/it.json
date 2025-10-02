@@ -613,7 +613,7 @@
     },
     "interests": {
         "title": "Interessi",
-        "description": "Seleziona almeno 3 interessi che ti rappresentano",
+        "description": "Seleziona almeno 3 categorie di interesse.",
         "searchPlaceholder": "Cerca interessi...",
         "selectedInterests": "Interessi selezionati",
         "remove": "Rimuovi",
@@ -1090,10 +1090,11 @@
     },
     "stepName": {
         "title": "Qual è il tuo nome?",
-        "description": "Sarà visibile alle altre persone per trovarti.",
+        "description": "Inserisci il tuo nome completo come riportato nel documento di identità. Sarà visibile affinché altre persone possano trovarti. Usa questa opzione anche se hai un nome d'arte o un soprannome.",
         "namePlaceholder": "Il tuo nome",
-        "useNickname": "Usare un soprannome?",
-        "nicknamePlaceholder": "Il tuo soprannome"
+        "useNickname": "Usare un nome d'arte, sociale o un soprannome?",
+        "nicknamePlaceholder": "Il tuo nome d'arte o sociale",
+        "NicknameDescription": "Selezionando questa opzione, verrà mostrato come mittente nei messaggi a pagamento e nelle ricerche professionali. Potrai modificarlo successivamente nelle impostazioni dell'app."
     },
     "stepPassword": {
         "title": "Crea una password",

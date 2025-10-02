@@ -5,9 +5,11 @@ import { PaymentMethods } from "./PaymentMethodSelection";
 import { PaymentMethodsResponse } from "@/connection/wallet/WalletConnection";
 
 import { Paragraph,  Tag, Label, Description, Title } from "@/components/typography";
+import { useTranslation } from "react-i18next";
 
 
 export const PaymentMethodsDetails = ({
+    
     showTitle = true,
     selectedPaymentMethods,
     paymentMethodsData,
@@ -22,6 +24,7 @@ export const PaymentMethodsDetails = ({
     totalAmount: string;
     selectedInstallments: number;
 }) => {
+      const { t } = useTranslation(); // ✅ aqui
     const card = paymentMethodsData?.paymentMethods.find(
         (method) => method.id === selectedPaymentMethods.cardId,
     );
@@ -31,7 +34,8 @@ export const PaymentMethodsDetails = ({
             {showTitle && (
                 <Label
                     size="sm"  >
-                    Forma de pagamento
+                        {t("paymentDetails.methodTitle")}
+
                 </Label>
             )}
             <VStack>
@@ -40,8 +44,8 @@ export const PaymentMethodsDetails = ({
                    <VStack>                                           
                         <VStack gap="$2">
                             <HStack justifyContent="space-between">
-                                <Description>
-                                    Saldo na carteira:
+                                <Description  >
+                                     {t("paymentMethods.balance.label")}:
                                 </Description>
                                 <Description                                 
                                     weight="semibold" >
@@ -60,7 +64,7 @@ export const PaymentMethodsDetails = ({
                     <VStack>
                         <HStack justifyContent="space-between" >
                             <Description>
-                                Cartão de crédito:
+                                  {t("paymentMethods.card.label")}:
                             </Description>
                             <Description 
                                 weight="semibold"
@@ -75,7 +79,7 @@ export const PaymentMethodsDetails = ({
                        <VStack gap="$4" marginTop="$1" >
                             <HStack justifyContent="space-between" >
                                 <Tag                                  
-                                    size="sm"
+                                    size="sm" 
                                 >
                                     {card?.cardBrand} ••••
                                     {card?.last4}
@@ -88,7 +92,7 @@ export const PaymentMethodsDetails = ({
                                     )
                                         .toFixed(2)
                                         .replace(".", ",")}{" "}
-                                    sem juros
+                                    {t("paymentDetails.interest")}
                                 </Tag>
                             </HStack>
 
@@ -97,7 +101,7 @@ export const PaymentMethodsDetails = ({
                         <HStack justifyContent="space-between" >
                             <Title
                                 size="md" >
-                                Valor total:
+                                {t("paymentDetails.totalAmount")}:
                             </Title>
                             <Title 
                                 weight="semibold"
@@ -114,7 +118,7 @@ export const PaymentMethodsDetails = ({
                 {selectedPaymentMethods.pix && (
                     <HStack justifyContent="space-between">
                         <Description>
-                            Pix:
+                            {t("paymentMethods.pix.label")}:
                         </Description>
                         <Description                          
                             weight="semibold" >

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
 import { MessagesPayload } from "@/connection/conversations/ConversationConnection";
+import { useTranslation } from "react-i18next";
 
 import {
   Actionsheet,
@@ -24,7 +25,6 @@ import { ConversationPriority } from "@/Context/ChatProvider";
 import { Button } from "../ui/Button";
 import { formatMoney } from "@/utils/money";
 
-// IMPORTA A TELA PARA REUTILIZAR NO MODAL
 import NewCard from "@/app/(wallet)/(card)/newcard";
 import { Description, Paragraph, Title } from "../typography";
 
@@ -78,9 +78,9 @@ export const InternalMessages = ({
   setNeedAnswerOpen,
   handleSendToPayment,
 }: InternalMessagesProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
 
-  // NOVO: controla o Modal do Novo Cartão por cima do Actionsheet
   const [newCardOpen, setNewCardOpen] = useState(false);
   const navGuard = useRef(false);
 
@@ -112,7 +112,7 @@ export const InternalMessages = ({
     const msgs: InternalMessage[] = [];
 
     const hasToPay = messages.every((m) => m.deliveredAt == null) && isCreator;
-    const askForNeedAnswer = !!!paymentItems.find((items) => items.name === "Resposta");
+    const askForNeedAnswer = !needReply;
 
     if (needReply && !isCreator && needAnswerOpen === undefined) {
       setNeedAnswerOpen(true);
@@ -135,15 +135,14 @@ export const InternalMessages = ({
       if (askForNeedAnswer) {
         msgs.push({
           text: {
-            title: "Deseja garantir uma resposta?",
-            content:
-              "Ao confirmar, será acrescentado um valor de 10% (R$10,00) e o destinatário será obrigado a responder. Caso não pague a resposta ficará ao critério do destinatário.",
+            title: "internalMessages.askGuarantee.title",
+            content: "internalMessages.askGuarantee.content",
             color: "$gray700",
             fontSize: 16,
           },
           buttons: [
-            { type: "positive", text: "Garantir resposta", action: () => likeToAnswer(true) },
-            { type: "negative", textColor: "$primaryDefault", text: "Sem garantia", action: () => likeToAnswer(false) },
+            { type: "positive", text: "internalMessages.askGuarantee.buttons.guarantee", action: () => likeToAnswer(true) },
+            { type: "negative", textColor: "$primaryDefault", text: "internalMessages.askGuarantee.buttons.noGuarantee", action: () => likeToAnswer(false) },
           ],
           type: "actionSheet",
           active: true,
@@ -151,7 +150,7 @@ export const InternalMessages = ({
       } else {
         msgs.push({
           text: {
-            content: `Este é o resumo dos valores para o envio da mensagem para ${contactName?.split(" ")[0]}:`,
+            content: "internalMessages.paymentSummary.content",
             color: "$gray900",
             fontSize: 17,
           },
@@ -159,7 +158,7 @@ export const InternalMessages = ({
             name: item.name,
             value: Number(((item.amount * item.quantity) / 100).toFixed(2)),
           })),
-          buttons: [{ type: "positive", text: "Realizar pagamento", action: handleSendToPayment }],
+          buttons: [{ type: "positive", text: "internalMessages.paymentSummary.payNow", action: handleSendToPayment }],
           type: "actionSheet",
           active: true,
         });
@@ -167,32 +166,32 @@ export const InternalMessages = ({
     } else if (isFinished) {
       if (!isCreator) {
         msgs.push({
-          text: { content: "Conversa encerrada e arquivada", color: "$primaryDefault", fontSize: 17 },
+          text: { content: "internalMessages.finished.archivedForUser", color: "$primaryDefault", fontSize: 17 },
           buttons: [],
           type: "floating",
           active: true,
         });
       } else {
         msgs.push({
-          text: { content: "Conversa encerrada", color: "$negative", fontSize: 17 },
+          text: { content: "internalMessages.finished.conversationEnded", color: "$negative", fontSize: 17 },
           buttons: [],
           type: "floating",
           active: true,
         });
         msgs.push({
-          text: { content: "Deseja enviar uma mensagem paga para o profissional?", color: "$gray900", fontSize: 17 },
+          text: { content: "internalMessages.finished.askToSendPaid", color: "$gray900", fontSize: 17 },
           buttons: [
             {
               type: "positive",
-              text: "Enviar nova mensagem paga",
+              text: "internalMessages.finished.sendNewPaid",
               action: () =>
                 toast({
-                  title: "Em desenvolvimento (fluxo ainda não definido)",
+                  title: t("internalMessages.dev.toastTitle"),
                   shouldDismissByDrag: true,
                   duration: 3000,
                 }),
             },
-            { type: "negative", text: "Sair", action: () => router.back() },
+            { type: "negative", text: "common.exit", action: () => router.back() },
           ],
           type: "actionSheet",
           active: true,
@@ -200,7 +199,7 @@ export const InternalMessages = ({
       }
     } else if (isPresenting && messages.length === 0) {
       msgs.push({
-        text: { content: "Aguardando apresentação", color: "$primaryDefault", fontSize: 17 },
+        text: { content: "internalMessages.waiting.presentation", color: "$primaryDefault", fontSize: 17 },
         buttons: [],
         type: "floating",
         active: !isCreator,
@@ -208,7 +207,7 @@ export const InternalMessages = ({
     } else if (needReply) {
       msgs.push({
         text: {
-          content: isCreator ? "Aguardando resposta" : "Mensagem com resposta obrigatória",
+          content: isCreator ? "internalMessages.waiting.reply" : "internalMessages.requiredReply.required",
           color: isCreator ? "$primaryDefault" : "$gray900",
           fontSize: 17,
         },
@@ -217,7 +216,7 @@ export const InternalMessages = ({
           : [
               {
                 type: "positive",
-                text: "Responder",
+                text: "internalMessages.actions.reply",
                 action: () => {
                   setNeedAnswerOpen(false);
                 },
@@ -230,23 +229,23 @@ export const InternalMessages = ({
       const isReplic = contactTotalAnswers > 0 && answersCount > 0;
       msgs.push({
         text: {
-          title: "Mensagem sem resposta obrigatória",
+          title: "internalMessages.optionalReply.title",
           content: !isReplic
-            ? "A resposta é opcional, deseja responder essa mensagem?"
-            : "As respostas das réplicas não são obrigatórias. O que deseja fazer?",
+            ? "internalMessages.optionalReply.ask"
+            : "internalMessages.optionalReply.replicasAsk",
           color: "$gray900",
           fontSize: 17,
         },
         buttons: [
-          { type: "positive", text: "Responder", action: () => setAnswerNotNeeded(false) },
-          { type: "negative", text: "Encerrar e arquivar", action: finishChat },
+          { type: "positive", text: "internalMessages.actions.reply", action: () => setAnswerNotNeeded(false) },
+          { type: "negative", text: "internalMessages.actions.closeAndArchive", action: finishChat },
         ],
         type: "actionSheet",
         active: !isCreator,
       });
     } else if (answersCount <= 0 && isCreator) {
       msgs.push({
-        text: { content: "Aguardando resposta", color: "$primaryDefault", fontSize: 17 },
+        text: { content: "internalMessages.waiting.reply", color: "$primaryDefault", fontSize: 17 },
         buttons: [],
         type: "floating",
         active: true,
@@ -259,14 +258,14 @@ export const InternalMessages = ({
     ) {
       msgs.push({
         text: {
-          title: `Conceder réplica para ${contactName?.split(" ")[0]}?`,
-          content: `Deseja conceder 1 direito de resposta, ou encerrar a conversa? ${contactName?.split(" ")[0]} pode ter até 3 réplicas grátis.`,
+          title: "internalMessages.grantReplica.title",
+          content: "internalMessages.grantReplica.content",
           color: "$gray900",
           fontSize: 17,
         },
         buttons: [
-          { type: "positive", text: "Sim conceder", action: gaveRightAnswer },
-          { type: "negative", text: "Encerrar e arquivar", action: finishChat },
+          { type: "positive", text: "internalMessages.grantReplica.yesGrant", action: gaveRightAnswer },
+          { type: "negative", text: "internalMessages.actions.closeAndArchive", action: finishChat },
         ],
         type: "actionSheet",
         active: true,
@@ -274,25 +273,25 @@ export const InternalMessages = ({
     } else if (!isCreator && contactTotalAnswers > 2) {
       msgs.push({
         text: {
-          content: `${contactName?.split(" ")[0]} já teve 3 direitos de resposta. Deseja encerrar a conversa?`,
+          content: "internalMessages.replicasLimitReached.content",
           color: "$gray900",
           fontSize: 17,
         },
-        buttons: [{ type: "negative", text: "Encerrar e arquivar", action: finishChat }],
+        buttons: [{ type: "negative", text: "internalMessages.actions.closeAndArchive", action: finishChat }],
         type: "actionSheet",
         active: true,
       });
     } else if (!isCreator && priority === "LOW") {
       msgs.push({
         text: {
-          title: "Prioridade na fila de leitura.",
-          content: "Qual a prioridade na sua fila de leitura quando receber a réplica dessa resposta?",
+          title: "internalMessages.priority.title",
+          content: "internalMessages.priority.question",
           color: "$gray900",
           fontSize: 17,
         },
         buttons: [
-          { type: "positive", text: "Normal", action: () => changePriority("MEDIUM") },
-          { type: "negative", text: "Prioritário", textColor: "$warning", action: () => changePriority("HIGH") },
+          { type: "positive", text: "internalMessages.priority.normal", action: () => changePriority("MEDIUM") },
+          { type: "negative", text: "internalMessages.priority.high", textColor: "$warning", action: () => changePriority("HIGH") },
         ],
         type: "actionSheet",
         active: true,
@@ -300,7 +299,7 @@ export const InternalMessages = ({
     } else if (answersCount <= 0 && !isCreator) {
       msgs.push({
         text: {
-          content: "Aguardando resposta",
+          content: "internalMessages.waiting.reply",
           color: priority === "HIGH" ? "$warning" : "$primaryDefault",
           fontSize: 17,
         },
@@ -359,7 +358,7 @@ export const InternalMessages = ({
               <VStack maxWidth="92%" bgColor="$white" rounded={20} py={msg.buttons.length > 0 ? "$2" : "$3"} px="$4">
                 {msg.text.title && (
                   <Text mt="$1" textAlign="center" fontWeight="$bold" fontSize={17} color="$black" mb="$1">
-                    {msg.text.title}
+                    {t(msg.text.title, { firstName: contactName?.split(" ")[0] })}
                   </Text>
                 )}
                 {msg.text.content && (
@@ -371,7 +370,7 @@ export const InternalMessages = ({
                     lineHeight={22}
                     mb={msg.buttons.length > 0 ? "$4" : "$0"}
                   >
-                    {msg.text.content}
+                    {t(msg.text.content, { firstName: contactName?.split(" ")[0] })}
                   </Text>
                 )}
 
@@ -393,9 +392,7 @@ export const InternalMessages = ({
                     </VStack>
                     <Divider mt="$2" />
                     <HStack justifyContent="space-between" mt="$2" mb="$3">
-                      <Title size="md">
-                        Total
-                      </Title>
+                      <Title size="md">{t("common.total")}</Title>
                       <Text color="$black" fontSize={17} fontWeight="$bold">
                         {formatMoney(msg.items.reduce((acc, item) => acc + Number(item.value), 0))}
                       </Text>
@@ -411,7 +408,7 @@ export const InternalMessages = ({
                         size="lg"
                         color={button.textColor ? button.textColor : button.type === "positive" ? "$primaryDefault" : "$negative"}
                       >
-                        {button.text}
+                        {t(button.text, { firstName: contactName?.split(" ")[0] })}
                       </ButtonText>
                     </Button>
                   ))}
@@ -430,12 +427,11 @@ export const InternalMessages = ({
               key={index}
               isOpen={sendToPayment === false ? (needAnswerOpen ?? answerNotNeeded ?? true) : false}
               onClose={() => {
-                // fecha o sheet via estado, sem navegar
                 if (needAnswerOpen !== undefined) setNeedAnswerOpen(false);
                 setAnswerNotNeeded(false);
               }}
               closeOnOverlayClick={false}
-              zIndex={999}
+              zIndex={100}
             >
               <ActionsheetBackdrop />
               <ActionsheetContent>
@@ -444,17 +440,8 @@ export const InternalMessages = ({
                 </ActionsheetDragIndicatorWrapper>
                 <ActionsheetItem>
                   <VStack gap="$2" w="$full">
-                    {msg.text.title && (
-                      <Title>
-                        {msg.text.title}
-                      </Title>
-                    )}
-                    {msg.text.content && (
-                      <Paragraph
-                        mb={msg.buttons.length > 0 ? "$4" : "$0"}  >
-                        {msg.text.content}
-                      </Paragraph>
-                    )}
+                    {msg.text.title && <Title>{t(msg.text.title, { firstName: contactName?.split(" ")[0] })}</Title>}
+                    {msg.text.content && <Paragraph mb={msg.buttons.length > 0 ? "$4" : "$0"}>{t(msg.text.content, { firstName: contactName?.split(" ")[0] })}</Paragraph>}
 
                     {msg.items && (
                       <Fragment>
@@ -462,21 +449,15 @@ export const InternalMessages = ({
                           {msg.items
                             .filter((item) => item.value > 0)
                             .map((item, i) => (
-                              <HStack key={i} justifyContent="space-between" >
-                                <Description >
-                                  {item.name}:
-                                </Description>
-                                <Description weight="semibold" >
-                                  {formatMoney(item.value)}
-                                </Description>
+                              <HStack key={i} justifyContent="space-between">
+                                <Description>{item.name}:</Description>
+                                <Description weight="semibold">{formatMoney(item.value)}</Description>
                               </HStack>
                             ))}
                         </VStack>
                         <Divider mt="$2" />
                         <HStack justifyContent="space-between" mt="$2" mb="$3">
-                          <Title size="md">
-                            Total
-                          </Title>
+                          <Title size="md">{t("common.total")}</Title>
                           <Title size="md">
                             {formatMoney(msg.items.reduce((acc, item) => acc + Number(item.value), 0))}
                           </Title>
@@ -501,7 +482,7 @@ export const InternalMessages = ({
                                 : "$primaryDefault"
                             }
                           >
-                            {button.text}
+                            {t(button.text, { firstName: contactName?.split(" ")[0] })}
                           </ButtonText>
                         </Button>
                       ))}

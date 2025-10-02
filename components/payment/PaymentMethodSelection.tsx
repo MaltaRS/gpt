@@ -11,6 +11,8 @@ import Pix from "@/assets/icons/appIcons/pix.svg";
 import { toast } from "burnt";
 import { Paragraph, Title, Tag, Description } from "../typography";
 import { HeaderModal } from "../ui/HeaderModal";
+import { useTranslation } from "react-i18next";
+
 
 type PaymentMethodSelectionProps = {
     totalAmount: string;
@@ -33,6 +35,7 @@ export const PaymentMethodSelection = ({
     totalAmount,
     onMethodsSelected,
 }: PaymentMethodSelectionProps) => {
+    const { t } = useTranslation();
     const { balance } = useBalance();
     const totalAmountNumber = parseFloat(totalAmount.replace(",", ".")) * 100;
 
@@ -115,10 +118,11 @@ export const PaymentMethodSelection = ({
     };
 
     return (
-        <VStack py="$4" gap="$4">
+        <VStack gap="$4">
 
              <Paragraph>
-                Selecione a melhor opção que deseja realizar o pagamento.
+                  {t("paymentMethods.intro")}
+
             </Paragraph>
 
             <VStack gap="$3" mt="$2">
@@ -140,14 +144,14 @@ export const PaymentMethodSelection = ({
                         <HStack flex={1} justifyContent="space-between">
                             <VStack gap="$1">
                                 <Paragraph size="sm"  >
-                                    Saldo da carteira
+                                   {t("paymentMethods.balance.label")}
                                 </Paragraph>
                                 <Title size="md" >
                                     R$ {formattedBalance}
                                 </Title>
                                 {isBalanceEnough ? (
                                     <Tag size="sm" color="$primaryDefault" >
-                                        Saldo suficiente para pagamento
+                                        {t("paymentMethods.balance.sufficient")}
                                     </Tag>
                                 ) : (
                                     <></>
@@ -181,7 +185,7 @@ export const PaymentMethodSelection = ({
                     <HStack alignItems="center" height={50} gap="$3">
                         <Card width={22} height={22} />
                         <Title size="md" >
-                            Cartão de crédito
+                             {t("paymentMethods.card.label")}
                         </Title>
                     </HStack>
                 </Pressable>
@@ -199,9 +203,9 @@ export const PaymentMethodSelection = ({
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">
-                        <Pix width={22} height={22} />
+                        <Pix width={22} height={22}  />
                         <Description size="md" >
-                            Pix
+                             {t("paymentMethods.pix.label")}
                         </Description>
                     </HStack>
                 </Pressable>

@@ -190,6 +190,12 @@ export const StepBirthAndGender = memo(() => {
                             name="gender"
                             render={({ field: { onChange, value } }) => (
                                 <VStack gap="$0">
+                                    {errors.gender?.message &&
+                                                            typeof errors.gender.message === "string" && (
+                                                                <Text color="$negative" fontSize="$md" mt="$2">
+                                                                    {errors.gender.message}
+                                                                </Text>
+                                                            )}
                                     {genderOptions.map((option, index) => (
                                         <Pressable
                                             key={option.value}
@@ -285,12 +291,7 @@ export const StepBirthAndGender = memo(() => {
                                 </VStack>
                             )}
                         />
-                        {errors.gender?.message &&
-                            typeof errors.gender.message === "string" && (
-                                <Text color="$negative" fontSize="$md" mt="$2">
-                                    {errors.gender.message}
-                                </Text>
-                            )}
+                    
                     </VStack>
 
                     {selectedGender === "NON_BINARY" && (

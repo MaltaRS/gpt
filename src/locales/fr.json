@@ -175,6 +175,27 @@
         "transactions": "Dernières transactions",
         "viewAll": "Tout voir"
     },
+    "stepName": {
+        "title": "Quel est votre nom ?",
+        "description": "Indiquez votre nom complet tel qu'il figure sur votre document d'identité. Il sera visible afin que d'autres personnes puissent vous trouver. Utilisez cette option même si vous avez un nom artistique ou un surnom.",
+        "namePlaceholder": "Votre nom",
+        "useNickname": "Utiliser un nom artistique, social ou un surnom ?",
+        "nicknamePlaceholder": "Votre nom artistique ou social",
+        "NicknameDescription": "Si cette option est sélectionnée, elle sera affichée comme expéditeur dans les messages payants et dans les recherches professionnelles. Vous pourrez la modifier ultérieurement dans les paramètres de l'application."
+    },
+    "interests": {
+        "title": "Centres d'intérêt",
+        "description": "Sélectionnez au moins 3 catégories d'intérêt.",
+        "searchPlaceholder": "Rechercher des centres d'intérêt...",
+        "selectedInterests": "Centres d'intérêt sélectionnés",
+        "remove": "Supprimer",
+        "limitAlert": {
+            "title": "Limite atteinte",
+            "message": "Vous pouvez sélectionner un maximum de 10 centres d'intérêt. Supprimez-en un pour en ajouter un nouveau.",
+            "ok": "OK"
+        }
+    },
+
     "welcome": {
         "title": "Commençons !",
         "emailOrUsernameLabel": "Email ou nom d'utilisateur",

@@ -1283,7 +1283,7 @@ const ExploreScreen = () => {
                 notificationsCount={notificationsCount}
                 hide={isSearching}
                 iconLogo={<IconLogoDimber width={36} height={25} />}
-                logo={<LogoDimber width={117} height={28} />}
+                logo={<LogoDimber width={117} height={28}  style={{ color: '#00a8ff' }}/>}
                 isSearchIconActive={isSearchIconActive}
             />
             <NavigationTabs />

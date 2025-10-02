@@ -1,6 +1,9 @@
 import { Fragment, useState, useEffect, useRef } from "react";
 import { Modal, SafeAreaView } from "react-native";
 import { useRouter } from "expo-router";
+
+import { useTranslation } from "react-i18next";
+
 import {
   VStack,
   Text,
@@ -48,6 +51,7 @@ export const CardSelection = ({
   onNoCardsAvailable,
   onAddNewCard,
 }: CardSelectionProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const [selectedInstallments, setSelectedInstallments] = useState("1");
 
@@ -184,7 +188,7 @@ export const CardSelection = ({
                         <CardIcon width={34} height={34} />
                         <VStack>
                           <Text fontSize={18} color="$black" bold>
-                            Crédito
+                             {t("cardSelection.credit")}
                           </Text>
                           <Text fontSize={16} color="$gray600">
                             {paymentMethod.cardBrand} crédito ••••
@@ -198,7 +202,7 @@ export const CardSelection = ({
                       <VStack gap="$3" p="$4">
                         <VStack gap="$2">
                           <Text fontSize={17.5} bold color="$black">
-                            Parcelas
+                             {t("cardSelection.installments")}
                           </Text>
                           <Input borderColor="$gray300">
                             <InputField
@@ -220,7 +224,7 @@ export const CardSelection = ({
               <Box mt="$4" alignItems="center" w="$full">
                 <Button bgColor="$transparent" onPress={openNewCard}>
                   <ButtonText textAlign="center" color="$primaryDefault">
-                    Adicionar novo cartão
+                     {t("cardSelection.addNewCard")}
                   </ButtonText>
                 </Button>
               </Box>
@@ -243,7 +247,7 @@ export const CardSelection = ({
                         color="$primaryDefault"
                         fontFamily="$Inter_600SemiBold"
                       >
-                        Adicionar novo cartão
+                        {t("cardSelection.addNewCard")}
                       </Text>
                     </HStack>
                   </HStack>
