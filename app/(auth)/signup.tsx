@@ -1123,17 +1123,24 @@ const SignUp = () => {
                     ) &&
                     (() => {
                         const isLastStep =
+                            steps.activeStep === steps.steps.length - 1;
+                        const isPenultimateStep =
                             steps.activeStep === steps.steps.length - 2;
 
-                        const shouldShowContinuar =
-                            !isLastStep &&
+                        // For professional flow: show Continuar on all steps except penultimate and last
+                        // For regular flow: show Continuar on all steps except last
+                        const shouldShowContinuar = isBasicFlow
+                            ? !isLastStep
+                            : !isPenultimateStep && !isLastStep;
+
+                        return (
+                            shouldShowContinuar &&
                             !(
                                 isBasicFlow &&
                                 steps.activeStep ===
                                     getBasicFlowSteps().length - 1
-                            );
-
-                        return shouldShowContinuar;
+                            )
+                        );
                     })() && (
                         <Button
                             onPress={HandleChangeStep}
