@@ -3,15 +3,14 @@ import { Colors } from "@/constants/Colors";
 import { Paragraph, Title } from "@/components/typography";
 import { useTranslation } from "react-i18next";
 
-
 import { useRouter } from "expo-router";
+import { FlatList as RNFlatList } from "react-native";
 import {
     HStack,
     Input,
     InputField,
     InputIcon,
     InputSlot,
-    ScrollView,
     Spinner,
     Text,
     VStack,
@@ -31,7 +30,7 @@ import {
     ExploreUser,
 } from "@/connection/explore/ExploreConnection";
 
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { TextInput } from "react-native";
 
@@ -62,11 +61,23 @@ export const SearchInput = ({
 
     const inputRef = useRef<TextInput>(null);
 
-    const { data: searchResults = [], isLoading } = useQuery({
+    const {
+        data: searchData,
+        isLoading,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+    } = useInfiniteQuery({
         queryKey: ["search", debouncedValue],
-        queryFn: () => SearchUsers(debouncedValue),
+        queryFn: ({ pageParam }) =>
+            SearchUsers({ query: debouncedValue, pageParam }),
         enabled: debouncedValue.length > 0,
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => lastPage.nextPage,
     });
+
+    const searchResults =
+        searchData?.pages.flatMap((page) => page.users || []) || [];
     const [recentSearchs, setRecentSearchs] = useState<ExtendedUser[]>([]);
 
     const [showConfirmation, setShowConfirmation] = useState(false);
@@ -222,200 +233,126 @@ export const SearchInput = ({
                     </VStack>
                 ) : (
                     <VStack>
-                        <ScrollView
+                        <RNFlatList<ExtendedUser>
                             showsVerticalScrollIndicator={false}
                             style={{ marginBottom: 190 }}
-                        >
-                            <VStack gap="$4" w="$full" mt="$2">
-                                {recentSearchs.length === 0 && value === "" ? (
-                                    <Fragment></Fragment>
-                                ) : value === "" ? (
-                                    <HStack
-                                        w="$full"
-                                        gap="$2"
-                                        justifyContent="space-between"
-                                        alignItems="center"
-                                    >
-                                        <Title>{t("search.recentTitle")}</Title>
-
-                                        <Text
-                                            fontSize="$sm"
-                                            fontFamily="$Inter_500Medium"
-                                            color="$primaryDefault"
-                                            mr="$1"
-                                            onPress={() =>
-                                                setShowConfirmation(true)
-                                            }
+                            data={value === "" ? recentSearchs : searchResults}
+                            keyExtractor={(item, index) =>
+                                `${item.id}-${index}`
+                            }
+                            onEndReached={() => {
+                                if (
+                                    hasNextPage &&
+                                    !isFetchingNextPage &&
+                                    value !== ""
+                                ) {
+                                    fetchNextPage();
+                                }
+                            }}
+                            onEndReachedThreshold={0.5}
+                            ListHeaderComponent={() => (
+                                <VStack gap="$4" w="$full" mt="$2">
+                                    {recentSearchs.length === 0 &&
+                                    value === "" ? (
+                                        <Fragment></Fragment>
+                                    ) : value === "" ? (
+                                        <HStack
+                                            w="$full"
+                                            gap="$2"
+                                            justifyContent="space-between"
+                                            alignItems="center"
                                         >
-                                            {t("search.clearHistoryButton")}
-                                        </Text>
-                                    </HStack>
-                                ) : (
-                                    <HStack
-                                        w="$full"
-                                        gap="$2"
-                                        justifyContent="space-between"
-                                        alignItems="center"
-                                    >
-                                        <Title>{t("search.searchResultTitle")}</Title>
+                                            <Title>
+                                                {t("search.recentTitle")}
+                                            </Title>
 
-                                        <Text
-                                            fontSize="$sm"
-                                            fontFamily="$Inter_500Medium"
-                                            color="$primaryDefault"
-                                            mr="$1"
-                                        ></Text>
-                                    </HStack>
-                                )}
-                                {value === "" ? (
-                                    recentSearchs.length === 0 ? (
-                                        <Paragraph
-                                            textAlign="center"
-                                            color="$gray500"
-                                            mt="$1"
-                                            px="$4"
-                                            size="sm"
-                                        >
-                                            {t("search.searchHint")}
-                                        </Paragraph>
+                                            <Text
+                                                fontSize="$sm"
+                                                fontFamily="$Inter_500Medium"
+                                                color="$primaryDefault"
+                                                mr="$1"
+                                                onPress={() =>
+                                                    setShowConfirmation(true)
+                                                }
+                                            >
+                                                {t("search.clearHistoryButton")}
+                                            </Text>
+                                        </HStack>
                                     ) : (
-                                        <VStack>
-                                            {recentSearchs.map(
-                                                (recentSearch, index) => (
-                                                    <SavedSearchCard
-                                                        id={String(
-                                                            recentSearch.id,
-                                                        )}
-                                                        name={recentSearch.name}
-                                                        icon={
-                                                            recentSearch.icon ??
-                                                            ""
-                                                        }
-                                                        index={index}
-                                                        
-                                                        tags={
-                                                            recentSearch.tags ??
-                                                            []
-                                                        }
-                                                        ratingCount={
-                                                            recentSearch.ratingCount ??
-                                                            0
-                                                        }
-                                                        price={Number(
-                                                            recentSearch.price ??
-                                                                6000,
-                                                        )}
-                                                        averageRating={
-                                                            (recentSearch.averageRating ??
-                                                                0) / 2
-                                                        }
-                                                        isFavorited={
-                                                            recentSearch.isFavorited ??
-                                                            false
-                                                        }
-                                                        showFavorite={false}
-                                                        liked={
-                                                            recentSearch.isFavorited ??
-                                                            false
-                                                        }
-                                                        onLike={async (
-                                                            id,
-                                                            newLikedState,
-                                                        ) => {
-                                                            onLike(
-                                                                id,
-                                                                newLikedState,
-                                                            );
-                                                        }}
-                                                        onPress={() =>
-                                                            HandleUserSelect(
-                                                                recentSearch,
-                                                            )
-                                                        }
-                                                        key={index}
-                                                    />
-                                                ),
-                                            )}
-                                        </VStack>
-                                    )
-                                ) : searchResults.length === 0 ? (
-                                    <Text
-                                        textAlign="center"
-                                        fontSize="$sm"
-                                        color="$gray500"
-                                        mt="$2"
-                                        px="$4"
-                                    >
-                                        {t("search.noResultsFound")}
-                                    </Text>
-                                ) : (
-                                    <VStack w="$full" gap="$3">
-                                        {searchResults.map(
-                                            (
-                                                searchResult: ExploreUser,
-                                                index: number,
-                                            ) => (
-                                                <SavedSearchCard
-                                                    id={String(searchResult.id)}
-                                                    name={searchResult.name}
-                                                    icon={
-                                                        searchResult.icon ?? ""
-                                                    }
-                                                    isFavorited={
-                                                        searchResult.isFavorited ??
-                                                        false
-                                                    }
-                                                    averageRating={
-                                                        (searchResult.averageRating ??
-                                                            0) / 2
-                                                    }
-                                                    ratingCount={
-                                                        searchResult.ratingCount ??
-                                                        0
-                                                    }
-                                                    price={Number(
-                                                        searchResult.price ??
-                                                            6000,
-                                                    )}
-                                                    tags={
-                                                        searchResult.tags ?? []
-                                                    }
-                                                    createdAt={
-                                                        searchResult.createdAt ??
-                                                        ""
-                                                    }
-                                                    isChecked={
-                                                        searchResult.verifiedAt !==
-                                                        null
-                                                    }
-                                                    index={index}
-                                                    showFavorite={true}
-                                                    liked={
-                                                        searchResult.isFavorited ??
-                                                        false
-                                                    }
-                                                    onLike={async (
-                                                        id,
-                                                        newLikedState,
-                                                    ) => {
-                                                        onLike(
-                                                            id,
-                                                            newLikedState,
-                                                        );
-                                                    }}
-                                                    onPress={() =>
-                                                        HandleUserSelect(
-                                                            searchResult,
-                                                        )
-                                                    }
-                                                    key={index}
-                                                />
-                                            ),
-                                        )}
+                                        <HStack
+                                            w="$full"
+                                            gap="$2"
+                                            justifyContent="space-between"
+                                            alignItems="center"
+                                        >
+                                            <Title>
+                                                {t("search.searchResultTitle")}
+                                            </Title>
+
+                                            <Text
+                                                fontSize="$sm"
+                                                fontFamily="$Inter_500Medium"
+                                                color="$primaryDefault"
+                                                mr="$1"
+                                            ></Text>
+                                        </HStack>
+                                    )}
+                                    {value === "" ? (
+                                        recentSearchs.length === 0 ? (
+                                            <Paragraph
+                                                textAlign="center"
+                                                color="$gray500"
+                                                mt="$1"
+                                                px="$4"
+                                                size="sm"
+                                            >
+                                                {t("search.searchHint")}
+                                            </Paragraph>
+                                        ) : null
+                                    ) : searchResults.length === 0 ? (
+                                        <Text
+                                            textAlign="center"
+                                            fontSize="$sm"
+                                            color="$gray500"
+                                            mt="$2"
+                                            px="$4"
+                                        >
+                                            {t("search.noResultsFound")}
+                                        </Text>
+                                    ) : null}
+                                </VStack>
+                            )}
+                            renderItem={({ item, index }) => (
+                                <SavedSearchCard
+                                    id={String(item.id)}
+                                    name={item.name}
+                                    icon={item.icon ?? ""}
+                                    isFavorited={item.isFavorited ?? false}
+                                    averageRating={
+                                        (item.averageRating ?? 0) / 2
+                                    }
+                                    ratingCount={item.ratingCount ?? 0}
+                                    price={Number(item.price ?? 6000)}
+                                    tags={item.tags ?? []}
+                                    createdAt={item.createdAt ?? ""}
+                                    isChecked={item.verifiedAt !== null}
+                                    index={index}
+                                    showFavorite={value !== ""}
+                                    liked={item.isFavorited ?? false}
+                                    onLike={async (id, newLikedState) => {
+                                        onLike(id, newLikedState);
+                                    }}
+                                    onPress={() => HandleUserSelect(item)}
+                                />
+                            )}
+                            ListFooterComponent={() =>
+                                isFetchingNextPage && value !== "" ? (
+                                    <VStack alignItems="center" py="$4">
+                                        <Spinner size="small" />
                                     </VStack>
-                                )}
-                            </VStack>
-                        </ScrollView>
+                                ) : null
+                            }
+                        />
                     </VStack>
                 )
             ) : (
