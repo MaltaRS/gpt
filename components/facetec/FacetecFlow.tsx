@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/Button";
 import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";
 
 import { CheckCircle, AlertCircle, Camera } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
 
 interface FaceTecFlowProps {
     mode: "enrollment" | "authentication";
@@ -45,6 +46,8 @@ export const FaceTecFlow = ({
         cancelFaceScan,
     } = useFaceTecActions();
 
+    const { t } = useTranslation();
+
     const [validationStatus, setValidationStatus] = useState<{
         status: "idle" | "processing" | "success" | "error";
         message: string;
@@ -57,14 +60,14 @@ export const FaceTecFlow = ({
 
     useEffect(() => {
         if ((!isInitialized || faceTecError) && !faceTecLoading) {
-            onError?.(faceTecError || "Falha ao inicializar o FaceTec SDK.");
+            onError?.(faceTecError || t("faceTecFlow.errors.initSdk"));
         }
     }, [isInitialized, faceTecError, onError]);
 
     const handleStartValidation = () => {
         setValidationStatus({
             status: "processing",
-            message: "Preparando validação facial...",
+            message: t("faceTecFlow.status.preparing"),
         });
         setIsProcessing(true);
         onLoadingChange?.(true);
@@ -76,14 +79,14 @@ export const FaceTecFlow = ({
             if (success) {
                 setValidationStatus({
                     status: "success",
-                    message: "Validação concluída com sucesso!",
+                    message: t("faceTecFlow.status.successMessage"),
                 });
                 setTimeout(() => {
                     onComplete(data);
                 }, 1500);
             } else {
                 const errorMessage =
-                    error || "Erro na validação. Tente novamente.";
+                    error || t("faceTecFlow.errors.validationGeneric");
                 setValidationStatus({
                     status: "error",
                     message: errorMessage,
@@ -93,9 +96,9 @@ export const FaceTecFlow = ({
                 onError?.(errorMessage);
 
                 Alert.alert(
-                    "Erro na Validação",
-                    "Não foi possível completar a validação. Tente novamente.",
-                    [{ text: "OK" }],
+                    t("faceTecFlow.alerts.title"),
+                    t("faceTecFlow.alerts.message"),
+                    [{ text: t("common.ok") }],
                 );
             }
         };
@@ -148,7 +151,7 @@ export const FaceTecFlow = ({
             <VStack alignItems="center" gap="$4" py="$8">
                 <Spinner size="large" />
                 <Paragraph textAlign="center">
-                    Inicializando sistema de validação facial...
+                    {t("faceTecFlow.loading.init")}
                 </Paragraph>
             </VStack>
         );
@@ -164,11 +167,10 @@ export const FaceTecFlow = ({
                     size="$lg"
                     weight="semibold"
                 >
-                    Erro na Inicialização
+                    {t("faceTecFlow.errors.initTitle")}
                 </Paragraph>
                 <Text textAlign="center">
-                    Não foi possível inicializar o sistema de validação facial.
-                    Verifique sua conexão e tente novamente.
+                    {t("faceTecFlow.errors.initBody")}
                 </Text>
                 <Paragraph textAlign="center" color="$gray600" size="sm">
                     Erro: {faceTecError}
@@ -179,12 +181,12 @@ export const FaceTecFlow = ({
 
     const defaultTitle =
         mode === "enrollment"
-            ? "Validação Facial"
-            : "Verificação de Identidade";
+            ? t("faceTecFlow.titles.enrollment")
+            : t("faceTecFlow.titles.authentication");
     const defaultDescription =
         mode === "enrollment"
-            ? "Para conta profissional, precisamos validar sua identidade através do reconhecimento facial."
-            : "Para continuar, precisamos verificar sua identidade com o reconhecimento facial.";
+            ? t("faceTecFlow.descriptions.enrollment")
+            : t("faceTecFlow.descriptions.authentication");
 
     return (
         <VStack gap="$6" py="$4">
@@ -216,13 +218,13 @@ export const FaceTecFlow = ({
                         color={getStatusColor()}
                     >
                         {validationStatus.status === "idle" &&
-                            "Pronto para Verificação"}
+                            t("faceTecFlow.status.ready")}
                         {validationStatus.status === "processing" &&
-                            "Processando..."}
+                            t("faceTecFlow.status.processing")}
                         {validationStatus.status === "success" &&
-                            "Verificação Concluída"}
+                            t("faceTecFlow.status.success")}
                         {validationStatus.status === "error" &&
-                            "Erro na Verificação"}
+                            t("faceTecFlow.status.error")}
                     </Paragraph>
 
                     {validationStatus.message && (
@@ -236,16 +238,16 @@ export const FaceTecFlow = ({
             <VStack gap="$3">
                 <VStack gap="$2">
                     <Paragraph size="sm" weight="medium">
-                        📱 Instruções:
+                        {t("faceTecFlow.instructions.title")}
                     </Paragraph>
                     <Paragraph size="sm" color="$gray600">
-                        • Posicione seu rosto centralizado na tela
+                        {t("faceTecFlow.instructions.centerFace")}
                     </Paragraph>
                     <Paragraph size="sm" color="$gray600">
-                        • Mantenha boa iluminação no ambiente
+                        {t("faceTecFlow.instructions.goodLight")}
                     </Paragraph>
                     <Paragraph size="sm" color="$gray600">
-                        • Siga as instruções na tela durante o processo
+                        {t("faceTecFlow.instructions.followPrompts")}
                     </Paragraph>
                 </VStack>
             </VStack>
@@ -254,14 +256,13 @@ export const FaceTecFlow = ({
                 <Button
                     onPress={handleStartValidation}
                     isDisabled={!isInitialized || isProcessing}
-                    size="lg"
                     mt="$2"
                 >
                     <ButtonIcon>
                         <Camera size={20} color="white" />
                     </ButtonIcon>
                     <ButtonText ml="$3" textAlign="center">
-                        Iniciar Verificação
+                        {t("faceTecFlow.cta.start")}
                     </ButtonText>
                 </Button>
             )}
@@ -270,17 +271,16 @@ export const FaceTecFlow = ({
                 <Button
                     onPress={handleCancelValidation}
                     variant="outline"
-                    size="lg"
                     mt="$2"
                 >
-                    <ButtonText color="#fff">Cancelar</ButtonText>
+                    <ButtonText color="#fff">{t("common.cancel")}</ButtonText>
                 </Button>
             )}
 
             {validationStatus.status === "error" && (
                 <HStack gap="$3">
-                    <Button onPress={handleStartValidation} flex={1} size="lg">
-                        <ButtonText>Tentar Novamente</ButtonText>
+                    <Button onPress={handleStartValidation} flex={1} >
+                        <ButtonText>{t("faceTecFlow.cta.retry")}</ButtonText>
                     </Button>
                 </HStack>
             )}

@@ -80,15 +80,13 @@ const EditProfileHeader = ({
       <Pressable onPress={onBack}>
         <Paragraph color="$primaryDefault">{t("editProfile.back")}</Paragraph>
       </Pressable>
-      <Text
+      <Title
         flex={1}
         textAlign="center"
-        fontFamily="$Inter_500Medium"
         size="md"
-        color="$gray800"
       >
         {t("editProfile.title")}
-      </Text>
+      </Title>
       <Pressable onPress={onSave} disabled={isLoading}>
         <Paragraph color={isLoading ? "$gray400" : "$primaryDefault"}>
           {t("editProfile.save")}

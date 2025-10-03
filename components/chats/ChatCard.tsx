@@ -82,8 +82,8 @@ export const ChatCard = ({
 
     if (chat.participant?.gender) {
       const gender = chat.participant.gender;
-      if (gender === "male") return { type: "gender", content: "M", bgColor: "$blue500" };
-      if (gender === "female") return { type: "gender", content: "F", bgColor: "$pink500" };
+      if (gender === "male") return { type: "gender", content: "M", bgColor: "$blue300" };
+      if (gender === "female") return { type: "gender", content: "F", bgColor: "$pink200" };
     }
 
     return { type: "initial", content: "?", bgColor: "$gray300" };

@@ -150,7 +150,7 @@ const WelcomeScreen = () => {
             <Box mb={-10} ml={-2}>
               <DimberLogo width={44} height={28} />
             </Box>
-            <LogoDimber width={148} height={35} />
+            <LogoDimber width={148} height={35} style={{ color: '#00a8ff' }} />
           </HStack>
           <Heading level={1}>{t("welcome.title")}</Heading>
           <VStack gap="$4">

@@ -221,14 +221,14 @@ export default function CategoryScreen() {
                                             sub.name,
                                         )
                                     }
-                                    py="$2"
+                                    py="2"
                                     opacity={disabled ? 0.5 : 1}
                                 >
                                     <HStack
                                         justifyContent="space-between"
                                         alignItems="center"
                                     >
-                                        <Paragraph
+                                        <Paragraph size="sm"
                                             color={disabled ? "$gray400" : ""}
                                         >
                                             {getDisplayName(

@@ -894,11 +894,11 @@ const StyledIcon = styled(
           },
         },
         md: {
-          h: "$4.5",
-          w: "$4.5",
+          h: "$5",
+          w: "$5",
           props: {
             //@ts-ignore
-            size: 18,
+            size: 20,
           },
         },
         lg: {

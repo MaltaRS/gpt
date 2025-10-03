@@ -111,14 +111,18 @@ export const InternalMessages = ({
   useEffect(() => {
     const msgs: InternalMessage[] = [];
 
-    const hasToPay = messages.every((m) => m.deliveredAt == null) && isCreator;
-    const askForNeedAnswer = !needReply;
+        const hasToPay =
+            messages.every((message) => message.deliveredAt == null) &&
+            isCreator;
+        const askForNeedAnswer = !!!paymentItems.find(
+            (items) => items.name === "Resposta",
+        );
 
-    if (needReply && !isCreator && needAnswerOpen === undefined) {
-      setNeedAnswerOpen(true);
-    } else if (!needReply && !isCreator && needAnswerOpen !== undefined) {
-      setNeedAnswerOpen(undefined);
-    }
+        if (needReply && !isCreator && needAnswerOpen === undefined) {
+            setNeedAnswerOpen(true);
+        } else if (!needReply && !isCreator && needAnswerOpen !== undefined) {
+            setNeedAnswerOpen(undefined);
+        }
 
     if (
       answerNotNeeded === undefined &&

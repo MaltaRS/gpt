@@ -27,7 +27,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 
-import { Title, Heading } from "@/components/typography";
+import { Title, Heading, Tag } from "@/components/typography";
 
 import Available from "@/assets/icons/appIcons/available.svg";
 import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
@@ -38,6 +38,9 @@ import Processing from "@/assets/icons/appIcons/processing.svg";
 import Withdraw from "@/assets/icons/appIcons/withdraw.svg";
 import Card from "@/assets/icons/appIcons/card.svg";
 import Donation from "@/assets/icons/appIcons/donation.svg";
+
+import { MiniButton } from "@/components/ui/MiniButton";
+
 
 const MainTitle = React.memo(
     ({
@@ -91,15 +94,14 @@ const MainTitle = React.memo(
                                     alignItems="center"
                                     zIndex={999}
                                 >
-                                    <Text
+                                    <Tag
                                         color="$white"
-                                        fontSize={10}
-                                        fontWeight="$bold"
+                                        size="2xs"
                                     >
                                         {notificationsCount > 9
                                             ? "9+"
                                             : notificationsCount}
-                                    </Text>
+                                    </Tag>
                                 </Box>
                             )}
                         </Box>
@@ -141,140 +143,49 @@ const SaldoContainer = React.memo(
                         bg="$white"
                         mr="$2"
                     >
-                        <Text
-                            size="xs"
-                            lineHeight={20}
-                            fontFamily="$Inter_500Medium"
-                            color="$gray600"
-                        >
+                        <Tag size="xs" >
                             {t("wallet.totalBalance")}
-                        </Text>
-                        <Text
-                            size="xl"
-                            lineHeight={24}
-                            fontFamily="$Inter_600SemiBold"
-                            color="$gray800"
-                        >
+                        </Tag>
+                        <Title>
                             {isBalanceVisible ? formattedTotalBalance : "****"}
-                        </Text>
+                        </Title>
                         <Divider marginTop={4} marginBottom={6} />
                         <HStack gap="$1" alignItems="center">
-                            <Text
+                            <Tag
                                 style={[
                                     styles.balanceAmount,
                                     styles.categoryBalance,
                                 ]}
-                                lineHeight={14}
                                 color="$primaryDefault"
                             >
                                 {isBalanceVisible
                                     ? formattedCategoryBalance
                                     : "****"}
-                            </Text>
-                            <Text
-                                size="xs"
-                                lineHeight={13}
-                                color="$gray700"
-                                fontFamily="$Inter_300Light"
-                            >
+                            </Tag>
+                            <Tag>
                                 {categoryTitle}
-                            </Text>
+                            </Tag>
                         </HStack>
                     </VStack>
 
                     <HStack flex={1} justifyContent="flex-end" gap="$6" mt="$3">
-                        <TouchableOpacity
+                        <MiniButton
+                            title={t("wallet.withdraw")}
+                            icon={<Withdraw width={26} height={26} color={iconColor} />}
                             onPress={onWithdraw}
-                            style={styles.tabButton}
-                            activeOpacity={0.7}
-                        >
-                            <VStack alignItems="center" gap="$1">
-                                <Box
-                                    width={44}
-                                    height={44}
-                                    borderRadius={22}
-                                    alignItems="center"
-                                    justifyContent="center"
-                                    backgroundColor="$gray100"
-                                >
-                                    <Withdraw
-                                        width={26}
-                                        height={26}
-                                        color={iconColor}
-                                    />
-                                </Box>
-                                <Text
-                                    mt={1}
-                                    fontSize={11}
-                                    fontFamily="$Inter_300Light"
-                                    color="$gray700"
-                                >
-                                    {t("wallet.withdraw")}
-                                </Text>
-                            </VStack>
-                        </TouchableOpacity>
+                        />
 
-                        <TouchableOpacity
+                        <MiniButton
+                            title={t("wallet.cards")}
+                            icon={<Card width={20} height={20} color={iconColor} />}
                             onPress={onCards}
-                            style={styles.tabButton}
-                            activeOpacity={0.7}
-                        >
-                            <VStack alignItems="center" gap="$1">
-                                <Box
-                                    width={44}
-                                    height={44}
-                                    borderRadius={22}
-                                    alignItems="center"
-                                    justifyContent="center"
-                                    backgroundColor="$gray100"
-                                >
-                                    <Card
-                                        width={20}
-                                        height={20}
-                                        color={iconColor}
-                                    />
-                                </Box>
-                                <Text
-                                    mt={1}
-                                    fontSize={11}
-                                    fontFamily="$Inter_300Light"
-                                    color="$gray700"
-                                >
-                                    {t("wallet.cards")}
-                                </Text>
-                            </VStack>
-                        </TouchableOpacity>
+                        />
 
-                        <TouchableOpacity
+                        <MiniButton
+                            title={t("wallet.donate")}
+                            icon={<Donation width={20} height={20} color={iconColor} />}
                             onPress={onDonate}
-                            style={styles.tabButton}
-                            activeOpacity={0.7}
-                        >
-                            <VStack alignItems="center" gap="$1">
-                                <Box
-                                    width={44}
-                                    height={44}
-                                    borderRadius={22}
-                                    alignItems="center"
-                                    justifyContent="center"
-                                    backgroundColor="$gray100"
-                                >
-                                    <Donation
-                                        width={20}
-                                        height={20}
-                                        color={iconColor}
-                                    />
-                                </Box>
-                                <Text
-                                    mt={1}
-                                    fontSize={11}
-                                    fontFamily="$Inter_300Light"
-                                    color="$gray700"
-                                >
-                                    {t("wallet.donate")}
-                                </Text>
-                            </VStack>
-                        </TouchableOpacity>
+                        />
                     </HStack>
                 </HStack>
             </VStack>
@@ -327,7 +238,7 @@ const TabButton = React.memo(
                         )}
                     </Box>
 
-                    <Text
+                    <Tag
                         fontSize={11}
                         fontFamily={
                             isActive ? "$Inter_600SemiBold" : "$Inter_300Light"
@@ -335,7 +246,7 @@ const TabButton = React.memo(
                         color={isActive ? "$primaryDefault" : "$gray700"}
                     >
                         {title}
-                    </Text>
+                    </Tag>
                 </VStack>
             </TouchableOpacity>
         );
@@ -407,10 +318,11 @@ export default function WalletScreen() {
         queryKey: ["transactions", searchQuery, activeTab],
         queryFn: ({ pageParam = 0 }) => {
             const availabilityMapping: { [key: string]: string } = {
-                all: "available",
-                receipt: "waiting",
-                refunds: "pending",
-                payments: "analysis",
+                all: "all",
+                available: "available",
+                toReceipt: "waiting",
+                pending: "pending",
+                mediation: "analysis",
                 processing: "processing",
             };
             return findTransactions(
@@ -454,27 +366,27 @@ export default function WalletScreen() {
         () => [
             {
                 key: "all",
+                title: t("wallet.all"),
+                Icon: (p: { color: string }) => (
+                    <Available width={23} height={23} {...p} />
+                ),
+            },
+            {
+                key: "available",
                 title: t("wallet.available"),
                 Icon: (p: { color: string }) => (
                     <Available width={23} height={23} {...p} />
                 ),
             },
             {
-                key: "receipt",
+                key: "toReceipt",
                 title: t("wallet.toReceive"),
                 Icon: (p: { color: string }) => (
                     <ToReceive width={23} height={23} {...p} />
                 ),
             },
             {
-                key: "refunds",
-                title: t("wallet.linked"),
-                Icon: (p: { color: string }) => (
-                    <Held width={23} height={23} {...p} />
-                ),
-            },
-            {
-                key: "payments",
+                key: "mediation",
                 title: t("wallet.mediation"),
                 Icon: (p: { color: string }) => (
                     <Mediation width={23} height={23} {...p} />
@@ -495,7 +407,6 @@ export default function WalletScreen() {
         <BaseContainer disableBottomSafePadding={true}>
             <MainTitle
                 onPressNotifications={() => router.push("/notifications")}
-                s
                 notificationsCount={notificationsCount}
                 isBalanceVisible={isBalanceVisible}
                 onToggleBalance={() => setIsBalanceVisible((v) => !v)}
@@ -557,14 +468,9 @@ export default function WalletScreen() {
                         onPress={() => router.push("/(wallet)/extract")}
                         style={styles.pillButton}
                     >
-                        <Text
-                            px="$1"
-                            fontSize={11}
-                            fontFamily="$Inter_400Regular"
-                            color="$gray700"
-                        >
+                        <Tag px="$1" >
                             {t("wallet.viewAll")}
-                        </Text>
+                        </Tag>
                     </TouchableOpacity>
                 </HStack>
 

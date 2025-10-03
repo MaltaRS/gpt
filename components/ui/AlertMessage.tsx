@@ -3,31 +3,39 @@ import { TouchableOpacity } from "react-native";
 import { Text, VStack, Box } from "@/gluestackComponents";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
-
+import { useTranslation } from "react-i18next";
 
 interface AlertMessageProps {
   title?: string;
   description?: string;
   showClearFilters?: boolean;
   onClearFilters?: () => void;
-  icon?: React.ReactNode; // 👈 Novo prop para ícone customizado
+  icon?: React.ReactNode;
+  clearFiltersLabel?: string;
+  titleKey?: string;
+  descriptionKey?: string;
+  clearFiltersKey?: string;
 }
 
 export const AlertMessage = ({
-  title = "Nenhuma transação encontrada",
-  description = "Não encontramos transações com os filtros selecionados",
+  title,
+  description,
   showClearFilters = false,
   onClearFilters,
   icon,
-}: AlertMensageProps) => {
+  clearFiltersLabel,
+  titleKey = "alerts.emptyTransactions.title",
+  descriptionKey = "alerts.emptyTransactions.description",
+  clearFiltersKey = "alerts.actions.clearFilters",
+}: AlertMessageProps) => {
+  const { t } = useTranslation();
+
+  const resolvedTitle = title ?? t(titleKey);
+  const resolvedDescription = description ?? t(descriptionKey);
+  const resolvedClear = clearFiltersLabel ?? t(clearFiltersKey);
+
   return (
-    <VStack
-      alignItems="center"
-      justifyContent="center"
-      flex={1}
-      mt="$0"
-      gap="$4"
-    >
+    <VStack alignItems="center" justifyContent="center" flex={1} mt="$0" gap="$4">
       <Box
         width={56}
         height={56}
@@ -45,11 +53,12 @@ export const AlertMessage = ({
           fontFamily="$Inter_600SemiBold"
           textAlign="center"
           color="$gray400"
+          accessibilityRole="header"
         >
-          {title}
+          {resolvedTitle}
         </Text>
 
-        {description && (
+        {resolvedDescription ? (
           <Text
             size="sm"
             textAlign="center"
@@ -57,14 +66,16 @@ export const AlertMessage = ({
             maxWidth={250}
             fontFamily="$Inter_400Regular"
           >
-            {description}
+            {resolvedDescription}
           </Text>
-        )}
+        ) : null}
       </VStack>
 
-      {showClearFilters && onClearFilters && (
+      {showClearFilters && onClearFilters ? (
         <TouchableOpacity
           onPress={onClearFilters}
+          accessibilityRole="button"
+          accessibilityLabel={resolvedClear}
           style={{
             paddingVertical: 4,
             paddingHorizontal: 12,
@@ -74,15 +85,11 @@ export const AlertMessage = ({
             marginTop: 16,
           }}
         >
-          <Text
-            color="$primaryDefault"
-            fontFamily="$Inter_500Medium"
-            size="sm"
-          >
-            Limpar filtros
+          <Text color="$primaryDefault" fontFamily="$Inter_500Medium" size="sm">
+            {resolvedClear}
           </Text>
         </TouchableOpacity>
-      )}
+      ) : null}
     </VStack>
   );
 };

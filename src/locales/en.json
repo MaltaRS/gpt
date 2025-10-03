@@ -166,7 +166,7 @@
     },
 
 
-"chatOptions": {
+    "chatOptions": {
         "title": "Chats",
         "export": "Export chats",
         "archiveAll": "Archive all chats",
@@ -272,7 +272,8 @@
         "video": "Video",
         "warning": "Warning",
         "exit": "Exit",
-        "total": "Total"
+        "total": "Total",
+        "ok": "OK"
     },
     "comprovantpix": {
         "date": "{{date}}",
@@ -509,6 +510,11 @@
             "bioMaxLength": "Bio must be less than 500 characters",
             "websiteInvalid": "Please enter a valid website URL"
         },
+        "notice": {
+            "title": "Verify your account",
+            "description": "Verified accounts generate more trust in your connections."
+        },
+
         "back": "Back",
         "form": {
             "fullName": "Stage, social, or shortened name.",
@@ -914,7 +920,7 @@
         "endTime": "End time",
         "vacationWarning": "During the vacation period, your profile will not be displayed in Explorer tabs",
         "vacationPeriodTitle": "Vacation Period"
-       
+
     },
     "profile": {
         "title": "Profile",
@@ -1343,7 +1349,8 @@
             "pending": "Pending",
             "waiting": "Waiting",
             "underAnalysis": "Under Analysis",
-            "cancelled": "Cancelled"
+            "cancelled": "Cancelled",
+            "toReceive": "To receive"
         },
         "sent": "Sent",
         "received": "Received",
@@ -1387,7 +1394,8 @@
         "balance": "Balance",
         "transactions": "Latest Transactions",
         "addFunds": "Add Funds",
-        "viewAll": "View All"
+        "viewAll": "View All",
+        "all": "All"
     },
     "welcome": {
         "title": "Let's get started!",
@@ -1543,7 +1551,7 @@
         "sendTo": "Sending message to {{name}}",
         "details": "Delivery details",
         "itemName": "{{name}}",
-        
+
 
         "pix": {
             "copied": "Pix code copied!",
@@ -1587,8 +1595,8 @@
             "label": "Pix"
         }
     },
-    
-   
+
+
     "paymentDetails": {
         "methodTitle": "Payment method",
         "totalAmount": "Total amount",
@@ -1630,7 +1638,7 @@
         },
         "grantReplica": {
             "title": "Grant replica to {{firstName}}?",
-            "content": "Would you like to grant 1 reply right, or end the conversation? {{firstName}} can have up to 3 free replicas.",
+            "content": "Would you like to grant 1 reply right or end the conversation? {{firstName}} can have up to 3 free replicas.",
             "yesGrant": "Yes, grant"
         },
         "replicasLimitReached": {
@@ -1650,8 +1658,62 @@
                 "noGuarantee": "Send without guarantee"
             }
         }
+    },
+
+    "faceTecFlow": {
+        "loading": {
+            "init": "Initializing facial validation system..."
+        },
+        "titles": {
+            "enrollment": "Facial Validation",
+            "authentication": "Identity Verification"
+        },
+        "descriptions": {
+            "enrollment": "For a professional account, we need to validate your identity through facial recognition.",
+            "authentication": "To continue, we need to verify your identity with facial recognition."
+        },
+        "status": {
+            "ready": "Ready for Verification",
+            "processing": "Processing...",
+            "success": "Verification Completed",
+            "error": "Verification Error",
+            "preparing": "Preparing facial validation...",
+            "successMessage": "Validation completed successfully!"
+        },
+        "errors": {
+            "initTitle": "Initialization Error",
+            "initBody": "Unable to initialize the facial validation system. Check your connection and try again.",
+            "initSdk": "Failed to initialize the FaceTec SDK.",
+            "validationGeneric": "Validation error. Please try again."
+        },
+        "alerts": {
+            "title": "Validation Error",
+            "message": "Unable to complete validation. Please try again."
+        },
+        "instructions": {
+            "title": "📱 Instructions:",
+            "centerFace": "• Position your face centered on the screen",
+            "goodLight": "• Make sure the environment has good lighting",
+            "followPrompts": "• Follow the on-screen instructions during the process"
+        },
+        "cta": {
+            "start": "Start Verification",
+            "cancel": "Cancel",
+            "retry": "Try Again"
+        }
+    },
+    "validations": {
+        "cpfValid": " Valid cpf"
+    },
+    "alerts": {
+        "emptyTransactions": {
+            "title": "No transactions found",
+            "description": "We couldn't find transactions for the selected filters"
+        },
+        "actions": {
+            "clearFilters": "Clear filters"
+        }
     }
- 
-   
+
 }
 

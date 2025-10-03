@@ -18,6 +18,7 @@ import Withdrawal from "@/assets/icons/appIcons/withdrwal.svg";
 import Mediation from "@/assets/icons/appIcons/mediation.svg";
 import Message from "@/assets/icons/appIcons/message.svg";
 
+import { CreditCard, CirclePlus, CircleMinus, CircleOff, BadgeDollarSign} from "lucide-react-native";
 
 
 
@@ -34,26 +35,26 @@ export const getTransactionCategory = (
         // Transações neutras/informativas (cinza claro)
         payment: {
             icon: (
-               <Negative width={24} height={24} color={Colors.gray600} />
+               <CircleMinus size={20} color={Colors.gray600} />
             ),
-            backgroundColor: '#F3F4F6',
+            backgroundColor: '$gray100',
         },
         chat: {
             icon: (
-             <Positive width={24} height={24} color={Colors.gray600}  />
+             <CirclePlus width={20} height={20} color={Colors.gray600}  />
             ),
-            backgroundColor: "#F3F4F6",
+            backgroundColor: "$gray100",
         },
 
         // Transações positivas/entrada (verde)
         receipt: {
             icon: (
-             <Positive width={24} height={24} color={Colors.gray500} />
+             <CirclePlus width={20} height={20} color={Colors.gray600}  />
             ),
             backgroundColor: "$gray100",
         },
         income: {
-            icon: <Negative width={24} height={24} color={Colors.gray500} />,
+            icon: <CreditCard size={20} color={Colors.gray600} />,
             backgroundColor: "$gray100",
         },
 
@@ -66,13 +67,13 @@ export const getTransactionCategory = (
                     color="#FFFFFF"
                 />
             ),
-            backgroundColor: "#EF4444",
+            backgroundColor: "$gray100",
         },
         expense: {
             icon: (
                 <SimpleLineIcons name="arrow-down" size={18} color="#FFFFFF" />
             ),
-            backgroundColor: "#EF4444",
+            backgroundColor: "$gray100",
         },
 
         // Transações de reembolso/devolução (laranja)
@@ -80,7 +81,7 @@ export const getTransactionCategory = (
             icon: (
                 <Receipt width={28} height={28} color="#FFFFFF" />
             ),
-            backgroundColor: "#F59E0B",
+            backgroundColor: "$gray100",
         },
     };
 

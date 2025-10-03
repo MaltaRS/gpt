@@ -1503,7 +1503,8 @@
         "balance": "Saldo",
         "transactions": "Últimas Transações",
         "addFunds": "Adicionar fundos",
-        "viewAll": "Ver todos"
+        "viewAll": "Ver todos",
+        "all": "Geral"
     },
     "welcome": {
         "title": "Vamos começar!",
@@ -1571,5 +1572,17 @@
             "bankRequired": "Por favor, preencha todos os dados bancários"
         }
     },
-    "Índice": "Índice"
+    "Índice": "Índice",
+
+    "alerts": {
+        "emptyTransactions": {
+            "title": "Nenhuma transação encontrada",
+            "description": "Não encontramos transações com os filtros selecionados"
+        },
+        "actions": {
+            "clearFilters": "Limpar filtros"
+        }
+    }
+
+
 }
