@@ -10,8 +10,8 @@ import {
     ButtonText,
     HStack,
     Spinner,
-    VStack,
     Pressable,
+    VStack,
 } from "@/gluestackComponents";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -83,7 +83,7 @@ export type Step = {
     component: JSX.Element;
     active: boolean;
     fields: (
-        | keyof CreateUserForm
+        | keyof CreateUserApiData
         | "faceValidation"
         | "document"
         | "inviteCode"
@@ -416,81 +416,90 @@ const SignUp = () => {
         t,
     ]);
 
-    const OnSubmit = async (data: CreateUserForm) => {
-        setIsGlobalLoading(true);
+    const OnSubmit = useCallback(
+        async (data: CreateUserForm) => {
+            setIsGlobalLoading(true);
 
-        try {
-            if (useSignupStore.getState().basicUserCreated) {
-                const updatePayload: any = {
-                    ...(data.username ? { username: data.username } : {}),
-                    ...(data.categories ? { categories: data.categories } : {}),
-                    ...(data.interests ? { interests: data.interests } : {}),
-                    ...(data.document ? { document: data.document } : {}),
-                };
+            try {
+                if (useSignupStore.getState().basicUserCreated) {
+                    const updatePayload: any = {
+                        ...(data.username ? { username: data.username } : {}),
+                        ...(data.categories
+                            ? { categories: data.categories }
+                            : {}),
+                        ...(data.interests
+                            ? { interests: data.interests }
+                            : {}),
+                        ...(data.document ? { document: data.document } : {}),
+                    };
 
-                if (Object.keys(updatePayload).length > 0) {
-                    await api.put("/user", updatePayload);
-                    await queryClient.setQueryData(
-                        ["authenticatedUser"],
-                        (old: any) => ({
-                            ...old,
-                            ...updatePayload,
-                        }),
+                    if (Object.keys(updatePayload).length > 0) {
+                        await api.put("/user", updatePayload);
+                        await queryClient.setQueryData(
+                            ["authenticatedUser"],
+                            (old: any) => ({
+                                ...old,
+                                ...updatePayload,
+                            }),
+                        );
+                    }
+
+                    if (data.inviteCode) {
+                        await api.post("/invite/use", {
+                            code: data.inviteCode,
+                        });
+                    }
+
+                    if (data.type === "PROFESSIONAL") {
+                        await api.put("/user/account-type", {
+                            type: "PROFESSIONAL",
+                        });
+                    }
+                } else {
+                    const userDataToSend: CreateUserApiData = {
+                        email: data.email,
+                        name: data.name,
+                        password: data.password,
+                        country: data.country,
+                        birthDate: data.birthDate,
+                        gender: data.gender,
+                        pronouns: data.pronouns,
+                        type: data.type || "REGULAR",
+                        nickname: data.useNickname ? data.nickname : undefined,
+                        ...(data.username && { username: data.username }),
+                        ...(expoPushToken && { expoPushToken }),
+                        ...(data.document && { document: data.document }),
+                        ...(data.inviteCode && { inviteCode: data.inviteCode }),
+                        ...(data.inviterId && { inviterId: data.inviterId }),
+                        ...(data.categories && { categories: data.categories }),
+                        ...(data.interests && { interests: data.interests }),
+                    };
+
+                    const { data: userData } = await api.post(
+                        "/user",
+                        userDataToSend,
                     );
-                }
 
-                if (data.inviteCode) {
-                    await api.post("/invite/use", { code: data.inviteCode });
-                }
-
-                if (data.type === "PROFESSIONAL") {
-                    await api.put("/user/account-type", {
-                        type: "PROFESSIONAL",
+                    await signIn({
+                        email: userData.email,
+                        password: data.password,
                     });
+                    setBasicUserCreated(true);
+                    setSignupBasicComplete(true);
+                    setNeedsAdvancedSetup(true);
                 }
-            } else {
-                const userDataToSend: CreateUserApiData = {
-                    email: data.email,
-                    name: data.name,
-                    password: data.password,
-                    country: data.country,
-                    birthDate: data.birthDate,
-                    gender: data.gender,
-                    pronouns: data.pronouns,
-                    type: data.type || "REGULAR",
-                    nickname: data.useNickname ? data.nickname : undefined,
-                    ...(data.username && { username: data.username }),
-                    ...(expoPushToken && { expoPushToken }),
-                    ...(data.document && { document: data.document }),
-                    ...(data.inviteCode && { inviteCode: data.inviteCode }),
-                    ...(data.inviterId && { inviterId: data.inviterId }),
-                    ...(data.categories && { categories: data.categories }),
-                    ...(data.interests && { interests: data.interests }),
-                };
 
-                const { data: userData } = await api.post(
-                    "/user",
-                    userDataToSend,
-                );
+                SecureStoreUnencrypted.deleteItem("verified_email");
 
-                await signIn({
-                    email: userData.email,
-                    password: data.password,
-                });
-                setBasicUserCreated(true);
-                setSignupBasicComplete(true);
-                setNeedsAdvancedSetup(true);
-            }
+                useSignupStore.getState().clearStorage();
 
-            SecureStoreUnencrypted.deleteItem("verified_email");
-
-            useSignupStore.getState().clearStorage();
-
-            if (data.type === "PROFESSIONAL") {
                 SecureStoreUnencrypted.saveItem("needsFaceValidation", "true");
 
                 setIsBasicFlow(false);
-                const advancedSteps = getProfessionalAdvancedFlowSteps();
+                const advancedSteps =
+                    data.type === "PROFESSIONAL"
+                        ? getProfessionalAdvancedFlowSteps()
+                        : getRegularAdvancedFlowSteps();
                 const faceStep = advancedSteps.findIndex((step) =>
                     step.fields.includes("faceValidation"),
                 );
@@ -504,27 +513,18 @@ const SignUp = () => {
                 });
 
                 setNeedsAdvancedSetup(false);
-            } else if (
-                isBasicFlow &&
-                steps.activeStep === getBasicFlowSteps().length - 1
-            ) {
-                setSignupBasicComplete(true);
-                router.replace("/signup-welcome");
-            } else {
-                setNeedsAdvancedSetup(false);
-                setSignupBasicComplete(true);
-                router.replace("/signup-welcome");
+            } catch (error: any) {
+                console.error(error.request?._response);
+                Alert.alert(
+                    t("common.error"),
+                    `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
+                );
+            } finally {
+                setIsGlobalLoading(false);
             }
-        } catch (error: any) {
-            console.error(error.request?._response);
-            Alert.alert(
-                t("common.error"),
-                `${t("signupFlow.createUserError")} ${error.response?.data?.message || error}`,
-            );
-        } finally {
-            setIsGlobalLoading(false);
-        }
-    };
+        },
+        [router, setIsGlobalLoading, t, setAwaitingApproval],
+    );
 
     const handleFaceValidationSuccess = useCallback(async () => {
         setIsGlobalLoading(true);
@@ -535,8 +535,12 @@ const SignUp = () => {
 
             useSignupStore.getState().clearStorage();
 
-            setAwaitingApproval(true);
-            router.replace("/(auth)/awaiting-approval");
+            if (getValues("type") === "PROFESSIONAL") {
+                setAwaitingApproval(true);
+                router.replace("/(auth)/awaiting-approval");
+            } else {
+                router.replace("/(auth)/signup-welcome");
+            }
         } catch (error: any) {
             Alert.alert(
                 t("common.error"),
@@ -664,12 +668,29 @@ const SignUp = () => {
                 active: false,
                 fields: ["interests"],
             },
+            {
+                component: <StepDocument />,
+                active: false,
+                fields: ["document"],
+            },
+            {
+                component: (
+                    <StepFaceValidation
+                        onValidationComplete={handleFaceValidationSuccess}
+                        setGlobalLoading={setIsGlobalLoading}
+                        setGlobalError={setGlobalError}
+                    />
+                ),
+                active: false,
+                fields: ["faceValidation"],
+            },
         ],
         [
             getBasicFlowSteps,
             setIsGlobalLoading,
             setGlobalError,
             handleAccountTypeSelection,
+            handleFaceValidationSuccess,
         ],
     );
 
@@ -740,6 +761,7 @@ const SignUp = () => {
             setIsGlobalLoading,
             handleSubmit,
             setGlobalError,
+            OnSubmit,
             handleAccountTypeSelection,
         ],
     );
@@ -1030,18 +1052,10 @@ const SignUp = () => {
                     steps.steps.length > 0 &&
                     steps.steps[steps.activeStep] &&
                     (() => {
-                        const isProfessionalFlow =
-                            getValues("type") === "PROFESSIONAL";
                         const isLastStep =
-                            steps.activeStep === steps.steps.length - 1;
-                        const isPenultimateStep =
                             steps.activeStep === steps.steps.length - 2;
 
-                        // For professional flow: show Finalizar on penultimate step
-                        // For regular flow: show Finalizar on last step
-                        const shouldShowFinalizar = isProfessionalFlow
-                            ? isPenultimateStep
-                            : isLastStep;
+                        const shouldShowFinalizar = isLastStep;
 
                         return shouldShowFinalizar ? (
                             <VStack gap="$3" mt="$1">
@@ -1108,27 +1122,18 @@ const SignUp = () => {
                         "faceValidation",
                     ) &&
                     (() => {
-                        const isProfessionalFlow =
-                            getValues("type") === "PROFESSIONAL";
                         const isLastStep =
-                            steps.activeStep === steps.steps.length - 1;
-                        const isPenultimateStep =
                             steps.activeStep === steps.steps.length - 2;
 
-                        // For professional flow: show Continuar on all steps except penultimate and last
-                        // For regular flow: show Continuar on all steps except last
-                        const shouldShowContinuar = isProfessionalFlow
-                            ? !isPenultimateStep && !isLastStep
-                            : !isLastStep;
-
-                        return (
-                            shouldShowContinuar &&
+                        const shouldShowContinuar =
+                            !isLastStep &&
                             !(
                                 isBasicFlow &&
                                 steps.activeStep ===
                                     getBasicFlowSteps().length - 1
-                            )
-                        );
+                            );
+
+                        return shouldShowContinuar;
                     })() && (
                         <Button
                             onPress={HandleChangeStep}
@@ -1154,7 +1159,7 @@ const SignUp = () => {
                         onPress={sendVerificationEmail}
                         disabled={resendCodeTiming !== 0}
                     >
-                        <Paragraph 
+                        <Paragraph
                             color={
                                 resendCodeTiming === 0
                                     ? "$primaryDefault"
@@ -1165,7 +1170,7 @@ const SignUp = () => {
                             textAlign="center"
                             disabled={resendCodeTiming !== 0}
                         >
-                           {t("resetPassword.resendCode")}{" "}
+                            {t("resetPassword.resendCode")}{" "}
                             {resendCodeTiming !== 0
                                 ? `${resendCodeTiming}s`
                                 : ""}
