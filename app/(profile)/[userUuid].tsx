@@ -7,7 +7,6 @@ import { Text, Paragraph, Title } from "@/components/typography";
 import { Button } from "@/components/ui/Button";
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
-
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import {
@@ -296,6 +295,7 @@ export default function ProfileScreen() {
                                         (sub) => sub.name,
                                     )}
                                     interests={validatedUser.interests}
+                                    gender={validatedUser.gender}
                                 />
                                 <SocialLinks links={validatedUser.links} />
                             </Fragment>
@@ -316,9 +316,12 @@ export default function ProfileScreen() {
                                                     color={Colors.gray400}
                                                 />
                                             }
-                                            title={t("profile.noProfessionalAccount.title")}
-                                            description={t("profile.noProfessionalAccount.description")}
-
+                                            title={t(
+                                                "profile.noProfessionalAccount.title",
+                                            )}
+                                            description={t(
+                                                "profile.noProfessionalAccount.description",
+                                            )}
                                         />
                                         <Pressable
                                             onPress={() =>
@@ -328,9 +331,10 @@ export default function ProfileScreen() {
                                             }
                                         >
                                             <Text color="#00A8FF" fontSize={14}>
-                                                {t("profile.noProfessionalAccount.upgradeLink")}
+                                                {t(
+                                                    "profile.noProfessionalAccount.upgradeLink",
+                                                )}
                                             </Text>
-
                                         </Pressable>
                                     </VStack>
                                 ) : (
@@ -355,9 +359,8 @@ export default function ProfileScreen() {
                         borderTopColor="$gray200"
                         pb="$6"
                     >
-                        <Button s
+                        <Button
                             onPress={handleCreateConversation}
-                       
                             justifyContent={
                                 creatingConversation
                                     ? "center"
@@ -373,17 +376,23 @@ export default function ProfileScreen() {
                                 </VStack>
                             ) : (
                                 <Fragment>
-                                <HStack justifyContent="center" alignItems="center">
-                                <DimberLogoWhite width={30} height={28}  marginLeft={-8}  marginBottom={-2} />
-                                    <ButtonText
-                                        paddingLeft={12}
+                                    <HStack
+                                        justifyContent="center"
+                                        alignItems="center"
                                     >
-                                        {t("profile.sendMessage")}
-                                    </ButtonText>
+                                        <DimberLogoWhite
+                                            width={30}
+                                            height={28}
+                                            style={{
+                                                marginLeft: -8,
+                                                marginBottom: -2,
+                                            }}
+                                        />
+                                        <ButtonText paddingLeft={12}>
+                                            {t("profile.sendMessage")}
+                                        </ButtonText>
                                     </HStack>
-                                    <ButtonText 
-                                  
-                                    >
+                                    <ButtonText>
                                         {validatedUser?.price == null
                                             ? "R$ 60,00"
                                             : formatCentsToMoney(

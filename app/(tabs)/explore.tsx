@@ -804,10 +804,9 @@ const ExploreScreen = () => {
                                                                 []
                                                             }
                                                             gender={
-                                                                (popularUser.gender as
+                                                                popularUser.gender as
                                                                     | "MALE"
-                                                                    | "FEMALE") ??
-                                                                "MALE"
+                                                                    | "FEMALE"
                                                             }
                                                             price={
                                                                 popularUser.price ||
@@ -951,10 +950,9 @@ const ExploreScreen = () => {
                                                                 ""
                                                             }
                                                             gender={
-                                                                (popularUser.gender as
+                                                                popularUser.gender as
                                                                     | "MALE"
-                                                                    | "FEMALE") ??
-                                                                "MALE"
+                                                                    | "FEMALE"
                                                             }
                                                             liked={
                                                                 popularUser.isFavorited ||
