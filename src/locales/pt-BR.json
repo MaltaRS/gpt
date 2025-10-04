@@ -1583,7 +1583,132 @@
         "actions": {
             "clearFilters": "Limpar filtros"
         }
+    },
+
+    "subcategories": {
+        "produtor-de-eventos": { "male": "Produtor de Eventos", "female": "Produtora de Eventos", "neutral": "Produtor(a) de Eventos" },
+        "conselheiro-espiritual": { "male": "Conselheiro Espiritual", "female": "Conselheira Espiritual", "neutral": "Conselheiro(a) Espiritual" },
+        "analista-financeiro": { "male": "Analista Financeiro", "female": "Analista Financeira", "neutral": "Analista Financeiro(a)" },
+
+        "maquiador": { "male": "Maquiador", "female": "Maquiadora", "neutral": "Profissional de Maquiagem" },
+        "consultor-de-estetica-avancada": { "male": "Consultor de Estética Avançada", "female": "Consultora de Estética Avançada", "neutral": "Profissional de Estética Avançada" },
+        "cabeleireiro": { "male": "Cabeleireiro", "female": "Cabeleireira", "neutral": "Profissional de Cabelo" },
+        "barbeiro": { "male": "Barbeiro", "female": "Barbeira", "neutral": "Profissional de Barbearia" },
+
+        "diretor-de-cinema": { "male": "Diretor de Cinema", "female": "Diretora de Cinema", "neutral": "Diretor(a) de Cinema" },
+        "diretor-de-arte": { "male": "Diretor de Arte", "female": "Diretora de Arte", "neutral": "Diretor(a) de Arte" },
+        "ator": { "male": "Ator", "female": "Atriz", "neutral": "Intérprete" },
+        "diretor-de-videoclipes": { "male": "Diretor de Videoclipes", "female": "Diretora de Videoclipes", "neutral": "Diretor(a) de Videoclipes" },
+        "dublador": { "male": "Dublador", "female": "Dubladora", "neutral": "Profissional de Dublagem" },
+        "apresentador": { "male": "Apresentador", "female": "Apresentadora", "neutral": "Apresentador(a)" },
+        "diretor-de-fotografia": { "male": "Diretor de Fotografia", "female": "Diretora de Fotografia", "neutral": "Diretor(a) de Fotografia" },
+
+        "co-fundador": { "male": "Co-fundador", "female": "Co-fundadora", "neutral": "Co-fundador(a)" },
+        "cofundador": { "male": "Cofundador", "female": "Cofundadora", "neutral": "Cofundador(a)" },
+        "co-fundador-espacado": { "male": "Co Fundador", "female": "Co Fundadora", "neutral": "Co Fundador(a)" },
+        "diretor-comercial": { "male": "Diretor Comercial", "female": "Diretora Comercial", "neutral": "Diretor(a) Comercial" },
+        "gestor-empresarial": { "male": "Gestor Empresarial", "female": "Gestora Empresarial", "neutral": "Gestor(a) Empresarial" },
+        "administrador": { "male": "Administrador", "female": "Administradora", "neutral": "Administrador(a)" },
+        "empresario": { "male": "Empresário", "female": "Empresária", "neutral": "Empresári(o/a)" },
+        "advogado": { "male": "Advogado", "female": "Advogada", "neutral": "Advogado(a)" },
+        "fundador-de-startup": { "male": "Fundador de Startup", "female": "Fundadora de Startup", "neutral": "Fundador(a) de Startup" },
+
+        "professor": { "male": "Professor", "female": "Professora", "neutral": "Professor(a)" },
+        "tutor-particular": { "male": "Tutor Particular", "female": "Tutora Particular", "neutral": "Tutor(a) Particular" },
+        "professor-de-idiomas": { "male": "Professor de Idiomas", "female": "Professora de Idiomas", "neutral": "Professor(a) de Idiomas" },
+        "pedagogo": { "male": "Pedagogo", "female": "Pedagoga", "neutral": "Pedagogo(a)" },
+        "pesquisador": { "male": "Pesquisador", "female": "Pesquisadora", "neutral": "Pesquisador(a)" },
+        "preparador-para-concursos": { "male": "Preparador para Concursos", "female": "Preparadora para Concursos", "neutral": "Preparador(a) para Concursos" },
+        "orientador-educacional": { "male": "Orientador Educacional", "female": "Orientadora Educacional", "neutral": "Orientador(a) Educacional" },
+        "escritor-academico": { "male": "Escritor Acadêmico", "female": "Escritora Acadêmica", "neutral": "Profissional de Escrita Acadêmica" },
+        "mentor-academico": { "male": "Mentor Acadêmico", "female": "Mentora Acadêmica", "neutral": "Mentor(a) Acadêmico(a)" },
+        "consultor-educacional": { "male": "Consultor Educacional", "female": "Consultora Educacional", "neutral": "Consultor(a) Educacional" },
+        "educador-infantil": { "male": "Educador Infantil", "female": "Educadora Infantil", "neutral": "Educador(a) Infantil" },
+
+        "jogador-de-futebol": { "male": "Jogador de Futebol", "female": "Jogadora de Futebol", "neutral": "Jogador(a) de Futebol" },
+        "jogador-de-basquete": { "male": "Jogador de Basquete", "female": "Jogadora de Basquete", "neutral": "Jogador(a) de Basquete" },
+        "jogador-de-volei": { "male": "Jogador de Vôlei", "female": "Jogadora de Vôlei", "neutral": "Jogador(a) de Vôlei" },
+        "lutador-de-mma": { "male": "Lutador de MMA", "female": "Lutadora de MMA", "neutral": "Lutador(a) de MMA" },
+        "boxeador": { "male": "Boxeador", "female": "Boxeadora", "neutral": "Boxeador(a)" },
+        "corredor": { "male": "Corredor", "female": "Corredora", "neutral": "Corredor(a)" },
+        "nadador": { "male": "Nadador", "female": "Nadadora", "neutral": "Nadador(a)" },
+        "atleta-olimpico": { "male": "Atleta Olímpico", "female": "Atleta Olímpica", "neutral": "Atleta Olímpic(o/a)" },
+        "tecnico-esportivo": { "male": "Técnico Esportivo", "female": "Técnica Esportiva", "neutral": "Técnic(o/a) Esportivo(a)" },
+        "preparador-fisico": { "male": "Preparador Físico", "female": "Preparadora Física", "neutral": "Preparador(a) Físico(a)" },
+        "massagista-esportivo": { "male": "Massagista Esportivo", "female": "Massagista Esportiva", "neutral": "Massagista Esportivo(a)" },
+        "arbitro": { "male": "Árbitro", "female": "Árbitra", "neutral": "Árbitr(o/a)" },
+        "comentarista-esportivo": { "male": "Comentarista Esportivo", "female": "Comentarista Esportiva", "neutral": "Comentarista Esportivo(a)" },
+        "jornalista-esportivo": { "male": "Jornalista Esportivo", "female": "Jornalista Esportiva", "neutral": "Jornalista Esportivo(a)" },
+        "nutricionista-esportivo": { "male": "Nutricionista Esportivo", "female": "Nutricionista Esportiva", "neutral": "Nutricionista Esportivo(a)" },
+        "treinador": { "male": "Treinador", "female": "Treinadora", "neutral": "Treinador(a)" },
+        "coach-esportivo": { "male": "Coach Esportivo", "female": "Coach Esportiva", "neutral": "Coach Esportivo(a)" },
+        "fisioterapeuta-esportivo": { "male": "Fisioterapeuta Esportivo", "female": "Fisioterapeuta Esportiva", "neutral": "Fisioterapeuta Esportivo(a)" },
+
+        "consultor-financeiro": { "male": "Consultor Financeiro", "female": "Consultora Financeira", "neutral": "Consultor(a) Financeiro(a)" },
+        "assessor-de-investimentos": { "male": "Assessor de Investimentos", "female": "Assessora de Investimentos", "neutral": "Assessor(a) de Investimentos" },
+        "corretor-de-imoveis": { "male": "Corretor de Imóveis", "female": "Corretora de Imóveis", "neutral": "Corretor(a) de Imóveis" },
+        "corretor-de-seguros": { "male": "Corretor de Seguros", "female": "Corretora de Seguros", "neutral": "Corretor(a) de Seguros" },
+        "planejador-financeiro-pessoal": { "male": "Planejador Financeiro Pessoal", "female": "Planejadora Financeira Pessoal", "neutral": "Planejador(a) Financeiro(a) Pessoal" },
+        "contador": { "male": "Contador", "female": "Contadora", "neutral": "Contador(a)" },
+        "auditor-fiscal": { "male": "Auditor Fiscal", "female": "Auditora Fiscal", "neutral": "Auditor(a) Fiscal" },
+        "perito-financeiro": { "male": "Perito Financeiro", "female": "Perita Financeira", "neutral": "Perit(o/a) Financeir(o/a)" },
+        "gestor-de-fundos": { "male": "Gestor de Fundos", "female": "Gestora de Fundos", "neutral": "Gestor(a) de Fundos" },
+        "consultor-tributario": { "male": "Consultor Tributário", "female": "Consultora Tributária", "neutral": "Consultor(a) Tributário(a)" },
+        "consultor-de-fintech": { "male": "Consultor de Fintech", "female": "Consultora de Fintech", "neutral": "Consultor(a) de Fintech" },
+        "gestor-de-patrimonio": { "male": "Gestor de Patrimônio", "female": "Gestora de Patrimônio", "neutral": "Gestor(a) de Patrimônio" },
+        "consultor-de-fusoes-e-aquisicoes": { "male": "Consultor de Fusões e Aquisições", "female": "Consultora de Fusões e Aquisições", "neutral": "Consultor(a) de Fusões e Aquisições" },
+
+        "cozinheiro": { "male": "Cozinheiro", "female": "Cozinheira", "neutral": "Cozinheiro(a)" },
+
+        "gestor-de-marketing": { "male": "Gestor de Marketing", "female": "Gestora de Marketing", "neutral": "Gestor(a) de Marketing" },
+        "gestor-de-trafego": { "male": "Gestor de Tráfego", "female": "Gestora de Tráfego", "neutral": "Gestor(a) de Tráfego" },
+        "editor-de-video": { "male": "Editor de Vídeo", "female": "Editora de Vídeo", "neutral": "Editor(a) de Vídeo" },
+        "infoprodutor": { "male": "Infoprodutor", "female": "Infoprodutora", "neutral": "Produtor(a) Digital" },
+        "gestor-de-lancamentos": { "male": "Gestor de Lançamentos", "female": "Gestora de Lançamentos", "neutral": "Gestor(a) de Lançamentos" },
+        "blogueiro": { "male": "Blogueiro", "female": "Blogueira", "neutral": "Blogger" },
+
+        "consultor-de-imagem": { "male": "Consultor de Imagem", "female": "Consultora de Imagem", "neutral": "Consultor(a) de Imagem" },
+        "diretor-criativo": { "male": "Diretor Criativo", "female": "Diretora Criativa", "neutral": "Diretor(a) Criativo(a)" },
+
+        "cantor": { "male": "Cantor", "female": "Cantora", "neutral": "Cantor(a)" },
+        "compositor": { "male": "Compositor", "female": "Compositora", "neutral": "Compositor(a)" },
+        "produtor-musical": { "male": "Produtor Musical", "female": "Produtora Musical", "neutral": "Produtor(a) Musical" },
+        "musico-instrumentista": { "male": "Músico Instrumentista", "female": "Música Instrumentista", "neutral": "Profissional Instrumentista" },
+        "maestro": { "male": "Maestro", "female": "Maestrina", "neutral": "Regente" },
+        "tecnico-de-som": { "male": "Técnico de Som", "female": "Técnica de Som", "neutral": "Técnic(o/a) de Som" },
+        "engenheiro-de-audio": { "male": "Engenheiro de Áudio", "female": "Engenheira de Áudio", "neutral": "Engenheir(o/a) de Áudio" },
+        "professor-de-musica": { "male": "Professor de Música", "female": "Professora de Música", "neutral": "Professor(a) de Música" },
+
+        "medico": { "male": "Médico", "female": "Médica", "neutral": "Médic(o/a)" },
+        "enfermeiro": { "male": "Enfermeiro", "female": "Enfermeira", "neutral": "Enfermeir(o/a)" },
+        "psicologo": { "male": "Psicólogo", "female": "Psicóloga", "neutral": "Psicólog(o/a)" },
+        "educador-fisico": { "male": "Educador Físico", "female": "Educadora Física", "neutral": "Educador(a) Físico(a)" },
+        "farmaceutico": { "male": "Farmacêutico", "female": "Farmacêutica", "neutral": "Farmacêutic(o/a)" },
+        "cirurgiao-plastico": { "male": "Cirurgião Plástico", "female": "Cirurgiã Plástica", "neutral": "Cirurgi(ão/ã) Plástic(o/a)" },
+        "cirurgiao": { "male": "Cirurgião", "female": "Cirurgiã", "neutral": "Cirurgi(ão/ã)" },
+        "medico-esportivo": { "male": "Médico Esportivo", "female": "Médica Esportiva", "neutral": "Médic(o/a) Esportivo(a)" },
+        "pesquisador-saude": { "male": "Pesquisador", "female": "Pesquisadora", "neutral": "Pesquisador(a)" },
+
+        "desenvolvedor-frontend": { "male": "Desenvolvedor Frontend", "female": "Desenvolvedora Frontend", "neutral": "Dev Frontend" },
+        "desenvolvedor-backend": { "male": "Desenvolvedor Backend", "female": "Desenvolvedora Backend", "neutral": "Dev Backend" },
+        "desenvolvedor-mobile": { "male": "Desenvolvedor Mobile", "female": "Desenvolvedora Mobile", "neutral": "Dev Mobile" },
+        "engenheiro-de-software": { "male": "Engenheiro de Software", "female": "Engenheira de Software", "neutral": "Engenheir(o/a) de Software" },
+        "engenheiro-devops": { "male": "Engenheiro DevOps", "female": "Engenheira DevOps", "neutral": "Profissional DevOps" },
+        "programador-de-jogos": { "male": "Programador de Jogos", "female": "Programadora de Jogos", "neutral": "Programador(a) de Jogos" },
+        "engenheiro-de-machine-learning": { "male": "Engenheiro de Machine Learning", "female": "Engenheira de Machine Learning", "neutral": "Profissional de Machine Learning" },
+        "arquiteto-de-software": { "male": "Arquiteto de Software", "female": "Arquiteta de Software", "neutral": "Arquitet(o/a) de Software" },
+        "desenvolvedor-fullstack": { "male": "Desenvolvedor Fullstack", "female": "Desenvolvedora Fullstack", "neutral": "Dev Fullstack" },
+
+        "empreendedor": { "male": "Empreendedor", "female": "Empreendedora", "neutral": "Empreendedor(a)" },
+        "pintor": { "male": "Pintor", "female": "Pintora", "neutral": "Pintor(a)" },
+        "escritor": { "male": "Escritor", "female": "Escritora", "neutral": "Escritor(a)" },
+        "tutor": { "male": "Tutor", "female": "Tutora", "neutral": "Tutor(a)" },
+
+        "lider-religioso": { "male": "Líder Religioso", "female": "Líder Religiosa", "neutral": "Líder Religios(o/a)" },
+        "musico": { "male": "Músico", "female": "Musicista", "neutral": "Profissional de Música" }
     }
+
+
 
 
 }

@@ -1714,7 +1714,130 @@
         "actions": {
             "clearFilters": "Clear filters"
         }
-    }
+    },
 
+    "subcategories": {
+        "produtor-de-eventos": { "base": "Event Producer" },
+        "conselheiro-espiritual": { "base": "Spiritual Counselor" },
+        "analista-financeiro": { "base": "Financial Analyst" },
+
+        "maquiador": { "base": "Makeup Artist" },
+        "consultor-de-estetica-avancada": { "base": "Advanced Aesthetics Consultant" },
+        "cabeleireiro": { "base": "Hairdresser" },
+        "barbeiro": { "base": "Barber" },
+
+        "diretor-de-cinema": { "base": "Film Director" },
+        "diretor-de-arte": { "base": "Art Director" },
+        "ator": { "base": "Actor" },
+        "diretor-de-videoclipes": { "base": "Music Video Director" },
+        "dublador": { "base": "Voice Actor" },
+        "apresentador": { "base": "Presenter" },
+        "diretor-de-fotografia": { "base": "Cinematographer" },
+
+        "co-fundador": { "base": "Co-founder" },
+        "cofundador": { "base": "Co-founder" },
+        "co-fundador-espacado": { "base": "Co-founder" },
+        "diretor-comercial": { "base": "Commercial Director" },
+        "gestor-empresarial": { "base": "Business Manager" },
+        "administrador": { "base": "Administrator" },
+        "empresario": { "base": "Entrepreneur" },
+        "advogado": { "base": "Lawyer" },
+        "fundador-de-startup": { "base": "Startup Founder" },
+
+        "professor": { "base": "Teacher" },
+        "tutor-particular": { "base": "Private Tutor" },
+        "professor-de-idiomas": { "base": "Language Teacher" },
+        "pedagogo": { "base": "Pedagogue" },
+        "pesquisador": { "base": "Researcher" },
+        "preparador-para-concursos": { "base": "Exam Prep Coach" },
+        "orientador-educacional": { "base": "Academic Counselor" },
+        "escritor-academico": { "base": "Academic Writer" },
+        "mentor-academico": { "base": "Academic Mentor" },
+        "consultor-educacional": { "base": "Education Consultant" },
+        "educador-infantil": { "base": "Early Childhood Educator" },
+
+        "jogador-de-futebol": { "base": "Soccer Player" },
+        "jogador-de-basquete": { "base": "Basketball Player" },
+        "jogador-de-volei": { "base": "Volleyball Player" },
+        "lutador-de-mma": { "base": "MMA Fighter" },
+        "boxeador": { "base": "Boxer" },
+        "corredor": { "base": "Runner" },
+        "nadador": { "base": "Swimmer" },
+        "atleta-olimpico": { "base": "Olympic Athlete" },
+        "tecnico-esportivo": { "base": "Sports Coach" },
+        "preparador-fisico": { "base": "Strength & Conditioning Coach" },
+        "massagista-esportivo": { "base": "Sports Massage Therapist" },
+        "arbitro": { "base": "Referee" },
+        "comentarista-esportivo": { "base": "Sports Commentator" },
+        "jornalista-esportivo": { "base": "Sports Journalist" },
+        "nutricionista-esportivo": { "base": "Sports Nutritionist" },
+        "treinador": { "base": "Coach" },
+        "coach-esportivo": { "base": "Sports Coach" },
+        "fisioterapeuta-esportivo": { "base": "Sports Physiotherapist" },
+
+        "consultor-financeiro": { "base": "Financial Consultant" },
+        "assessor-de-investimentos": { "base": "Investment Advisor" },
+        "corretor-de-imoveis": { "base": "Real Estate Agent" },
+        "corretor-de-seguros": { "base": "Insurance Broker" },
+        "planejador-financeiro-pessoal": { "base": "Personal Financial Planner" },
+        "contador": { "base": "Accountant" },
+        "auditor-fiscal": { "base": "Tax Auditor" },
+        "perito-financeiro": { "base": "Financial Expert" },
+        "gestor-de-fundos": { "base": "Fund Manager" },
+        "consultor-tributario": { "base": "Tax Consultant" },
+        "consultor-de-fintech": { "base": "Fintech Consultant" },
+        "gestor-de-patrimonio": { "base": "Wealth Manager" },
+        "consultor-de-fusoes-e-aquisicoes": { "base": "M&A Consultant" },
+
+        "cozinheiro": { "base": "Cook" },
+
+        "gestor-de-marketing": { "base": "Marketing Manager" },
+        "gestor-de-trafego": { "base": "Paid Traffic Manager" },
+        "editor-de-video": { "base": "Video Editor" },
+        "infoprodutor": { "base": "Digital Product Creator" },
+        "gestor-de-lancamentos": { "base": "Launch Manager" },
+        "blogueiro": { "base": "Blogger" },
+
+        "consultor-de-imagem": { "base": "Image Consultant" },
+        "diretor-criativo": { "base": "Creative Director" },
+
+        "cantor": { "base": "Singer" },
+        "compositor": { "base": "Songwriter" },
+        "produtor-musical": { "base": "Music Producer" },
+        "musico-instrumentista": { "base": "Instrumental Musician" },
+        "maestro": { "base": "Conductor" },
+        "tecnico-de-som": { "base": "Sound Technician" },
+        "engenheiro-de-audio": { "base": "Audio Engineer" },
+        "professor-de-musica": { "base": "Music Teacher" },
+
+        "medico": { "base": "Doctor" },
+        "enfermeiro": { "base": "Nurse" },
+        "psicologo": { "base": "Psychologist" },
+        "educador-fisico": { "base": "Physical Educator" },
+        "farmaceutico": { "base": "Pharmacist" },
+        "cirurgiao-plastico": { "base": "Plastic Surgeon" },
+        "cirurgiao": { "base": "Surgeon" },
+        "medico-esportivo": { "base": "Sports Physician" },
+        "pesquisador-saude": { "base": "Health Researcher" },
+
+        "desenvolvedor-frontend": { "base": "Front-end Developer" },
+        "desenvolvedor-backend": { "base": "Back-end Developer" },
+        "desenvolvedor-mobile": { "base": "Mobile Developer" },
+        "engenheiro-de-software": { "base": "Software Engineer" },
+        "engenheiro-devops": { "base": "DevOps Engineer" },
+        "programador-de-jogos": { "base": "Game Developer" },
+        "engenheiro-de-machine-learning": { "base": "Machine Learning Engineer" },
+        "arquiteto-de-software": { "base": "Software Architect" },
+        "desenvolvedor-fullstack": { "base": "Full-stack Developer" },
+
+        "empreendedor": { "base": "Entrepreneur" },
+        "pintor": { "base": "Painter" },
+        "escritor": { "base": "Writer" },
+        "tutor": { "base": "Tutor" },
+
+        "lider-religioso": { "base": "Religious Leader" },
+        "musico": { "base": "Musician" }
+    }
+    
 }
 

@@ -6,6 +6,7 @@ import { Colors } from "@/constants/Colors";
 import { ProfileName, Tag, Caption, Price } from "@/components/typography";
 import RatingStars from "@/components/ui/RatingStars";
 import { useTranslation } from "react-i18next";
+import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 import {
   HStack,
@@ -59,6 +60,7 @@ const RatingLikeButton = ({
     position="absolute"
     top={-4}
     right={1}
+    hitSlop={8}
     zIndex={10}
     rounded="$full"
     p="$1.5"
@@ -184,11 +186,13 @@ export const ExploreCard = ({
     }
   };
 
-  const renderedTags = useMemo(() => {
-    if (!tags || tags.length === 0) return [];
-    if (!gender) return tags.slice(0, 2); // se não tiver gênero, mantém como veio
-    return tags.slice(0, 2).map((tagName) => getGenderedName(tagName, gender));
-  }, [tags, gender]);
+const renderedTags = useMemo(() => {
+  if (!tags || tags.length === 0) return [];
+  // mostramos no máx 2
+  return tags.slice(0, 2).map((tagSlugOrName) =>
+    getLocalizedSubcategoryLabel(tagSlugOrName, gender, t)
+  );
+}, [tags, gender, t]);
 
   return (
     <Pressable style={style} {...rest}>

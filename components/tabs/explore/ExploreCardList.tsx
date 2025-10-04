@@ -1,3 +1,4 @@
+import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 import { useState, useCallback, useMemo } from "react";
 import type { ViewStyle } from "react-native";
 import { Heart } from "lucide-react-native";
@@ -144,10 +145,11 @@ export const ExploreCardList = ({
 
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
-    const base = tags.slice(0, 2);
-    if (!gender) return base;
-    return base.map((tagName) => getGenderedName(tagName, gender as "MALE" | "FEMALE"));
-  }, [tags, gender]);
+    // mostramos no máx 2
+    return tags.slice(0, 2).map((tagSlugOrName) =>
+      getLocalizedSubcategoryLabel(tagSlugOrName, gender, t)
+    );
+  }, [tags, gender, t]);
 
   const handleLike = useCallback(() => {
     setLiked((prev) => {
@@ -168,6 +170,7 @@ export const ExploreCardList = ({
       return next;
     });
   }, [id, onLike, queryClient, t]);
+
 
   return (
     <Pressable
