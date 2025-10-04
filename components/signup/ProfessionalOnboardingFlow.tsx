@@ -78,6 +78,9 @@ export const ProfessionalOnboardingFlow = ({
             return 1;
         if (!user?.interests || user.interests.length === 0) return 2;
         if (!(user as any)?.document) return 3;
+        if (!user?.hasEnrollment) return 4;
+        // Se o usuário já tem hasEnrollment, não precisa mostrar o passo de validação facial
+        // Mas como o fluxo precisa ser completado, vamos manter no passo 4 mas o componente vai lidar com isso
         return 4;
     };
 
@@ -108,6 +111,10 @@ export const ProfessionalOnboardingFlow = ({
 
         if ((user as any)?.document) {
             initialValues.document = (user as any).document;
+        }
+
+        if (user?.hasEnrollment) {
+            initialValues.faceValidation = true;
         }
 
         return initialValues;
@@ -195,7 +202,7 @@ export const ProfessionalOnboardingFlow = ({
                 haptic: "error",
             });
         }
-    }, [updateAccountType, getValues, queryClient, onComplete, user]);
+    }, [updateAccountType, getValues, queryClient, onComplete, user, inviteCode]);
 
     const handleNext = useCallback(async () => {
         if (currentStep < TOTAL_STEPS - 1) {

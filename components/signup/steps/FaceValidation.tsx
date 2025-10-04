@@ -5,6 +5,7 @@ import { Alert } from "react-native";
 import { useFormContext } from "react-hook-form";
 
 import { FaceTecFlow } from "@/components/facetec/FacetecFlow";
+import { useAuth } from "@/Context/AuthProvider";
 
 interface StepFaceValidationProps {
     onValidationComplete: () => void;
@@ -18,6 +19,7 @@ export const StepFaceValidation = ({
     setGlobalError,
 }: StepFaceValidationProps) => {
     const { setValue } = useFormContext();
+    const { user } = useAuth();
 
     const handleComplete = () => {
         setValue("faceValidation", true);
@@ -41,10 +43,22 @@ export const StepFaceValidation = ({
 
     useEffect(() => {
         setGlobalError(false);
+
+        // Se o usuário já tem validação facial, completar automaticamente
+        if (user?.hasEnrollment) {
+            setValue("faceValidation", true);
+            onValidationComplete();
+        }
+
         return () => {
             setGlobalError(false);
         };
-    }, [setGlobalError]);
+    }, [setGlobalError, user?.hasEnrollment, setValue, onValidationComplete]);
+
+    // Se já tem validação facial, não mostrar o FaceTec
+    if (user?.hasEnrollment) {
+        return null;
+    }
 
     return (
         <FaceTecFlow
