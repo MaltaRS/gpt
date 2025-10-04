@@ -88,6 +88,7 @@ type PopularUser = {
     averageRating?: number;
     ratingCount?: number;
     createdAt?: string;
+    gender?: string;
 };
 
 const ExploreScreen = () => {
@@ -780,8 +781,8 @@ const ExploreScreen = () => {
                                                         <ExploreCardSkeleton
                                                             style={{
                                                                 width: CARD_WIDTH,
-                                                                marginLeft: 4, marginBottom: 16
-                                                                 
+                                                                marginLeft: 4,
+                                                                marginBottom: 16,
                                                             }}
                                                         />
                                                     ) : (
@@ -801,6 +802,12 @@ const ExploreScreen = () => {
                                                             tags={
                                                                 popularUser.tags ||
                                                                 []
+                                                            }
+                                                            gender={
+                                                                (popularUser.gender as
+                                                                    | "MALE"
+                                                                    | "FEMALE") ??
+                                                                "MALE"
                                                             }
                                                             price={
                                                                 popularUser.price ||
@@ -829,7 +836,8 @@ const ExploreScreen = () => {
                                                             }}
                                                             style={{
                                                                 width: CARD_WIDTH,
-                                                                marginLeft: 4,  marginBottom: 16,
+                                                                marginLeft: 4,
+                                                                marginBottom: 16,
                                                             }}
                                                         />
                                                     )}
@@ -838,13 +846,13 @@ const ExploreScreen = () => {
                                         }}
                                     />
 
-                                    <HStack 
+                                    <HStack
                                         mt="-$4"
                                         w="$full"
                                         alignItems="center"
                                         justifyContent="space-between"
                                     >
-                                        <Title >
+                                        <Title>
                                             {t("explorer.trendingOnDimber")}
                                         </Title>
                                         <TouchableOpacity
@@ -942,6 +950,12 @@ const ExploreScreen = () => {
                                                                 popularUser.price ||
                                                                 ""
                                                             }
+                                                            gender={
+                                                                (popularUser.gender as
+                                                                    | "MALE"
+                                                                    | "FEMALE") ??
+                                                                "MALE"
+                                                            }
                                                             liked={
                                                                 popularUser.isFavorited ||
                                                                 false
@@ -1021,6 +1035,10 @@ const ExploreScreen = () => {
                                             icon: user.icon || "",
                                             tags: user.tags || [],
                                             liked: user.isFavorited || false,
+                                            gender:
+                                                (user.gender as
+                                                    | "MALE"
+                                                    | "FEMALE") ?? "MALE",
                                             onLike: HandleLike,
                                             verifiedAt: user.verifiedAt ?? null,
                                         }))}
@@ -1119,6 +1137,12 @@ const ExploreScreen = () => {
                                                         liked={
                                                             popularUser.isFavorited ||
                                                             false
+                                                        }
+                                                        gender={
+                                                            (popularUser.gender as
+                                                                | "MALE"
+                                                                | "FEMALE") ??
+                                                            "MALE"
                                                         }
                                                         averageRating={
                                                             (popularUser.averageRating ??
@@ -1244,6 +1268,12 @@ const ExploreScreen = () => {
                                                             popularUser.ratingCount ||
                                                             0
                                                         }
+                                                        gender={
+                                                            (popularUser.gender as
+                                                                | "MALE"
+                                                                | "FEMALE") ??
+                                                            "MALE"
+                                                        }
                                                         createdAt={
                                                             popularUser.createdAt
                                                         }
@@ -1283,7 +1313,13 @@ const ExploreScreen = () => {
                 notificationsCount={notificationsCount}
                 hide={isSearching}
                 iconLogo={<IconLogoDimber width={36} height={25} />}
-                logo={<LogoDimber width={117} height={28}  style={{ color: '#00a8ff' }}/>}
+                logo={
+                    <LogoDimber
+                        width={117}
+                        height={28}
+                        style={{ color: "#00a8ff" }}
+                    />
+                }
                 isSearchIconActive={isSearchIconActive}
             />
             <NavigationTabs />
