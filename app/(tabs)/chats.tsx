@@ -64,6 +64,7 @@ const ChatsScreen = () => {
 
     const categories: Category[] = [
         { name: t("chatsScreen.categories.new"), filterName: "new" },
+        { name: t("chatsScreen.categories.waiting"), filterName: "waiting" },
         { name: t("chatsScreen.categories.read"), filterName: "read" },
         { name: t("chatsScreen.categories.unread"), filterName: "unread" },
         { name: t("chatsScreen.categories.expired"), filterName: "expired" },

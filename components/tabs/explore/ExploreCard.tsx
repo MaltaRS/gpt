@@ -30,8 +30,8 @@ export type ExploreCardProps = {
   id: string;
   icon: string;
   name: string;
-  tags: string[];             // nomes-base (ex.: "advogado", "professor de música")
-  gender?: "MALE" | "FEMALE"; // gênero do perfil exibido
+  tags: string[];             
+  gender?: "MALE" | "FEMALE"; 
   price: number | string;
   averageRating?: number;
   ratingCount: number;
@@ -98,12 +98,11 @@ const NewUserBadge = ({ t }: { t: (key: string) => string }) => (
 
 const isNewUser = (createdAt?: string): boolean => {
   if (!createdAt) return false;
-  const userCreationDate = new Date(createdAt);
-  const currentDate = new Date();
-  const oneMonthAgo = new Date();
-  oneMonthAgo.setMonth(currentDate.getMonth() - 1);
-  return userCreationDate > oneMonthAgo;
+  const created = new Date(createdAt).getTime();
+  const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
+  return Date.now() - created < THIRTY_DAYS;
 };
+
 
 const CardAvatar = ({
   name,
@@ -155,7 +154,7 @@ export const ExploreCard = ({
   icon,
   name,
   tags,
-  gender, // usamos aqui
+  gender, 
   price,
   averageRating = 0,
   ratingCount,
@@ -173,7 +172,6 @@ export const ExploreCard = ({
   const [liked, setLiked] = useState(initialLiked);
   const showNewBadge = isNewUser(createdAt);
   const isVerified = verifiedAt !== null;
-
   const handleLike = async () => {
     const prev = liked;
     setLiked(!prev);
@@ -242,7 +240,6 @@ export const ExploreCard = ({
             <RatingStars variant="stacked" rating={averageRating} reviewCount={ratingCount} />
           </VStack>
         </VStack>
-
         <HStack w="$full" justifyContent="center">
           <Pressable onPress={onPress}>
             <PricePill price={price} t={t} />

@@ -53,6 +53,7 @@ type ExtendedUser = User & {
     price: number | null;
     verifiedAt?: string | null;
     createdAt?: string | null;
+    gender?: string | null;
     isBlocked?: boolean;
     last7Days?: Last7Days;
 };
@@ -102,6 +103,7 @@ export default function ProfileScreen() {
               price: userData?.user?.price || null,
               verifiedAt: userData?.user?.verifiedAt || null,
               createdAt: userData?.user?.createdAt || null,
+              gender: userData?.user?.gender || null,
               isBlocked: !!isBlocked,
               last7Days: userData?.last7Days,
           } as ExtendedUser)
@@ -109,6 +111,7 @@ export default function ProfileScreen() {
               ...user,
               price: user?.price || null,
               createdAt: user?.createdAt || null,
+              gender: userData?.user?.gender,
               last7Days: statistics?.last7Days,
           } as ExtendedUser);
 

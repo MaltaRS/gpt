@@ -5,7 +5,6 @@ import { HStack, VStack, Box, Spinner } from "@/gluestackComponents";
 import { ExploreCardList } from "./ExploreCardList";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 
-// Tipo de cada usuário mostrado na lista
 type ExploreUser = {
     id: string | number;
     name: string;
@@ -13,7 +12,8 @@ type ExploreUser = {
     tags?: string[];
     ratingCount?: number;
     price?: number | string;
-    averageRating?: number; // Ex.: 0–10 (ajustamos para a escala interna no card)
+    averageRating?: number; 
+    gender?: "MALE" | "FEMALE";
     createdAt?: string;
     verifiedAt?: string | null;
     isFavorited?: boolean;
@@ -136,6 +136,7 @@ export const ExploreList: React.FC<ExploreListProps> = ({
                             icon={user.icon ?? ""}
                             tags={user.tags ?? []}
                             verifiedAt={user.verifiedAt ?? null}
+                            gender={user.gender}
                             ratingCount={user.ratingCount ?? 0}
                             price={Number(user.price ?? 6000)}
                             averageRating={(user.averageRating ?? 0) / 2}

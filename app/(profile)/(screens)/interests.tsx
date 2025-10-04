@@ -27,17 +27,47 @@ import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
 
 const interests = [
-    "Finanças e Economia",
-    "Esportes",
-    "Arte e Cultura",
-    "Viagens",
-    "Beleza",
-    "Saúde e Bem estar",
-    "Tecnologia",
-    "Advocacia",
-    "Religião",
-    "Entretenimento",
+  "Finanças e Economia",
+  "Esportes",
+  "Arte e Cultura",
+  "Viagens",
+  "Beleza",
+  "Saúde e Bem estar",
+  "Tecnologia",
+  "Advocacia",
+  "Religião",
+  "Entretenimento",
+
+  // adicionais (sem subcategorias)
+  "Moda",
+  "Empresarial",
+  "Gastronomia",
+  "Marketing",
+  "Jurídico",
+  "Imobiliário",
+  "Automotivo",
+  "Games",
+  "Fotografia",
+  "Design",
+  "Arquitetura",
+  "Engenharia",
+  "Construção Civil",
+  "Agro",
+  "Meio Ambiente",
+  "Direitos Humanos",
+  "Animais & Pets",
+  "Ciência",
+  "Inovação & Startups",
+  "E-commerce",
+  "Cinema & TV",
+  "Música",
+  "Logística",
+  "Sustentabilidade & Energia",
+  "Comunicação & Mídia",
+  "Eventos",
+  "Idiomas"
 ];
+
 
 const InterestsScreen = () => {
     const router = useRouter();

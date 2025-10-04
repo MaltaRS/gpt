@@ -14,6 +14,7 @@ interface User {
     verifiedAt?: string | null;
     tags?: string[];
     price: number;
+    gender?: "MALE" | "FEMALE";
     isFavorited: boolean;
     averageRating: number;
     ratingCount: number;
@@ -97,6 +98,7 @@ export const ExploreGrid: React.FC<ExploreGridProps> = ({
                                 }
                                 ratingCount={userData.ratingCount}
                                 createdAt={userData.createdAt}
+                                gender={userData.gender}
                                 verifiedAt={userData.verifiedAt ?? null}
                                 onLike={async (
                                     id: string,

@@ -138,7 +138,8 @@
             "unread": "Não lidas",
             "expired": "Expiradas",
             "finished": "Finalizadas",
-            "archived": "Arquivadas"
+            "archived": "Arquivadas",
+            "waiting": "Aguardando"
         },
         "emptyMessage": "Nenhuma conversa encontrada.",
         "viewProfile": "Ver perfil",

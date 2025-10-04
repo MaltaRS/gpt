@@ -80,6 +80,7 @@ type PopularUser = {
     name: string;
     icon?: string;
     uuid: string;
+    gender?: string | null;
     isChecked?: boolean;
     verifiedAt?: string | null;
     tags?: string[];
@@ -818,6 +819,10 @@ const ExploreScreen = () => {
                                                                 popularUser.ratingCount ||
                                                                 0
                                                             }
+                                                            gender={
+                                                                popularUser.gender
+                                                             
+                                                            }
                                                             createdAt={
                                                                 popularUser.createdAt
                                                             }
@@ -957,6 +962,9 @@ const ExploreScreen = () => {
                                                             createdAt={
                                                                 popularUser.createdAt
                                                             }
+                                                            gender={
+                                                                popularUser.gender 
+                                                            }
                                                             onLike={HandleLike}
                                                             onPress={() =>
                                                                 router.push(
@@ -1000,6 +1008,7 @@ const ExploreScreen = () => {
                                                 user.isFavorited || false,
                                             createdAt: user.createdAt || "",
                                             verifiedAt: user.verifiedAt ?? null,
+                                            gender: user.gender,
                                         }))}
                                         isLoading={isLoadingPopularUsers}
                                         onLike={HandleLike}
@@ -1020,6 +1029,7 @@ const ExploreScreen = () => {
                                             createdAt: user.createdAt || "",
                                             icon: user.icon || "",
                                             tags: user.tags || [],
+                                            gender: user.gender,
                                             liked: user.isFavorited || false,
                                             onLike: HandleLike,
                                             verifiedAt: user.verifiedAt ?? null,
@@ -1130,6 +1140,9 @@ const ExploreScreen = () => {
                                                         }
                                                         createdAt={
                                                             popularUser.createdAt
+                                                        }
+                                                        gender={
+                                                            popularUser.gender 
                                                         }
                                                         onLike={HandleLike}
                                                         onPress={() =>
@@ -1246,6 +1259,9 @@ const ExploreScreen = () => {
                                                         }
                                                         createdAt={
                                                             popularUser.createdAt
+                                                        }
+                                                        gender={
+                                                            popularUser.gender 
                                                         }
                                                         onLike={HandleLike}
                                                         onPress={() =>

@@ -1,5 +1,6 @@
 import type { ViewStyle } from "react-native";
 import { Colors } from "@/constants/Colors";
+import { useState, useCallback, useMemo } from "react";
 import { Tag, ProfileName, Price } from "@/components/typography";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -14,7 +15,7 @@ import {
 import { MaterialIcons } from "@expo/vector-icons";
 
 import { useTranslation } from "react-i18next";
-
+import { getGenderedName } from "@/utils/genderUtils";
 
 export type SavedSearchCardProps = {
   id: string;
@@ -27,6 +28,7 @@ export type SavedSearchCardProps = {
   onPress: () => void;
   isChecked?: boolean;
   createdAt?: string;
+  gender?: string | null;
   liked: boolean;
   onLike: (id: string, newLikedState: boolean) => Promise<void>;
   style?: ViewStyle;
@@ -43,6 +45,7 @@ export const SavedSearchCard = ({
   averageRating,
   ratingCount,
   createdAt,
+  gender,
   onPress,
   liked: initialLiked,
   onLike,
@@ -51,6 +54,12 @@ export const SavedSearchCard = ({
 }: SavedSearchCardProps) => {
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const renderedTags = useMemo(() => {
+    if (!tags || tags.length === 0) return [];
+    const base = tags.slice(0, 2);
+    if (!gender) return base;
+    return base.map((tagName) => getGenderedName(tagName, gender as "MALE" | "FEMALE"));
+}, [tags, gender]);
   return (
     <Pressable {...rest} onPress={onPress} style={style}>
       <HStack

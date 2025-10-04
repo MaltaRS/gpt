@@ -228,7 +228,8 @@
             "unread": "Unread",
             "expired": "Expired",
             "finished": "Finished",
-            "archived": "Archived"
+            "archived": "Archived",
+            "waiting": "Waiting"
         },
         "emptyMessage": "No conversations found.",
         "viewProfile": "View profile",
