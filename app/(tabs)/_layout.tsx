@@ -82,8 +82,6 @@ export default function TabLayout() {
 
             const firstConversation = await findFirstEligibleConversation();
 
-            console.log(segments);
-
             if (firstConversation) {
                 const segmentsArray = segments as string[];
                 const currentConversationId =

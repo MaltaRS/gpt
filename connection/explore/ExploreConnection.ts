@@ -14,6 +14,7 @@ export interface ExploreUser {
     isFavorited?: boolean;
     createdAt?: string;
     verifiedAt?: string;
+    gender: "MALE" | "FEMALE";
 }
 
 export interface FavoriteUser {
@@ -25,6 +26,7 @@ export interface FavoriteUser {
     ratingCount: number;
     email: string;
     icon: string | null;
+    gender: "MALE" | "FEMALE";
     isChecked?: boolean;
     tags?: string[];
     price?: string;
