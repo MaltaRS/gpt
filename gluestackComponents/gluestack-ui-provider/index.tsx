@@ -1,30 +1,19 @@
+// gluestackComponents/gluestack-ui-provider.tsx
 import React from 'react';
-import { createProvider } from '@gluestack-ui/provider';
-import { StyledProvider } from '@gluestack-style/react';
+import { Appearance } from 'react-native';
+import { GluestackUIProvider as ThemedProvider } from '@gluestack-ui/themed';
 import { OverlayProvider } from '@gluestack-ui/overlay';
 import { ToastProvider } from '@gluestack-ui/toast';
+import { gluestackUIConfig } from '../gluestack-ui.config';
 
-// Change the config file path
-import { config } from '../gluestack-ui.config';
-
-const GluestackUIStyledProvider = createProvider({ StyledProvider });
-
-type GluestackUIProviderProps = Partial<
-  React.ComponentProps<typeof GluestackUIStyledProvider>
->;
-
-export const GluestackUIProvider = ({
-  children,
-  ...props
-}: GluestackUIProviderProps) => {
+type Mode = 'light' | 'dark' | 'system';
+export function GluestackUIProvider({ children, colorMode = 'dark' }: {children: React.ReactNode; colorMode?: Mode;}) {
+  const resolved = colorMode === 'system' ? (Appearance.getColorScheme() ?? 'light') : colorMode;
   return (
-    <>
-      {/** @ts-ignore */}
-      <GluestackUIStyledProvider colorMode="light" config={config} {...props}>
-        <OverlayProvider>
-          <ToastProvider>{children}</ToastProvider>
-        </OverlayProvider>
-      </GluestackUIStyledProvider>
-    </>
+    <ThemedProvider config={gluestackUIConfig} colorMode={resolved}>
+      <OverlayProvider>
+        <ToastProvider>{children}</ToastProvider>
+      </OverlayProvider>
+    </ThemedProvider>
   );
-};
+}

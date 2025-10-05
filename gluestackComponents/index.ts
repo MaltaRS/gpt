@@ -1,3 +1,4 @@
+// gluestackComponents/index.ts
 export * from './button';
 export * from './accordion';
 export * from './actionsheet';
@@ -45,3 +46,8 @@ export { GluestackUIProvider } from './gluestack-ui-provider';
 export * from './virtualized-list';
 export * from './refresh-control';
 export * from './image-background';
+
+// ✅ Hook com setColorMode
+export { useColorMode, useToken } from '@gluestack-style/react';
+// (Se quiser também o do themed, reexporte com outro nome pra não confundir)
+// export { useColorMode as useThemedColorMode } from '@gluestack-ui/themed';

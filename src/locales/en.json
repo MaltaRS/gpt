@@ -296,7 +296,8 @@
         "sections": {
             "messages": "Messages",
             "account": "Account",
-            "app": "App"
+            "app": "App",
+            "theme": "Theme"
         },
         "items": {
             "notifications": "Notifications",

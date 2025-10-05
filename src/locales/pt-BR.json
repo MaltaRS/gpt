@@ -208,7 +208,8 @@
         "sections": {
             "messages": "Mensagens",
             "account": "Conta",
-            "app": "Aplicativo"
+            "app": "Aplicativo",
+            "theme": "Tema"
         },
         "items": {
             "notifications": "Notificações",

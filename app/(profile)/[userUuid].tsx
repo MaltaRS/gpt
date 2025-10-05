@@ -50,6 +50,7 @@ import { toast } from "burnt";
 type ExtendedUser = User & {
     isFavorited?: boolean;
     price: number | null;
+    tags?: string[];
     verifiedAt?: string | null;
     createdAt?: string | null;
     gender?: string | null;

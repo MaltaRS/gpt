@@ -60,6 +60,7 @@ export const SavedSearchCard = ({
     if (!gender) return base;
     return base.map((tagName) => getGenderedName(tagName, gender as "MALE" | "FEMALE"));
 }, [tags, gender]);
+ console.debug(" gender received for", id, "=>", gender);
   return (
     <Pressable {...rest} onPress={onPress} style={style}>
       <HStack

@@ -7,14 +7,16 @@ import {
   AvatarImage,
   HStack,
   VStack,
+  Button,
+  ButtonText,
   Pressable,
   Box as GlueBox,
   Divider,
+  useColorMode, // <- vem do barrel (styled)
 } from "@/gluestackComponents";
 import { MainTitle } from "@/components/ui/MainTitle";
 import { useNotifications } from "@/hooks/NotificationHook";
 import { ProfileName, Paragraph, Title } from "@/components/typography";
-
 import { useRouter } from "expo-router";
 import {
   ChevronRight,
@@ -31,17 +33,13 @@ import {
   CircleAlert,
   BadgePercent,
 } from "lucide-react-native";
-
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Feather } from "@expo/vector-icons";
-
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import { useAuth } from "@/Context/AuthProvider";
 import { Colors } from "@/constants/Colors";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import ConfigItem from "@/components/config/ConfigItem";
-import ButtonPadrao from "@/components/ui/PrimaryButton";
 
 const ConfigScreen = () => {
   const router = useRouter();
@@ -51,7 +49,8 @@ const ConfigScreen = () => {
   const { t } = useTranslation();
   const [modalVisible, setModalVisible] = useState(false);
 
-  // >>> exatamente como no componente base:
+  const { colorMode, setColorMode } = useColorMode(); // <- tem setColorMode
+
   const verifiedAt = user?.verifiedAt ?? null;
   const isVerified = verifiedAt !== null;
 
@@ -61,7 +60,7 @@ const ConfigScreen = () => {
   };
 
   return (
-    <BaseContainer disableBottomSafePadding={true}>
+    <BaseContainer disableBottomSafePadding={true} statusBarStyle="auto">
       <VStack flex={1} gap="$2">
         <MainTitle
           title={t("config.title")}
@@ -102,9 +101,9 @@ const ConfigScreen = () => {
                       {isVerified && (
                         <MaterialIcons
                           name="verified"
-                          size={12} 
+                          size={12}
                           color={Colors.primaryDefault}
-                          style={{ marginTop: 2 }} 
+                          style={{ marginTop: 2 }}
                         />
                       )}
                     </HStack>
@@ -120,7 +119,24 @@ const ConfigScreen = () => {
             </GlueBox>
 
             <Divider />
-           
+
+            <GlueBox px="$1" py="$2">
+              <Title>{t("config.sections.theme")}</Title>
+              <VStack space="xs" mt="$2">
+ 
+                <ConfigItem
+                  title={colorMode === "light" ? "Ativar Dark" : "Ativar Light"}
+                  icon={BadgePercent}
+                  onPress={() => setColorMode(colorMode === "light" ? "dark" : "light")}
+                />
+
+              </VStack>
+            </GlueBox>
+
+
+          <Divider />
+
+
             <GlueBox px="$1" py="$2">
               <Title>{t("config.sections.messages")}</Title>
               <VStack space="xs" mt="$2">
@@ -143,7 +159,6 @@ const ConfigScreen = () => {
             </GlueBox>
 
             <Divider />
-             
 
             <GlueBox px="$1" py="$2">
               <HStack alignItems="center">
