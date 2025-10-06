@@ -48,6 +48,7 @@ import 'react-native-reanimated';
 import 'react-native-gesture-handler';
 
 import '../src/i18n';
+import { Platform } from 'react-native';
 
 GoogleSignin.configure({
   webClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID,
@@ -179,10 +180,10 @@ const RootLayout = () => {
             <Stack.Screen name="(wallet)/(donation)/profile" />
             {/* card */}
             <Stack.Screen name="(wallet)/(card)/cards" />
-           
+
             <Stack.Screen
-            name="(wallet)/(card)/newcard"
-            options={{ presentation: "modal", headerTitle: "New card" }}
+              name="(wallet)/(card)/newcard"
+              options={{ presentation: 'modal', headerTitle: 'New card' }}
             />
 
             {/* Profile */}
@@ -202,10 +203,14 @@ const RootLayout = () => {
 export default function App() {
   const queryClient = new QueryClient();
 
-  const CHANNEL_KEY = process.env.EXPO_PUBLIC_ZENDESK_CHANNEL_KEY ?? '';
+  const isIos = Platform.OS === 'ios';
+
+  const CHANNEL_KEY = isIos
+    ? process.env.EXPO_PUBLIC_ZENDESK_KEY_IOS
+    : process.env.EXPO_PUBLIC_ZENDESK_KEY_ANDROID;
 
   useEffect(() => {
-    Zendesk.initialize({ channelKey: CHANNEL_KEY })
+    Zendesk.initialize({ channelKey: CHANNEL_KEY || '' })
       .then(() => {})
       .catch((error) => {
         console.log('Error initializing Zendesk:', error);
