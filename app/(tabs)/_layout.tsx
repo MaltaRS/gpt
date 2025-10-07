@@ -7,8 +7,10 @@ import {
     TabSlot,
     TabTriggerProps,
 } from "expo-router/ui";
+import { useToken } from "@/gluestackComponents"; 
 
 import { useRouter, useSegments } from "expo-router";
+
 
 import { Box, HStack, Pressable } from "@/gluestackComponents";
 
@@ -38,6 +40,7 @@ export default function TabLayout() {
     const segments = useSegments();
     const isKeyboardVisible = useKeyboardVisibility();
     const { settings } = useSettings();
+    const background100 = useToken("colors", "background100");
 
     const [isLoading, setIsLoading] = useState(false);
 
@@ -81,6 +84,8 @@ export default function TabLayout() {
             }
 
             const firstConversation = await findFirstEligibleConversation();
+            
+
 
             if (firstConversation) {
                 const segmentsArray = segments as string[];
@@ -104,8 +109,8 @@ export default function TabLayout() {
         }
     };
 
-    return (
-        <Tabs>
+    return ( 
+        <Tabs >
             <TabSlot />
             <TabList asChild>
                 <HStack

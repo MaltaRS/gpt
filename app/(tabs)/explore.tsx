@@ -21,6 +21,7 @@ import {
     View,
     Pressable,
     Icon,
+    useToken,
 } from "@/gluestackComponents";
 
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
@@ -96,6 +97,9 @@ const ExploreScreen = () => {
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const activeColor = useToken("colors", "bluePrimary");
+    const idleColor = useToken("colors", "text800");
+
     const [activeNavTab, setActiveNavTab] = useState("home");
 
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -437,8 +441,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.text900
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -456,8 +460,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray900
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -475,8 +479,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray900
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -494,8 +498,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray900
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
