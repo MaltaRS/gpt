@@ -259,7 +259,7 @@ const ExploreScreen = () => {
                                     position="absolute"
                                     top={-6}
                                     right={-6}
-                                    backgroundColor="$primaryDefault"
+                                    backgroundColor="$bluePrimary"
                                     borderRadius={9999}
                                     h={18}
                                     w={18}
@@ -418,7 +418,7 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="center" gap="4">
                     {renderIcon?.(isActive)}
-                     <TabText color={isActive ? Colors.primaryDefault : "$text800"} numberOfLines={1} >
+                     <TabText color={isActive ? '$bluePrimary' : "$text800"} numberOfLines={1} >
                         {label}
                     </TabText>
                 </HStack>
