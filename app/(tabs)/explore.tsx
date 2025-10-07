@@ -414,7 +414,7 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="center" gap="4">
                     {renderIcon?.(isActive)}
-                     <TabText color={isActive ? Colors.primaryDefault : "$blue"} numberOfLines={1}>
+                     <TabText color={isActive ? Colors.primaryDefault : "$text800"} numberOfLines={1}>
                         {label}
                     </TabText>
                 </HStack>
@@ -715,7 +715,8 @@ const ExploreScreen = () => {
                                             style={styles.pillButton}
                                             
                                         >
-                                            <TabText px="$1">
+                                            <TabText 
+                                                px="$1" >
                                                 {t("wallet.viewAll")}
                                             </TabText>
                                         </Pressable>
