@@ -86,7 +86,7 @@ export const ChatCard = ({
       if (gender === "female") return { type: "gender", content: "F", bgColor: "$pink200" };
     }
 
-    return { type: "initial", content: "?", bgColor: "$gray300" };
+    return { type: "initial", content: "?", bgColor: "$background300" };
   };
 
   const avatarContent = getAvatarContent();
@@ -132,7 +132,7 @@ export const ChatCard = ({
                   left={0}
                   right={0}
                   bottom={0}
-                  bgColor="$gray200"
+                  bgColor="$background200"
                   opacity={0.6}
                   borderRadius="$full"
                 />
@@ -210,7 +210,7 @@ export const ChatCard = ({
           </HStack>
         </VStack>
 
-        <Text fontFamily="$Inter_400Regular" size="xs" color="$gray600">
+        <Text fontFamily="$Inter_400Regular" size="xs" color="$text600">
           {formatMessageTime(lastMessage?.createdAt ?? chat.createdAt)}
         </Text>
       </HStack>

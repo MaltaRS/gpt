@@ -17,6 +17,7 @@ import {
 } from "@/gluestackComponents";
 import { findTransactions } from "@/connection/transactions/TransactionConnection";
 import { useTranslation } from "react-i18next";
+import { Colors } from "@/constants/Colors";
 
 import {
   TransactionCard,
@@ -73,7 +74,7 @@ const MainTitle = React.memo(
                   position="absolute"
                   top={-6}
                   right={-6}
-                  backgroundColor="$primaryDefault"
+                  backgroundColor="$bluePrimary"
                   borderRadius={9999}
                   h={18}
                   w={18}
@@ -126,7 +127,7 @@ const SaldoContainer = React.memo(
             <Divider marginTop={4} marginBottom={6} />
 
             <HStack gap="$1" alignItems="center">
-              <Tag color="$primaryDefault" size="sm">
+              <Tag color="$bluePrimary" size="sm">
                 {isBalanceVisible ? formattedCategoryBalance : "****"}
               </Tag>
               <Tag>{categoryTitle}</Tag>
@@ -209,7 +210,7 @@ const TabButton = React.memo(
           <Tag
             fontSize={11}
             fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_300Light"}
-            color={isActive ? "$primaryDefault" : "$text700"}
+            color={isActive ? '$bluePrimary' : "$text700"}
           >
             {title}
           </Tag>
