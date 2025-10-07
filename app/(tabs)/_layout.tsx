@@ -105,7 +105,7 @@ export default function TabLayout() {
     };
 
     return (
-        <Tabs>
+        <Tabs backgroundColor="$background0" >
             <TabSlot />
             <TabList asChild>
                 <HStack

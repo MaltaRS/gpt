@@ -24,6 +24,7 @@ import {
   Pressable,
   Box,
   AvatarBadge,
+  Divider,
 } from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
@@ -69,7 +70,7 @@ const RatingLikeButton = ({
     zIndex={10}
     rounded="$full"
     p="$1.5"
-    bgColor="$gray50"
+    bgColor="$background50"
     mr="$2"
     elevation={0}
     accessibilityRole="button"
@@ -225,8 +226,6 @@ export const ExploreCardList = ({
 
           <VStack
             justifyContent="space-between"
-            borderBottomWidth="$1"
-            borderColor="$gray100"
             flex={1}
             py="$2"
           >
@@ -285,6 +284,8 @@ export const ExploreCardList = ({
                 </Price>
               </HStack>
             </HStack>
+               <Divider />
+
           </VStack>
         </HStack>
       </HStack>
