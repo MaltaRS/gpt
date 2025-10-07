@@ -126,12 +126,12 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               )}
             </HStack>
 
-            <Tag size="sm" color="$gray500">
+            <Tag size="sm" color="$text500">
               @{username}
             </Tag>
 
             {lastAccessAt && (
-              <Paragraph size="xs" color="$gray500">
+              <Paragraph size="xs" color="$text400">
                 {t("profileHeader.lastConnection")} {formatLastAccess(lastAccessAt)}
               </Paragraph>
             )}
@@ -161,10 +161,10 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             alignItems="center"
             justifyContent="center"
             borderWidth={1}
-            bg="$white"
-            borderColor="$gray200"
+            bg="$background50"
+            borderColor="$border200"
             mx="$10"
-            shadowColor="$gray400"
+            shadowColor="$background400"
             shadowOffset={{ width: 0, height: 3 }}
             shadowOpacity={0.15}
             shadowRadius={4}

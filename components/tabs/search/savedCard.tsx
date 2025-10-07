@@ -86,7 +86,7 @@ export const SavedSearchCard = ({
                     <VStack
                         justifyContent="space-between"
                         borderBottomWidth="$1"
-                        borderColor="$gray100"
+                        borderColor="$background100"
                         flex={1}
                     >
                         <HStack

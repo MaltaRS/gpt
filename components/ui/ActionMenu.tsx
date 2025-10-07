@@ -52,7 +52,7 @@ export function ActionMenu({
           rounded="$full"
           alignItems="center"
           justifyContent="center"
-          bg="$gray100"
+          bg="$background100"
           {...triggerProps}
           onPress={() => setOpen(true)}
         >
@@ -77,7 +77,7 @@ export function ActionMenu({
               fontWeight="$medium"
               color={
                 item.disabled
-                  ? "$gray400"
+                  ? "$text400"
                   : item.danger
                   ? "$negative"
                   : "$black"

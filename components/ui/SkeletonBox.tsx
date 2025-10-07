@@ -45,7 +45,7 @@ export const SkeletonBox = ({
                     width,
                     height,
                     borderRadius,
-                    backgroundColor: "#E8E8E8",
+                    backgroundColor: "$background50",
                     overflow: "hidden",
                 },
                 style,
