@@ -66,12 +66,12 @@ export const TabButton = forwardRef(
         };
 
         return (
-            <Pressable {...props} hitSlop={16}>
-                <Box alignItems="center" py="$2" px="$2">
+            <Pressable {...props} hitSlop={16} >
+                <Box alignItems="center" py="$2" px="$2" bg="$background0">
                     {icons[icon] || null}
                     {isFocused && (
                         <Box
-                            bg={Colors.primaryDefault}
+                            bg="$primaryDefault"
                             width={5}
                             height={5}
                             borderRadius={3}

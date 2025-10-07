@@ -188,18 +188,18 @@ const ChatsScreen = () => {
                 mt="$2"
                 mb="$2"
                 variant="rounded"
-                bgColor="$gray100"
+                bgColor="$background100"
                 size="md"
                 borderWidth={0}
             >
-                <InputSlot bgColor="$gray100" pl="$5">
+                <InputSlot bgColor="$background100" pl="$5">
                     <InputIcon>
                         <Search size={18} color={Colors.gray400} />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
-                    bgColor="$gray100"
+                    bgColor="$background100"
                     placeholder={t("chatsScreen.searchPlaceholder")}
                     placeholderTextColor={Colors.gray400}
                     size="md"
@@ -282,9 +282,9 @@ const ChatsScreen = () => {
                 onClose={() => setIdSelectedChat(null)}
             >
                 <ActionsheetBackdrop />
-                <ActionsheetContent bgColor="$gray200">
+                <ActionsheetContent bgColor="$background200">
                     <ActionsheetDragIndicatorWrapper>
-                        <ActionsheetDragIndicator bgColor="#000" />
+                        <ActionsheetDragIndicator bgColor="$background0" />
                     </ActionsheetDragIndicatorWrapper>
 
                     <ActionsheetItem>
@@ -333,7 +333,7 @@ const ChatsScreen = () => {
                             </HStack>
 
                             <Pressable
-                                bg="$gray100"
+                                bg="$background100"
                                 p="$2"
                                 rounded="$full"
                                 onPress={() => setIdSelectedChat(null)}
@@ -346,7 +346,7 @@ const ChatsScreen = () => {
                     </ActionsheetItem>
 
                     <ActionsheetItem px="$3" mt="-$2" mb="$2">
-                        <VStack p="$2" w="$full" rounded={20} bgColor="$gray50">
+                        <VStack p="$2" w="$full" rounded={20} bgColor="$background50">
                             <HStack
                                 py="$3"
                                 px="$3"
@@ -359,7 +359,7 @@ const ChatsScreen = () => {
                                 </Paragraph>
                             </HStack>
 
-                            <Divider bgColor="$gray300" />
+                            <Divider/>
 
                             <ClearConversation
                                 conversationId={selectedChat?.id ?? ""}
@@ -369,7 +369,7 @@ const ChatsScreen = () => {
                                 onClose={() => setIdSelectedChat(null)}
                             />
 
-                            <Divider bgColor="$gray300" />
+                            <Divider />
 
                             <DeleteConversation
                                 conversationId={selectedChat?.id ?? ""}
@@ -379,7 +379,7 @@ const ChatsScreen = () => {
                                 onClose={() => setIdSelectedChat(null)}
                             />
 
-                            <Divider bgColor="$gray300" />
+                            <Divider/>
 
                             <BlockUser
                                 blockedId={selectedChat?.participant.id ?? ""}

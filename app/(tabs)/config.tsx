@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+
 import {
   Avatar,
   AvatarFallbackText,
@@ -32,6 +33,7 @@ import {
   Globe,
   CircleAlert,
   BadgePercent,
+  SunMoon
 } from "lucide-react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
@@ -125,9 +127,9 @@ const ConfigScreen = () => {
               <VStack space="xs" mt="$2">
  
                 <ConfigItem
-                  title={colorMode === "light" ? "Ativar Dark" : "Ativar Light"}
-                  icon={BadgePercent}
-                  onPress={() => setColorMode(colorMode === "light" ? "dark" : "light")}
+                  title={t("config.theme.darkMode")}
+                  icon={SunMoon}
+                  onPress={() =>router.push("/(config)/(app)/themes")}
                 />
 
               </VStack>

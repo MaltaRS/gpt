@@ -13,6 +13,8 @@ import {
   Spinner,
   Text,
   VStack,
+  Icon as GSIcon,
+  useToken,
 } from "@/gluestackComponents";
 
 import { useSocket } from "@/Context/SocketProvider";
@@ -142,14 +144,14 @@ export const SearchInput = ({
         <Input
           w={isSearching ? "100%" : "$full"}
           variant="rounded"
-          bgColor="$gray100"
+          bgColor="$background100"
           size="md"
           borderWidth={0}
           alignItems="center"
           ref={inputRef as any}
           zIndex={9999}
         >
-          <InputSlot bgColor="$gray100" pl="$5" pt="$0">
+          <InputSlot bgColor="$background100" pl="$5" pt="$0">
             <InputIcon>
               <Search size={18} color={Colors.gray400} />
             </InputIcon>
@@ -157,9 +159,9 @@ export const SearchInput = ({
 
           <InputField
             pl="$3"
-            bgColor="$gray100"
+            bgColor="$background100"
             placeholder={t("search.placeholder")}
-            placeholderTextColor={Colors.gray400}
+            placeholderTextColor={"$background100"}
             size="md"
             value={value}
             onChangeText={setValue}
@@ -171,7 +173,7 @@ export const SearchInput = ({
 
           {!isSearching && hasFilters ? (
             <InputSlot
-              bgColor="$gray100"
+              bgColor="$background100"
               pr="$3"
               pt="$1"
               onPress={() => setFilterOpen(true)}
@@ -183,7 +185,7 @@ export const SearchInput = ({
           ) : (
             value.trim() !== "" && (
               <InputSlot
-                bgColor="$gray100"
+                bgColor="$background100"
                 pr="$4"
                 pb="$1"
                 onPress={() => {
@@ -262,7 +264,7 @@ export const SearchInput = ({
                     recentSearchs.length === 0 ? (
                       <Paragraph
                         textAlign="center"
-                        color="$gray500"
+                        color="$text500"
                         mt="$1"
                         px="$4"
                         size="sm"
@@ -274,7 +276,7 @@ export const SearchInput = ({
                     <Text
                       textAlign="center"
                       fontSize="$sm"
-                      color="$gray500"
+                      color="$text500"
                       mt="$2"
                       px="$4"
                     >

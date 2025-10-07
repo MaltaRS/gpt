@@ -42,12 +42,14 @@ export * from './toast';
 export * from './tooltip';
 export * from './view';
 export * from './vstack';
-export { GluestackUIProvider } from './gluestack-ui-provider';
 export * from './virtualized-list';
 export * from './refresh-control';
 export * from './image-background';
 
-// ✅ Hook com setColorMode
+// ✅ Hooks úteis
 export { useColorMode, useToken } from '@gluestack-style/react';
-// (Se quiser também o do themed, reexporte com outro nome pra não confundir)
-// export { useColorMode as useThemedColorMode } from '@gluestack-ui/themed';
+// (se precisar, reexport do themed com outro nome)
+export { useColorMode as useThemedColorMode } from '@gluestack-ui/themed';
+
+// ❌ Intencionalmente REMOVIDO para evitar conflito com ColorModeProvider
+// export { GluestackUIProvider } from './gluestack-ui-provider';

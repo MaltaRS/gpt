@@ -50,18 +50,17 @@ const fontByWeight: Record<TWeight, string> = {
     bold: "$Inter_700Bold",
 };
 
-// Cores padrão por role (ajuste conforme tokens existentes)
 const defaultColorByRole: Partial<Record<TRole, string>> = {
-    heading: "$gray900",
-    body: "$gray800",
-    paragraph: "$gray800",
-    label: "$gray800",
-    caption: "$gray500",
-    button: "$gray900",
-    title: "$gray900",
-    tag: "$gray500",
-    tabText: "$gray600",
-    description: "$gray500",
+    heading: "$text900",
+    body: "$text800",
+    paragraph: "$text800",
+    label: "$text800",
+    caption: "$text500",
+    button: "$text900",
+    title: "$text900",
+    tag: "$text500",
+    tabText: "$text600",
+    description: "$text500",
 };
 
 export interface BaseTextProps
@@ -95,7 +94,7 @@ export const Text: React.FC<BaseTextProps> = ({
     const finalLineHeight = lineHeight
         ? lineHeightMap[lineHeight]
         : lineHeightMap[finalSize];
-    const finalColor = color || defaultColorByRole[role] || "$gray900";
+    const finalColor = color || defaultColorByRole[role] || "$text900";
 
     return (
         <GText

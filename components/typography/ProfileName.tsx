@@ -18,7 +18,7 @@ export const ProfileName: React.FC<ProfileNameProps> = ({
   variant = "grid",
   uppercase = false,
   numberOfLines = 1,
-  color = "$gray900",
+  color = "$background800",
   size,
   children,
   ...rest

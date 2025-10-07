@@ -203,14 +203,6 @@
         "confirmPayment": "Confirmar Pagamento"
     },
     "config": {
-        "title": "Configurações",
-        "viewProfile": "Ver perfil",
-        "sections": {
-            "messages": "Mensagens",
-            "account": "Conta",
-            "app": "Aplicativo",
-            "theme": "Tema"
-        },
         "items": {
             "notifications": "Notificações",
             "setValues": "Definir valores",
@@ -249,7 +241,21 @@
                 "title": "Erro",
                 "message": "Ocorreu um erro ao criar o usuário. Erro: {{error}}"
             }
-        }
+        },
+        "sections": {
+            "account": "Conta",
+            "app": "Aplicativo",
+            "messages": "Mensagens",
+            "theme": "Tema"
+        },
+        "theme": {
+            "activateDark": "Ativar modo escuro",
+            "activateLight": "Ativar modo claro",
+            "darkMode":"Modo escuro",
+            "title":"Dark mode"
+        },
+        "title": "Configurações",
+        "viewProfile": "Ver perfil"
     },
     "confirm": {
         "yes": "Sim",

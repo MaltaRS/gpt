@@ -143,7 +143,7 @@ export const TransactionCard = ({
           </VStack>
         </HStack>
 
-        <Divider />
+        <Divider/>
       </HStack>
     </TouchableOpacity>
   );

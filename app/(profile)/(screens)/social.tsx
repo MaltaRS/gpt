@@ -195,7 +195,7 @@ const SocialScreen = () => {
                                         size="xl"
                                         borderWidth={0.7}
                                         height="$12"
-                                        borderColor="$gray300"
+                                        borderColor="$background300"
                                         borderRadius={8}
                                     >
                                         <InputSlot

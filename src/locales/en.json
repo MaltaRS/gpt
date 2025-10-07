@@ -293,6 +293,12 @@
     "config": {
         "title": "Settings",
         "viewProfile": "View profile",
+        "theme": {
+            "activateDark": "Enable dark mode",
+            "activateLight": "Enable light mode",
+            "darkMode":"Dark mode",
+            "title":"Dark mode"
+        },
         "sections": {
             "messages": "Messages",
             "account": "Account",

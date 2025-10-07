@@ -1,42 +1,56 @@
 import React from "react";
 import { StyleSheet } from "react-native";
-import { Pressable, HStack, Box as GlueBox } from "@/gluestackComponents";
-import { Paragraph, Text } from "@/components/typography";
+import {
+  Pressable,
+  HStack,
+  Box as GlueBox,
+  Icon as GSIcon,       // <- Gluestack Icon resolve tokens
+} from "@/gluestackComponents";
+import { Paragraph } from "@/components/typography";
 import { ChevronRight } from "lucide-react-native";
-import { Colors } from "@/constants/Colors";
+import { Colors, colorVar } from "@/constants/Colors";
 
 type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
 
 interface ConfigItemProps {
   title: string;
-  icon?: IconComponent;                // agora tipado para receber componentes (ex.: Bell)
-  color?: string;                      // cor do texto/ícone
+  icon?: IconComponent;              // ex.: Bell (lucide)
+  color?: string;                    // hexa opcional; se não vier, usa token do tema
   onPress?: () => void;
-  rightAccessory?: React.ReactNode;    // opcional (substitui a setinha, se quiser)
+  rightAccessory?: React.ReactNode;
 }
 
 export const ConfigItem: React.FC<ConfigItemProps> = ({
   title,
-  icon: Icon,
-  color = Colors.gray800,
+  icon: LucideIcon,
+  color,
   onPress,
   rightAccessory,
 }) => {
   return (
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
-        {Icon ? (
-          <GlueBox style={styles.iconContainer}>
-            <Icon size={18} color={color} />
+        {LucideIcon ? (
+          <GlueBox
+            style={styles.iconContainer}
+            bgColor="$background100"  
+          >
+            {color ? (
+              <LucideIcon size={18} color={color} />
+            ) : (
+              <GSIcon as={LucideIcon} size="lg" color="$text800" />
+            )}
           </GlueBox>
         ) : null}
 
-        <Paragraph color={color} 
-          flex={1} >
+        {/* Paragraph aceita token ou hexa; se não vier hexa, usa token */}
+        <Paragraph flex={1}>
           {title}
         </Paragraph>
 
-        {rightAccessory ?? <ChevronRight size={18} color={Colors.gray300} />}
+        {rightAccessory ?? (
+          <GSIcon as={ChevronRight} size="sm" color="$text400" />
+        )}
       </HStack>
     </Pressable>
   );
@@ -52,7 +66,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: Colors.gray100,
   },
 });
 

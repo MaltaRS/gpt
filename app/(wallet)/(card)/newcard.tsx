@@ -154,7 +154,7 @@ export default function NewCard({ onClose }: NewCardProps) {
           borderRadius={10}
           height={48}
           alignItems="center"
-          borderColor={errors.name ? "$red400" : "$gray300"}
+          borderColor={errors.name ? "$negative" : "$background300"}
           justifyContent="space-between"
           marginTop={8}
           overflow="hidden"
@@ -176,7 +176,7 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.name ? "$red400" : "$gray300"}
+              borderColor={errors.name ? "$negative" : "$background300"}
               borderRadius={10}
               height={48}
               alignItems="center"
@@ -187,10 +187,10 @@ export default function NewCard({ onClose }: NewCardProps) {
                 size="md"
                 fontFamily="$Inter_400Regular"
                 placeholder={t("newCard.cardNamePlaceholder")}
-                placeholderTextColor="$gray400"
+                placeholderTextColor="$background400"
                 value={value}
                 onChangeText={onChange}
-                color={errors.name ? "$red500" : "$gray800"}
+                color={errors.name ? "$negative" : "$background800"}
                 px="$4"
               />
             </Input>
@@ -206,7 +206,7 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.document ? "$red400" : "$gray300"}
+              borderColor={errors.document ? "$negative" : "$background300"}
               borderRadius="$lg"
               height={56}
               marginTop={8}
@@ -241,21 +241,21 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.nickname ? "$red400" : "$gray300"}
+              borderColor={errors.nickname ? "$negative" : "$background300"}
               borderRadius="$lg"
               height={56}
               marginTop={8}
               backgroundColor="$white"
-              shadowColor="$gray400"
+              shadowColor="$background400"
             >
               <InputField
                 size="md"
                 fontFamily="$Inter_400Regular"
                 placeholder={t("newCard.nicknamePlaceholder")}
-                placeholderTextColor="$gray400"
+                placeholderTextColor="$background400"
                 value={value}
                 onChangeText={onChange}
-                color={errors.nickname ? "$red500" : "$gray800"}
+                color={errors.nickname ? "$negative" : "$background800"}
                 px="$4"
               />
             </Input>

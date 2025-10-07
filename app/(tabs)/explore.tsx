@@ -6,7 +6,7 @@ import {
     TouchableOpacity,
     StyleSheet,
 } from "react-native";
-import { Colors } from "@/constants/Colors";
+import { Colors, colorVar } from "@/constants/Colors";
 import { Title, TabText } from "@/components/typography";
 import { useRouter } from "expo-router";
 import { Trophy, Compass, Megaphone, Heart } from "lucide-react-native";
@@ -232,7 +232,7 @@ const ExploreScreen = () => {
                         <Text
                             fontSize={26}
                             fontFamily="$Inter_700Bold"
-                            color={!hide ? "$gray800" : "#00000000"}
+                            color={!hide ? "$background800" : "#00000000"}
                         >
                             {title}
                         </Text>
@@ -240,19 +240,16 @@ const ExploreScreen = () => {
                 </HStack>
                 <HStack gap="$4" alignItems="center">
                     <Pressable onPress={onPressSearch}>
-                        <Search
-                            size={24}
-                            // alinhado ao padrÃ£o do Explore 2
-                            color={
+                    <Icon as={Search} size="xl" 
+                          color={
                                 isSearchIconActive
                                     ? Colors.primaryDefault
                                     : "black"
-                            }
-                        />
+                            }color="$background900" />
                     </Pressable>
                     <Pressable onPress={onPressNotifications}>
                         <Box position="relative">
-                            <Bell size={24} color="black" />
+                          <Icon as={Bell} size="xl" color="$background900" />
                             {notificationsCount > 0 && (
                                 <Box
                                     position="absolute"
@@ -527,7 +524,7 @@ const ExploreScreen = () => {
         <Box flex={1} justifyContent="center" alignItems="center" py="$16">
             <VStack space="lg" alignItems="center">
                 <Box
-                    bg="$gray100"
+                    bg="$background100"
                     borderRadius="$full"
                     p="$4"
                     mb="$2"
@@ -537,14 +534,14 @@ const ExploreScreen = () => {
                 >
                     <Icon as={AlertCircle} size="xl" color={Colors.gray400} />
                 </Box>
-                <Text size="xl" fontWeight="bold" color="$gray500">
+                <Text size="xl" fontWeight="bold" color="$text500">
                     {title}
                 </Text>
-                <Text color="$gray500" textAlign="center" px="$4">
+                <Text color="$text500" textAlign="center" px="$4">
                     {message}
                 </Text>
                 <Text
-                    color="$gray400"
+                    color="$text400"
                     fontSize="$sm"
                     textAlign="center"
                     px="$4"

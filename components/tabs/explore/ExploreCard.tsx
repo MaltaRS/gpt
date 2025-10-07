@@ -85,11 +85,11 @@ const RatingLikeButton = ({
     zIndex={10}
     rounded="$full"
     p="$1.5"
-    bgColor="$gray50"
-    shadowColor="$gray600"
-    shadowOffset={{ width: 0, height: 3 }}
+    bgColor="$background50"
+    shadowColor="$background400"
+    shadowOffset={{ width: 0, height: 2 }}
     shadowOpacity={0.15}
-    shadowRadius={4}
+    shadowRadius={6}
     elevation={4}
     accessibilityRole="button"
     accessibilityLabel={
@@ -137,7 +137,7 @@ const CardAvatar = ({
   isOnline?: boolean;
   t: (key: string, params?: any) => string;
 }) => (
-  <Avatar size="2xl" position="relative" mb="$1" bgColor="$gray200">
+  <Avatar size="2xl" position="relative" mb="$1" bgColor="$background200">
     <AvatarFallbackText size="2xl">{name}</AvatarFallbackText>
     {imageLink ? (
       <AvatarImage source={{ uri: imageLink }} alt={t("exploreCard.profilePhotoAlt", { name })} />
@@ -148,7 +148,7 @@ const CardAvatar = ({
 
 const PricePill = ({ price, t }: { price: number | string; t: (key: string) => string }) => (
   <Box
-    bgColor={Colors.primaryDefault}
+    bgColor="$primaryDefault"
     borderRadius="$full"
     py="$2"
     px="$1"
@@ -156,7 +156,7 @@ const PricePill = ({ price, t }: { price: number | string; t: (key: string) => s
     mb={4}
     w="$full"
     maxWidth={190}
-    shadowColor="#000000"
+    shadowColor="$background0"
     shadowOffset={{ width: 0, height: 3 }}
     shadowOpacity={0.15}
     shadowRadius={4}
@@ -293,14 +293,14 @@ export const ExploreCard = ({
       <Card
         variant="ghost"
         p="$2"
-        bgColor="$white"
-        borderColor="$gray200"
+        bgColor="$background0"
+        borderColor="$background300"
         borderWidth={0.8}
         rounded={14}
-        shadowColor="$gray400"
+        shadowColor="$background300"
         shadowOffset={{ width: 0, height: 3 }}
         shadowOpacity={0.15}
-        shadowRadius={8}
+        shadowRadius={6}
         elevation={5}
         overflow="hidden"
         position="relative"

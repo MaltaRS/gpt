@@ -28,7 +28,7 @@ const HeaderContainer = ({
     const router = useRouter();
 
     return (
-        <GlueBox bg="$white" borderBottomWidth={0} paddingVertical={0}>
+        <GlueBox bg="$background0" borderBottomWidth={0} paddingVertical={0}>
             <HStack justifyContent="space-between" alignItems="center">
                 <GoBack onPress={onBackPress ?? (() => router.back())} />
 

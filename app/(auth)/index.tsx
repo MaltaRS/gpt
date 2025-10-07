@@ -216,10 +216,10 @@ const WelcomeScreen = () => {
           <VStack gap="$8">
             <HStack alignItems="center" gap="$3" justifyContent="center">
               <Divider w="45%" />
-              <Text color="$gray500" size="md" mb="$1">
+              <Text color="$background500" size="md" mb="$1">
                 {t("welcome.or")}
               </Text>
-              <Divider w="45%" bgColor="$gray300" />
+              <Divider w="45%" bgColor="$background300" />
             </HStack>
             <VStack gap="$2">
               <Button
@@ -236,7 +236,7 @@ const WelcomeScreen = () => {
                 <ButtonText
                   flex={1}
                   textAlign="center"
-                  color="$black"
+                  color="$background0"
                   size="md"
                   fontFamily="$jakartMedium"
                 >

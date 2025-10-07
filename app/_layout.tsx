@@ -1,10 +1,11 @@
 import { Fragment, useEffect } from 'react';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { Box, GluestackUIProvider } from '@/gluestackComponents';
 
+import { ColorModeProvider } from "@/src/theme/ColorModeProvider";
+import { Box } from "@/gluestackComponents"; 
 import { useFonts as useFontsExpo } from 'expo-font';
 import * as Zendesk from 'react-native-zendesk-messaging';
-
+import { VStack, useColorMode } from "@/gluestackComponents";
 import {
   PlusJakartaSans_400Regular,
   PlusJakartaSans_500Medium,
@@ -87,6 +88,7 @@ const RootLayout = () => {
   });
 
   const { isAuthenticated, loading } = useAuth();
+ 
 
   useEffect(() => {
     if (loaded && !loading && loadedExpo && loadedInter) {
@@ -95,9 +97,7 @@ const RootLayout = () => {
   }, [loaded, loading, loadedExpo, loadedInter]);
 
   if (!loaded || loading || !loadedExpo || !loadedInter) {
-    return (
-      <GluestackUIProvider>
-        <SafeAreaProvider>
+    return (<SafeAreaProvider>
           <SafeAreaView
             style={{ flex: 1, backgroundColor: 'white' }}
             edges={['right', 'left', 'bottom']}
@@ -112,14 +112,10 @@ const RootLayout = () => {
               )}
             </Box>
           </SafeAreaView>
-        </SafeAreaProvider>
-      </GluestackUIProvider>
-    );
+        </SafeAreaProvider>);
   }
 
-  return (
-    <GluestackUIProvider>
-      <SafeAreaProvider>
+  return (<SafeAreaProvider>
         <SafeAreaView
           style={{ flex: 1, backgroundColor: 'white' }}
           edges={['right', 'left', 'bottom']}
@@ -160,6 +156,7 @@ const RootLayout = () => {
             <Stack.Screen name="(config)/(message)/chatoptions" />
 
             {/* App */}
+            <Stack.Screen name="(config)/(app)/themes" />
             <Stack.Screen name="(config)/(app)/about" />
             <Stack.Screen name="(config)/(app)/invitefriends" />
             <Stack.Screen name="(config)/(app)/terms" />
@@ -194,9 +191,7 @@ const RootLayout = () => {
             <Stack.Screen name="(profile)/(screens)/PersonalDataScreen" />
           </Stack>
         </SafeAreaView>
-      </SafeAreaProvider>
-    </GluestackUIProvider>
-  );
+      </SafeAreaProvider>);
 };
 
 export default function App() {
@@ -214,6 +209,7 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ColorModeProvider >
       <LanguageProvider>
         <SocketProvider>
           <AuthProvider>
@@ -234,6 +230,7 @@ export default function App() {
           </AuthProvider>
         </SocketProvider>
       </LanguageProvider>
+     </ColorModeProvider>
     </QueryClientProvider>
   );
 }
