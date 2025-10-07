@@ -113,7 +113,7 @@ export default function TabLayout() {
                     px="$8"
                     borderTopStartRadius={16}
                     borderTopEndRadius={16}
-                    bg="$white"
+                    bg="$background0"
                     elevation={12}
                     sx={{
                         shadowColor: "#000",
@@ -131,7 +131,7 @@ export default function TabLayout() {
                         left="$1/2"
                         transform={[{ translateX: "-6%" }]}
                         elevation={120}
-                        bg="$background100"
+                        bg="$background50"
                         h={36}
                         w={72}
                         borderBottomLeftRadius="$full"
@@ -142,7 +142,7 @@ export default function TabLayout() {
                             <Pressable
                                 key={i}
                                 mt="-$16"
-                                bgColor="$primaryDefault"
+                                bgColor="$bluePrimary"
                                 rounded="$full"
                                 w={56}
                                 h={56}
@@ -151,7 +151,7 @@ export default function TabLayout() {
                                 justifyContent="center"
                                 onPress={handleLogoPress}
                                 disabled={isLoading}
-                                shadowColor="#000000"
+                                shadowColor="$background400"
                                 shadowOffset={{ width: 0, height: 3 }}
                                 shadowOpacity={0.15}
                                 shadowRadius={4}

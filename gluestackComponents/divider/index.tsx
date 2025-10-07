@@ -6,7 +6,7 @@ import { Colors } from "@/constants/Colors";
 const StyledRoot = styled(
   View,
   {
-    bg: "$gray200",
+    bg: "$border200",
     variants: {
       orientation: {
         vertical: {

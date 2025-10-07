@@ -347,6 +347,9 @@ export const gluestackUIConfig = createConfig({
             text800: "#404040",
             text900: "#262626", 
             text950: "#171717",
+            
+            
+            border200: "#E5E7EB",
 
             borderLight0: "#FCFCFC",
             borderLight50: "#F5F5F5",
@@ -398,7 +401,10 @@ export const gluestackUIConfig = createConfig({
             backgroundDarkMuted: "#252526",
             white: "#FFFFFF",
             black: "#000000",
-
+            bluePrimary: "#00A8FF",
+            
+            
+            primaryLight12: "#00A8FF12",
             primaryLight: "#00a8ff25",
             primaryDefault: "#00A8FF",
             primaryDark: "#0077b6",
@@ -785,7 +791,9 @@ export const gluestackUIConfig = createConfig({
           background50:  "#262626",
           background0:   "#171717",
           
+          bluePrimary: "#00A8FF",
           primaryDefault: "#404040",
+          primaryLight12: "#00A8FF1F",
     
           // Semânticas no dark
           backgroundError:   "#422B2B",

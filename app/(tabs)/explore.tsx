@@ -401,9 +401,9 @@ const ExploreScreen = () => {
             <Pressable
                 borderRadius="$full"
                 onPress={onPress}
-                bg={isActive ? "$primaryLight" : "$gray100"}
+                bg={isActive ? "$primaryLight" : "$background100"}
                 style={{
-                    flex: 1, // nÃ£o forÃ§ar largura
+                    flex: 1, 
                     alignItems: "center",
                     justifyContent: "center",
                     paddingHorizontal: 8,
@@ -414,10 +414,7 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="center" gap="4">
                     {renderIcon?.(isActive)}
-                    <TabText
-                        color={isActive ? "$primaryDefault" : ""}
-                        numberOfLines={1}
-                    >
+                     <TabText color={isActive ? "$primaryDefault" : "$text900"} numberOfLines={1}>
                         {label}
                     </TabText>
                 </HStack>
@@ -441,7 +438,7 @@ const ExploreScreen = () => {
                                 color={
                                     active
                                         ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        : Colors.gray900
                                 }
                             />
                         )}
@@ -460,7 +457,7 @@ const ExploreScreen = () => {
                                 color={
                                     active
                                         ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        : Colors.gray900
                                 }
                             />
                         )}
@@ -479,7 +476,7 @@ const ExploreScreen = () => {
                                 color={
                                     active
                                         ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        : Colors.gray900
                                 }
                             />
                         )}
@@ -498,7 +495,7 @@ const ExploreScreen = () => {
                                 color={
                                     active
                                         ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        : Colors.gray900
                                 }
                             />
                         )}

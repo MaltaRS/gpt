@@ -112,7 +112,7 @@ const ListBlockUsersScreen = () => {
                    <Input
                     w="100%"
                     variant="rounded"
-                    bgColor="$gray100"
+                    bgColor="$background100"
                     size="md"
                     borderWidth={0}
                     alignItems="center"
@@ -124,7 +124,7 @@ const ListBlockUsersScreen = () => {
                     </InputSlot>
                         <InputField
                             pl="$3"
-                            bgColor="$gray100"
+                            bgColor="$background100"
                             placeholder="Buscar por bloqueados"
                             placeholderTextColor={Colors.gray400}
                             size="md"
