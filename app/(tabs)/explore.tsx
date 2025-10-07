@@ -414,7 +414,7 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="center" gap="4">
                     {renderIcon?.(isActive)}
-                     <TabText color={isActive ? Colors.primaryDefault : "$red"} numberOfLines={1}>
+                     <TabText color={isActive ? Colors.primaryDefault : "$text600"} numberOfLines={1}>
                         {label}
                     </TabText>
                 </HStack>
