@@ -43,17 +43,19 @@ export function AmountStep() {
 
             <VStack>
                 <HStack width="100%" alignItems="center" mt={5}>
-                    <Text size="sm" color="$gray800" fontFamily="$Inter_" mb={2}>
-                        Saldo disponível:{" "}
+                    <Text
+                        size="sm"
+                        color="$text600"
+                        fontFamily="$Inter_"
+                    >
+                        Saldo disponível:
                     </Text>
 
                     <Text
                         size="md"
                         fontFamily="$heading"
-                        color="$gray800"
-                        letterSpacing={0}
-                        fontFamily="$Inter_700Bold"
-                    >   
+                        color="$text800"
+                    >
                         {isBalanceLoading ? "Carregando..." : formattedBalance}
                     </Text>
                 </HStack>

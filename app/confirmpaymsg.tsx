@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet,View, } from 'react-native';
 

@@ -65,7 +65,15 @@
             "noInvite": "No invite code",
             "requestInvite": "Request invite",
             "title": "Validate account"
-
+        }
+    },
+    "alerts": {
+        "emptyTransactions": {
+            "title": "No transactions found",
+            "description": "We couldn't find transactions for the selected filters"
+        },
+        "actions": {
+            "clearFilters": "Clear filters"
         }
     },
     "awaitingApproval": {
@@ -111,6 +119,12 @@
         "default": "Default",
         "removeCard": "Remove Card"
     },
+    "cardSelection": {
+        "credit": "Credit",
+        "brandMasked": "{{brand}} credit ••••{{last4}}",
+        "installments": "Installments",
+        "addNewCard": "Add new card"
+    },
     "cards": {
         "title": "Cards",
         "cardType": {
@@ -121,7 +135,6 @@
     "changePassword": {
         "title": "Change Password"
     },
-
     "changePasswordScreen": {
         "title": "Change Password",
         "button": {
@@ -164,8 +177,6 @@
             "processCard": "Error processing card"
         }
     },
-
-
     "chatOptions": {
         "title": "Chats",
         "export": "Export chats",
@@ -296,8 +307,8 @@
         "theme": {
             "activateDark": "Enable dark mode",
             "activateLight": "Enable light mode",
-            "darkMode":"Dark mode",
-            "title":"Dark mode"
+            "darkMode": "Dark mode",
+            "title": "Dark mode"
         },
         "sections": {
             "messages": "Messages",
@@ -348,6 +359,33 @@
     "confirm": {
         "yes": "Confirm",
         "cancel": "Cancel"
+    },
+    "confirm.yes": "Confirm",
+    "confirmation": {
+        "title": "Payment",
+        "continue": "Continue",
+        "register": "Register",
+        "summaryTitle": "Payment summary",
+        "sendTo": "Sending message to {{name}}",
+        "details": "Delivery details",
+        "itemName": "{{name}}",
+        "pix": {
+            "copied": "Pix code copied!",
+            "copy": "Copy Pix code",
+            "confirm": "Confirm payment"
+        },
+        "errors": {
+            "selectMethod": "Select a payment method",
+            "selectCard": "Select a card",
+            "paymentError": "Error processing payment. Please try again.",
+            "createIntentError": "Unable to create payment!",
+            "userNotFound": "User not found!"
+        },
+        "payment": "Payment",
+        "paymentSummary": "Payment summary",
+        "redirecting": "Redirecting",
+        "sendDetails": "Delivery details",
+        "sendingTo": "Sending message to {{name}}"
     },
     "countries": {
         "brazil": "Brazil",
@@ -522,7 +560,6 @@
             "title": "Verify your account",
             "description": "Verified accounts generate more trust in your connections."
         },
-
         "back": "Back",
         "form": {
             "fullName": "Stage, social, or shortened name.",
@@ -643,6 +680,48 @@
         "applyManualFilter": "Apply Manual Filter",
         "clearFilters": "Clear filters"
     },
+    "faceTecFlow": {
+        "loading": {
+            "init": "Initializing facial validation system..."
+        },
+        "titles": {
+            "enrollment": "Facial Validation",
+            "authentication": "Identity Verification"
+        },
+        "descriptions": {
+            "enrollment": "For a professional account, we need to validate your identity through facial recognition.",
+            "authentication": "To continue, we need to verify your identity with facial recognition."
+        },
+        "status": {
+            "ready": "Ready for Verification",
+            "processing": "Processing...",
+            "success": "Verification Completed",
+            "error": "Verification Error",
+            "preparing": "Preparing facial validation...",
+            "successMessage": "Validation completed successfully!"
+        },
+        "errors": {
+            "initTitle": "Initialization Error",
+            "initBody": "Unable to initialize the facial validation system. Check your connection and try again.",
+            "initSdk": "Failed to initialize the FaceTec SDK.",
+            "validationGeneric": "Validation error. Please try again."
+        },
+        "alerts": {
+            "title": "Validation Error",
+            "message": "Unable to complete validation. Please try again."
+        },
+        "instructions": {
+            "title": "📱 Instructions:",
+            "centerFace": "• Position your face centered on the screen",
+            "goodLight": "• Make sure the environment has good lighting",
+            "followPrompts": "• Follow the on-screen instructions during the process"
+        },
+        "cta": {
+            "start": "Start Verification",
+            "cancel": "Cancel",
+            "retry": "Try Again"
+        }
+    },
     "facialVerification": {
         "errorMessage": "Facial verification failed. Please try again.",
         "errorTitle": "Verification Error",
@@ -731,6 +810,59 @@
         "instruction": "Select at least 3 interests that represent you",
         "toastSuccess": "Operation completed successfully"
     },
+    "internalMessages": {
+        "paymentSummary": {
+            "content": "Here is the summary of the amounts for sending the message to {{firstName}}:",
+            "payNow": "Make payment"
+        },
+        "finished": {
+            "archivedForUser": "Conversation ended and archived",
+            "conversationEnded": "Conversation ended",
+            "askToSendPaid": "Would you like to send a paid message to the professional?",
+            "sendNewPaid": "Send new paid message"
+        },
+        "dev": {
+            "toastTitle": "In development (flow not yet defined)"
+        },
+        "waiting": {
+            "presentation": "Waiting for presentation",
+            "reply": "Waiting for reply"
+        },
+        "requiredReply": {
+            "required": "Message requires a mandatory reply"
+        },
+        "optionalReply": {
+            "title": "Message without mandatory reply",
+            "ask": "The reply is optional, would you like to respond to this message?",
+            "replicasAsk": "Replica replies are not mandatory. What would you like to do?"
+        },
+        "actions": {
+            "reply": "Reply",
+            "closeAndArchive": "Close and archive"
+        },
+        "grantReplica": {
+            "title": "Grant replica to {{firstName}}?",
+            "content": "Would you like to grant 1 reply right or end the conversation? {{firstName}} can have up to 3 free replicas.",
+            "yesGrant": "Yes, grant"
+        },
+        "replicasLimitReached": {
+            "content": "{{firstName}} has already had 3 reply rights. Do you want to end the conversation?"
+        },
+        "priority": {
+            "title": "Priority in the reading queue.",
+            "question": "What priority should this reply have in your reading queue?",
+            "normal": "Normal",
+            "high": "High priority"
+        },
+        "askGuarantee": {
+            "title": "Do you want to guarantee a reply?",
+            "content": "By confirming, a 10% fee (R$10.00) will be added and the recipient will be required to reply. If you don’t pay, the response will be at the recipient’s discretion.",
+            "buttons": {
+                "guarantee": "Guarantee reply",
+                "noGuarantee": "Send without guarantee"
+            }
+        }
+    },
     "invite": {
         "header": "Invite Friends",
         "title": "Share Dimber and earn benefits!",
@@ -767,12 +899,38 @@
         "it": "Italian",
         "fr": "French"
     },
+    "mediation": {
+        "title": "Mediation",
+        "details": "Mediation details",
+        "success": "Request sent",
+        "reasonTitle": "What is the reason for the mediation?",
+        "reasonSubtitle": "Explain what happened so our team can review your request.",
+        "reason": {
+            "gaveUp": "I gave up on the message",
+            "gaveUp.desc": "You gave up continuing the conversation and want to request mediation.",
+            "expired": "Time expired",
+            "expired.desc": "The reading/response time has expired and you want to review the payment.",
+            "fraud": "Fraud/Scam",
+            "fraud.desc": "Suspicion of fraudulent behavior or scam in the transaction.",
+            "other": "Other reasons",
+            "other.desc": "Another reason not listed above. Please describe what happened."
+        },
+        "description": "Describe what happened in detail. This helps speed up the review process.",
+        "placeholder": "E.g.: I sent the message on 08/12, it was not read within the time limit...",
+        "send": "Send request",
+        "thanksTitle": "Mediation request sent!",
+        "thanksMessage": "We have received your request. Our team will review the case and return with a decision.",
+        "close": "Close",
+        "validationErrorTitle": "Validation Error",
+        "validationErrorMessage": "Please describe what happened to proceed.",
+        "invalidTransaction": "Invalid transaction.",
+        "sendError": "Unable to send the mediation request. Please try again."
+    },
     "modal": {
         "cancelMessageTitle": "Cancel Message?",
         "deleteConversationsButton": "Delete Conversations",
         "cancelPaidMessageConfirmation": "You are about to cancel sending the paid message to Virginia Fonseca."
     },
-    "confirm.yes": "Confirm",
     "modalScreen": {
         "cancelMessage": "Cancel Message?",
         "deleteConversations": "Delete Conversations",
@@ -876,6 +1034,37 @@
         "required": "Password is required.",
         "minLength": "Password must be at least 6 characters."
     },
+    "paymentDetails": {
+        "methodTitle": "Payment method",
+        "totalAmount": "Total amount",
+        "installmentTag": "{{count}}x of $ {{amount}} no interest",
+        "message": "Message:",
+        "interest": "interest free"
+    },
+    "paymentMethods": {
+        "intro": "Select the best option to make the payment.",
+        "balance": {
+            "label": "Wallet balance",
+            "sufficient": "Sufficient balance for payment",
+            "toastSufficient": "Wallet balance is sufficient"
+        },
+        "card": {
+            "label": "Credit card"
+        },
+        "pix": {
+            "label": "Pix"
+        }
+    },
+    "paymentMethodsDetails": {
+        "title": "Payment method",
+        "balance": "Wallet balance",
+        "creditCard": "Credit card",
+        "pix": "Pix",
+        "installments": "{{count}}x de R$ {{value}} sem juros",
+        "total": "Total amount",
+        "methodTitle": "Payment method",
+        "totalAmount": "Total amount"
+    },
     "payments": {
         "descriptions": {
             "messagePayment": "Message sending",
@@ -890,6 +1079,42 @@
         "allowFiles": "Allow file",
         "allowImages": "Allow photo",
         "allowVideos": "Allow video"
+    },
+    "personalData": {
+        "title": "Personal information",
+        "form": {
+            "fullName": "Full name",
+            "cpf": "CPF",
+            "cpfPlaceholder": "000.000.000-00",
+            "dateOfBirth": "Date of birth",
+            "dateOfBirthPlaceholder": "MM/DD/YYYY",
+            "gender": "Gender",
+            "genderPlaceholder": "Select gender"
+        },
+        "validation": {
+            "cpfRequired": "CPF is required",
+            "cpfInvalid": "Invalid CPF"
+        },
+        "genderOptions": {
+            "male": "Male",
+            "female": "Female",
+            "other": "Other"
+        },
+        "successTitle": "Success",
+        "alerts": {
+            "success": "Personal data updated successfully!",
+            "error": "Error updating personal data:"
+        },
+        "modals": {
+            "saveTitle": "Save Changes",
+            "saveMessage": "Do you want to save changes to your personal data?",
+            "discardTitle": "Discard Changes",
+            "discardMessage": "You have unsaved changes. Do you want to discard them?"
+        },
+        "comingSoon": {
+            "title": "Coming Soon",
+            "message": "This feature will be available soon!"
+        }
     },
     "policyPrivacy": {
         "title": "Privacy Policy"
@@ -928,7 +1153,6 @@
         "endTime": "End time",
         "vacationWarning": "During the vacation period, your profile will not be displayed in Explorer tabs",
         "vacationPeriodTitle": "Vacation Period"
-
     },
     "profile": {
         "title": "Profile",
@@ -973,6 +1197,14 @@
     "rating": {
         "singleReview": "review",
         "multipleReviews": "reviews"
+    },
+    "receipt": {
+        "title": "Receipt",
+        "sentTo": "Your message has been sent to {{name}}!",
+        "serviceInfo": "Service Information",
+        "totalAmount": "Total amount",
+        "transactionId": "Transaction ID",
+        "messageSent": "Receipt message sent"
     },
     "report": {
         "success": "Report sent successfully!",
@@ -1255,8 +1487,340 @@
             "checkError": "Error checking username"
         }
     },
+    "subcategories": {
+        "produtor-de-eventos": {
+            "base": "Event Producer"
+        },
+        "conselheiro-espiritual": {
+            "base": "Spiritual Counselor"
+        },
+        "analista-financeiro": {
+            "base": "Financial Analyst"
+        },
+        "maquiador": {
+            "base": "Makeup Artist"
+        },
+        "consultor-de-estetica-avancada": {
+            "base": "Advanced Aesthetics Consultant"
+        },
+        "cabeleireiro": {
+            "base": "Hairdresser"
+        },
+        "barbeiro": {
+            "base": "Barber"
+        },
+        "diretor-de-cinema": {
+            "base": "Film Director"
+        },
+        "diretor-de-arte": {
+            "base": "Art Director"
+        },
+        "ator": {
+            "base": "Actor"
+        },
+        "diretor-de-videoclipes": {
+            "base": "Music Video Director"
+        },
+        "dublador": {
+            "base": "Voice Actor"
+        },
+        "apresentador": {
+            "base": "Presenter"
+        },
+        "diretor-de-fotografia": {
+            "base": "Cinematographer"
+        },
+        "co-fundador": {
+            "base": "Co-founder"
+        },
+        "cofundador": {
+            "base": "Co-founder"
+        },
+        "co-fundador-espacado": {
+            "base": "Co-founder"
+        },
+        "diretor-comercial": {
+            "base": "Commercial Director"
+        },
+        "gestor-empresarial": {
+            "base": "Business Manager"
+        },
+        "administrador": {
+            "base": "Administrator"
+        },
+        "empresario": {
+            "base": "Entrepreneur"
+        },
+        "advogado": {
+            "base": "Lawyer"
+        },
+        "fundador-de-startup": {
+            "base": "Startup Founder"
+        },
+        "professor": {
+            "base": "Teacher"
+        },
+        "tutor-particular": {
+            "base": "Private Tutor"
+        },
+        "professor-de-idiomas": {
+            "base": "Language Teacher"
+        },
+        "pedagogo": {
+            "base": "Pedagogue"
+        },
+        "pesquisador": {
+            "base": "Researcher"
+        },
+        "preparador-para-concursos": {
+            "base": "Exam Prep Coach"
+        },
+        "orientador-educacional": {
+            "base": "Academic Counselor"
+        },
+        "escritor-academico": {
+            "base": "Academic Writer"
+        },
+        "mentor-academico": {
+            "base": "Academic Mentor"
+        },
+        "consultor-educacional": {
+            "base": "Education Consultant"
+        },
+        "educador-infantil": {
+            "base": "Early Childhood Educator"
+        },
+        "jogador-de-futebol": {
+            "base": "Soccer Player"
+        },
+        "jogador-de-basquete": {
+            "base": "Basketball Player"
+        },
+        "jogador-de-volei": {
+            "base": "Volleyball Player"
+        },
+        "lutador-de-mma": {
+            "base": "MMA Fighter"
+        },
+        "boxeador": {
+            "base": "Boxer"
+        },
+        "corredor": {
+            "base": "Runner"
+        },
+        "nadador": {
+            "base": "Swimmer"
+        },
+        "atleta-olimpico": {
+            "base": "Olympic Athlete"
+        },
+        "tecnico-esportivo": {
+            "base": "Sports Coach"
+        },
+        "preparador-fisico": {
+            "base": "Strength & Conditioning Coach"
+        },
+        "massagista-esportivo": {
+            "base": "Sports Massage Therapist"
+        },
+        "arbitro": {
+            "base": "Referee"
+        },
+        "comentarista-esportivo": {
+            "base": "Sports Commentator"
+        },
+        "jornalista-esportivo": {
+            "base": "Sports Journalist"
+        },
+        "nutricionista-esportivo": {
+            "base": "Sports Nutritionist"
+        },
+        "treinador": {
+            "base": "Coach"
+        },
+        "coach-esportivo": {
+            "base": "Sports Coach"
+        },
+        "fisioterapeuta-esportivo": {
+            "base": "Sports Physiotherapist"
+        },
+        "consultor-financeiro": {
+            "base": "Financial Consultant"
+        },
+        "assessor-de-investimentos": {
+            "base": "Investment Advisor"
+        },
+        "corretor-de-imoveis": {
+            "base": "Real Estate Agent"
+        },
+        "corretor-de-seguros": {
+            "base": "Insurance Broker"
+        },
+        "planejador-financeiro-pessoal": {
+            "base": "Personal Financial Planner"
+        },
+        "contador": {
+            "base": "Accountant"
+        },
+        "auditor-fiscal": {
+            "base": "Tax Auditor"
+        },
+        "perito-financeiro": {
+            "base": "Financial Expert"
+        },
+        "gestor-de-fundos": {
+            "base": "Fund Manager"
+        },
+        "consultor-tributario": {
+            "base": "Tax Consultant"
+        },
+        "consultor-de-fintech": {
+            "base": "Fintech Consultant"
+        },
+        "gestor-de-patrimonio": {
+            "base": "Wealth Manager"
+        },
+        "consultor-de-fusoes-e-aquisicoes": {
+            "base": "M&A Consultant"
+        },
+        "cozinheiro": {
+            "base": "Cook"
+        },
+        "gestor-de-marketing": {
+            "base": "Marketing Manager"
+        },
+        "gestor-de-trafego": {
+            "base": "Paid Traffic Manager"
+        },
+        "editor-de-video": {
+            "base": "Video Editor"
+        },
+        "infoprodutor": {
+            "base": "Digital Product Creator"
+        },
+        "gestor-de-lancamentos": {
+            "base": "Launch Manager"
+        },
+        "blogueiro": {
+            "base": "Blogger"
+        },
+        "consultor-de-imagem": {
+            "base": "Image Consultant"
+        },
+        "diretor-criativo": {
+            "base": "Creative Director"
+        },
+        "cantor": {
+            "base": "Singer"
+        },
+        "compositor": {
+            "base": "Songwriter"
+        },
+        "produtor-musical": {
+            "base": "Music Producer"
+        },
+        "musico-instrumentista": {
+            "base": "Instrumental Musician"
+        },
+        "maestro": {
+            "base": "Conductor"
+        },
+        "tecnico-de-som": {
+            "base": "Sound Technician"
+        },
+        "engenheiro-de-audio": {
+            "base": "Audio Engineer"
+        },
+        "professor-de-musica": {
+            "base": "Music Teacher"
+        },
+        "medico": {
+            "base": "Doctor"
+        },
+        "enfermeiro": {
+            "base": "Nurse"
+        },
+        "psicologo": {
+            "base": "Psychologist"
+        },
+        "educador-fisico": {
+            "base": "Physical Educator"
+        },
+        "farmaceutico": {
+            "base": "Pharmacist"
+        },
+        "cirurgiao-plastico": {
+            "base": "Plastic Surgeon"
+        },
+        "cirurgiao": {
+            "base": "Surgeon"
+        },
+        "medico-esportivo": {
+            "base": "Sports Physician"
+        },
+        "pesquisador-saude": {
+            "base": "Health Researcher"
+        },
+        "desenvolvedor-frontend": {
+            "base": "Front-end Developer"
+        },
+        "desenvolvedor-backend": {
+            "base": "Back-end Developer"
+        },
+        "desenvolvedor-mobile": {
+            "base": "Mobile Developer"
+        },
+        "engenheiro-de-software": {
+            "base": "Software Engineer"
+        },
+        "engenheiro-devops": {
+            "base": "DevOps Engineer"
+        },
+        "programador-de-jogos": {
+            "base": "Game Developer"
+        },
+        "engenheiro-de-machine-learning": {
+            "base": "Machine Learning Engineer"
+        },
+        "arquiteto-de-software": {
+            "base": "Software Architect"
+        },
+        "desenvolvedor-fullstack": {
+            "base": "Full-stack Developer"
+        },
+        "empreendedor": {
+            "base": "Entrepreneur"
+        },
+        "pintor": {
+            "base": "Painter"
+        },
+        "escritor": {
+            "base": "Writer"
+        },
+        "tutor": {
+            "base": "Tutor"
+        },
+        "lider-religioso": {
+            "base": "Religious Leader"
+        },
+        "musico": {
+            "base": "Musician"
+        }
+    },
     "terms": {
         "title": "Terms of Use"
+    },
+    "themes": {
+        "useSystem": "Use system theme",
+        "options": {
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System"
+        },
+        "quickToggle": {
+            "toLight": "Switch to Light",
+            "toDark": "Switch to Dark"
+        }
     },
     "totalbalance": {
         "title": "Balances",
@@ -1374,6 +1938,9 @@
         "donateDescription": "You can choose to donate the message amount",
         "notInformed": "Not informed"
     },
+    "validations": {
+        "cpfValid": " Valid cpf"
+    },
     "values": {
         "error": {
             "title": "Error",
@@ -1471,380 +2038,6 @@
         },
         "defaultBalance": "{{defaultBalance}}"
     },
-    "Índice": "Index",
-
-    "mediation": {
-        "title": "Mediation",
-        "details": "Mediation details",
-        "success": "Request sent",
-        "reasonTitle": "What is the reason for the mediation?",
-        "reasonSubtitle": "Explain what happened so our team can review your request.",
-        "reason": {
-            "gaveUp": "I gave up on the message",
-            "gaveUp.desc": "You gave up continuing the conversation and want to request mediation.",
-            "expired": "Time expired",
-            "expired.desc": "The reading/response time has expired and you want to review the payment.",
-            "fraud": "Fraud/Scam",
-            "fraud.desc": "Suspicion of fraudulent behavior or scam in the transaction.",
-            "other": "Other reasons",
-            "other.desc": "Another reason not listed above. Please describe what happened."
-        },
-        "description": "Describe what happened in detail. This helps speed up the review process.",
-        "placeholder": "E.g.: I sent the message on 08/12, it was not read within the time limit...",
-        "send": "Send request",
-        "thanksTitle": "Mediation request sent!",
-        "thanksMessage": "We have received your request. Our team will review the case and return with a decision.",
-        "close": "Close",
-        "validationErrorTitle": "Validation Error",
-        "validationErrorMessage": "Please describe what happened to proceed.",
-        "invalidTransaction": "Invalid transaction.",
-        "sendError": "Unable to send the mediation request. Please try again."
-    },
-
-    "personalData": {
-        "title": "Personal information",
-        "form": {
-            "fullName": "Full name",
-            "cpf": "CPF",
-            "cpfPlaceholder": "000.000.000-00",
-            "dateOfBirth": "Date of birth",
-            "dateOfBirthPlaceholder": "MM/DD/YYYY",
-            "gender": "Gender",
-            "genderPlaceholder": "Select gender"
-        },
-        "validation": {
-            "cpfRequired": "CPF is required",
-            "cpfInvalid": "Invalid CPF"
-        },
-        "genderOptions": {
-            "male": "Male",
-            "female": "Female",
-            "other": "Other"
-        },
-        "successTitle": "Success",
-        "alerts": {
-            "success": "Personal data updated successfully!",
-            "error": "Error updating personal data:"
-        },
-        "modals": {
-            "saveTitle": "Save Changes",
-            "saveMessage": "Do you want to save changes to your personal data?",
-            "discardTitle": "Discard Changes",
-            "discardMessage": "You have unsaved changes. Do you want to discard them?"
-        },
-        "comingSoon": {
-            "title": "Coming Soon",
-            "message": "This feature will be available soon!"
-        }
-    },
-    "receipt": {
-        "title": "Receipt",
-        "sentTo": "Your message has been sent to {{name}}!",
-        "serviceInfo": "Service Information",
-        "totalAmount": "Total amount",
-        "transactionId": "Transaction ID",
-        "messageSent": "Receipt message sent"
-    },
-    "cardSelection": {
-        "credit": "Credit",
-        "brandMasked": "{{brand}} credit ••••{{last4}}",
-        "installments": "Installments",
-        "addNewCard": "Add new card"
-    },
-    "confirmation": {
-        "title": "Payment",
-        "continue": "Continue",
-        "register": "Register",
-        "summaryTitle": "Payment summary",
-        "sendTo": "Sending message to {{name}}",
-        "details": "Delivery details",
-        "itemName": "{{name}}",
-
-
-        "pix": {
-            "copied": "Pix code copied!",
-            "copy": "Copy Pix code",
-            "confirm": "Confirm payment"
-        },
-        "errors": {
-            "selectMethod": "Select a payment method",
-            "selectCard": "Select a card",
-            "paymentError": "Error processing payment. Please try again.",
-            "createIntentError": "Unable to create payment!",
-            "userNotFound": "User not found!"
-        },
-        "payment": "Payment",
-        "paymentSummary": "Payment summary",
-        "redirecting": "Redirecting",
-        "sendDetails": "Delivery details",
-        "sendingTo": "Sending message to {{name}}"
-    },
-    "paymentMethodsDetails": {
-        "title": "Payment method",
-        "balance": "Wallet balance",
-        "creditCard": "Credit card",
-        "pix": "Pix",
-        "installments": "{{count}}x de R$ {{value}} sem juros",
-        "total": "Total amount",
-        "methodTitle": "Payment method",
-        "totalAmount": "Total amount"
-    },
-    "paymentMethods": {
-        "intro": "Select the best option to make the payment.",
-        "balance": {
-            "label": "Wallet balance",
-            "sufficient": "Sufficient balance for payment",
-            "toastSufficient": "Wallet balance is sufficient"
-        },
-        "card": {
-            "label": "Credit card"
-        },
-        "pix": {
-            "label": "Pix"
-        }
-    },
-
-
-    "paymentDetails": {
-        "methodTitle": "Payment method",
-        "totalAmount": "Total amount",
-        "installmentTag": "{{count}}x of $ {{amount}} no interest",
-        "message": "Message:",
-        "interest": "interest free"
-
-    },
-
-    "internalMessages": {
-        "paymentSummary": {
-            "content": "Here is the summary of the amounts for sending the message to {{firstName}}:",
-            "payNow": "Make payment"
-        },
-        "finished": {
-            "archivedForUser": "Conversation ended and archived",
-            "conversationEnded": "Conversation ended",
-            "askToSendPaid": "Would you like to send a paid message to the professional?",
-            "sendNewPaid": "Send new paid message"
-        },
-        "dev": {
-            "toastTitle": "In development (flow not yet defined)"
-        },
-        "waiting": {
-            "presentation": "Waiting for presentation",
-            "reply": "Waiting for reply"
-        },
-        "requiredReply": {
-            "required": "Message requires a mandatory reply"
-        },
-        "optionalReply": {
-            "title": "Message without mandatory reply",
-            "ask": "The reply is optional, would you like to respond to this message?",
-            "replicasAsk": "Replica replies are not mandatory. What would you like to do?"
-        },
-        "actions": {
-            "reply": "Reply",
-            "closeAndArchive": "Close and archive"
-        },
-        "grantReplica": {
-            "title": "Grant replica to {{firstName}}?",
-            "content": "Would you like to grant 1 reply right or end the conversation? {{firstName}} can have up to 3 free replicas.",
-            "yesGrant": "Yes, grant"
-        },
-        "replicasLimitReached": {
-            "content": "{{firstName}} has already had 3 reply rights. Do you want to end the conversation?"
-        },
-        "priority": {
-            "title": "Priority in the reading queue.",
-            "question": "What priority should this reply have in your reading queue?",
-            "normal": "Normal",
-            "high": "High priority"
-        },
-        "askGuarantee": {
-            "title": "Do you want to guarantee a reply?",
-            "content": "By confirming, a 10% fee (R$10.00) will be added and the recipient will be required to reply. If you don’t pay, the response will be at the recipient’s discretion.",
-            "buttons": {
-                "guarantee": "Guarantee reply",
-                "noGuarantee": "Send without guarantee"
-            }
-        }
-    },
-
-    "faceTecFlow": {
-        "loading": {
-            "init": "Initializing facial validation system..."
-        },
-        "titles": {
-            "enrollment": "Facial Validation",
-            "authentication": "Identity Verification"
-        },
-        "descriptions": {
-            "enrollment": "For a professional account, we need to validate your identity through facial recognition.",
-            "authentication": "To continue, we need to verify your identity with facial recognition."
-        },
-        "status": {
-            "ready": "Ready for Verification",
-            "processing": "Processing...",
-            "success": "Verification Completed",
-            "error": "Verification Error",
-            "preparing": "Preparing facial validation...",
-            "successMessage": "Validation completed successfully!"
-        },
-        "errors": {
-            "initTitle": "Initialization Error",
-            "initBody": "Unable to initialize the facial validation system. Check your connection and try again.",
-            "initSdk": "Failed to initialize the FaceTec SDK.",
-            "validationGeneric": "Validation error. Please try again."
-        },
-        "alerts": {
-            "title": "Validation Error",
-            "message": "Unable to complete validation. Please try again."
-        },
-        "instructions": {
-            "title": "📱 Instructions:",
-            "centerFace": "• Position your face centered on the screen",
-            "goodLight": "• Make sure the environment has good lighting",
-            "followPrompts": "• Follow the on-screen instructions during the process"
-        },
-        "cta": {
-            "start": "Start Verification",
-            "cancel": "Cancel",
-            "retry": "Try Again"
-        }
-    },
-    "validations": {
-        "cpfValid": " Valid cpf"
-    },
-    "alerts": {
-        "emptyTransactions": {
-            "title": "No transactions found",
-            "description": "We couldn't find transactions for the selected filters"
-        },
-        "actions": {
-            "clearFilters": "Clear filters"
-        }
-    },
-
-    "subcategories": {
-        "produtor-de-eventos": { "base": "Event Producer" },
-        "conselheiro-espiritual": { "base": "Spiritual Counselor" },
-        "analista-financeiro": { "base": "Financial Analyst" },
-
-        "maquiador": { "base": "Makeup Artist" },
-        "consultor-de-estetica-avancada": { "base": "Advanced Aesthetics Consultant" },
-        "cabeleireiro": { "base": "Hairdresser" },
-        "barbeiro": { "base": "Barber" },
-
-        "diretor-de-cinema": { "base": "Film Director" },
-        "diretor-de-arte": { "base": "Art Director" },
-        "ator": { "base": "Actor" },
-        "diretor-de-videoclipes": { "base": "Music Video Director" },
-        "dublador": { "base": "Voice Actor" },
-        "apresentador": { "base": "Presenter" },
-        "diretor-de-fotografia": { "base": "Cinematographer" },
-
-        "co-fundador": { "base": "Co-founder" },
-        "cofundador": { "base": "Co-founder" },
-        "co-fundador-espacado": { "base": "Co-founder" },
-        "diretor-comercial": { "base": "Commercial Director" },
-        "gestor-empresarial": { "base": "Business Manager" },
-        "administrador": { "base": "Administrator" },
-        "empresario": { "base": "Entrepreneur" },
-        "advogado": { "base": "Lawyer" },
-        "fundador-de-startup": { "base": "Startup Founder" },
-
-        "professor": { "base": "Teacher" },
-        "tutor-particular": { "base": "Private Tutor" },
-        "professor-de-idiomas": { "base": "Language Teacher" },
-        "pedagogo": { "base": "Pedagogue" },
-        "pesquisador": { "base": "Researcher" },
-        "preparador-para-concursos": { "base": "Exam Prep Coach" },
-        "orientador-educacional": { "base": "Academic Counselor" },
-        "escritor-academico": { "base": "Academic Writer" },
-        "mentor-academico": { "base": "Academic Mentor" },
-        "consultor-educacional": { "base": "Education Consultant" },
-        "educador-infantil": { "base": "Early Childhood Educator" },
-
-        "jogador-de-futebol": { "base": "Soccer Player" },
-        "jogador-de-basquete": { "base": "Basketball Player" },
-        "jogador-de-volei": { "base": "Volleyball Player" },
-        "lutador-de-mma": { "base": "MMA Fighter" },
-        "boxeador": { "base": "Boxer" },
-        "corredor": { "base": "Runner" },
-        "nadador": { "base": "Swimmer" },
-        "atleta-olimpico": { "base": "Olympic Athlete" },
-        "tecnico-esportivo": { "base": "Sports Coach" },
-        "preparador-fisico": { "base": "Strength & Conditioning Coach" },
-        "massagista-esportivo": { "base": "Sports Massage Therapist" },
-        "arbitro": { "base": "Referee" },
-        "comentarista-esportivo": { "base": "Sports Commentator" },
-        "jornalista-esportivo": { "base": "Sports Journalist" },
-        "nutricionista-esportivo": { "base": "Sports Nutritionist" },
-        "treinador": { "base": "Coach" },
-        "coach-esportivo": { "base": "Sports Coach" },
-        "fisioterapeuta-esportivo": { "base": "Sports Physiotherapist" },
-
-        "consultor-financeiro": { "base": "Financial Consultant" },
-        "assessor-de-investimentos": { "base": "Investment Advisor" },
-        "corretor-de-imoveis": { "base": "Real Estate Agent" },
-        "corretor-de-seguros": { "base": "Insurance Broker" },
-        "planejador-financeiro-pessoal": { "base": "Personal Financial Planner" },
-        "contador": { "base": "Accountant" },
-        "auditor-fiscal": { "base": "Tax Auditor" },
-        "perito-financeiro": { "base": "Financial Expert" },
-        "gestor-de-fundos": { "base": "Fund Manager" },
-        "consultor-tributario": { "base": "Tax Consultant" },
-        "consultor-de-fintech": { "base": "Fintech Consultant" },
-        "gestor-de-patrimonio": { "base": "Wealth Manager" },
-        "consultor-de-fusoes-e-aquisicoes": { "base": "M&A Consultant" },
-
-        "cozinheiro": { "base": "Cook" },
-
-        "gestor-de-marketing": { "base": "Marketing Manager" },
-        "gestor-de-trafego": { "base": "Paid Traffic Manager" },
-        "editor-de-video": { "base": "Video Editor" },
-        "infoprodutor": { "base": "Digital Product Creator" },
-        "gestor-de-lancamentos": { "base": "Launch Manager" },
-        "blogueiro": { "base": "Blogger" },
-
-        "consultor-de-imagem": { "base": "Image Consultant" },
-        "diretor-criativo": { "base": "Creative Director" },
-
-        "cantor": { "base": "Singer" },
-        "compositor": { "base": "Songwriter" },
-        "produtor-musical": { "base": "Music Producer" },
-        "musico-instrumentista": { "base": "Instrumental Musician" },
-        "maestro": { "base": "Conductor" },
-        "tecnico-de-som": { "base": "Sound Technician" },
-        "engenheiro-de-audio": { "base": "Audio Engineer" },
-        "professor-de-musica": { "base": "Music Teacher" },
-
-        "medico": { "base": "Doctor" },
-        "enfermeiro": { "base": "Nurse" },
-        "psicologo": { "base": "Psychologist" },
-        "educador-fisico": { "base": "Physical Educator" },
-        "farmaceutico": { "base": "Pharmacist" },
-        "cirurgiao-plastico": { "base": "Plastic Surgeon" },
-        "cirurgiao": { "base": "Surgeon" },
-        "medico-esportivo": { "base": "Sports Physician" },
-        "pesquisador-saude": { "base": "Health Researcher" },
-
-        "desenvolvedor-frontend": { "base": "Front-end Developer" },
-        "desenvolvedor-backend": { "base": "Back-end Developer" },
-        "desenvolvedor-mobile": { "base": "Mobile Developer" },
-        "engenheiro-de-software": { "base": "Software Engineer" },
-        "engenheiro-devops": { "base": "DevOps Engineer" },
-        "programador-de-jogos": { "base": "Game Developer" },
-        "engenheiro-de-machine-learning": { "base": "Machine Learning Engineer" },
-        "arquiteto-de-software": { "base": "Software Architect" },
-        "desenvolvedor-fullstack": { "base": "Full-stack Developer" },
-
-        "empreendedor": { "base": "Entrepreneur" },
-        "pintor": { "base": "Painter" },
-        "escritor": { "base": "Writer" },
-        "tutor": { "base": "Tutor" },
-
-        "lider-religioso": { "base": "Religious Leader" },
-        "musico": { "base": "Musician" }
-    }
-    
+    "Índice": "Index"
 }
 

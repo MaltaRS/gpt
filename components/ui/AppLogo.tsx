@@ -14,7 +14,7 @@ type AppLogoProps = {
 };
 
 export const AppLogo = ({
-  color = "red", // ✅ azul padrão
+  color = "primaryDefault", 
   iconWidth = 36,
   iconHeight = 25,
   wordmarkWidth = 117,
@@ -28,15 +28,14 @@ export const AppLogo = ({
         <IconLogoDimber
           width={iconWidth}
           height={iconHeight}
-          fill={color} // ✅ aplica cor
+          fill="$primaryDefault" // Token para cor primária
           color={color} // compatibilidade extra
         />
       </View>
       <LogoDimber
         width={wordmarkWidth}
         height={wordmarkHeight}
-        fill={color}
-        color={color}
+        fill="$primaryDefault" // Token para cor primária
       />
     </HStack>
   );

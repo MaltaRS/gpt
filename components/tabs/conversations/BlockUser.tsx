@@ -107,7 +107,7 @@ export const BlockUser = ({
                 <Octicons
                   name="circle-slash"
                   size={16}
-                  color={isBlocked ? "#007BFF" : "#D32F2F"}
+                  color={isBlocked ? "#007BFF" : "$negative"}
                 />
               </Box>
               <Paragraph color={isBlocked ? "#007BFF" : "$negative"}>

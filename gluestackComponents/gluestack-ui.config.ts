@@ -347,6 +347,9 @@ export const gluestackUIConfig = createConfig({
             text800: "#404040",
             text900: "#262626", 
             text950: "#171717",
+            
+            
+            border200: "#E5E7EB",
 
             borderLight0: "#FCFCFC",
             borderLight50: "#F5F5F5",
@@ -360,6 +363,8 @@ export const gluestackUIConfig = createConfig({
             borderLight800: "#404040",
             borderLight900: "#262626",
             borderLight950: "#171717",
+            
+         
             
             background950: "#171717", 
             background900: "#111827",
@@ -398,7 +403,10 @@ export const gluestackUIConfig = createConfig({
             backgroundDarkMuted: "#252526",
             white: "#FFFFFF",
             black: "#000000",
-
+            bluePrimary: "#00A8FF",
+            
+            
+            primaryLight12: "#00A8FF12",
             primaryLight: "#00a8ff25",
             primaryDefault: "#00A8FF",
             primaryDark: "#0077b6",
@@ -745,48 +753,61 @@ export const gluestackUIConfig = createConfig({
         colors: {
           // Texto claro em fundo escuro (mesmas keys do base)
           text950: "#FCFCFC",
-          text900: "#F5F5F5",
-          text800: "#E5E5E5",
-          text700: "#DBDBDB",
-          text600: "#D4D4D4",
-          text500: "#A3A3A3",
-          text400: "#8C8C8C",
-          text300: "#737373",
-          text200: "#525252",
-          text100: "#404040",
-          text50:  "#262626",
+          text900: "#F9FAFB", // 900
+          text800: "#F5F5F4", // 800
+          text700: "#E5E7EB", // 700
+          text600: "#D1D5DB", // 600
+          text500: "#9CA3AF", // 500
+          text400: "#6B7280", // 400
+          text300: "#4B5563", // 300
+          text200: "#374151", // 200
+          text100: "#1F2937", // 100
+          text50:  "#111827", // 50
           text0:   "#171717",
-    
+        
           // Bordas (mesmas keys do base)
           border950: "#FCFCFC",
-          border900: "#F5F5F5",
-          border800: "#E5E5E5",
-          border700: "#DBDBDB",
-          border600: "#D4D4D4",
-          border500: "#A3A3A3",
-          border400: "#8C8C8C",
-          border300: "#737373",
-          border200: "#525252",
-          border100: "#404040",
-          border50:  "#262626",
+          border900: "#F9FAFB", // 900
+          border800: "#F5F5F4", // 800
+          border700: "#E5E7EB", // 700
+          border600: "#D1D5DB", // 600
+          border500: "#9CA3AF", // 500
+          border400: "#6B7280", // 400
+          border300: "#4B5563", // 300
+          border200: "#374151", // 200
+          border100: "#1F2937", // 100
+          border50:  "#111827", // 50
           border0:   "#171717",
-    
+        
           // Fundos (mesmas keys do base)
           background950: "#FCFCFC",
-          background900: "#F5F5F5",
-          background800: "#F1F1F1",
-          background700: "#DBDBDB",
-          background600: "#D4D4D4",
-          background500: "#A3A3A3",
-          background400: "#8C8C8C",
-          background300: "#737373",
-          background200: "#525252",
-          background100: "#404040",
-          background50:  "#262626",
+          background900: "#F9FAFB", // 900
+          background800: "#F5F5F4", // 800
+          background700: "#E5E7EB", // 700
+          background600: "#D1D5DB", // 600
+          background500: "#9CA3AF", // 500
+          background400: "#6B7280", // 400
+          background300: "#4B5563", // 300
+          background200: "#374151", // 200
+          background100: "#1F2937", // 100
+          background50:  "#111827", // 50
           background0:   "#171717",
           
+          bluePrimary: "#00A8FF",
           primaryDefault: "#404040",
-    
+          primaryLight12: "#00A8FF1F",
+          
+          gray50:  "#111827",
+          gray100: "#1F2937",
+          gray200: "#374151",
+          gray300: "#4B5563",
+          gray400: "#6B7280",
+          gray500: "#9CA3AF",
+          gray600: "#D1D5DB",
+          gray700: "#E5E7EB",
+          gray800: "#F5F5F4",
+          gray900: "#F9FAFB",
+        
           // Semânticas no dark
           backgroundError:   "#422B2B",
           backgroundWarning: "#412F23",
@@ -804,9 +825,7 @@ export const config = {
     ...gluestackUIConfig,
 };
 
-type Config = typeof gluestackUIConfig; // Assuming `config` is defined elsewhere
-// type Components = typeof gluestackUIConfig.components; // Assuming `config` is defined elsewhere
-
+type Config = typeof gluestackUIConfig; 
 declare module "@gluestack-style/react" {
     interface ICustomConfig extends Config {}
     // interface ICustomComponents extends Components {}

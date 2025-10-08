@@ -34,12 +34,14 @@ import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import { savePaymentMethod } from "@/connection/wallet/WalletConnection";
 import { toast } from "burnt";
 import { Colors } from "@/constants/Colors";
+import { useToken } from "@gluestack-style/react";
 
 type NewCardProps = {
   onClose?: () => void; // <- NOVO: permite fechar Modal externo
 };
 
 export default function NewCard({ onClose }: NewCardProps) {
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();

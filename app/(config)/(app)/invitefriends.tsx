@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { Share } from "react-native";
 import { useEffect, useState } from "react";
 import { VStack, HStack, ButtonText, Box, Badge } from "@/gluestackComponents";

@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { Fragment, useEffect, useRef, useState, useMemo } from "react";
 
 import { ScrollView } from "react-native";
@@ -741,14 +742,14 @@ const ChatsScreen = () => {
                                         0) > 0 &&
                                     !contactConversation?.isFinished && (
                                         <HStack
-                                            bgColor="$gray100"
+                                            bgColor="$background100"
                                             px="$2"
                                             py="$3"
                                             zIndex={4}
                                             justifyContent="space-between"
                                             alignItems="center"
                                             borderTopWidth={0.5}
-                                            borderTopColor="$gray300"
+                                            borderTopColor="$border300"
                                             gap="$2"
                                         >
                                             <AttachmentsMenu
@@ -778,7 +779,7 @@ const ChatsScreen = () => {
                                                         px="$4"
                                                         py="$2"
                                                         mr="$1"
-                                                        bgColor="$primaryDefault"
+                                                        bgColor="$bluePrimary"
                                                         onPress={
                                                             handleSendMessage
                                                         }

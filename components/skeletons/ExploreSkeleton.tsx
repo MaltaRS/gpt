@@ -18,7 +18,7 @@ export const ExploreSkeleton = () => {
                     width={300}
                     height={50}
                     borderRadius={30}
-                    borderColor="$gray300"
+                    borderColor="$border300"
                 />
             </Box>
 

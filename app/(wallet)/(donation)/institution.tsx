@@ -49,12 +49,14 @@ import {
     TabText,
 } from "@/components/typography";
 import { Notice } from "@/components/ui/Notice";
+import { useToken } from "@gluestack-style/react";
 
 interface DonationFormData {
     amount: string;
 }
 
 export default function DonationInstitutionValueScreen() {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const { t } = useTranslation();
     const { id } = useLocalSearchParams<{ id: string }>();
     const [showModal, setShowModal] = useState(false);

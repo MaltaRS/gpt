@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { TouchableOpacity } from "react-native";
 import { Colors } from "@/constants/Colors";
@@ -48,6 +49,7 @@ import {
 } from "@/connection/wallet/InstitutionConnection";
 
 export default function ListInstitution() {
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
   const { t } = useTranslation();
   const [search, setSearch] = useState("");

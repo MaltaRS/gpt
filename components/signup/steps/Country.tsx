@@ -87,7 +87,7 @@ export const StepCountry = memo(() => {
                     py="$3"
                   >
                     <HStack alignItems="center" gap="$3">
-                      <Box style={styles.iconContainer}>
+                      <Box style={styles.iconContainer} bgColor="$background100">
                         <FlagIcon code={country.value} />
                       </Box>
                       <Paragraph

@@ -111,7 +111,7 @@ export const BackLeft = ({
                 bgColor="$background100"
                 onPress={verifyIfShouldGoBack}
             >
-                <ArrowLeft size={20} color="black" />
+                <ArrowLeft size={20} color="$text900" />
             </Pressable>
             <ConfirmationModal
                 isOpen={showConfirmation}

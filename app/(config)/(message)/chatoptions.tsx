@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState, useCallback } from "react";
 import { ScrollView, View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -23,6 +24,7 @@ interface ConfigItemProps {
 }
 
 const ChatOptions = () => {
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
   const { t } = useTranslation();
 

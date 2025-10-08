@@ -62,6 +62,7 @@ import { handleFavorite } from "@/utils/favorites";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
+import { useToken } from "@gluestack-style/react";
 
 type ViewMode = "grid" | "list";
 
@@ -93,9 +94,13 @@ type PopularUser = {
 };
 
 const ExploreScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const activeColor = useToken("colors", "bluePrimary");
+    const idleColor = useToken("colors", "text800");
+
     const [activeNavTab, setActiveNavTab] = useState("home");
 
     const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -255,7 +260,7 @@ const ExploreScreen = () => {
                                     position="absolute"
                                     top={-6}
                                     right={-6}
-                                    backgroundColor="$primaryDefault"
+                                    backgroundColor="$bluePrimary"
                                     borderRadius={9999}
                                     h={18}
                                     w={18}
@@ -401,7 +406,7 @@ const ExploreScreen = () => {
             <Pressable
                 borderRadius="$full"
                 onPress={onPress}
-                bg={isActive ? "$primaryLight" : "$gray100"}
+                bg={isActive ? "$primaryLight" : "$background100"}
                 style={{
                     flex: 1, // nÃ£o forÃ§ar largura
                     alignItems: "center",
@@ -414,10 +419,7 @@ const ExploreScreen = () => {
             >
                 <HStack alignItems="center" gap="4">
                     {renderIcon?.(isActive)}
-                    <TabText
-                        color={isActive ? "$primaryDefault" : ""}
-                        numberOfLines={1}
-                    >
+                     <TabText color={isActive ? '$bluePrimary' : "$text800"} numberOfLines={1} >
                         {label}
                     </TabText>
                 </HStack>
@@ -440,8 +442,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -459,8 +461,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -478,8 +480,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -497,8 +499,8 @@ const ExploreScreen = () => {
                                 size={14}
                                 color={
                                     active
-                                        ? Colors.primaryDefault
-                                        : Colors.gray700
+                                        ? activeColor
+                                        : idleColor
                                 }
                             />
                         )}
@@ -707,7 +709,8 @@ const ExploreScreen = () => {
                                         <Title>
                                             {t("explorer.mostSearched")}
                                         </Title>
-                                        <TouchableOpacity
+                                        <Pressable
+                                            backgroundColor="$background100"
                                             onPress={() => {
                                                 setActiveNavTab("explore");
                                                 setIsSearching(false);
@@ -715,11 +718,12 @@ const ExploreScreen = () => {
                                             }}
                                             accessibilityRole="button"
                                             style={styles.pillButton}
+                                            
                                         >
                                             <TabText px="$1">
                                                 {t("wallet.viewAll")}
                                             </TabText>
-                                        </TouchableOpacity>
+                                        </Pressable>
                                     </HStack>
 
                                     <FlatList
@@ -856,7 +860,8 @@ const ExploreScreen = () => {
                                         <Title>
                                             {t("explorer.trendingOnDimber")}
                                         </Title>
-                                        <TouchableOpacity
+                                        <Pressable
+                                            backgroundColor="$background100"
                                             onPress={() => {
                                                 setActiveNavTab("explore");
                                                 setIsSearching(false);
@@ -868,7 +873,7 @@ const ExploreScreen = () => {
                                             <TabText px="$1">
                                                 {t("wallet.viewAll")}
                                             </TabText>
-                                        </TouchableOpacity>
+                                        </Pressable>
                                     </HStack>
 
                                     <FlatList
@@ -1347,6 +1352,5 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         padding: 6,
         borderRadius: 16,
-        backgroundColor: Colors.gray100,
     },
 });

@@ -99,7 +99,9 @@ export const StepBio = memo(
                 </VStack>
                 <VStack gap="$4">
                     <VStack gap="$2">
-                        <Text fontWeight="$bold">Bio</Text>
+                        <Text fontWeight="$bold" color="$text800">
+                            Bio
+                        </Text>
                         <Controller
                             control={control}
                             name="bio"
@@ -135,7 +137,9 @@ export const StepBio = memo(
                                 </Text>
                             )}
                     </VStack>
-                    <Text fontWeight="$bold">Links</Text>
+                    <Text fontWeight="$bold" color="$text800">
+                        Links
+                    </Text>
                     <Controller
                         control={control}
                         name="links"

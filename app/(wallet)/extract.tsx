@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { useToken } from "@gluestack-style/react";
 import { TouchableOpacity, StyleSheet, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
@@ -29,6 +30,7 @@ import {
     Button,
     ButtonText,
     Divider,
+    Pressable,
 } from "@/gluestackComponents";
 import { Calendar, Search } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
@@ -43,6 +45,7 @@ import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import EmptyList from "@/components/ui/EmptyList.tsx";
+
 export default function ExtractsPay() {
     const [modalVisible, setModalVisible] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
@@ -135,20 +138,20 @@ export default function ExtractsPay() {
                         borderRadius={22}
                         alignItems="center"
                         justifyContent="center"
-                        backgroundColor={isActive ? "#00A8FF20" : "$gray100"}
+                        backgroundColor={isActive ? "#00A8FF20" : "$background200"}
                     >
-                                            {icon && (
-                                              <icon.type
-                                                {...icon.props}
-                                                color={isActive ? Colors.primaryDefault : Colors.gray700}
-                                                size={22}
-                                              />
-                                            )}
+                        {icon && (
+                            <icon.type
+                            {...icon.props}
+                            color={isActive ? Colors.primaryDefault : Colors.gray700}
+                            size={22}
+                            />
+                        )}
                     </Box>
                     <Text
                       fontSize={11}
                       fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_400Regular"}
-                      color={isActive ? "$primaryDefault" : "$gray700"}
+                      color={isActive ? "$primaryDefault" : "$text700"}
                     >
                         {title}
                     </Text>
@@ -313,16 +316,17 @@ export default function ExtractsPay() {
                 style={styles.scrollContainer}
             >
                 <HStack space="md">
-                    <TouchableOpacity
+                    <Pressable
                         onPress={() => setModalVisible(true)}
                         style={styles.filterChip}
+                        backgroundColor="background100"
                     >
                         <HStack alignItems="center" gap="$2">
                             <Calendar size={14} color={Colors.gray500} />
                             <Text
                                 fontSize="$xs"
                                 fontFamily="$Inter_400Regular"
-                                color="$gray600"
+                                color="$text600"
                             >
                                {t("extracts.periodLabel")}
                             </Text>
@@ -332,7 +336,7 @@ export default function ExtractsPay() {
                                 color={Colors.gray500}
                             />
                         </HStack>
-                    </TouchableOpacity>
+                    </Pressable>
 
                     {selectedPeriod && (
                         <TouchableOpacity
@@ -409,11 +413,11 @@ export default function ExtractsPay() {
             <Input
                 mt="$2"
                 variant="rounded"
-                bgColor="$gray100"
+                bgColor="$background100"
                 size="md"
                 borderWidth={0}
             >
-                <InputSlot bgColor="$gray100" pl="$5" >
+                <InputSlot bgColor="$background100" pl="$5" >
                     <InputIcon>
                         <Search size={18} color={Colors.gray400} />
                     </InputIcon>
@@ -421,9 +425,9 @@ export default function ExtractsPay() {
 
                 <InputField
                     pl="$3"
-                    bgColor="$gray100"
+                    bgColor="$background100"
                     placeholder= {t("extracts.searchPlaceholder")}
-                    placeholderTextColor="$gray400"
+                    placeholderTextColor="$text400"
                     size="md"
                     value={searchQuery}
                     onChangeText={(text) => {
@@ -438,7 +442,7 @@ export default function ExtractsPay() {
             <FilterChips />
 
             <Modal isOpen={modalVisible} onClose={() => setModalVisible(false)}>
-                <Modal.Content style={styles.modalBottom}>
+                <Modal.Content style={styles.modalBottom} >
                     <Modal.Header>
                         <HStack 
                             justifyContent="space-between"
@@ -448,7 +452,7 @@ export default function ExtractsPay() {
                             <Text
                                 fontFamily="Inter_600SemiBold"
                                 size="md"
-                                color="$gray700"
+                                color="$text700"
                             >
                                 {t("extracts.filterByPeriod")}
                             </Text>
@@ -489,7 +493,7 @@ export default function ExtractsPay() {
                                         color={
                                             selectedPeriod === days
                                                 ? "#00A8FF"
-                                                : "$gray700"
+                                                : "$text700"
                                         }
                                     >
                                         {t("extracts.lastDaysLabel", { selectedPeriod: days })}
@@ -499,21 +503,21 @@ export default function ExtractsPay() {
                             ))}
                         </HStack>
                         <Divider my="$2" />
-                        <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">
+                        <Text fontFamily="$Inter_500Medium" color="$text700" size="md">
                            {t("extracts.selectPeriodManually")}
                         </Text>
                         <HStack justifyContent="space-between" alignItems="center" mt="$2">
                             <TouchableOpacity onPress={() => showDatepickerFor('start')} style={styles.dateInput}>
                                 <VStack>
-                                    <Text size="xs" color="$gray500">{t("extracts.fromLabel")}</Text>
-                                    <Text size="sm" color="$gray800">{startDate.toLocaleDateString('pt-BR')}</Text>
+                                    <Text size="xs" color="$text500">{t("extracts.fromLabel")}</Text>
+                                    <Text size="sm" color="$text800">{startDate.toLocaleDateString('pt-BR')}</Text>
                                 </VStack>
                                 <Calendar size={18} color={Colors.gray500} />
                             </TouchableOpacity>
                             <TouchableOpacity onPress={() => showDatepickerFor('end')} style={styles.dateInput}>
                                 <VStack>
-                                    <Text size="xs" color="$gray500">{t("extracts.toLabel")}</Text>
-                                    <Text size="sm" color="$gray800">{endDate.toLocaleDateString('pt-BR')}</Text>
+                                    <Text size="xs" color="$text500">{t("extracts.toLabel")}</Text>
+                                    <Text size="sm" color="$text800">{endDate.toLocaleDateString('pt-BR')}</Text>
                                 </VStack>
                                 <Calendar size={18} color={Colors.gray500} />
                             </TouchableOpacity>
@@ -615,7 +619,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         borderColor: Colors.gray200,
         borderWidth: 0.5,
-        backgroundColor: Colors.gray100,
         paddingHorizontal: 12,
         paddingVertical: 6,
         alignItems: "center",

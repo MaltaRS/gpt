@@ -19,7 +19,7 @@ const StyledRoot = styled(
     },
     _spinner: {
       props: {
-        color: "$background0",
+        color: "$text0",
       },
     },
     variants: {
@@ -481,7 +481,7 @@ const StyledRoot = styled(
         variant: "solid",
         value: {
           _text: {
-            color: "$text0",
+            color: "$white",
             ":hover": {
               color: "$text0",
             },

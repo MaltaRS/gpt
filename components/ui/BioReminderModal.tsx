@@ -38,7 +38,7 @@ export const BioReminderModal: React.FC<BioReminderModalProps> = ({
         <AlertDialog isOpen={isVisible} onClose={onClose}>
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$white"
+                bgColor="$background0"
                 borderRadius={20}
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}
@@ -72,7 +72,7 @@ export const BioReminderModal: React.FC<BioReminderModalProps> = ({
                             <Text
                                 fontSize="$md"
                                 fontFamily="$Inter_400Regular"
-                                color="$gray600"
+                                color="$text600"
                                 textAlign="center"
                                 lineHeight={20}
                             >

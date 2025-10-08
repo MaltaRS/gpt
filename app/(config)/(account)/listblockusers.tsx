@@ -1,4 +1,5 @@
 import React, { Fragment, useState } from "react";
+import { useToken } from "@gluestack-style/react";
 import { useRouter } from "expo-router";
 import { Search, X } from "lucide-react-native";
 import {
@@ -28,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 
 const ListBlockUsersScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const { t } = useTranslation();
     const queryClient = useQueryClient();
     const router = useRouter();
@@ -112,7 +114,7 @@ const ListBlockUsersScreen = () => {
                    <Input
                     w="100%"
                     variant="rounded"
-                    bgColor="$gray100"
+                    bgColor="$background100"
                     size="md"
                     borderWidth={0}
                     alignItems="center"
@@ -124,7 +126,7 @@ const ListBlockUsersScreen = () => {
                     </InputSlot>
                         <InputField
                             pl="$3"
-                            bgColor="$gray100"
+                            bgColor="$background100"
                             placeholder="Buscar por bloqueados"
                             placeholderTextColor={Colors.gray400}
                             size="md"

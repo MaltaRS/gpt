@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { Text, Paragraph, Title } from "@/components/typography";
 import { Button } from "@/components/ui/Button";
-import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+import DimberLogoWhite from "@/assets/icons/dimberLogo.svg";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -172,7 +172,7 @@ export default function ProfileScreen() {
 
     function Header() {
         return (
-            <Box bg="$white" style={styles.header}>
+            <Box bg="$background0" style={styles.header}>
                 <HStack alignItems="center" justifyContent="space-between">
                     <GoBack onPress={() => router.back()} />
                     <Title size="md" flex={1} textAlign="center">
@@ -265,9 +265,9 @@ export default function ProfileScreen() {
                             onReport={() => setShowReportModal(true)}
                         />
 
-                        <HStack bg="$gray100" borderRadius="$full">
+                        <HStack bg="$background100" borderRadius="$full">
                             <HStack
-                                bg="$gray100"
+                                bg="$background100"
                                 p={4}
                                 borderRadius="$full"
                                 alignItems="center"
@@ -317,7 +317,7 @@ export default function ProfileScreen() {
                                                 <Ionicons
                                                     name="alert-circle-outline"
                                                     size={34}
-                                                    color={Colors.gray400}
+                                                    color="$text400"
                                                 />
                                             }
                                             title={t(
@@ -358,9 +358,9 @@ export default function ProfileScreen() {
                         bottom={0}
                         left={0}
                         right={0}
-                        bg="$white"
+                        bg="$background0"
                         width="100%"
-                        borderTopColor="$gray200"
+                        borderTopColor="$border200"
                         pb="$6"
                     >
                         <Button

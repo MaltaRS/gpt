@@ -35,10 +35,10 @@ const MetricCard = ({
 }) => (
     <GlueBox
         flex={1}
-        bgColor="#FFFFFF"
+        bgColor="$background0"
         borderRadius={12}
         borderWidth={1}
-        borderColor={Colors.gray200}
+        borderColor="$border200"
         py={16}
         px={16}
     >
@@ -47,7 +47,7 @@ const MetricCard = ({
                 <Text
                     fontSize={12}
                     fontFamily="$Inter_500Medium"
-                    color="$gray500"
+                    color="$text500"
                     mb="$1"
                 >
                     {title}
@@ -55,7 +55,7 @@ const MetricCard = ({
                 <Text
                     fontSize={18}
                     fontFamily="$Inter_600SemiBold"
-                    color="$gray700"
+                    color="$text700"
                 >
                     {number}
                 </Text>
@@ -102,17 +102,17 @@ const StatusCard = ({
     t: (key: string) => string;
 }) => (
     <GlueBox
-        bgColor="#FFFFFF"
+        bgColor="$background0"
         borderRadius={12}
         borderWidth={1}
-        borderColor={Colors.gray200}
+        borderColor="$border200"
         py={16}
         px={16}
     >
         <Text
             fontSize={13}
             fontFamily="$Inter_600SemiBold"
-            color="#333333"
+            color="$text700"
             mb="$3"
         >
             {title}
@@ -124,7 +124,7 @@ const StatusCard = ({
                     <Text
                         fontSize={12}
                         fontFamily="$Inter_400Regular"
-                        color="$gray700"
+                        color="$text700"
                     >
                         {t("profileStatistics.favorited")}
                     </Text>
@@ -132,7 +132,7 @@ const StatusCard = ({
                 <Text
                     fontSize={14}
                     fontFamily="$Inter_600SemiBold"
-                    color="$gray700"
+                    color="$text700"
                 >
                     {favorite}
                 </Text>
@@ -143,7 +143,7 @@ const StatusCard = ({
                     <Text
                         fontSize={12}
                         fontFamily="$Inter_400Regular"
-                        color="$gray700"
+                        color="$text700"
                     >
                         {t("profileStatistics.messages")}
                     </Text>
@@ -151,7 +151,7 @@ const StatusCard = ({
                 <Text
                     fontSize={14}
                     fontFamily="$Inter_600SemiBold"
-                    color="$gray700"
+                    color="$text700"
                 >
                     {messages}
                 </Text>
@@ -162,7 +162,7 @@ const StatusCard = ({
                     <Text
                         size="xs"
                         fontFamily="$Inter_400Regular"
-                        color="$gray700"
+                        color="$text700"
                     >
                         {t("profileStatistics.rating")}
                     </Text>
@@ -170,7 +170,7 @@ const StatusCard = ({
                 <Text
                     size="sm"
                     fontFamily="$Inter_600SemiBold"
-                    color="$gray700"
+                    color="$text700"
                 >
                     {score}
                 </Text>

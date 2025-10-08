@@ -5,6 +5,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Colors } from "@/constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
+import { useToken } from "@gluestack-style/react";
 
 const BalanceCard = ({
   amount,
@@ -18,6 +19,7 @@ const BalanceCard = ({
   onPress: () => void;
 }) => {
   const getStatusColor = (status: string) => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const lowerStatus = status.toLowerCase();
     if (lowerStatus === "disponível") return Colors.green500;
     if (lowerStatus === "vinculado") return Colors.yellow600;

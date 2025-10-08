@@ -9,8 +9,8 @@ export const ExploreCardSkeleton = ({ style }: { style?: ViewStyle }) => {
       <Card
         variant="ghost"
         p="$2"
-        bgColor="$white"
-        borderColor="$gray200"
+        bgColor="$background0"
+        borderColor="$border200"
         borderWidth={0.8}
         rounded={14}
         elevation={0}

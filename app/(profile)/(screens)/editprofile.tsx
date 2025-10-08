@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert } from "react-native";
@@ -82,6 +83,7 @@ const EditProfileHeader = ({
 );
 
 const EditProfileScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const { t } = useTranslation();
 
     const EditProfileSchema = useMemo(
