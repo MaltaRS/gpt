@@ -8,7 +8,7 @@ type PaymentMethods = {
     pix: boolean;
 };
 
-type CreatePaymentIntentResponse = {
+type CreatePaymentIntentSuccessResponse = {
     clientSecret: string | null;
     transactionId: string;
     status:
@@ -19,8 +19,39 @@ type CreatePaymentIntentResponse = {
     pixKey: string | null;
 };
 
+type CreatePaymentIntentConfirmationResponse = {
+    requiresConfirmation: true;
+    reason: "PRICE_MISMATCH";
+    serverTotal: number;
+    correctItems: {
+        name: string;
+        description?: string;
+        amount: number;
+        quantity: number;
+    }[];
+};
+
+type CreatePaymentIntentResponse =
+    | CreatePaymentIntentSuccessResponse
+    | CreatePaymentIntentConfirmationResponse;
+
+// Type guards
+export function isConfirmationResponse(
+    response: CreatePaymentIntentResponse,
+): response is CreatePaymentIntentConfirmationResponse {
+    return (
+        "requiresConfirmation" in response &&
+        response.requiresConfirmation === true
+    );
+}
+
+export function isSuccessResponse(
+    response: CreatePaymentIntentResponse,
+): response is CreatePaymentIntentSuccessResponse {
+    return !isConfirmationResponse(response);
+}
+
 type CreatePaymentIntentParams = {
-    amount: number;
     intention: "CHAT_APRESENTATION";
     contact: User;
     items: {
@@ -32,6 +63,8 @@ type CreatePaymentIntentParams = {
     metadata?: Record<string, unknown>;
     paymentMethods: PaymentMethods;
     installments?: number;
+    clientAmount?: number; // Client-calculated amount for comparison
+    acceptServerAmount?: boolean; // Whether client accepts server-calculated amount
 };
 
 export const findTransactionById = async (transactionId: string) => {
@@ -48,18 +81,18 @@ export const findTransactionById = async (transactionId: string) => {
 };
 
 export const createPaymentIntent = async ({
-    amount,
     contact,
     items,
     metadata,
     intention,
     paymentMethods,
     installments,
+    clientAmount,
+    acceptServerAmount,
 }: CreatePaymentIntentParams): Promise<CreatePaymentIntentResponse> => {
     const { data } = await api.post<CreatePaymentIntentResponse>(
         "/payments/create-payment-intent",
         {
-            amount,
             intention,
             description: "Envio de mensagem",
             destinationId: contact.id,
@@ -69,6 +102,8 @@ export const createPaymentIntent = async ({
             metadata,
             paymentMethods,
             installments,
+            clientAmount,
+            acceptServerAmount,
         },
     );
 

@@ -55,12 +55,13 @@ import { ChatCardSkeleton } from "@/components/chats/ChatCardSkeleton";
 import { useAuth } from "@/Context/AuthProvider";
 
 const ChatsScreen = () => {
+    let { category } = useLocalSearchParams<{ category: string }>();
+
     const router = useRouter();
     const { notificationsCount } = useNotifications();
     const { user } = useAuth();
     const queryClient = useQueryClient();
     const { t } = useTranslation();
-    let { category } = useLocalSearchParams<{ category: string }>();
 
     const categories: Category[] = [
         { name: t("chatsScreen.categories.new"), filterName: "new" },
@@ -277,7 +278,7 @@ const ChatsScreen = () => {
                 </Box>
             </VStack>
 
-            <Actionsheet 
+            <Actionsheet
                 isOpen={idSelectedChat !== null}
                 onClose={() => setIdSelectedChat(null)}
             >
@@ -346,7 +347,12 @@ const ChatsScreen = () => {
                     </ActionsheetItem>
 
                     <ActionsheetItem px="$3" mt="-$2" mb="$2">
-                        <VStack p="$2" w="$full" rounded={20} bgColor="$background50">
+                        <VStack
+                            p="$2"
+                            w="$full"
+                            rounded={20}
+                            bgColor="$background50"
+                        >
                             <HStack
                                 py="$3"
                                 px="$3"
@@ -359,7 +365,7 @@ const ChatsScreen = () => {
                                 </Paragraph>
                             </HStack>
 
-                            <Divider/>
+                            <Divider />
 
                             <ClearConversation
                                 conversationId={selectedChat?.id ?? ""}
@@ -379,7 +385,7 @@ const ChatsScreen = () => {
                                 onClose={() => setIdSelectedChat(null)}
                             />
 
-                            <Divider/>
+                            <Divider />
 
                             <BlockUser
                                 blockedId={selectedChat?.participant.id ?? ""}

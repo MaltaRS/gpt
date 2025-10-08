@@ -12,7 +12,7 @@ type ExploreUser = {
     tags?: string[];
     ratingCount?: number;
     price?: number | string;
-    averageRating?: number; 
+    averageRating?: number;
     gender?: "MALE" | "FEMALE";
     createdAt?: string;
     verifiedAt?: string | null;
@@ -125,8 +125,6 @@ export const ExploreList: React.FC<ExploreListProps> = ({
                     const isOnline = onlineUsers.onlineUsers.includes(
                         Number(user?.id ?? 0),
                     );
-
-                    console.log(isOnline);
 
                     // Card real
                     return (

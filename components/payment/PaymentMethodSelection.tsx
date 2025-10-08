@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { VStack, HStack, Text, Switch, Pressable,  } from "@/gluestackComponents";
+import { VStack, HStack, Switch, Pressable } from "@/gluestackComponents";
 
 import { useBalance } from "@/providers/BalanceProvider";
 
@@ -10,9 +10,7 @@ import Pix from "@/assets/icons/appIcons/pix.svg";
 
 import { toast } from "burnt";
 import { Paragraph, Title, Tag, Description } from "../typography";
-import { HeaderModal } from "../ui/HeaderModal";
 import { useTranslation } from "react-i18next";
-
 
 type PaymentMethodSelectionProps = {
     totalAmount: string;
@@ -119,11 +117,7 @@ export const PaymentMethodSelection = ({
 
     return (
         <VStack gap="$4">
-
-             <Paragraph>
-                  {t("paymentMethods.intro")}
-
-            </Paragraph>
+            <Paragraph>{t("paymentMethods.intro")}</Paragraph>
 
             <VStack gap="$3" mt="$2">
                 <Pressable
@@ -143,14 +137,12 @@ export const PaymentMethodSelection = ({
                         <Wallet width={26} height={26} stroke="#000" />
                         <HStack flex={1} justifyContent="space-between">
                             <VStack gap="$1">
-                                <Paragraph size="sm"  >
-                                   {t("paymentMethods.balance.label")}
+                                <Paragraph size="sm">
+                                    {t("paymentMethods.balance.label")}
                                 </Paragraph>
-                                <Title size="md" >
-                                    R$ {formattedBalance}
-                                </Title>
+                                <Title size="md">R$ {formattedBalance}</Title>
                                 {isBalanceEnough ? (
-                                    <Tag size="sm" color="$primaryDefault" >
+                                    <Tag size="sm" color="$primaryDefault">
                                         {t("paymentMethods.balance.sufficient")}
                                     </Tag>
                                 ) : (
@@ -184,8 +176,8 @@ export const PaymentMethodSelection = ({
                 >
                     <HStack alignItems="center" height={50} gap="$3">
                         <Card width={22} height={22} />
-                        <Title size="md" >
-                             {t("paymentMethods.card.label")}
+                        <Title size="md">
+                            {t("paymentMethods.card.label")}
                         </Title>
                     </HStack>
                 </Pressable>
@@ -203,9 +195,9 @@ export const PaymentMethodSelection = ({
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">
-                        <Pix width={22} height={22}  />
-                        <Description size="md" >
-                             {t("paymentMethods.pix.label")}
+                        <Pix width={22} height={22} />
+                        <Description size="md">
+                            {t("paymentMethods.pix.label")}
                         </Description>
                     </HStack>
                 </Pressable>

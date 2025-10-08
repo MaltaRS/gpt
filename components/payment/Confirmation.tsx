@@ -11,7 +11,6 @@ import {
 import { Dimensions, Modal, InteractionManager } from "react-native";
 import { useTranslation } from "react-i18next";
 
-
 import * as Clipboard from "expo-clipboard";
 
 import {
@@ -22,7 +21,6 @@ import {
     ButtonText,
     Divider,
     HStack,
-    Text,
     ScrollView,
     VStack,
     Box,
@@ -40,6 +38,8 @@ import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import {
     createPaymentIntent,
     findTransactionById,
+    isConfirmationResponse,
+    isSuccessResponse,
 } from "@/connection/stripe/StripeConnection";
 import { getPaymentMethods } from "@/connection/wallet/WalletConnection";
 
@@ -57,6 +57,7 @@ import {
 import { CardSelection } from "./CardSelection";
 import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
 import { PixPaymentCard } from "./PixPaymentCard";
+import { PriceMismatchModal } from "./PriceMismatchModal";
 
 import { toast } from "burnt";
 
@@ -84,7 +85,6 @@ export const Confirmation = ({
     const { socket } = useSocket();
     const router = useRouter();
     const { t } = useTranslation();
-
 
     const { data: paymentMethodsData } = useQuery({
         queryKey: ["paymentMethods"],
@@ -152,6 +152,20 @@ export const Confirmation = ({
     const [showRedirectModal, setShowRedirectModal] = useState(false);
 
     const [isTransitioning, setIsTransitioning] = useState(false);
+
+    const [showPriceMismatchModal, setShowPriceMismatchModal] = useState(false);
+    const [priceMismatchData, setPriceMismatchData] = useState<{
+        serverTotal: number;
+        correctItems: {
+            name: string;
+            description?: string;
+            amount: number;
+            quantity: number;
+        }[];
+        clientTotal: number;
+    } | null>(null);
+
+    const [currentClientTotal, setCurrentClientTotal] = useState(0);
 
     const handleMethodsSelected = (methods: PaymentMethods) => {
         setSelectedPaymentMethods(methods);
@@ -300,28 +314,45 @@ export const Confirmation = ({
     } = useMutation({
         mutationFn: createPaymentIntent,
         onSuccess: async (data) => {
-            if (
-                selectedPaymentMethods.pix &&
-                data.status === "pending" &&
-                data.pixKey
-            ) {
-                setPixData({ pixKey: data.pixKey });
-                setTransactionId(data.transactionId);
-                return;
-            } else if (data.status === "succeeded") {
-                setTransactionId(data.transactionId);
-                if (!selectedPaymentMethods.pix) {
-                    pollTransaction(data.transactionId);
-                }
-                return;
-            } else if (data.clientSecret) {
-                setClientSecret(data.clientSecret);
-                setTransactionId(data.transactionId);
-            } else {
-                toast({
-                    title: "Não foi possivel criar o pagamento!",
-                    preset: "error",
+            if (isConfirmationResponse(data)) {
+                setPriceMismatchData({
+                    serverTotal: data.serverTotal,
+                    correctItems: data.correctItems,
+                    clientTotal:
+                        currentClientTotal ||
+                        paymentItems.reduce(
+                            (acc, item) => acc + item.amount * item.quantity,
+                            0,
+                        ),
                 });
+                setShowPriceMismatchModal(true);
+                return;
+            }
+
+            if (isSuccessResponse(data)) {
+                if (
+                    selectedPaymentMethods.pix &&
+                    data.status === "pending" &&
+                    data.pixKey
+                ) {
+                    setPixData({ pixKey: data.pixKey });
+                    setTransactionId(data.transactionId);
+                    return;
+                } else if (data.status === "succeeded") {
+                    setTransactionId(data.transactionId);
+                    if (!selectedPaymentMethods.pix) {
+                        pollTransaction(data.transactionId);
+                    }
+                    return;
+                } else if (data.clientSecret) {
+                    setClientSecret(data.clientSecret);
+                    setTransactionId(data.transactionId);
+                } else {
+                    toast({
+                        title: "Não foi possivel criar o pagamento!",
+                        preset: "error",
+                    });
+                }
             }
         },
         onError: (err: any) => {
@@ -333,7 +364,43 @@ export const Confirmation = ({
         },
     });
 
-    const HandleCreatePaymentIntent = () => {
+    const handleAcceptPriceMismatch = useCallback(() => {
+        if (!priceMismatchData || !contact) return;
+
+        setShowPriceMismatchModal(false);
+        setPriceMismatchData(null);
+
+        // Set a flag to indicate we should proceed with server amount
+        setCurrentClientTotal(priceMismatchData.serverTotal);
+
+        // Retry the original payment flow with server amount
+        const items = paymentItems.filter((item) => item.quantity > 0);
+        handleCreatePaymentIntent({
+            items,
+            contact,
+            intention: "CHAT_APRESENTATION",
+            metadata: { conversationId },
+            paymentMethods: selectedPaymentMethods,
+            installments: selectedInstallments,
+            clientAmount: priceMismatchData.serverTotal,
+            acceptServerAmount: true,
+        });
+    }, [
+        priceMismatchData,
+        contact,
+        paymentItems,
+        selectedPaymentMethods,
+        selectedInstallments,
+        conversationId,
+        handleCreatePaymentIntent,
+    ]);
+
+    const handleCancelPriceMismatch = useCallback(() => {
+        setShowPriceMismatchModal(false);
+        setPriceMismatchData(null);
+    }, []);
+
+    const HandleCreatePaymentIntent = useCallback(() => {
         if (!contact) {
             toast({ title: "Usuário não encontrado!", preset: "error" });
             return;
@@ -342,17 +409,25 @@ export const Confirmation = ({
             (acc, item) => acc + item.amount * item.quantity,
             0,
         );
+        setCurrentClientTotal(paymentItemsTotal);
         const items = paymentItems.filter((item) => item.quantity > 0);
         handleCreatePaymentIntent({
-            amount: paymentItemsTotal,
             items,
             contact,
             intention: "CHAT_APRESENTATION",
             metadata: { conversationId },
             paymentMethods: selectedPaymentMethods,
             installments: selectedInstallments,
+            clientAmount: paymentItemsTotal,
+            acceptServerAmount: false,
         });
-    };
+    }, [
+        contact,
+        paymentItems,
+        selectedPaymentMethods,
+        selectedInstallments,
+        conversationId,
+    ]);
 
     const handleSuccess = async () => {
         await queryClient.setQueryData(["conversations"], (oldData: any) => {
@@ -483,66 +558,55 @@ export const Confirmation = ({
                 </Box>
             )}
 
-
-
-        {/*  Modal Cartao de Credito - Selecionado */}
+            {/*  Modal Cartao de Credito - Selecionado */}
             <Actionsheet
                 isOpen={showMethodSelection}
                 onClose={() => handleCloseSummary({ success: false })}
             >
-                <ActionsheetBackdrop/>
+                <ActionsheetBackdrop />
                 <ActionsheetContent zIndex={999}>
-                   
-                   <HeaderModal
-                    title={t("confirmation.payment")}
-                    leftIcon="arrow-left"
-                    onLeftPress={() => handleCloseSummary({ success: false })}
+                    <HeaderModal
+                        title={t("confirmation.payment")}
+                        leftIcon="arrow-left"
+                        onLeftPress={() =>
+                            handleCloseSummary({ success: false })
+                        }
                     />
 
                     <ActionsheetItem>
                         <VStack pt="$2" w="$full">
-                            
                             <PaymentMethodSelection
                                 totalAmount={totalAmount}
                                 onMethodsSelected={handleMethodsSelected}
                             />
                             <Button mt="$4" onPress={handleProceedToSummary}>
-                                <ButtonText
-                                    textAlign="center">
+                                <ButtonText textAlign="center">
                                     {t("common.continue")}
                                 </ButtonText>
                             </Button>
-
                         </VStack>
                     </ActionsheetItem>
-
                 </ActionsheetContent>
             </Actionsheet>
 
-
-
-
-        {/*  Modal Saldo na Carteira - Selecionado */}
+            {/*  Modal Saldo na Carteira - Selecionado */}
             <Actionsheet
                 isOpen={showCardSelection}
                 onClose={() => handleCloseSummary({ success: false })}
             >
-                <ActionsheetBackdrop/>
-                <ActionsheetContent zIndex={999} >
-                   
-
+                <ActionsheetBackdrop />
+                <ActionsheetContent zIndex={999}>
                     <HeaderModal
                         title={t("confirmation.title")}
                         leftIcon="arrow-left"
                         onLeftPress={() => {
                             setShowCardSelection(false);
                             setShowMethodSelection(true);
-                       }}
+                        }}
                     />
 
                     <ActionsheetItem>
                         <VStack pt="$2" w="$full" gap="$4">
-                         
                             <CardSelection
                                 onCardSelected={handleCardSelected}
                                 onInstallmentsSelected={
@@ -559,37 +623,32 @@ export const Confirmation = ({
                                         : handleProceedFromCardSelection
                                 }
                             >
-                                <ButtonText
-                                    textAlign="center"
-                                >
-                                       {hasNoCards ? t("confirmation.register") : t("common.continue")}
+                                <ButtonText textAlign="center">
+                                    {hasNoCards
+                                        ? t("confirmation.register")
+                                        : t("common.continue")}
                                 </ButtonText>
                             </Button>
-
                         </VStack>
                     </ActionsheetItem>
-
                 </ActionsheetContent>
             </Actionsheet>
 
-
-
-         {/*  Modal Pix - Selecionado */}
+            {/*  Modal Pix - Selecionado */}
             <Actionsheet
                 isOpen={showSummary}
                 onClose={() => handleCloseSummary({ success: false })}
             >
-                <ActionsheetBackdrop/>
+                <ActionsheetBackdrop />
                 <ActionsheetContent zIndex={999} bgColor="white" px="$0">
-        
-                <HeaderModal
-                  title={t("confirmation.paymentSummary")}
-                  leftIcon="arrow-left"
-                  onLeftPress={() => {
-                    setShowMethodSelection(true);
-                    setShowSummary(false);
-                }}
-                />
+                    <HeaderModal
+                        title={t("confirmation.paymentSummary")}
+                        leftIcon="arrow-left"
+                        onLeftPress={() => {
+                            setShowMethodSelection(true);
+                            setShowSummary(false);
+                        }}
+                    />
                     <ActionsheetItem px="$0">
                         <ScrollView
                             style={{ flex: 1, maxHeight: height * 0.9 }}
@@ -597,16 +656,15 @@ export const Confirmation = ({
                             showsVerticalScrollIndicator={false}
                             keyboardShouldPersistTaps="handled"
                         >
-                            <VStack pt="$2" px="$4" gap="$2" w="$full" >
-                            
-                                <Title pt="$4" pb="$4" >
-                                     {t("confirmation.sendingTo", { name: contact?.name })}
+                            <VStack pt="$2" px="$4" gap="$2" w="$full">
+                                <Title pt="$4" pb="$4">
+                                    {t("confirmation.sendingTo", {
+                                        name: contact?.name,
+                                    })}
                                 </Title>
 
-
                                 <VStack gap="$4">
-
-                            <Divider />
+                                    <Divider />
 
                                     <Pressable
                                         onPress={() =>
@@ -618,7 +676,7 @@ export const Confirmation = ({
                                             justifyContent="space-between"
                                         >
                                             <Label>
-                                                 {t("confirmation.sendDetails")}
+                                                {t("confirmation.sendDetails")}
                                             </Label>
                                             {showDetailsExpanded ? (
                                                 <ChevronUp
@@ -652,12 +710,16 @@ export const Confirmation = ({
                                                             key={index}
                                                             justifyContent="space-between"
                                                         >
-                                                            <Description >
-                                                                 {t("confirmation.itemName", { name: item.name })}:
+                                                            <Description>
+                                                                {t(
+                                                                    "confirmation.itemName",
+                                                                    {
+                                                                        name: item.name,
+                                                                    },
+                                                                )}
+                                                                :
                                                             </Description>
-                                                            <Description
-                                                                weight="semibold"
-                                                                 >
+                                                            <Description weight="semibold">
                                                                 R${" "}
                                                                 {(
                                                                     (item.amount *
@@ -673,20 +735,15 @@ export const Confirmation = ({
                                                         </HStack>
                                                     ),
                                                 )}
-                                            
                                         </VStack>
                                     )}
                                 </VStack>
 
-
-                                <VStack marginVertical={10} >
+                                <VStack marginVertical={10}>
                                     <Divider />
                                 </VStack>
 
-
-                                <VStack gap="$4" >
-
-
+                                <VStack gap="$4">
                                     <PaymentMethodsDetails
                                         formattedBalance={formattedBalance}
                                         paymentMethodsData={paymentMethodsData}
@@ -707,7 +764,9 @@ export const Confirmation = ({
                                                         pixData.pixKey,
                                                     );
                                                     toast({
-                                                        title: t("confirmation.pix.copied"),
+                                                        title: t(
+                                                            "confirmation.pix.copied",
+                                                        ),
                                                         haptic: "success",
                                                     });
                                                 }
@@ -726,7 +785,9 @@ export const Confirmation = ({
                                                           pixData.pixKey,
                                                       );
                                                       toast({
-                                                          title: t("confirmation.pix.copied"),
+                                                          title: t(
+                                                              "confirmation.pix.copied",
+                                                          ),
                                                           haptic: "success",
                                                       });
                                                   }
@@ -753,8 +814,9 @@ export const Confirmation = ({
                                                     : "white"
                                             }
                                         >
-                                             {pixData ? t("confirmation.pix.copy") : t("confirmation.pix.confirm")}
-
+                                            {pixData
+                                                ? t("confirmation.pix.copy")
+                                                : t("confirmation.pix.confirm")}
                                         </ButtonText>
                                     )}
                                 </Button>
@@ -819,13 +881,23 @@ export const Confirmation = ({
                     >
                         <HStack alignItems="center" gap="$3">
                             <Spinner size="large" />
-                            <Paragraph textAlign="center" >
-                                  {t("confirmation.redirecting")}
+                            <Paragraph textAlign="center">
+                                {t("confirmation.redirecting")}
                             </Paragraph>
                         </HStack>
                     </VStack>
                 </Box>
             </Modal>
+            {priceMismatchData && (
+                <PriceMismatchModal
+                    isOpen={showPriceMismatchModal}
+                    onClose={handleCancelPriceMismatch}
+                    onAccept={handleAcceptPriceMismatch}
+                    serverTotal={priceMismatchData.serverTotal}
+                    correctItems={priceMismatchData.correctItems}
+                    clientTotal={priceMismatchData.clientTotal}
+                />
+            )}
         </Fragment>
     );
 };
