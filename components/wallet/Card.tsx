@@ -99,7 +99,7 @@ export const Card = ({
         <Container onPress={onPress}>
             <HStack
                 borderWidth={1}
-                borderColor={isSelected ? "$primaryDefault" : "$gray300"}
+                borderColor={isSelected ? "$primaryDefault" : "$background300"}
                 padding={15}
                 borderRadius={10}
                 alignItems="center"
@@ -107,7 +107,7 @@ export const Card = ({
                 height={85}
                 justifyContent="space-between"
                 marginTop={20}
-                backgroundColor="$white"
+                backgroundColor="$background0"
                 flexDirection="row"
             >
                 <HStack justifyContent="center" alignItems="center" gap="$4">
@@ -175,7 +175,7 @@ export const Card = ({
                                             <Feather
                                                 name="more-vertical"
                                                 size={18}
-                                                color={Colors.gray700}
+                                                color="$text700"
                                             />
                                         </Box>
                                     </Pressable>

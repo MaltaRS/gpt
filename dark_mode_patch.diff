@@ -1,0 +1,650 @@
+--- a/app/(auth)/index.tsx
++++ b/app/(auth)/index.tsx
+@@ -3,6 +3,7 @@
+ import { Heading, Paragraph } from "@/components/typography";
+
+ import { useTranslation } from "react-i18next";
+
+ import {
+
++nan
+
+   Box,
+
+   ButtonIcon,
+
+   ButtonText,
+
+--- a/app/(auth)/password.tsx
++++ b/app/(auth)/password.tsx
+@@ -1,4 +1,5 @@
+ import React, { useState } from "react";
+
++nan
+
+ 
+
+ import {
+
+     VStack,
+
+--- a/app/(config)/(account)/accountType.tsx
++++ b/app/(config)/(account)/accountType.tsx
+@@ -2,6 +2,7 @@
+ import { useState, useEffect, Fragment } from "react";
+
+ import { useRouter } from "expo-router";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+     VStack,
+
+     ScrollView,
+
+     Text,
+
+--- a/app/(config)/(account)/changePassword.tsx
++++ b/app/(config)/(account)/changePassword.tsx
+@@ -9,6 +9,7 @@
+ import { useTranslation } from "react-i18next";
+
+ import { Button } from "@/components/ui/Button";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+   VStack,
+
+   HStack,
+
+   Text,
+
+--- a/app/(config)/(account)/deleteAccount.tsx
++++ b/app/(config)/(account)/deleteAccount.tsx
+@@ -1,6 +1,7 @@
+ import React, { useState } from "react";
+
+ import { useTranslation } from "react-i18next";
+
+ import {
+
++nan
+
+     AlertTriangle,
+
+     Users,
+
+     MessageCircle,
+
+--- a/app/(config)/(account)/gender.tsx
++++ b/app/(config)/(account)/gender.tsx
+@@ -1,5 +1,6 @@
+ import { useState } from "react";
+
+ import { TouchableOpacity } from "react-native";
+
++nan
+
+ 
+
+ import { router } from "expo-router";
+
+ 
+
+--- a/app/(config)/(account)/listblockusers.tsx
++++ b/app/(config)/(account)/listblockusers.tsx
+@@ -2,6 +2,7 @@
+ import { useRouter } from "expo-router";
+
+ import { Search, X } from "lucide-react-native";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+     VStack,
+
+     HStack,
+
+     Text,
+
+--- a/app/(config)/(account)/privacy.tsx
++++ b/app/(config)/(account)/privacy.tsx
+@@ -2,6 +2,7 @@
+ import { StyleSheet, Platform, TouchableOpacity } from "react-native";
+
+ import { useTranslation } from 'react-i18next';
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+   HStack,
+
+   VStack,
+
+   Text,
+
+--- a/app/(config)/(app)/help.tsx
++++ b/app/(config)/(app)/help.tsx
+@@ -1,5 +1,6 @@
+ import { useState, useEffect } from "react";
+
+ import { ScrollView, Image } from "react-native";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { SkeletonBox } from "@/components/ui/SkeletonBox";
+
+ 
+
+--- a/app/(config)/(app)/help/tickets.tsx
++++ b/app/(config)/(app)/help/tickets.tsx
+@@ -2,6 +2,7 @@
+ import { KeyboardAvoidingView, Platform } from "react-native";
+
+ import { useRouter } from "expo-router";
+
+ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import {
+
+   VStack,
+
+--- a/app/(config)/(app)/invitefriends.tsx
++++ b/app/(config)/(app)/invitefriends.tsx
+@@ -5,6 +5,7 @@
+ import { BaseContainer } from "@/components/ui/BaseContainer";
+
+ import { Button } from "@/components/ui/Button";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import AntDesign from "@expo/vector-icons/AntDesign";
+
+ 
+
+--- a/app/(config)/(app)/invitepersonalities.tsx
++++ b/app/(config)/(app)/invitepersonalities.tsx
+@@ -1,4 +1,5 @@
+ import { useState, useEffect } from "react";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { Share, Alert, StyleSheet, Animated } from "react-native";
+
+ 
+
+--- a/app/(config)/(app)/languages.tsx
++++ b/app/(config)/(app)/languages.tsx
+@@ -1,6 +1,7 @@
+ import { useState, useCallback } from "react";
+
+ import { View, StyleSheet } from "react-native";
+
+ import { useTranslation } from "react-i18next";
+
++nan
+
+ 
+
+ import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
+
+ 
+
+--- a/app/(config)/(app)/privacy.tsx
++++ b/app/(config)/(app)/privacy.tsx
+@@ -1,4 +1,5 @@
+ import { useRef, useState, Fragment } from "react";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { useQuery } from "@tanstack/react-query";
+
+ import { Heading, Paragraph, Title } from "@/components/typography";
+
+--- a/app/(config)/(app)/terms.tsx
++++ b/app/(config)/(app)/terms.tsx
+@@ -1,6 +1,7 @@
+ import { useRef, useState, Fragment } from "react";
+
+ import { useQuery } from "@tanstack/react-query";
+
+ import { Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { Colors } from "@/constants/Colors";
+
+ 
+
+--- a/app/(config)/(message)/chatoptions.tsx
++++ b/app/(config)/(message)/chatoptions.tsx
+@@ -2,6 +2,7 @@
+ import { ScrollView, View, StyleSheet } from "react-native";
+
+ import { useTranslation } from "react-i18next";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+   HStack,
+
+   VStack,
+
+   Text,
+
+--- a/app/(config)/(message)/notifications.tsx
++++ b/app/(config)/(message)/notifications.tsx
+@@ -7,6 +7,7 @@
+ import { useSettings } from "@/hooks/SettingsHook";
+
+ import { SkeletonBox } from "@/components/ui/SkeletonBox";
+
+ import { Paragraph, Title } from "@/components/typography";
+
++nan
+
+ 
+
+ import {
+
+     Bell,
+
+--- a/app/(config)/(message)/values.tsx
++++ b/app/(config)/(message)/values.tsx
+@@ -1,5 +1,6 @@
+ import { useState, useEffect, useRef, Fragment } from "react";
+
+ import { useTranslation } from "react-i18next";
+
++nan
+
+ 
+
+ import { ScrollView, StyleSheet } from "react-native";
+
+ 
+
+--- a/app/(conversations)/[conversationId].tsx
++++ b/app/(conversations)/[conversationId].tsx
+@@ -1,4 +1,5 @@
+ import { Fragment, useEffect, useRef, useState, useMemo } from "react";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { ScrollView } from "react-native";
+
+ 
+
+--- a/app/(profile)/(screens)/PersonalDataScreen.tsx
++++ b/app/(profile)/(screens)/PersonalDataScreen.tsx
+@@ -10,6 +10,7 @@
+ import MaskInput from "react-native-mask-input";
+
+ import { ConfigItem } from "@/components/tabs/config/ConfigItem";
+
+ import { Notice } from "@/components/ui/Notice";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import {
+
+   VStack,
+
+--- a/app/(profile)/(screens)/categories.tsx
++++ b/app/(profile)/(screens)/categories.tsx
+@@ -1,5 +1,6 @@
+ import { useState, useEffect, useMemo } from "react";
+
+ import { ActivityIndicator } from "react-native";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { Heading, Paragraph, Title, TabText } from "@/components/typography";
+
+ import { Colors } from "@/constants/Colors";
+
+--- a/app/(profile)/(screens)/editprofile.tsx
++++ b/app/(profile)/(screens)/editprofile.tsx
+@@ -1,6 +1,7 @@
+ import { useState, useMemo } from "react";
+
+ import { useTranslation } from "react-i18next";
+
+ import { ActivityIndicator, Alert } from "react-native";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { useRouter } from "expo-router";
+
+ import { Title, Paragraph } from "@/components/typography";
+
+--- a/app/(profile)/(screens)/interests.tsx
++++ b/app/(profile)/(screens)/interests.tsx
+@@ -1,6 +1,7 @@
+ import { useState } from "react";
+
+ import { Alert, ActivityIndicator } from "react-native";
+
+ import { useRouter } from "expo-router";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import {
+
+     VStack,
+
+--- a/app/(profile)/(screens)/social.tsx
++++ b/app/(profile)/(screens)/social.tsx
+@@ -1,4 +1,5 @@
+ import { useState } from "react";
+
++nan
+
+ 
+
+ import { Alert } from "react-native";
+
+ 
+
+--- a/app/(profile)/[userUuid].tsx
++++ b/app/(profile)/[userUuid].tsx
+@@ -6,6 +6,7 @@
+ import { Text, Paragraph, Title } from "@/components/typography";
+
+ import { Button } from "@/components/ui/Button";
+
+ import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import Ionicons from "@expo/vector-icons/Ionicons";
+
+ 
+
+--- a/app/(tabs)/_layout.tsx
++++ b/app/(tabs)/_layout.tsx
+@@ -1,4 +1,5 @@
+ import { useState } from "react";
+
++nan
+
+ 
+
+ import {
+
+     Tabs,
+
+--- a/app/(tabs)/chats.tsx
++++ b/app/(tabs)/chats.tsx
+@@ -3,6 +3,7 @@
+ import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
+
+ import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
+
+ 
+
+--- a/app/(tabs)/config.tsx
++++ b/app/(tabs)/config.tsx
+@@ -1,6 +1,7 @@
+ import { useState } from "react";
+
+ import { ScrollView, StyleSheet } from "react-native";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import {
+
+   Avatar,
+
+--- a/app/(tabs)/explore.tsx
++++ b/app/(tabs)/explore.tsx
+@@ -1,6 +1,7 @@
+ import { Fragment, useState, useCallback } from "react";
+
+ import { AlertCircle } from "lucide-react-native";
+
+ import {
+
++nan
+
+     Keyboard,
+
+     useWindowDimensions,
+
+     TouchableOpacity,
+
+--- a/app/(wallet)/(card)/cards.tsx
++++ b/app/(wallet)/(card)/cards.tsx
+@@ -1,4 +1,5 @@
+ import { Fragment } from "react";
+
++nan
+
+ 
+
+ import { useRouter } from "expo-router";
+
+ import { Heading, Paragraph, Title, Label } from "@/components/typography";
+
+--- a/app/(wallet)/(card)/newcard.tsx
++++ b/app/(wallet)/(card)/newcard.tsx
+@@ -4,6 +4,7 @@
+ import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+ import { Notice } from "@/components/ui/Notice";
+
+ import { Paragraph, Title, Label, Description } from "@/components/typography";
+
++nan
+
+ 
+
+ import { useStripe, CardField } from "@stripe/stripe-react-native";
+
+ import {
+
+--- a/app/(wallet)/(donation)/institution.tsx
++++ b/app/(wallet)/(donation)/institution.tsx
+@@ -1,4 +1,5 @@
+ import {
+
++nan
+
+     Text,
+
+     VStack,
+
+     HStack,
+
+--- a/app/(wallet)/(donation)/list.tsx
++++ b/app/(wallet)/(donation)/list.tsx
+@@ -2,6 +2,7 @@
+ import { TouchableOpacity } from "react-native";
+
+ import { Colors } from "@/constants/Colors";
+
+ import { Caption, Heading, Tag, Label, ProfileName, Paragraph, Title} from "@/components/typography";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+
+ import Feather from '@expo/vector-icons/Feather';
+
+--- a/app/(wallet)/(donation)/profile.tsx
++++ b/app/(wallet)/(donation)/profile.tsx
+@@ -4,6 +4,7 @@
+ import { useQuery } from "@tanstack/react-query";
+
+ import { useTranslation } from "react-i18next";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+     VStack,
+
+     HStack,
+
+     ButtonText,
+
+--- a/app/(wallet)/(withdraw)/index.tsx
++++ b/app/(wallet)/(withdraw)/index.tsx
+@@ -2,6 +2,7 @@
+ import { useTranslation } from "react-i18next";
+
+ import AsyncStorage from "@react-native-async-storage/async-storage";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";
+
+     View,
+
+     TextInput,
+
+     TouchableOpacity,
+
+--- a/app/(wallet)/[transactionId].tsx
++++ b/app/(wallet)/[transactionId].tsx
+@@ -2,6 +2,7 @@
+ import { useLocalSearchParams, useRouter } from "expo-router";
+
+ import { useQuery } from "@tanstack/react-query";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import {
+
+   Text,
+
+--- a/app/(wallet)/extract.tsx
++++ b/app/(wallet)/extract.tsx
+@@ -11,6 +11,7 @@
+ import { AlertMessage } from "@/components/ui/AlertMessage"; 
+
+ import Ionicons from '@expo/vector-icons/Ionicons';
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ 
+
+ import {
+
+--- a/app/(wallet)/totalbalance.tsx
++++ b/app/(wallet)/totalbalance.tsx
+@@ -5,6 +5,7 @@
+ import HeaderContainer from "@/components/ui/HeaderContainer";
+
+ import { Colors } from "@/constants/Colors";
+
+ import { Ionicons } from "@expo/vector-icons";
+
++nan
+
+ 
+
+ const BalanceCard = ({
+
+   amount,
+
+--- a/app/_layout.tsx
++++ b/app/_layout.tsx
+@@ -1,5 +1,6 @@
+ import { Fragment, useEffect } from 'react';
+
+ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
++nan
+
+ 
+
+ import { ColorModeProvider } from "@/src/theme/ColorModeProvider";
+
+ import { Box } from "@/gluestackComponents"; 
+
+--- a/app/comprovantpix.tsx
++++ b/app/comprovantpix.tsx
+@@ -1,5 +1,6 @@
+ import { StatusBar } from "expo-status-bar";
+
+ import { View } from "react-native";
+
++nan
+
+ 
+
+ import { Text, VStack, HStack, Image, Heading } from "@/gluestackComponents";
+
+ 
+
+--- a/app/confirmpaymsg.tsx
++++ b/app/confirmpaymsg.tsx
+@@ -1,5 +1,6 @@
+ import { StatusBar } from 'expo-status-bar';
+
+ import { StyleSheet,View, } from 'react-native';
+
++import { useToken } from "@gluestack-style/react";
+
+ 
+
+ import { 
+
+     Text,

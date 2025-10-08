@@ -242,7 +242,7 @@ export const StepBirthAndGender = memo(() => {
                                                                     ? Colors.primaryDefault
                                                                     : option.value === "FEMALE" || option.value === "TRANS_FEMALE"
                                                                         ? Colors.pink400
-                                                                        : Colors.gray700
+                                                                        : "$text700"
                                                             }
                                                         />
                                                     </Box>
@@ -339,7 +339,7 @@ export const StepBirthAndGender = memo(() => {
                                                             <IconComponent
                                                                 type="pronoun"
                                                                 value={option.value}
-                                                                color={Colors.gray700}
+                                                                color="$text700"
                                                             />
                                                         </Box>
                                                         <Paragraph
@@ -362,7 +362,7 @@ export const StepBirthAndGender = memo(() => {
                                                         borderColor={
                                                             value === option.value
                                                                 ? "$primaryDefault"
-                                                                : "$gray300"
+                                                                : "$text300"
                                                         }
                                                         bg={
                                                             value === option.value

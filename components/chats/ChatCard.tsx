@@ -189,7 +189,7 @@ export const ChatCard = ({
                   <Read
                     width={12}
                     height={12}
-                    stroke={Colors.primaryDefault}
+                    stroke="$primaryDefault"
                     style={{ marginTop: 3, marginRight: 2 }}
                   />
                 )}

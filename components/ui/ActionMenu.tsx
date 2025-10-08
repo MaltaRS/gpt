@@ -80,7 +80,7 @@ export function ActionMenu({
                   ? "$text400"
                   : item.danger
                   ? "$negative"
-                  : "$black"
+                  : "$text800"
               }
             >
               {item.label}

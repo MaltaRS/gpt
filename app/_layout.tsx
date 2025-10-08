@@ -214,7 +214,7 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ColorModeProvider >
+      <ColorModeProvider>
       <LanguageProvider>
         <SocketProvider>
           <AuthProvider>

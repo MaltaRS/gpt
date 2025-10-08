@@ -481,7 +481,7 @@ const StyledRoot = styled(
         variant: "solid",
         value: {
           _text: {
-            color: "$text0",
+            color: "$white",
             ":hover": {
               color: "$text0",
             },

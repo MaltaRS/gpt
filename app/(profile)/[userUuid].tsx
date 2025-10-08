@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 import { Text, Paragraph, Title } from "@/components/typography";
 import { Button } from "@/components/ui/Button";
-import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+import DimberLogoWhite from "@/assets/icons/dimberLogo.svg";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -317,7 +317,7 @@ export default function ProfileScreen() {
                                                 <Ionicons
                                                     name="alert-circle-outline"
                                                     size={34}
-                                                    color={Colors.gray400}
+                                                    color="$text400"
                                                 />
                                             }
                                             title={t(

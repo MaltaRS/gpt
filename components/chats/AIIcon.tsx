@@ -35,7 +35,7 @@ export const AIIconSimple: React.FC<AIIconProps> = ({
   color = '#00a8ff',
   isActive = false,
 }) => {
-  const fillColor = isActive ? '#00a8ff' : color;
+  const fillColor = isActive ? "$primaryDefault" : "$text400"; // Tokens para cores
 
   return (
     <Svg width={width} height={height} viewBox="0 0 24 24" fill="none">
