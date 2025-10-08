@@ -21,7 +21,6 @@ import {
     View,
     Pressable,
     Icon,
-    useToken,
 } from "@/gluestackComponents";
 
 import { FavoriteCardSkeleton } from "@/components/tabs/explore/FavoriteCardSkeleton";
@@ -63,6 +62,7 @@ import { handleFavorite } from "@/utils/favorites";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
+import { useToken } from "@gluestack-style/react";
 
 type ViewMode = "grid" | "list";
 
@@ -94,6 +94,7 @@ type PopularUser = {
 };
 
 const ExploreScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const router = useRouter();
     const queryClient = useQueryClient();
     const { t } = useTranslation();

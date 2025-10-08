@@ -1,9 +1,0 @@
-diff a/app/(auth)/index.tsx b/app/(auth)/index.tsx	(rejected hunks)
-@@ -3,6 +3,7 @@
- import { Heading, Paragraph } from "@/components/typography";
-
- import { useTranslation } from "react-i18next";
-
- import {
-
-+nan

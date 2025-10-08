@@ -1,8 +1,0 @@
-diff a/app/comprovantpix.tsx b/app/comprovantpix.tsx	(rejected hunks)
-@@ -1,5 +1,6 @@
- import { StatusBar } from "expo-status-bar";
-
- import { View } from "react-native";
-
-+nan
-

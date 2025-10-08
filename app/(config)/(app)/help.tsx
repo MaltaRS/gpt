@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
 

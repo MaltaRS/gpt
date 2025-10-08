@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState, useEffect, useMemo } from "react";
 import { ActivityIndicator } from "react-native";
 
@@ -46,6 +47,7 @@ import { getSubcategoryLabel } from "@/utils/genderUtils";
 const MAX_SUBCATEGORIES = 4;
 
 export default function CategoryScreen() {
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
   const { user } = useAuth();
   const queryClient = useQueryClient();

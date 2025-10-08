@@ -17,9 +17,11 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { Card } from "@/components/wallet/Card";
 import { useTranslation } from "react-i18next";
+import { useToken } from "@gluestack-style/react";
 
 
 export default function MyCartsScreen() {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const router = useRouter();
     const { t } = useTranslation();
 

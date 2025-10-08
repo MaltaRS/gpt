@@ -1,9 +1,0 @@
-diff a/app/(profile)/(screens)/editprofile.tsx b/app/(profile)/(screens)/editprofile.tsx	(rejected hunks)
-@@ -1,6 +1,7 @@
- import { useState, useMemo } from "react";
-
- import { useTranslation } from "react-i18next";
-
- import { ActivityIndicator, Alert } from "react-native";
-
-+import { useToken } from "@gluestack-style/react";

@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/Button";
 
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
+import { useToken } from "@gluestack-style/react";
 
 const interests = [
   "Finanças e Economia",
@@ -70,6 +71,7 @@ const interests = [
 
 
 const InterestsScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const router = useRouter();
     const { user } = useAuth();
     const queryClient = useQueryClient();

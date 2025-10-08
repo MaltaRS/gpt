@@ -1,8 +1,0 @@
-diff a/app/(profile)/(screens)/categories.tsx b/app/(profile)/(screens)/categories.tsx	(rejected hunks)
-@@ -1,5 +1,6 @@
- import { useState, useEffect, useMemo } from "react";
-
- import { ActivityIndicator } from "react-native";
-
-+import { useToken } from "@gluestack-style/react";
-

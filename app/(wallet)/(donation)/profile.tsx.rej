@@ -1,9 +1,0 @@
-diff a/app/(wallet)/(donation)/profile.tsx b/app/(wallet)/(donation)/profile.tsx	(rejected hunks)
-@@ -4,6 +4,7 @@
- import { useQuery } from "@tanstack/react-query";
-
- import { useTranslation } from "react-i18next";
-
- import {
-
-+import { useToken } from "@gluestack-style/react";

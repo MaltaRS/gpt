@@ -794,6 +794,18 @@ export const gluestackUIConfig = createConfig({
           bluePrimary: "#00A8FF",
           primaryDefault: "#404040",
           primaryLight12: "#00A8FF1F",
+          
+          gray50:  "#111827",
+          gray100: "#1F2937",
+          gray200: "#374151",
+          gray300: "#4B5563",
+          gray400: "#6B7280",
+          gray500: "#9CA3AF",
+          gray600: "#D1D5DB",
+          gray700: "#E5E7EB",
+          gray800: "#F5F5F4",
+          gray900: "#F9FAFB",
+
     
           // Semânticas no dark
           backgroundError:   "#422B2B",

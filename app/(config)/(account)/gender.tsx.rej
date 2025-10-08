@@ -1,8 +1,0 @@
-diff a/app/(config)/(account)/gender.tsx b/app/(config)/(account)/gender.tsx	(rejected hunks)
-@@ -1,5 +1,6 @@
- import { useState } from "react";
-
- import { TouchableOpacity } from "react-native";
-
-+nan
-

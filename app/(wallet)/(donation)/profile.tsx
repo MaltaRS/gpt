@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { TabButton } from "@/components/ui/TabButton";
 import { ProfileHeader } from "@/components/tabs/donation/ProfileDonation";
 import { Paragraph, Title } from "@/components/typography";
-
+import { useToken } from "@gluestack-style/react";
 import {
     getInstitutionById,
     Institution,
@@ -60,6 +60,7 @@ const ProfileHeaderSkeleton = () => (
 );
 
 export default function ProfileInstitution() {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const router = useRouter();
     const { t } = useTranslation();
     const { id } = useLocalSearchParams();

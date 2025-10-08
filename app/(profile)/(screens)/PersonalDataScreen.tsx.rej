@@ -1,9 +1,0 @@
-diff a/app/(profile)/(screens)/PersonalDataScreen.tsx b/app/(profile)/(screens)/PersonalDataScreen.tsx	(rejected hunks)
-@@ -10,6 +10,7 @@
- import MaskInput from "react-native-mask-input";
-
- import { ConfigItem } from "@/components/tabs/config/ConfigItem";
-
- import { Notice } from "@/components/ui/Notice";
-
-+import { useToken } from "@gluestack-style/react";

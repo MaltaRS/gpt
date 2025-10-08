@@ -1,9 +1,0 @@
-diff a/app/(config)/(message)/chatoptions.tsx b/app/(config)/(message)/chatoptions.tsx	(rejected hunks)
-@@ -2,6 +2,7 @@
- import { ScrollView, View, StyleSheet } from "react-native";
-
- import { useTranslation } from "react-i18next";
-
- import {
-
-+import { useToken } from "@gluestack-style/react";

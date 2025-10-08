@@ -1,9 +1,0 @@
-diff a/app/(wallet)/extract.tsx b/app/(wallet)/extract.tsx	(rejected hunks)
-@@ -11,6 +11,7 @@
- import { AlertMessage } from "@/components/ui/AlertMessage"; 
-
- import Ionicons from '@expo/vector-icons/Ionicons';
-
- import { useTranslation } from "react-i18next";
-
-+import { useToken } from "@gluestack-style/react";

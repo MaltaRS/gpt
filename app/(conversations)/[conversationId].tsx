@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { Fragment, useEffect, useRef, useState, useMemo } from "react";
 
 import { ScrollView } from "react-native";

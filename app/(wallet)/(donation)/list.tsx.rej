@@ -1,9 +1,0 @@
-diff a/app/(wallet)/(donation)/list.tsx b/app/(wallet)/(donation)/list.tsx	(rejected hunks)
-@@ -2,6 +2,7 @@
- import { TouchableOpacity } from "react-native";
-
- import { Colors } from "@/constants/Colors";
-
- import { Caption, Heading, Tag, Label, ProfileName, Paragraph, Title} from "@/components/typography";
-
-+import { useToken } from "@gluestack-style/react";

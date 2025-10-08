@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useState } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -44,6 +45,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import ConfigItem from "@/components/config/ConfigItem";
 
 const ConfigScreen = () => {
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
   const { notificationsCount } = useNotifications();
   const { user } = useAuth();

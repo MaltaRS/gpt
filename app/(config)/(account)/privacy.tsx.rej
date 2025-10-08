@@ -1,9 +1,0 @@
-diff a/app/(config)/(account)/privacy.tsx b/app/(config)/(account)/privacy.tsx	(rejected hunks)
-@@ -2,6 +2,7 @@
- import { StyleSheet, Platform, TouchableOpacity } from "react-native";
-
- import { useTranslation } from 'react-i18next';
-
- import {
-
-+import { useToken } from "@gluestack-style/react";

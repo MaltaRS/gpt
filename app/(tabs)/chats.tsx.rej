@@ -1,9 +1,0 @@
-diff a/app/(tabs)/chats.tsx b/app/(tabs)/chats.tsx	(rejected hunks)
-@@ -3,6 +3,7 @@
- import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
-
- import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
-
- import { useTranslation } from "react-i18next";
-
-+import { useToken } from "@gluestack-style/react";

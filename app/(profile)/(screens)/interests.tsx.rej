@@ -1,9 +1,0 @@
-diff a/app/(profile)/(screens)/interests.tsx b/app/(profile)/(screens)/interests.tsx	(rejected hunks)
-@@ -1,6 +1,7 @@
- import { useState } from "react";
-
- import { Alert, ActivityIndicator } from "react-native";
-
- import { useRouter } from "expo-router";
-
-+import { useToken } from "@gluestack-style/react";

@@ -1,9 +1,0 @@
-diff a/app/(config)/(message)/notifications.tsx b/app/(config)/(message)/notifications.tsx	(rejected hunks)
-@@ -7,6 +7,7 @@
- import { useSettings } from "@/hooks/SettingsHook";
-
- import { SkeletonBox } from "@/components/ui/SkeletonBox";
-
- import { Paragraph, Title } from "@/components/typography";
-
-+nan

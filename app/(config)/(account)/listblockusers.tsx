@@ -1,4 +1,5 @@
 import React, { Fragment, useState } from "react";
+import { useToken } from "@gluestack-style/react";
 import { useRouter } from "expo-router";
 import { Search, X } from "lucide-react-native";
 import {
@@ -28,6 +29,7 @@ import { useTranslation } from "react-i18next";
 import { Colors } from "@/constants/Colors";
 
 const ListBlockUsersScreen = () => {
+    const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const { t } = useTranslation();
     const queryClient = useQueryClient();
     const router = useRouter();

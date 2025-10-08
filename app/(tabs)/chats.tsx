@@ -1,3 +1,4 @@
+import { useToken } from "@gluestack-style/react";
 import { useCallback, useEffect, useState } from "react";
 import { Paragraph, ProfileName } from "@/components/typography";
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";

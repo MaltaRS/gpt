@@ -1,7 +1,0 @@
-diff a/app/(wallet)/(donation)/institution.tsx b/app/(wallet)/(donation)/institution.tsx	(rejected hunks)
-@@ -1,4 +1,5 @@
- import {
-
-+nan
-
-     Text,
