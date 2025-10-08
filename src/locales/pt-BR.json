@@ -1713,9 +1713,17 @@
 
         "lider-religioso": { "male": "Líder Religioso", "female": "Líder Religiosa", "neutral": "Líder Religios(o/a)" },
         "musico": { "male": "Músico", "female": "Musicista", "neutral": "Profissional de Música" }
+    },
+    "themes": {
+        "useSystem": "Usar tema do sistema",
+        "options": {
+            "light": "Claro",
+            "dark": "Escuro",
+            "system": "Sistema"
+        },
+        "quickToggle": {
+            "toLight": "Alternar para Claro",
+            "toDark": "Alternar para Escuro"
+        }
     }
-
-
-
-
 }

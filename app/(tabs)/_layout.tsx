@@ -110,18 +110,16 @@ export default function TabLayout() {
     };
 
     return ( 
-        <Tabs >
+        <Tabs>
             <TabSlot />
             <TabList asChild>
                 <HStack
                     py="$2"
                     px="$8"
-                    borderTopStartRadius={16}
-                    borderTopEndRadius={16}
                     bg="$background0"
                     elevation={12}
                     sx={{
-                        shadowColor: "#000",
+                        shadowColor: "$background900",
                         shadowOffset: { width: 0, height: 2 },
                         shadowOpacity: 0.25,
                         shadowRadius: 3.84,
