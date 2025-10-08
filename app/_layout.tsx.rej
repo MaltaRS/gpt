@@ -1,0 +1,8 @@
+diff a/app/_layout.tsx b/app/_layout.tsx	(rejected hunks)
+@@ -1,5 +1,6 @@
+ import { Fragment, useEffect } from 'react';
+
+ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
++nan
+

@@ -1,0 +1,9 @@
+diff a/app/(wallet)/totalbalance.tsx b/app/(wallet)/totalbalance.tsx	(rejected hunks)
+@@ -5,6 +5,7 @@
+ import HeaderContainer from "@/components/ui/HeaderContainer";
+
+ import { Colors } from "@/constants/Colors";
+
+ import { Ionicons } from "@expo/vector-icons";
+
++nan

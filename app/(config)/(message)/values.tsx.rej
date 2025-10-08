@@ -1,0 +1,8 @@
+diff a/app/(config)/(message)/values.tsx b/app/(config)/(message)/values.tsx	(rejected hunks)
+@@ -1,5 +1,6 @@
+ import { useState, useEffect, useRef, Fragment } from "react";
+
+ import { useTranslation } from "react-i18next";
+
++nan
+

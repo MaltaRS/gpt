@@ -1,0 +1,7 @@
+diff a/app/(conversations)/[conversationId].tsx b/app/(conversations)/[conversationId].tsx	(rejected hunks)
+@@ -1,4 +1,5 @@
+ import { Fragment, useEffect, useRef, useState, useMemo } from "react";
+
++import { useToken } from "@gluestack-style/react";
+
+ 

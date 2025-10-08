@@ -1,0 +1,8 @@
+diff a/app/(config)/(app)/help.tsx b/app/(config)/(app)/help.tsx	(rejected hunks)
+@@ -1,5 +1,6 @@
+ import { useState, useEffect } from "react";
+
+ import { ScrollView, Image } from "react-native";
+
++import { useToken } from "@gluestack-style/react";
+

@@ -1,0 +1,9 @@
+diff a/app/(tabs)/config.tsx b/app/(tabs)/config.tsx	(rejected hunks)
+@@ -1,6 +1,7 @@
+ import { useState } from "react";
+
+ import { ScrollView, StyleSheet } from "react-native";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";

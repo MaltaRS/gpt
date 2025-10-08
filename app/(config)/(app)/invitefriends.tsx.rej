@@ -1,0 +1,9 @@
+diff a/app/(config)/(app)/invitefriends.tsx b/app/(config)/(app)/invitefriends.tsx	(rejected hunks)
+@@ -5,6 +5,7 @@
+ import { BaseContainer } from "@/components/ui/BaseContainer";
+
+ import { Button } from "@/components/ui/Button";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";

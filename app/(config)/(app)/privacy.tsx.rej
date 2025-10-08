@@ -1,0 +1,7 @@
+diff a/app/(config)/(app)/privacy.tsx b/app/(config)/(app)/privacy.tsx	(rejected hunks)
+@@ -1,4 +1,5 @@
+ import { useRef, useState, Fragment } from "react";
+
++import { useToken } from "@gluestack-style/react";
+
+ 

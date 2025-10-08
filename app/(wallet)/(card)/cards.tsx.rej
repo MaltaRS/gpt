@@ -1,0 +1,7 @@
+diff a/app/(wallet)/(card)/cards.tsx b/app/(wallet)/(card)/cards.tsx	(rejected hunks)
+@@ -1,4 +1,5 @@
+ import { Fragment } from "react";
+
++nan
+
+ 

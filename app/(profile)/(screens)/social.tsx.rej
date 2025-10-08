@@ -1,0 +1,7 @@
+diff a/app/(profile)/(screens)/social.tsx b/app/(profile)/(screens)/social.tsx	(rejected hunks)
+@@ -1,4 +1,5 @@
+ import { useState } from "react";
+
++nan
+
+ 

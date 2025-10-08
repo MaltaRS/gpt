@@ -1,0 +1,9 @@
+diff a/app/(wallet)/[transactionId].tsx b/app/(wallet)/[transactionId].tsx	(rejected hunks)
+@@ -2,6 +2,7 @@
+ import { useLocalSearchParams, useRouter } from "expo-router";
+
+ import { useQuery } from "@tanstack/react-query";
+
+ import { useTranslation } from "react-i18next";
+
++import { useToken } from "@gluestack-style/react";

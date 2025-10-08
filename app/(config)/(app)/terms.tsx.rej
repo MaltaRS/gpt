@@ -1,0 +1,9 @@
+diff a/app/(config)/(app)/terms.tsx b/app/(config)/(app)/terms.tsx	(rejected hunks)
+@@ -1,6 +1,7 @@
+ import { useRef, useState, Fragment } from "react";
+
+ import { useQuery } from "@tanstack/react-query";
+
+ import { Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
+
++import { useToken } from "@gluestack-style/react";

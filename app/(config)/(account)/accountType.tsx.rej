@@ -1,0 +1,9 @@
+diff a/app/(config)/(account)/accountType.tsx b/app/(config)/(account)/accountType.tsx	(rejected hunks)
+@@ -2,6 +2,7 @@
+ import { useState, useEffect, Fragment } from "react";
+
+ import { useRouter } from "expo-router";
+
+ import {
+
++import { useToken } from "@gluestack-style/react";

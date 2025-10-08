@@ -1,0 +1,7 @@
+diff a/app/(tabs)/_layout.tsx b/app/(tabs)/_layout.tsx	(rejected hunks)
+@@ -1,4 +1,5 @@
+ import { useState } from "react";
+
++nan
+
+ 

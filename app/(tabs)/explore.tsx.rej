@@ -1,0 +1,9 @@
+diff a/app/(tabs)/explore.tsx b/app/(tabs)/explore.tsx	(rejected hunks)
+@@ -1,6 +1,7 @@
+ import { Fragment, useState, useCallback } from "react";
+
+ import { AlertCircle } from "lucide-react-native";
+
+ import {
+
++nan

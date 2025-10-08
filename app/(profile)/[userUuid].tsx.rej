@@ -1,0 +1,9 @@
+diff a/app/(profile)/[userUuid].tsx b/app/(profile)/[userUuid].tsx	(rejected hunks)
+@@ -6,6 +6,7 @@
+ import { Text, Paragraph, Title } from "@/components/typography";
+
+ import { Button } from "@/components/ui/Button";
+
+ import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
+
++import { useToken } from "@gluestack-style/react";

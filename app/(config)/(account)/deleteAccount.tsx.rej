@@ -1,0 +1,9 @@
+diff a/app/(config)/(account)/deleteAccount.tsx b/app/(config)/(account)/deleteAccount.tsx	(rejected hunks)
+@@ -1,6 +1,7 @@
+ import React, { useState } from "react";
+
+ import { useTranslation } from "react-i18next";
+
+ import {
+
++nan
