@@ -8,8 +8,15 @@ import { ProfileName, Label, Tag } from "@/components/typography";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Report from "@/assets/icons/appIcons/report.svg";
 
+
+
+const CHAT_BG_LIGHT = require("@/assets/images/chatBackground.png");
+const CHAT_BG_DARK  = require("@/assets/images/chatBackgroundDark.png");
+
 // ✅ ADICIONAR: Import do modal FaceTec
 import { FaceTecVerificationModal } from "@/components/facetec/FaceTecVerificationModal";
+import { useAppColorMode } from "@/src/theme/ColorModeProvider";
+
 
 import {
     Avatar,
@@ -88,9 +95,18 @@ const ChatsScreen = () => {
     const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
     const [showReviewModal, setShowReviewModal] = useState(false);
 
+    const { effectiveMode } = useAppColorMode();
+    const isDark = effectiveMode === "dark";
+
     const handleBlock = () => {}; // depois pluga seu modal de bloqueio
     const handlePayments = () => {}; // depois abre seu fluxo de pagamento
     const handleReport = () => {};
+
+    const chatBgSource = useMemo(
+        () => (isDark ? CHAT_BG_DARK : CHAT_BG_LIGHT),
+        [isDark]
+    );
+
 
     const chatMenuItems: ActionMenuItem[] = [
         {
@@ -500,7 +516,7 @@ const ChatsScreen = () => {
                     py="$2"
                     alignItems="center"
                     borderColor="$gray200"
-                    bgColor="$white"
+                    bgColor="$background0"
                     borderBottomWidth={1}
                     justifyContent="space-between"
                 >
@@ -585,7 +601,7 @@ const ChatsScreen = () => {
                                                         >
                                                             <Tag
                                                                 size="xs"
-                                                                color="$gray500"
+                                                                color="$text500"
                                                             >
                                                                 {formatCentsToMoney(
                                                                     contact.price ??
@@ -595,7 +611,7 @@ const ChatsScreen = () => {
                                                             {isOnline && (
                                                                 <Label
                                                                     size="sm"
-                                                                    color="$green600"
+                                                                    color="$text600"
                                                                 >
                                                                     • Online
                                                                 </Label>
@@ -637,15 +653,16 @@ const ChatsScreen = () => {
                         />
                     ) : (
                         <VStack flex={1}>
-                            <ImageBackground
-                                source={require("@/assets/images/chatBackground.png")}
+                           <ImageBackground
+                                source={chatBgSource}
                                 w="$full"
                                 h="$full"
                                 resizeMode="cover"
                                 zIndex={2}
                                 position="relative"
-                                alt="Imagem de fundo do chat"
+                                alt={isDark ? "Fundo do chat (dark)" : "Fundo do chat (light)"}
                             >
+
                                 {!contactConversation && isLoading ? (
                                     <ConversationSkeleton />
                                 ) : !contactConversation ? (

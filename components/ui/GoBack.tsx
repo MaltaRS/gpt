@@ -10,6 +10,8 @@ type GoBackProps = {
   style?: any;
 };
 
+
+
 export const GoBack = ({
   onPress,
   transparent = false,
@@ -21,7 +23,8 @@ export const GoBack = ({
   const LucideIcon = icon === "arrow" ? ArrowLeft : X;
 
   // resolve o hexa do token conforme o tema atual
-  const iconColor = useToken("colors", "text800");
+    const iconColor = useToken("colors", "text800");
+
 
   return (
     <Pressable

@@ -21,14 +21,14 @@ export const TransactionCardSkeleton = () => {
                     alignItems="center"
                     justifyContent="center"
                     style={{
-                        backgroundColor: "#E4EAF1", // cor de fundo tipo placeholder
+                        backgroundColor: "$gray100", // cor de fundo tipo placeholder
                     }}
                 >
-                    <SkeletonBox width={22} height={22} borderRadius={11} />
+                    <SkeletonBox width={36} height={36} borderRadius={18} />
                 </Box>
                 <HStack
                     borderBottomWidth={1}
-                    borderColor="#E4EAF1"
+                    borderColor="$gray100"
                     py="$4"
                     alignItems="center"
                     width="87%"

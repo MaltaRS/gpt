@@ -66,6 +66,7 @@ export function ActionMenu({
           onPress={() => handleItem(item.onPress, item.disabled)}
           justifyContent="flex-start"
           alignItems="center"
+          backgroundColor="$background0"
           py="$3"
           pl="$4"
           disabled={item.disabled}

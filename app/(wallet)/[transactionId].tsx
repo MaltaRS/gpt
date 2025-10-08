@@ -1,5 +1,4 @@
 import React, { Fragment, useState } from "react";
-import { useToken } from "@gluestack-style/react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -16,6 +15,7 @@ import {
   Avatar,
   AvatarFallbackText,
   AvatarImage,
+  useToken
 } from "@/gluestackComponents";
 
 import { Download, Shield, Info, MessageCircle } from "lucide-react-native";
@@ -44,6 +44,7 @@ export default function DetailInfoMsgScreen() {
   const { transactionId } = useLocalSearchParams();
 
   const [showMediationModal, setShowMediationModal] = useState(false);
+  const iconColor = useToken("colors", "text800");
 
   const { balance } = useBalance();
 
@@ -76,7 +77,7 @@ export default function DetailInfoMsgScreen() {
       </Title>
       <Menu
         placement="bottom right"
-        bgColor="$white"
+        bgColor="$background0"
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
@@ -85,11 +86,11 @@ export default function DetailInfoMsgScreen() {
             borderRadius="full"
             alignItems="center"
             justifyContent="center"
-            backgroundColor={Colors.gray100}
+            backgroundColor="$background100"
             rounded={18}
             {...triggerProps}
           >
-            <Feather name="more-vertical" size={18} color={Colors.gray800} />
+            <Feather name="more-vertical" size={18} color={iconColor} />
           </Pressable>
         )}
       >

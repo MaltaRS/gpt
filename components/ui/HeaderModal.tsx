@@ -7,6 +7,7 @@ import {
   HStack,
   Pressable,
   Box,
+  useToken
 } from "@/gluestackComponents";
 import { Title } from "@/components/typography";
 
@@ -53,8 +54,7 @@ export function HeaderModal({
   showDragIndicator = true,
   px = 12,
   mt = "$3",
-  iconBg = "$gray100",
-  iconColor = "#222",
+  iconBg = "$background100",
   leftIconSize = 20,
   rightIconSize = 22,
   titleAlign = "center",
@@ -63,6 +63,8 @@ export function HeaderModal({
   reserveRightSpace = true,
 }: HeaderModalProps) {
   const BTN = 36;
+  
+    const iconColor = useToken("colors", "text800");
 
   const Left = () => {
     if (leftSlot) return <>{leftSlot}</>;

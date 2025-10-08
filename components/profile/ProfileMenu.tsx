@@ -1,4 +1,4 @@
-import { Text } from "@/gluestackComponents";
+import { Text, useToken } from "@/gluestackComponents";
 import { Colors } from "@/constants/Colors";
 import { MoreVertical } from "lucide-react-native";
 
@@ -28,6 +28,8 @@ export const ProfileMenu = ({
 }: ProfileMenuProps) => {
   const { t } = useTranslation();
   const { data: blockedUsers = [] } = useBlockedUsers();
+
+    const iconColor = useToken("colors", "text800");
 
   const isBlocked =
     blockedUsers.some((user) => user.id === userId) || initialIsBlocked;
@@ -65,7 +67,7 @@ export const ProfileMenu = ({
     <ActionMenu
       placement="bottom right"
       items={items}
-      triggerIcon={<MoreVertical size={18} color={Colors.gray800} />}
+      triggerIcon={<MoreVertical size={18} color={iconColor} />}
     />
   );
 };

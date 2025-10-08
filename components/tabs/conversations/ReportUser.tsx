@@ -181,9 +181,10 @@ export const ReportUser = ({
   };
 
   return (
-    <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
+    <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999} >
       <ActionsheetBackdrop/>
-      <ActionsheetContent
+      <ActionsheetContent 
+      backgroundColor="$background50"
         style={{
           minHeight: step === 3 ? 400 : 380,
           borderTopWidth: 0,
@@ -214,7 +215,7 @@ export const ReportUser = ({
        
         
         {step === 1 && (
-          <VStack w="100%" px={0}>
+          <VStack w="100%" px={0} backgroundColor="$background50" >
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
               <Title>
                 {t("reports.reasonTitle", { reportedName })}
@@ -225,9 +226,9 @@ export const ReportUser = ({
             </VStack>
 
             {loadingReasons ? (
-              <VStack alignItems="center" justifyContent="center" py="$8">
+              <VStack alignItems="center" justifyContent="center" py="$8" backgroundColor="$background50">
                 <Spinner size="large" color={Colors.primaryDefault} />
-                <Text mt="$3" color="$gray500">
+                <Text mt="$3" color="$text300">
                   {t("reports.loadingReasons")}
                 </Text>
               </VStack>
@@ -236,7 +237,7 @@ export const ReportUser = ({
                 <Box key={option.code}>
                   <Pressable
                     onPress={() => handleSelectReason(option)}
-                    bg="#FFF"
+                    bg="$background50"
                     w="100%"
                     py={16}
                     px={18}

@@ -197,14 +197,14 @@ const AccountType = () => {
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
-            borderColor={isSelected ? "$primaryDefault" : "$gray200"}
+            borderColor={isSelected ? "$primaryDefault" : "$border200"}
             borderRadius="$xl"
             p="$4"
-            bg={isSelected ? "$white" : "$white"}
+            bg={isSelected ? "$background50" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$primaryDefault" : "$gray100"}
+                    bg={isSelected ? "$bluePrimary" : "$background100"}
                     p="$3"
                     borderRadius="$full"
                 >
@@ -247,11 +247,11 @@ const AccountType = () => {
 
                     <VStack flex={1} justifyContent="center" alignItems="center" px="$6">
                         <Box
-                            bg="$gray50"
+                            bg="$background50"
                             p="$6"
                             borderRadius="$lg"
                             borderWidth={1}
-                            borderColor="$gray200"
+                            borderColor="$border200"
                             width="100%"
                             alignItems="center"
                         >
@@ -371,7 +371,7 @@ const AccountType = () => {
                                                             size="sm"
                                                             color={
                                                                 hasInvite
-                                                                    ? "$gray800"
+                                                                    ? "$text800"
                                                                     : "$primaryDefault"
                                                             }
                                                             fontFamily={
@@ -393,7 +393,7 @@ const AccountType = () => {
                                                             size="sm"
                                                             color={
                                                                 !hasInvite
-                                                                    ? "$gray800"
+                                                                    ? "$text800"
                                                                     : "$primaryDefault"
                                                             }
                                                             fontFamily={
@@ -516,7 +516,7 @@ const AccountType = () => {
                                                     <Fragment>
                                                         <Paragraph
                                                             size="sm"
-                                                            color="$gray700"
+                                                            color="$text700"
                                                             mb="$4"
                                                         >
                                                             {t("accountType.validate.cpfExplainer")}
