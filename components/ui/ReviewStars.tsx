@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "./Button";
 
-import { Box, ButtonText, Text, VStack } from "@/gluestackComponents";
+import {Box, ButtonText, Text, VStack, useToken} from "@/gluestackComponents";
 
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -33,13 +33,13 @@ const Star = ({ filled, half, size = 44 }: StarProps) => {
                 {/* Fundo cinza */}
                 <Path
                     d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
-                    fill="#E5E7EB"
+                    fill="$gray200"
                 />
                 {/* Metade esquerda preenchida */}
                 <G clipPath="url(#halfClip)">
                     <Path
                         d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
-                        fill="#FFD700"
+                        fill="$yellow400"
                     />
                 </G>
             </Svg>
@@ -50,7 +50,7 @@ const Star = ({ filled, half, size = 44 }: StarProps) => {
             <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
                 <Path
                     d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
-                    fill="#FFD700"
+                    fill="$yellow400"
                 />
             </Svg>
         );
@@ -59,7 +59,7 @@ const Star = ({ filled, half, size = 44 }: StarProps) => {
         <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
             <Path
                 d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
-                fill="#E5E7EB"
+                fill="$gray200"
             />
         </Svg>
     );

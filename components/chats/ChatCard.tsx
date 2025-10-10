@@ -1,16 +1,6 @@
 import { Fragment } from "react";
 import { useRouter } from "expo-router";
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallbackText,
-  AvatarImage,
-  Box,
-  HStack,
-  Pressable,
-  Text,
-  VStack,
-} from "@/gluestackComponents";
+import {Avatar, AvatarBadge, AvatarFallbackText, AvatarImage, Box, HStack, Pressable, Text, VStack, useToken} from "@/gluestackComponents";
 
 import {
   Conversation,
@@ -164,22 +154,22 @@ export const ChatCard = ({
               </Fragment>
             ) : lastMessage?.image ? (
               <Fragment>
-                <ImageSquare width={14} height={14} color="#6B7280" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="#6B7280">
+                <ImageSquare width={14} height={14} color="$gray500" />
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
                   {t("chatCard.image", "Imagem")}
                 </Text>
               </Fragment>
             ) : lastMessage?.video ? (
               <Fragment>
-                <Camera width={16} height={16} color="#6B7280" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="#6B7280">
+                <Camera width={16} height={16} color="$gray500" />
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
                   {t("chatCard.video", "Vídeo")}
                 </Text>
               </Fragment>
             ) : lastMessage?.document ? (
               <Fragment>
-                <Paperclip size={16} color="#6B7280" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="#6B7280">
+                <Paperclip size={16} color="$gray500" />
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
                   {t("chatCard.document", "Documento")}
                 </Text>
               </Fragment>

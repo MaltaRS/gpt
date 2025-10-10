@@ -1,23 +1,21 @@
 import React, { useState, useCallback, useMemo } from "react";
-import { TouchableOpacity, StyleSheet, Pressable } from "react-native";
+import { StyleSheet } from "react-native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useNotifications } from "@/hooks/NotificationHook";
-import { Feather } from "@expo/vector-icons";
-import { Bell } from "lucide-react-native";
 import { useRouter } from "expo-router";
 import {
   Text,
-  useToken,
   VStack,
   HStack,
   Spinner,
   FlatList,
   Box,
   Divider,
+  Pressable as GPressable,
+  Icon,
 } from "@/gluestackComponents";
 import { findTransactions } from "@/connection/transactions/TransactionConnection";
 import { useTranslation } from "react-i18next";
-import { Colors } from "@/constants/Colors";
 
 import {
   TransactionCard,
@@ -40,6 +38,7 @@ import Card from "@/assets/icons/appIcons/card.svg";
 import Donation from "@/assets/icons/appIcons/donation.svg";
 
 import { MiniButton } from "@/components/ui/MiniButton";
+import { Bell, Eye, EyeOff } from "lucide-react-native";
 
 const MainTitle = React.memo(
   ({
@@ -54,21 +53,21 @@ const MainTitle = React.memo(
     onToggleBalance: () => void;
   }) => {
     const { t } = useTranslation();
-    const text800 = useToken("colors", "text800");   // HEX p/ RN / Lucide
+
     return (
       <HStack justifyContent="space-between" alignItems="center" zIndex={3}>
         <HStack alignItems="center" gap="$2">
           <Heading size="2xl">{t("wallet.title")}</Heading>
         </HStack>
 
-        <HStack gap="$4" mr={6}>
-          <Pressable onPress={onToggleBalance} hitSlop={10} style={{ marginRight: 12 }}>
-            <Feather name={isBalanceVisible ? "eye" : "eye-off"} size={22} color={text800} />
-          </Pressable>
+        <HStack gap="$4" mr={6} alignItems="center">
+          <GPressable onPress={onToggleBalance} hitSlop={10} pr="$3">
+            <Icon as={isBalanceVisible ? Eye : EyeOff} size="xl" color="$text800" />
+          </GPressable>
 
-          <Pressable onPress={onPressNotifications} style={{ paddingRight: 6 }}>
+          <GPressable onPress={onPressNotifications} pr="$1.5">
             <Box position="relative">
-              <Bell size={24} color={text800} />
+              <Icon as={Bell} size="xl" color="$text800" />
               {notificationsCount > 0 && (
                 <Box
                   position="absolute"
@@ -88,7 +87,7 @@ const MainTitle = React.memo(
                 </Box>
               )}
             </Box>
-          </Pressable>
+          </GPressable>
         </HStack>
       </HStack>
     );
@@ -105,7 +104,6 @@ const SaldoContainer = React.memo(
     onWithdraw,
     onCards,
     onDonate,
-    iconColor, // HEX
   }: any) => {
     const { t } = useTranslation();
     return (
@@ -118,13 +116,13 @@ const SaldoContainer = React.memo(
             w="37%"
             minWidth={120}
             alignItems="flex-start"
-            bg="$background0"                 // <- era $white
+            bg="$background0"
             mr="$2"
           >
             <Tag size="xs">{t("wallet.totalBalance")}</Tag>
             <Title>{isBalanceVisible ? formattedTotalBalance : "****"}</Title>
 
-            <Divider marginTop={4} marginBottom={6} />
+            <Divider mt="$1" mb="$1.5" />
 
             <HStack gap="$1" alignItems="center">
               <Tag color="$bluePrimary" size="sm">
@@ -137,19 +135,19 @@ const SaldoContainer = React.memo(
           <HStack flex={1} justifyContent="flex-end" gap="$6" mt="$3">
             <MiniButton
               title={t("wallet.withdraw")}
-              icon={<Withdraw width={22} height={22} color={iconColor} />}
+              icon={<Withdraw width={22} height={22} />}
               onPress={onWithdraw}
             />
 
             <MiniButton
               title={t("wallet.cards")}
-              icon={<Card width={18} height={18} color={iconColor} />}
+              icon={<Card width={18} height={18} />}
               onPress={onCards}
             />
 
             <MiniButton
               title={t("wallet.donate")}
-              icon={<Donation width={18} height={18} color={iconColor} />}
+              icon={<Donation width={18} height={18} />}
               onPress={onDonate}
             />
           </HStack>
@@ -160,39 +158,26 @@ const SaldoContainer = React.memo(
 );
 SaldoContainer.displayName = "SaldoContainer";
 
+/**
+ * TabButton: recebe o componente do ícone (SVG) e renderiza via <Icon as={...}/>
+ * para aplicar cor via tokens ($text700 / $bluePrimary) e respeitar light/dark.
+ */
 const TabButton = React.memo(
   ({
     title,
-    icon,                 // ReactNode (SVG)
+    IconCmp,
     isActive,
     onPress,
     tabKey,
   }: {
     title: string;
-    icon: React.ReactNode;
+    IconCmp: any; // componente SVG
     isActive: boolean;
     onPress: (tabKey: string) => void;
     tabKey: string;
   }) => {
-    // cores para RN / SVG -> HEX
-    const activeBg = useToken("colors", "primaryLight");
-    const idleBg = useToken("colors", "background100");
-    const activeHex = useToken("colors", "primaryDefault");
-    const idleHex = useToken("colors", "text700");
-
-    // clona o SVG e injeta a cor/size
-    const coloredIcon =
-      icon &&
-      React.isValidElement(icon)
-        ? React.cloneElement(icon as any, {
-            color: isActive ? activeHex : idleHex,
-            width: 22,
-            height: 22,
-          })
-        : null;
-
     return (
-      <TouchableOpacity onPress={() => onPress(tabKey)} style={styles.tabButton} activeOpacity={0.7}>
+      <GPressable onPress={() => onPress(tabKey)} style={styles.tabButton}>
         <VStack alignItems="center" space="xs">
           <Box
             width={44}
@@ -200,22 +185,24 @@ const TabButton = React.memo(
             borderRadius={22}
             alignItems="center"
             justifyContent="center"
-            // Gluestack aceita token via prop "bg"
             bg={isActive ? "$primaryLight" : "$background100"}
-            // se preferir hexa: style={{ backgroundColor: isActive ? activeBg : idleBg }}
           >
-            {coloredIcon}
+            <Icon
+              as={IconCmp}
+              size="xl"
+              color={isActive ? "$bluePrimary" : "$text700"}
+            />
           </Box>
 
           <Tag
             fontSize={11}
             fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_300Light"}
-            color={isActive ? '$bluePrimary' : "$text700"}
+            color={isActive ? "$bluePrimary" : "$text700"}
           >
             {title}
           </Tag>
         </VStack>
-      </TouchableOpacity>
+      </GPressable>
     );
   }
 );
@@ -229,11 +216,6 @@ export default function WalletScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const { notificationsCount } = useNotifications();
-
-  // HEXs que precisamos em RN / SVG:
-  const pillBg = useToken("colors", "background100");
-  const tabIconIdle = useToken("colors", "text700"); // para os SVGs do map
-  const miniIcon = useToken("colors", "text700");    // para SaldoContainer
 
   const balanceByCategory = useMemo(
     () => ({
@@ -323,11 +305,11 @@ export default function WalletScreen() {
 
   const tabsConfig = useMemo(
     () => [
-      { key: "all",        title: t("wallet.all"),        Icon: (p: { color: string }) => <Available  width={23} height={23} {...p} /> },
-      { key: "available",  title: t("wallet.available"),  Icon: (p: { color: string }) => <Available  width={23} height={23} {...p} /> },
-      { key: "toReceipt",  title: t("wallet.toReceive"),  Icon: (p: { color: string }) => <ToReceive  width={23} height={23} {...p} /> },
-      { key: "mediation",  title: t("wallet.mediation"),  Icon: (p: { color: string }) => <Mediation  width={23} height={23} {...p} /> },
-      { key: "processing", title: t("wallet.processing"), Icon: (p: { color: string }) => <Processing width={23} height={23} {...p} /> },
+      { key: "all",        title: t("wallet.all"),        IconCmp: Available  },
+      { key: "available",  title: t("wallet.available"),  IconCmp: Available  },
+      { key: "toReceipt",  title: t("wallet.toReceive"),  IconCmp: ToReceive  },
+      { key: "mediation",  title: t("wallet.mediation"),  IconCmp: Mediation  },
+      { key: "processing", title: t("wallet.processing"), IconCmp: Processing },
     ],
     [t]
   );
@@ -344,12 +326,12 @@ export default function WalletScreen() {
       <VStack
         borderWidth={1}
         bg="$background0"
-        borderColor="$border200"  // <- border token
+        borderColor="$border200"
         elevation={0}
         borderRadius={20}
-        marginTop="$6"
+        mt="$6"
       >
-        <HStack alignItems="center" padding="$4">
+        <HStack alignItems="center" p="$4">
           <SaldoContainer
             isBalanceVisible={isBalanceVisible}
             formattedTotalBalance={formattedTotalBalance}
@@ -358,19 +340,18 @@ export default function WalletScreen() {
             onWithdraw={() => router.push("/(wallet)/(withdraw)")}
             onCards={() => router.push("/(wallet)/(card)/cards")}
             onDonate={() => router.push("/(wallet)/(donation)/list")}
-            iconColor={miniIcon}   // HEX calculado
           />
         </HStack>
 
         <Divider />
 
-        <HStack alignItems="center" mt="$2" mb="$2" padding="$2">
+        <HStack alignItems="center" mt="$2" mb="$2" p="$2">
           <HStack justifyContent="space-between" gap="$1" width="$full">
-            {tabsConfig.map(({ key, title, Icon }) => (
+            {tabsConfig.map(({ key, title, IconCmp }) => (
               <TabButton
                 key={key}
                 title={title}
-                icon={<Icon color={tabIconIdle} />} // passamos HEX, TabButton sobrescreve conforme ativo
+                IconCmp={IconCmp}
                 isActive={activeTab === key}
                 onPress={handleTabPress}
                 tabKey={key}
@@ -381,15 +362,15 @@ export default function WalletScreen() {
       </VStack>
 
       <VStack flex={1}>
-        <HStack w="$full" alignItems="center" justifyContent="space-between" marginTop={24} marginBottom={2}>
+        <HStack w="$full" alignItems="center" justifyContent="space-between" mt={24} mb={2}>
           <Title>{t("wallet.transactions")}</Title>
-          <TouchableOpacity
+          <GPressable
             onPress={() => router.push("/(wallet)/extract")}
-            style={[styles.pillButton, { backgroundColor: pillBg }]} // RN precisa HEX
-            activeOpacity={0.8}
+            bg="$background100"
+            style={styles.pillButton}
           >
             <Tag px="$1">{t("wallet.viewAll")}</Tag>
-          </TouchableOpacity>
+          </GPressable>
         </HStack>
 
         {isLoading && transactions.length === 0 ? (

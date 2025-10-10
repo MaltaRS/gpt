@@ -4,18 +4,7 @@ import { useRouter } from "expo-router";
 
 import { useTranslation } from "react-i18next";
 
-import {
-  VStack,
-  Text,
-  ScrollView,
-  InputField,
-  HStack,
-  Pressable,
-  Divider,
-  Button,
-  ButtonText,
-  Box,
-} from "@/gluestackComponents";
+import {VStack, Text, ScrollView, InputField, HStack, Pressable, Divider, Button, ButtonText, Box, useToken} from "@/gluestackComponents";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -35,6 +24,7 @@ import { Input } from "@/components/ui/Input";
 // IMPORTA A TELA PARA USAR DENTRO DO MODAL
 import NewCard from "@/app/(wallet)/(card)/newcard";
 
+
 type CardSelectionProps = {
   onCardSelected: (cardId: number) => void;
   onInstallmentsSelected: (installments: number) => void;
@@ -52,6 +42,8 @@ export const CardSelection = ({
   onAddNewCard,
 }: CardSelectionProps) => {
   const { t } = useTranslation();
+  const primaryDefault = useToken("colors", "primaryDefault");
+
   const router = useRouter();
   const [selectedInstallments, setSelectedInstallments] = useState("1");
 
@@ -127,7 +119,7 @@ export const CardSelection = ({
               <Fragment key={index}>
                 <HStack
                   borderWidth={1}
-                  borderColor="#999"
+                  borderColor="$background0"
                   padding={15}
                   borderRadius={10}
                   alignItems="center"
@@ -135,7 +127,7 @@ export const CardSelection = ({
                   height={85}
                   justifyContent="space-between"
                   marginTop={20}
-                  backgroundColor="#fff"
+                  backgroundColor="$white"
                 >
                   <HStack alignItems="center" gap="$4">
                     <SkeletonBox width={34} height={34} borderRadius={17} />
@@ -266,7 +258,7 @@ export const CardSelection = ({
         statusBarTranslucent
         onRequestClose={() => setNewCardOpen(false)}
       >
-        <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: "$white" }}>
           {/* Reaproveita a mesma tela; ela chama onClose() ao salvar/voltar */}
           <NewCard onClose={() => setNewCardOpen(false)} />
         </SafeAreaView>

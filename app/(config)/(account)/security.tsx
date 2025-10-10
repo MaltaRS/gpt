@@ -7,6 +7,7 @@ import { ConfigItem } from "@/components/tabs/config/ConfigItem";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { Feather } from "@expo/vector-icons";
+import { useToken } from "@gluestack-style/react";
 
 const ConfigSecurity = () => {
   const router = useRouter();

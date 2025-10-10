@@ -1,70 +1,64 @@
-import { useToken } from "@gluestack-style/react";
-import { useState, useCallback } from "react";
-import { ScrollView, View, StyleSheet } from "react-native";
+import React, { useCallback, useMemo } from "react";
+import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
-import {
-  HStack,
-  VStack,
-  Text,
-  Pressable,
-  Box,
-  Divider,
-} from "@/gluestackComponents";
-import { useRouter } from "expo-router";
+import { useToken } from "@gluestack-style/react";
+import { Box, HStack, Pressable, Text, VStack } from "@/gluestackComponents";
 import { ChevronRight, Download, Archive, Trash2 } from "lucide-react-native";
-import { Colors } from "@/constants/Colors";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 interface ConfigItemProps {
   title: string;
-  icon?: any;
-  color?: string;
+  icon?: React.ComponentType<{ size?: number; color?: string }>;
+  iconColor?: string;          // hex vindo de useToken
   onPress?: () => void;
 }
 
 const ChatOptions = () => {
-  const [text700, background100] = useToken("colors", ["text700", "background100"]);
-  const router = useRouter();
+  // Cores que o RN/ícones precisam como string real (hex)
+  const [gray100, gray300, gray800, error500] = useToken("colors", [
+    "gray100",
+    "gray300",
+    "gray800",
+    "error500",
+  ]);
+
   const { t } = useTranslation();
 
-  const handleExport = useCallback(() => {
-    // Implementar lógica de exportação
-    console.log("Export chats");
-  }, []);
+  // Stylesheet com valores resolvidos
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        configItem: { paddingVertical: 8 },
+        iconContainer: {
+          width: 36,
+          height: 36,
+          borderRadius: 18,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: gray100,
+        },
+      }),
+    [gray100]
+  );
 
-  const handleArchiveAll = useCallback(() => {
-    // Implementar lógica de arquivar todos
-    console.log("Archive all chats");
-  }, []);
-
-  const handleDeleteAll = useCallback(() => {
-    // Implementar lógica de deletar todos
-    console.log("Delete all chats");
-  }, []);
-
-  const ConfigItem = useCallback(
-    ({
-      title,
-      icon: Icon,
-      color = Colors.gray800,
-      onPress,
-    }: ConfigItemProps) => (
+  const Row = useCallback(
+    ({ title, icon: IconCmp, iconColor, onPress }: ConfigItemProps) => (
       <Pressable onPress={onPress} style={styles.configItem}>
         <HStack alignItems="center" space="sm">
-          {Icon && (
+          {IconCmp ? (
             <Box style={styles.iconContainer}>
-              <Icon size={18} color={color} />
+              <IconCmp size={18} color={iconColor ?? gray800} />
             </Box>
-          )}
-          <Text size="md" color={color} fontFamily="$Inter_400Regular" flex={1}>
+          ) : null}
+          <Text size="md" color="$text800" flex={1}>
             {title}
           </Text>
-          <ChevronRight size={18} color={Colors.gray300} />
+          <ChevronRight size={18} color={gray300} />
         </HStack>
       </Pressable>
     ),
-    []
+    [gray300, gray800, styles]
   );
 
   return (
@@ -72,38 +66,17 @@ const ChatOptions = () => {
       <VStack flex={1} gap="$4">
         <HeaderContainer title={t("chatOptions.title")} />
         <VStack gap="$4" mt="$2">
-          <ConfigItem
-            title={t("chatOptions.export")}
-            icon={Download}
-            onPress={handleExport}
-          />
-          <ConfigItem
-            title={t("chatOptions.archiveAll")}
-            icon={Archive}
-            onPress={handleArchiveAll}
-          />
-          <ConfigItem
+          <Row title={t("chatOptions.export")} icon={Download} />
+          <Row title={t("chatOptions.archiveAll")} icon={Archive} />
+          <Row
             title={t("chatOptions.deleteAll")}
             icon={Trash2}
-            color="#FF3B30"
-            onPress={handleDeleteAll}
+            iconColor={error500}
           />
         </VStack>
       </VStack>
     </BaseContainer>
   );
 };
-
-const styles = StyleSheet.create({
-
-  iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Colors.gray100,
-  },
-});
 
 export default ChatOptions;

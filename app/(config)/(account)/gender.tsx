@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { TouchableOpacity } from "react-native";
-
 import { router } from "expo-router";
-
-import { Text, VStack, HStack, ButtonText } from "@/gluestackComponents";
+import {
+  Text,
+  VStack,
+  HStack,
+  ButtonText,
+  useToken,
+} from "@/gluestackComponents";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import { Controller, useForm } from "react-hook-form";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -15,11 +18,8 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 
 import { useQueryClient } from "@tanstack/react-query";
-
 import { z } from "zod";
-
 import { updateProfile } from "@/connection/auth/UserConnection";
-
 import { toast } from "burnt";
 import { useTranslation } from "react-i18next";
 
@@ -31,8 +31,31 @@ const GenderSchema = (t: any) =>
   });
 
 const GenderScreen = () => {
+  // 🔹 Resolva aqui todas as cores que o RN precisa como string real
+  const [
+    background0,     // base para borda "neutra"
+    white,           // fundo não selecionado
+    blue600,         // destaque masculino (borda/ícone)
+    blue100,         // fundo masculino selecionado
+    purple600,       // destaque feminino (borda/ícone)
+    purple100,       // fundo feminino selecionado
+    border200,       // borda neutra
+    gray900,         // texto neutro
+  ] = useToken("colors", [
+    "background0",
+    "white",
+    "blue600",
+    "blue100",
+    "purple600",
+    "purple100",
+    "border200",
+    "gray900",
+  ]);
+
   const { t } = useTranslation();
-  const { control, handleSubmit, watch } = useForm<z.infer<ReturnType<typeof GenderSchema>>>({
+  const { control, handleSubmit, watch } = useForm<
+    z.infer<ReturnType<typeof GenderSchema>>
+  >({
     resolver: zodResolver(GenderSchema(t)),
   });
 
@@ -43,13 +66,12 @@ const GenderScreen = () => {
   const handleSave = async (data: z.infer<ReturnType<typeof GenderSchema>>) => {
     setIsSaving(true);
     try {
-      await updateProfile({
-        gender: data.gender, // "MALE" | "FEMALE"
-      });
+      await updateProfile({ gender: data.gender });
       queryClient.invalidateQueries({ queryKey: ["authenticatedUser"] });
       toast({ title: t("genderScreen.toast.success"), haptic: "success" });
       router.replace("/(profile)/(screens)/categories");
     } catch (e: any) {
+      // eslint-disable-next-line no-console
       console.error(e?.response?.data?.message);
       toast({
         title: t("common.error"),
@@ -90,16 +112,20 @@ const GenderScreen = () => {
             name="gender"
             render={({ field: { onChange, value } }) => (
               <HStack mt="$4" space="md" width="100%">
+                {/* Masculino */}
                 <TouchableOpacity
                   onPress={() => onChange("MALE")}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: value === "MALE" }}
                   style={{
                     flex: 1,
                     borderWidth: 1,
-                    borderColor: value === "MALE" ? "#007AFF" : "#ccc",
+                    borderColor: value === "MALE" ? blue600 : border200 || background0,
                     borderRadius: 12,
                     padding: 24,
                     alignItems: "center",
-                    backgroundColor: value === "MALE" ? "#E3F0FF" : "#fff",
+                    backgroundColor: value === "MALE" ? blue100 : white,
                   }}
                 >
                   <Text
@@ -111,16 +137,20 @@ const GenderScreen = () => {
                   </Text>
                 </TouchableOpacity>
 
+                {/* Feminino */}
                 <TouchableOpacity
                   onPress={() => onChange("FEMALE")}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: value === "FEMALE" }}
                   style={{
                     flex: 1,
                     borderWidth: 1,
-                    borderColor: value === "FEMALE" ? "#E040FB" : "#ccc",
+                    borderColor: value === "FEMALE" ? purple600 : border200 || background0,
                     borderRadius: 12,
                     padding: 24,
                     alignItems: "center",
-                    backgroundColor: value === "FEMALE" ? "#F8E1FF" : "#fff",
+                    backgroundColor: value === "FEMALE" ? purple100 : white,
                   }}
                 >
                   <Text

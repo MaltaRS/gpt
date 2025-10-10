@@ -53,8 +53,11 @@ import { MainTitle } from "@/components/ui/MainTitle";
 import { ChatCardSkeleton } from "@/components/chats/ChatCardSkeleton";
 
 import { useAuth } from "@/Context/AuthProvider";
+import { useToken } from "@gluestack-style/react";
 
 const ChatsScreen = () => {
+  const [black, gray400] = useToken('colors', ['black', 'gray400']);
+
     const router = useRouter();
     const { notificationsCount } = useNotifications();
     const { user } = useAuth();
@@ -194,14 +197,14 @@ const ChatsScreen = () => {
             >
                 <InputSlot bgColor="$background100" pl="$5">
                     <InputIcon>
-                        <Search size={18} color={Colors.gray400} />
+                        <Search size={18} color={gray400} />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
                     bgColor="$background100"
                     placeholder={t("chatsScreen.searchPlaceholder")}
-                    placeholderTextColor={Colors.gray400}
+                    placeholderTextColor={gray400}
                     size="md"
                     onChangeText={(text) => handleSearch(text)}
                 />
@@ -340,7 +343,7 @@ const ChatsScreen = () => {
                                 accessibilityRole="button"
                                 accessibilityLabel={t("chatsScreen.close")}
                             >
-                                <X size={20} color="#000" />
+                                <X size={20} color={black} />
                             </Pressable>
                         </HStack>
                     </ActionsheetItem>
@@ -353,7 +356,7 @@ const ChatsScreen = () => {
                                 alignItems="center"
                                 gap="$3"
                             >
-                                <CircleUserRound size={20} color="#000" />
+                                <CircleUserRound size={20} color={black} />
                                 <Paragraph>
                                     {t("chatsScreen.viewProfile")}
                                 </Paragraph>

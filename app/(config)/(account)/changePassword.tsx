@@ -1,10 +1,9 @@
 import React, { useState } from "react";
+import { TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Colors } from "@/constants/Colors";
-import { TouchableOpacity } from "react-native";
 import { Eye, EyeOff } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/Button";
@@ -17,7 +16,7 @@ import {
   Input,
   InputField,
   InputSlot,
-  ScrollView,
+  useToken,
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -61,10 +60,12 @@ export default function ChangePasswordScreen() {
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmationModal, setShowConfirmationModal] = useState(false);
 
-  // Estados para controlar a visibilidade das senhas
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // cor real para ícones RN
+  const gray500 = useToken("colors", "gray500");
 
   const {
     control,
@@ -77,7 +78,6 @@ export default function ChangePasswordScreen() {
 
   const onSubmit = async (data: ChangePasswordForm) => {
     setIsLoading(true);
-
     try {
       const result = await changePassword({
         currentPassword: data.currentPassword,
@@ -113,7 +113,6 @@ export default function ChangePasswordScreen() {
     router.back();
   };
 
-  // Componente para o ícone de toggle de visibilidade
   const PasswordToggleIcon = ({
     isVisible,
     onToggle,
@@ -122,11 +121,7 @@ export default function ChangePasswordScreen() {
     onToggle: () => void;
   }) => (
     <TouchableOpacity onPress={onToggle} style={{ padding: 8 }}>
-      {isVisible ? (
-        <EyeOff size={20} color={Colors.gray500} />
-      ) : (
-        <Eye size={20} color={Colors.gray500} />
-      )}
+      {isVisible ? <EyeOff size={20} color={gray500} /> : <Eye size={20} color={gray500} />}
     </TouchableOpacity>
   );
 
@@ -146,9 +141,7 @@ export default function ChangePasswordScreen() {
               render={({ field: { onChange, value } }) => (
                 <Input variant="outline" isInvalid={!!errors.currentPassword}>
                   <InputField
-                    placeholder={t(
-                      "changePasswordScreen.fields.current.placeholder"
-                    )}
+                    placeholder={t("changePasswordScreen.fields.current.placeholder")}
                     value={value || ""}
                     onChangeText={onChange}
                     secureTextEntry={!showCurrentPassword}
@@ -157,9 +150,7 @@ export default function ChangePasswordScreen() {
                   <InputSlot pr="$3">
                     <PasswordToggleIcon
                       isVisible={showCurrentPassword}
-                      onToggle={() =>
-                        setShowCurrentPassword(!showCurrentPassword)
-                      }
+                      onToggle={() => setShowCurrentPassword((v) => !v)}
                     />
                   </InputSlot>
                 </Input>
@@ -180,11 +171,9 @@ export default function ChangePasswordScreen() {
               control={control}
               name="newPassword"
               render={({ field: { onChange, value } }) => (
-                <Input isInvalid={!!errors.newPassword} variant="outline">
+                <Input variant="outline" isInvalid={!!errors.newPassword}>
                   <InputField
-                    placeholder={t(
-                      "changePasswordScreen.fields.new.placeholder"
-                    )}
+                    placeholder={t("changePasswordScreen.fields.new.placeholder")}
                     value={value || ""}
                     onChangeText={onChange}
                     secureTextEntry={!showNewPassword}
@@ -193,7 +182,7 @@ export default function ChangePasswordScreen() {
                   <InputSlot pr="$3">
                     <PasswordToggleIcon
                       isVisible={showNewPassword}
-                      onToggle={() => setShowNewPassword(!showNewPassword)}
+                      onToggle={() => setShowNewPassword((v) => !v)}
                     />
                   </InputSlot>
                 </Input>
@@ -214,11 +203,9 @@ export default function ChangePasswordScreen() {
               control={control}
               name="confirmPassword"
               render={({ field: { onChange, value } }) => (
-                <Input isInvalid={!!errors.confirmPassword} variant="outline">
+                <Input variant="outline" isInvalid={!!errors.confirmPassword}>
                   <InputField
-                    placeholder={t(
-                      "changePasswordScreen.fields.confirm.placeholder"
-                    )}
+                    placeholder={t("changePasswordScreen.fields.confirm.placeholder")}
                     value={value || ""}
                     onChangeText={onChange}
                     secureTextEntry={!showConfirmPassword}
@@ -227,9 +214,7 @@ export default function ChangePasswordScreen() {
                   <InputSlot pr="$3">
                     <PasswordToggleIcon
                       isVisible={showConfirmPassword}
-                      onToggle={() =>
-                        setShowConfirmPassword(!showConfirmPassword)
-                      }
+                      onToggle={() => setShowConfirmPassword((v) => !v)}
                     />
                   </InputSlot>
                 </Input>
@@ -243,7 +228,7 @@ export default function ChangePasswordScreen() {
           </VStack>
         </VStack>
 
-        <VStack marginTop={40}>
+        <VStack mt={40}>
           <Notice
             title={t("changePasswordScreen.notice.title")}
             description={t("changePasswordScreen.notice.description")}
@@ -259,21 +244,16 @@ export default function ChangePasswordScreen() {
           backgroundColor="$white"
           pb="$6"
         >
-          <Button
-            onPress={handleSubmit(onSubmit)}
-            isDisabled={isLoading}
-          >
+          <Button onPress={handleSubmit(onSubmit)} isDisabled={isLoading}>
             {isLoading ? (
               <HStack gap="$2" alignItems="center">
-                <Spinner size="small" color="$white" />
+                <Spinner size="small" />
                 <ButtonText>
                   {t("changePasswordScreen.button.submitting")}
                 </ButtonText>
               </HStack>
             ) : (
-              <ButtonText>
-                {t("changePasswordScreen.button.submit")}
-              </ButtonText>
+              <ButtonText>{t("changePasswordScreen.button.submit")}</ButtonText>
             )}
           </Button>
         </VStack>

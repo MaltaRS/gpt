@@ -13,20 +13,7 @@ import { useTranslation } from "react-i18next";
 
 import * as Clipboard from "expo-clipboard";
 
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetItem,
-    ButtonText,
-    Divider,
-    HStack,
-    ScrollView,
-    VStack,
-    Box,
-    Spinner,
-    Pressable,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetItem, ButtonText, Divider, HStack, ScrollView, VStack, Box, Spinner, Pressable, useToken} from "@/gluestackComponents";
 import { Button } from "../ui/Button";
 
 import { PaymentItems } from "@/app/(conversations)/[conversationId]";
@@ -681,12 +668,12 @@ export const Confirmation = ({
                                             {showDetailsExpanded ? (
                                                 <ChevronUp
                                                     size={20}
-                                                    color="#000"
+                                                    color="$black"
                                                 />
                                             ) : (
                                                 <ChevronDown
                                                     size={20}
-                                                    color="#000"
+                                                    color="$black"
                                                 />
                                             )}
                                         </HStack>

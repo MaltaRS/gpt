@@ -1,14 +1,7 @@
 import { memo } from "react";
 import { StyleSheet } from "react-native";
 
-import {
-    VStack,
-    HStack,
-    Box,
-    ScrollView,
-    Pressable,
-    Text,
-} from "@/gluestackComponents";
+import {VStack, HStack, Box, ScrollView, Pressable, Text, useToken} from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
 import { Heading, Paragraph } from "@/components/typography";

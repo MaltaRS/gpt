@@ -50,7 +50,7 @@ export const PriceMismatchModal = ({
             <ActionsheetBackdrop />
             <ActionsheetContent>
                 <ActionsheetDragIndicatorWrapper>
-                    <ActionsheetDragIndicator bgColor="#000" />
+                    <ActionsheetDragIndicator bgColor="$black" />
                 </ActionsheetDragIndicatorWrapper>
 
                 <HeaderModal

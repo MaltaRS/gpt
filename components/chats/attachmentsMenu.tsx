@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
 
-import { Box, Menu, Pressable, Text } from "@/gluestackComponents";
+import {Box, Menu, Pressable, Text, useToken} from "@/gluestackComponents";
 
 import { Colors } from "@/constants/Colors";
 

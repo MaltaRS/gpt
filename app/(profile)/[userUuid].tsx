@@ -9,15 +9,7 @@ import DimberLogoWhite from "@/assets/icons/dimberLogo.svg";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import {
-    VStack,
-    HStack,
-    ScrollView,
-    Box,
-    Pressable,
-    Spinner,
-    ButtonText,
-} from "@/gluestackComponents";
+import {VStack, HStack, ScrollView, Box, Pressable, Spinner, ButtonText, useToken} from "@/gluestackComponents";
 
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
 import { BlockUser } from "@/components/tabs/conversations/BlockUser";
@@ -334,7 +326,7 @@ export default function ProfileScreen() {
                                                 )
                                             }
                                         >
-                                            <Text color="#00A8FF" fontSize={14}>
+                                            <Text color="$primaryDefault" fontSize={14}>
                                                 {t(
                                                     "profile.noProfessionalAccount.upgradeLink",
                                                 )}

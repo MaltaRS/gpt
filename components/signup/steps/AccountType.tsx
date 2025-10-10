@@ -1,17 +1,12 @@
 import { memo } from "react";
-import {
-    VStack,
-    HStack,
-    Box,
-    ScrollView,
-    Pressable,
-    Text,
-} from "@/gluestackComponents";
+import {VStack, HStack, Box, ScrollView, Pressable, Text, useToken} from "@/gluestackComponents";
 import { useFormContext, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Heading, Paragraph } from "@/components/typography";
 import { User, Briefcase } from "lucide-react-native"; // Ícones para diferenciar os tipos de conta
 import { Colors } from "@/constants/Colors";
+
+
 
 export const StepAccountType = memo(
     ({
@@ -20,6 +15,7 @@ export const StepAccountType = memo(
         onAccountTypeSelect?: (accountType: "REGULAR" | "PROFESSIONAL") => void;
     }) => {
         const { t } = useTranslation();
+        const gray800 = useToken("colors", "gray800");
         const {
             control,
             formState: { errors },

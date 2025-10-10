@@ -1,4 +1,4 @@
-import { HStack, Image, Pressable, Text } from "@/gluestackComponents";
+import {HStack, Image, Pressable, Text, useToken} from "@/gluestackComponents";
 
 import { ImageProps } from "./SendMessageForm";
 import { X } from "lucide-react-native";
@@ -60,7 +60,7 @@ export const ImagePreviewForm = ({
                     )
                 }
             >
-                <X size={20} color="#374151" />
+                <X size={20} color="$gray700" />
             </Pressable>
         </HStack>
     );

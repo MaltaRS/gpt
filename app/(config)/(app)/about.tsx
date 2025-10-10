@@ -7,6 +7,7 @@ import { FileText, Shield } from "lucide-react-native";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import ConfigItem from "@/components/config/ConfigItem";
+import { useToken } from "@gluestack-style/react";
 
 const About = () => {
     const router = useRouter();

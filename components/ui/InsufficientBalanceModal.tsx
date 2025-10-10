@@ -1,17 +1,5 @@
 import React from "react";
-import {
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogBody,
-    AlertDialogContent,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    Button,
-    ButtonText,
-    HStack,
-    Text,
-    AlertDialogCloseButton,
-} from "@/gluestackComponents";
+import {AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, AlertDialogFooter, AlertDialogHeader, Button, ButtonText, HStack, Text, AlertDialogCloseButton, useToken} from "@/gluestackComponents";
 import { X } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { formatCurrency } from "@/utils/formatters";

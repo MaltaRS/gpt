@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  VStack,
-  HStack,
-  Text,
-  Pressable,
-  Box,
-  Spinner,
-  Badge,
-  BadgeText,
-} from '@/gluestackComponents';
+import {VStack, HStack, Text, Pressable, Box, Spinner, Badge, BadgeText, useToken} from '@/gluestackComponents';
 
 import { CheckCircle, XCircle, RefreshCw, AlertTriangle } from 'lucide-react-native';
 
@@ -58,14 +49,14 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
       <Box bg="$error50" p="$3" borderRadius="$md" borderWidth={1} borderColor="$error200">
         <HStack alignItems="center" justifyContent="space-between">
           <HStack alignItems="center" gap="$2" flex={1}>
-            <XCircle size={16} color="#DC2626" />
+            <XCircle size={16} color="$red600" />
             <Text fontSize="$sm" color="$error700" flex={1}>
               {error}
             </Text>
           </HStack>
           {revisionsUsed < maxRevisions && (
             <Pressable onPress={onForceRevision} p="$1">
-              <RefreshCw size={16} color="#DC2626" />
+              <RefreshCw size={16} color="$red600" />
             </Pressable>
           )}
         </HStack>
@@ -136,7 +127,7 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
    
             {canRevise && (
               <Pressable onPress={onForceRevision} p="$1">
-                <RefreshCw size={16} color="#6B7280" />
+                <RefreshCw size={16} color="$gray500" />
               </Pressable>
             )}
           </HStack>
@@ -148,7 +139,7 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
         <VStack gap="$3">
           <HStack alignItems="center" justifyContent="space-between">
             <HStack alignItems="center" gap="$2">
-              <CheckCircle size={16} color="#10B981" />
+              <CheckCircle size={16} color="$emerald500" />
               <Text fontSize="$sm" fontFamily="$Inter_600SemiBold" color="$success700">
                 Texto Revisado
               </Text>
@@ -186,7 +177,7 @@ export const SimpleAITextReview: React.FC<SimpleAITextReviewProps> = ({
       {!canRevise && (
         <Box bg="$warning50" p="$3" borderRadius="$md" borderWidth={1} borderColor="$warning200">
           <HStack alignItems="center" gap="$2">
-            <AlertTriangle size={16} color="#F59E0B" />
+            <AlertTriangle size={16} color="$amber500" />
             <VStack flex={1}>
               <Text fontSize="$sm" fontFamily="$Inter_600SemiBold" color="$warning700">
                 Limite de revisões atingido

@@ -1,7 +1,7 @@
 import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 
-import { Text, VStack, HStack, Image, Heading } from "@/gluestackComponents";
+import {Text, VStack, HStack, Image, Heading, useToken} from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 

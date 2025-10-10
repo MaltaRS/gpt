@@ -1,6 +1,8 @@
 import React from 'react';
 import { Svg, Path } from 'react-native-svg';
 
+import { useToken } from "@/gluestackComponents";
+
 interface AIIconProps {
   width?: number;
   height?: number;
@@ -11,10 +13,10 @@ interface AIIconProps {
 export const AIIcon: React.FC<AIIconProps> = ({
   width = 24,
   height = 24,
-  color = '#c3c6c6',
+  color = '$warmGray300',
   isActive = false,
 }) => {
-  const fillColor = isActive ? '#00A8FF' : (color === '#00A8FF' ? '#00A8FF' : color);
+  const fillColor = isActive ? '$primaryDefault' : (color === '$primaryDefault' ? '$primaryDefault' : color);
 
   return (
     <Svg width={width} height={height} viewBox="0 0 82 58" fill="none">
@@ -32,7 +34,7 @@ export const AIIcon: React.FC<AIIconProps> = ({
 export const AIIconSimple: React.FC<AIIconProps> = ({
   width = 24,
   height = 24,
-  color = '#00a8ff',
+  color = '$primaryDefault',
   isActive = false,
 }) => {
   const fillColor = isActive ? "$primaryDefault" : "$text400"; // Tokens para cores

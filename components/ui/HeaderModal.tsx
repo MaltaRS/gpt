@@ -1,13 +1,7 @@
 import React from "react";
 import { GestureResponderEvent } from "react-native";
 import Octicons from "@expo/vector-icons/Octicons";
-import {
-  ActionsheetDragIndicator,
-  ActionsheetDragIndicatorWrapper,
-  HStack,
-  Pressable,
-  Box,
-} from "@/gluestackComponents";
+import {ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, HStack, Pressable, Box, useToken} from "@/gluestackComponents";
 import { Title } from "@/components/typography";
 
 type HeaderModalProps = {
@@ -54,7 +48,7 @@ export function HeaderModal({
   px = 12,
   mt = "$3",
   iconBg = "$gray100",
-  iconColor = "#222",
+  iconColor = "$background0",
   leftIconSize = 20,
   rightIconSize = 22,
   titleAlign = "center",

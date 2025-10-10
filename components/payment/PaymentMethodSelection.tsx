@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { VStack, HStack, Switch, Pressable } from "@/gluestackComponents";
+import {VStack, HStack, Switch, Pressable, useToken} from "@/gluestackComponents";
 
 import { useBalance } from "@/providers/BalanceProvider";
 
@@ -134,7 +134,7 @@ export const PaymentMethodSelection = ({
                     opacity={isBalanceDisabled ? 0.5 : 1}
                 >
                     <HStack alignItems="center" height={50} gap="$3">
-                        <Wallet width={26} height={26} stroke="#000" />
+                        <Wallet width={26} height={26} stroke="$black" />
                         <HStack flex={1} justifyContent="space-between">
                             <VStack gap="$1">
                                 <Paragraph size="sm">

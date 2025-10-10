@@ -1,4 +1,4 @@
-import { VStack, HStack, Text, Box, Pressable } from "@/gluestackComponents";
+import {VStack, HStack, Text, Box, Pressable, useToken} from "@/gluestackComponents";
 import { SvgProps } from "react-native-svg";
 
 import { Colors } from "@/constants/Colors";

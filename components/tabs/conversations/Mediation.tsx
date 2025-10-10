@@ -1,23 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    VStack,
-    HStack,
-    Pressable,
-    Divider,
-    Text,
-    ButtonIcon,
-    ButtonText,
-    Spinner,
-    Box,
-    Textarea,
-    TextareaInput,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 
@@ -149,7 +132,7 @@ export const ReportUser = ({
         <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
             <ActionsheetBackdrop backgroundColor="#0006" />
             <ActionsheetContent
-                bgColor="#FFF"
+                bgColor="$white"
                 borderTopLeftRadius={18}
                 borderTopRightRadius={18}
                 px={0}
@@ -157,13 +140,13 @@ export const ReportUser = ({
                 style={{
                     minHeight: step === 3 ? 400 : 380,
                     borderTopWidth: 0,
-                    shadowColor: "#000",
+                    shadowColor: "$black",
                     shadowOpacity: 0.03,
                     elevation: 5,
                 }}
             >
                 <ActionsheetDragIndicatorWrapper>
-                    <ActionsheetDragIndicator bgColor="#E5E5E5" />
+                    <ActionsheetDragIndicator bgColor="$text100" />
                 </ActionsheetDragIndicatorWrapper>
 
                 {/* Header com título e botão X */}
@@ -182,7 +165,7 @@ export const ReportUser = ({
                             w={36}
                             h={36}
                         >
-                            <Octicons name="arrow-left" size={20} color="#222" />
+                            <Octicons name="arrow-left" size={20} color="$background0" />
                         </Pressable>
                     ) : (
                         <Box w={36} />
@@ -208,7 +191,7 @@ export const ReportUser = ({
                             w={36}
                             h={36}
                         >
-                            <Octicons name="x" size={22} color="#222" />
+                            <Octicons name="x" size={22} color="$background0" />
                         </Pressable>
                     )}
                 </HStack>
@@ -232,7 +215,7 @@ export const ReportUser = ({
                             <Box key={option.key}>
                                 <Pressable
                                     onPress={() => handleSelectOption(option)}
-                                    bg="#FFF"
+                                    bg="$white"
                                     w="100%"
                                     py={16}
                                     px={18}
@@ -241,7 +224,7 @@ export const ReportUser = ({
                                     flexDirection="row"
                                     justifyContent="space-between"
                                     style={({ pressed }) => ({
-                                        backgroundColor: pressed ? '#F8F9FA' : '#FFF',
+                                        backgroundColor: pressed ? '$coolGray50' : '$white',
                                     })}
                                 >
                                     <HStack alignItems="center" flex={1} gap="$3">
@@ -330,7 +313,7 @@ export const ReportUser = ({
                                 placeholder={t("payment.mediation.placeholder", "Descreva sua situação, valores envolvidos, datas relevantes...")}
                                 role="textbox"
                                 style={{
-                                    color: "#222",
+                                    color: "$background0",
                                     fontSize: 16,
                                     backgroundColor: "transparent",
                                 }}
@@ -348,20 +331,20 @@ export const ReportUser = ({
                             mt={1}
                             py={3}
                             px={2}
-                            bgColor={description.trim().length > 0 ? Colors.primaryDefault : "#B2D4F7"}
+                            bgColor={description.trim().length > 0 ? Colors.primaryDefault : "$darkBlue100"}
                             onPress={handleSubmitRequest}
                             isDisabled={isSubmitting || description.trim().length === 0}
                             w="100%"
                         >
                             {isSubmitting ? (
                                 <ButtonIcon>
-                                    <Spinner color="#FFF" />
+                                    <Spinner color="$white" />
                                 </ButtonIcon>
                             ) : (
                                 <ButtonText
                                     fontFamily="$Inter_600SemiBold"
                                     size="md"
-                                    color="#FFF"
+                                    color="$white"
                                 >
                                     {t("payment.mediation.send", "Enviar solicitação")}
                                 </ButtonText>
@@ -384,7 +367,7 @@ export const ReportUser = ({
                         >
                             <Octicons name="check-circle" size={48} color={Colors.primaryDefault}  />
                         </Box>
-                        <Text fontSize={19} fontWeight="bold" color="#222" mb={1} textAlign="center">
+                        <Text fontSize={19} fontWeight="bold" color="$background0" mb={1} textAlign="center">
                             {t("payment.mediation.successTitle", "Solicitação enviada!")}
                         </Text>
                         <Text fontSize="$sm" color="$gray600" mb={3} textAlign="center" lineHeight={20}>
@@ -402,7 +385,7 @@ export const ReportUser = ({
                             <ButtonText
                                 fontFamily="$Inter_600SemiBold"
                                 size="md"
-                                color="#FFF"
+                                color="$white"
                             >
                                 {t("common.close", "Fechar")}
                             </ButtonText>

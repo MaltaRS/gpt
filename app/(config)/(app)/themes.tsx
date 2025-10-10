@@ -1,22 +1,19 @@
 import { useEffect, useMemo, useCallback, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { useAppColorMode } from "@/src/theme/ColorModeProvider";
-import { Colors } from "@/constants/Colors";
-import { useToken } from "@gluestack-style/react";
 
 import {
-  VStack,
-  HStack,
-  Pressable,
   Box,
-  Text,
   Divider,
+  HStack,
   Icon,
+  Pressable,
+  Text,
+  VStack,
 } from "@/gluestackComponents";
-
 import { Sun, Moon, Smartphone } from "lucide-react-native";
 
 type Mode = "light" | "dark" | "system";
@@ -24,7 +21,6 @@ type Mode = "light" | "dark" | "system";
 export default function ThemeScreen() {
   const { t } = useTranslation();
   const { preference, effectiveMode, setPreference } = useAppColorMode();
-  const [gray800, background100] = useToken("colors", ["gray800", "background100"]);
 
   const [isSystemSwitchOn, setIsSystemSwitchOn] = useState(preference === "system");
 
@@ -36,33 +32,31 @@ export default function ThemeScreen() {
     console.log(`[Theme] preference=${preference} | effectiveMode=${effectiveMode}`);
   }, [preference, effectiveMode]);
 
-  const handleToggleSystem = useCallback(async (value: boolean) => {
-    setIsSystemSwitchOn(value);
-    if (value) {
-      await setPreference("system");
-    }
-  }, [setPreference]);
+  const handleToggleSystem = useCallback(
+    async (value: boolean) => {
+      setIsSystemSwitchOn(value);
+      if (value) {
+        await setPreference("system");
+      }
+    },
+    [setPreference]
+  );
 
-  const handleSelect = useCallback(async (v: Exclude<Mode, "system">) => {
-    await setPreference(v);
-    setIsSystemSwitchOn(false); 
-  }, [setPreference]);
+  const handleSelect = useCallback(
+    async (v: Exclude<Mode, "system">) => {
+      await setPreference(v);
+      setIsSystemSwitchOn(false);
+    },
+    [setPreference]
+  );
 
   const isActive = (v: Exclude<Mode, "system">) =>
     preference !== "system" && preference === v;
 
-  const toggleLabel = useMemo(
-    () =>
-      effectiveMode === "dark"
-        ? t("themes.quickToggle.toLight", "Alternar para Claro")
-        : t("themes.quickToggle.toDark", "Alternar para Escuro"),
-    [effectiveMode, t]
-  );
-
   return (
     <BaseContainer>
       <HeaderContainer title={t("config.theme.title")} />
-      <VStack flex={1} mt="$6"  gap="$3">
+      <VStack flex={1} mt="$6" gap="$3">
         <ConfigRowWithSwitch
           title={t("themes.useSystem")}
           value={isSystemSwitchOn}
@@ -101,39 +95,36 @@ function ConfigRowWithSwitch({
   title: string;
   value: boolean;
   onToggle: (val: boolean) => void;
-  IconLeft?: any; 
+  IconLeft?: any;
 }) {
   return (
-    <HStack
-      alignItems="center"
-      justifyContent="space-between"
-      bg="$background0"
-      py="$4"
-    >
+    <HStack alignItems="center" justifyContent="space-between" bg="$background0" py="$4">
       <HStack alignItems="center" space="md">
         {IconLeft ? (
-          <Box style={styles.iconContainer}  bg="$background100">
+          <Box style={styles.iconContainer} bg="$background100">
             <Icon as={IconLeft} size="md" color="$gray800" />
           </Box>
         ) : null}
         <Text size="md">{title}</Text>
       </HStack>
 
+      {/* Switch custom com cores via props do Gluestack */}
       <Pressable
         onPress={() => onToggle(!value)}
-        style={[
-          styles.switchContainer,
-          { backgroundColor: value ? Colors.primaryDefault : "#E5E7EB" },
-        ]}
         accessibilityRole="switch"
         accessibilityState={{ checked: value }}
+        aria-label={title}
       >
-        <View
-          style={[
-            styles.switchThumb,
-            { transform: [{ translateX: value ? 18 : 2 }] },
-          ]}
-        />
+        {/* Trilho */}
+        <Box bg={value ? "$primaryDefault" : "$gray200"} rounded="$full" style={styles.switchContainer}>
+          {/* Thumb */}
+          <Box
+            bg="$background0"
+            rounded="$full"
+            position="absolute"
+            style={[styles.switchThumb, { transform: [{ translateX: value ? 18 : 2 }] }]}
+          />
+        </Box>
       </Pressable>
     </HStack>
   );
@@ -181,10 +172,10 @@ function CheckboxRow({
           height="$5"
           borderRadius="$xl"
           borderWidth={2}
-          borderColor={checked ? "$bluePrimary" : "$borderLight300"}
+          borderColor={checked ? "$primaryDefault" : "$gray300"}
           alignItems="center"
           justifyContent="center"
-          bg={checked ? "$bluePrimary" : "transparent"}
+          bg={checked ? "$primaryDefault" : "transparent"}
         >
           {checked ? (
             <Text size="xs" color="$text0">
@@ -193,6 +184,8 @@ function CheckboxRow({
           ) : null}
         </Box>
       </HStack>
+
+      {withDivider ? <Divider mt="$3" /> : null}
     </Pressable>
   );
 }
@@ -216,7 +209,6 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: "#ffffff",
     position: "absolute",
   },
 });

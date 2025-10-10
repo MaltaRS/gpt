@@ -4,18 +4,17 @@ import {
   Pressable,
   HStack,
   Box as GlueBox,
-  Icon as GSIcon,       // <- Gluestack Icon resolve tokens
+  Icon as GSIcon, 
 } from "@/gluestackComponents";
 import { Paragraph } from "@/components/typography";
 import { ChevronRight } from "lucide-react-native";
-import { Colors, colorVar } from "@/constants/Colors";
 
 type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
 
 interface ConfigItemProps {
   title: string;
-  icon?: IconComponent;              // ex.: Bell (lucide)
-  color?: string;                    // hexa opcional; se não vier, usa token do tema
+  icon?: IconComponent;              
+  color?: string;                    
   onPress?: () => void;
   rightAccessory?: React.ReactNode;
 }
@@ -31,26 +30,15 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
         {LucideIcon ? (
-          <GlueBox
-            style={styles.iconContainer}
-            bgColor="$background100"  
-          >
-            {color ? (
-              <LucideIcon size={18} color={color} />
-            ) : (
-              <GSIcon as={LucideIcon} size="lg" color="$text800" />
-            )}
+          <GlueBox style={styles.iconContainer} bg="$background100">
+            {/* Sempre usar GSIcon: entende token ($...) OU hex */}
+            <GSIcon as={LucideIcon} size="lg" color={color ?? "$text800"} />
           </GlueBox>
         ) : null}
 
-        {/* Paragraph aceita token ou hexa; se não vier hexa, usa token */}
-        <Paragraph flex={1}>
-          {title}
-        </Paragraph>
+        <Paragraph flex={1}>{title}</Paragraph>
 
-        {rightAccessory ?? (
-          <GSIcon as={ChevronRight} size="sm" color="$text400" />
-        )}
+        {rightAccessory ?? <GSIcon as={ChevronRight} size="sm" color="$text400" />}
       </HStack>
     </Pressable>
   );

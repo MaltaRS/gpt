@@ -2,14 +2,7 @@ import { Fragment } from "react";
 
 import { TouchableOpacity } from "react-native";
 
-import {
-    HStack,
-    VStack,
-    Text,
-    Box,
-    Menu,
-    Pressable,
-} from "@/gluestackComponents";
+import {HStack, VStack, Text, Box, Menu, Pressable, useToken} from "@/gluestackComponents";
 
 import Feather from "@expo/vector-icons/Feather";
 

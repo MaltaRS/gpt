@@ -1,23 +1,13 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { View, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
+import { Paragraph, Title } from "@/components/typography";
 
-import {
-  VStack,
-  HStack,
-  Text,
-  Pressable,
-  Icon,
-  Box,
-  Divider,
-} from "@/gluestackComponents";
+import { VStack, HStack, Text, Pressable, Icon, Box, Divider, useToken } from "@/gluestackComponents";
 import { Check, Globe } from "lucide-react-native";
-import { Colors } from "@/constants/Colors";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
-import TitleInfo from "@/components/ui/TitleInfo";
 import { useLanguage } from "@/hooks/useLanguage";
 import FrancaLogo from "@/assets/icons/franca.svg";
 import BrasilLogo from "@/assets/icons/brasil.svg";
@@ -26,8 +16,9 @@ import ItaliaLogo from "@/assets/icons/italia.svg";
 import EuaLogo from "@/assets/icons/eua.svg";
 import PortugalLogo from "@/assets/icons/portugal.svg";
 import RussianLogo from "@/assets/icons/russian.svg";
-import SpanhaLogo from "@/assets/icons/spanha.svg"; WorldLogo
+import SpanhaLogo from "@/assets/icons/spanha.svg";
 import WorldLogo from "@/assets/icons/world.svg";
+
 interface ConfigItemProps {
   title: string;
   icon?: any;
@@ -51,29 +42,31 @@ const LanguageItem = ({
   isSelected: boolean;
   isDisabled?: boolean;
 }) => {
-  const getFlagEmoji = (languageCode: string) => {
-    const flags: Record<string,React.ReactNode > = {
-      ptBR: <BrasilLogo width={20} height={20} />,
-      ptPT: <PortugalLogo width={20} height={20} />,              
-      en:   <EuaLogo width={20} height={20} />,
-      es:   <SpanhaLogo width={20} height={20} />,
-      it:   <ItaliaLogo width={20} height={20} />,
-      fr:   <FrancaLogo width={20} height={20} />,
-      ru:   <RussianLogo width={20} height={20} />,
+  const [gray100] = useToken("colors", ["gray100"]);
 
+  const getFlag = (languageCode: string) => {
+    const flags: Record<string, React.ReactNode> = {
+      ptBR: <BrasilLogo width={20} height={20} />,
+      ptPT: <PortugalLogo width={20} height={20} />,
+      en: <EuaLogo width={20} height={20} />,
+      es: <SpanhaLogo width={20} height={20} />,
+      it: <ItaliaLogo width={20} height={20} />,
+      fr: <FrancaLogo width={20} height={20} />,
+      ru: <RussianLogo width={20} height={20} />,
     };
-    return flags[languageCode] || "🌐";
+    return flags[languageCode] ?? <WorldLogo width={20} height={20} />;
   };
 
   return (
     <Pressable
       onPress={() => onSelect(code)}
-      opacity={isDisabled ? 0.9 : 1}
+      disabled={isDisabled}
       style={styles.languageItem}
+      opacity={isDisabled ? 0.6 : 1}
     >
       <HStack alignItems="center" space="md">
-        <Box style={styles.iconContainer}>
-          <Text size="md">{getFlagEmoji(code)}</Text>
+        <Box style={[styles.iconContainer, { backgroundColor: gray100 }]}>
+          {getFlag(code)}
         </Box>
         <Text
           size="md"
@@ -83,7 +76,7 @@ const LanguageItem = ({
         >
           {name}
         </Text>
-        {isSelected && <Icon as={Check} size="lg" color={Colors.primaryDefault}  />}
+        {isSelected && <Icon as={Check} size="lg" color="$primaryDefault" />}
       </HStack>
     </Pressable>
   );
@@ -91,13 +84,20 @@ const LanguageItem = ({
 
 const ConfigItem = ({
   title,
-  icon: Icon,
-  color = Colors.gray800,
+  icon: IconComp,
+  color = "$gray800",
   onPress,
   hasSwitch = false,
   switchValue = false,
   onToggle,
 }: ConfigItemProps) => {
+  const [primaryDefault, gray200, gray100, white] = useToken("colors", [
+    "primaryDefault",
+    "gray200",
+    "gray100",
+    "white",
+  ]);
+
   const handleSwitchPress = useCallback(() => {
     onToggle?.(!switchValue);
   }, [onToggle, switchValue]);
@@ -105,15 +105,10 @@ const ConfigItem = ({
   return (
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
-        {Icon && (
-          <Box style={styles.iconContainer}>
-            <WorldLogo width={20} height={20} />
-          </Box>
-        )}
-        <Paragraph
-          color={color}
-          flex={1}
-        >
+        <Box style={[styles.iconContainer, { backgroundColor: gray100 }]}>
+          {IconComp ? <Icon as={IconComp} size="lg" color="$gray800" /> : <WorldLogo width={20} height={20} />}
+        </Box>
+        <Paragraph color={color} flex={1}>
           {title}
         </Paragraph>
         {hasSwitch && (
@@ -121,13 +116,13 @@ const ConfigItem = ({
             onPress={handleSwitchPress}
             style={[
               styles.switchContainer,
-              { backgroundColor: switchValue ? Colors.primaryDefault : Colors.gray200 },
+              { backgroundColor: switchValue ? primaryDefault : gray200 },
             ]}
           >
             <View
               style={[
                 styles.switchThumb,
-                { transform: [{ translateX: switchValue ? 16 : 2 }] },
+                { backgroundColor: white, transform: [{ translateX: switchValue ? 16 : 2 }] },
               ]}
             />
           </Pressable>
@@ -137,35 +132,45 @@ const ConfigItem = ({
   );
 };
 
+function normalizeSystemLang(code: string): string {
+  const c = code.toLowerCase();
+  if (c.startsWith("pt-br")) return "ptBR";
+  if (c.startsWith("pt-pt") || c === "pt") return "ptPT";
+  if (c.startsWith("en")) return "en";
+  if (c.startsWith("es")) return "es";
+  if (c.startsWith("it")) return "it";
+  if (c.startsWith("fr")) return "fr";
+  if (c.startsWith("ru")) return "ru";
+  return "en";
+}
 
-export default function IdiomScreen() {
+export default function LanguagesScreen() {
   const { t } = useTranslation();
-  const {
-    currentLanguage,
-    changeLanguage,
-    getSystemLanguage,
-    isLoading: isLanguageLoading,
-  } = useLanguage();
+  const { currentLanguage, changeLanguage, getSystemLanguage, isLoading: isLanguageLoading } = useLanguage();
 
   const [isSwitchOn, setIsSwitchOn] = useState(false);
 
+  useEffect(() => {
+    const sys = normalizeSystemLang(getSystemLanguage());
+    setIsSwitchOn(currentLanguage === sys);
+  }, [currentLanguage, getSystemLanguage]);
+
   const languages = [
-    { label: t("language.ptBR"), code: "ptBR" },
-    { label: t("language.ptPT"), code: "ptPT" },
-    { label: t("language.en"), code: "en" },
-    { label: t("language.es"), code: "es" },
-    { label: t("language.it"), code: "it" },
-    { label: t("language.fr"), code: "fr" },
-    { label: t("Russo"), code: "ru" },
+    { label: t("language.ptBR", "Português (Brasil)"), code: "ptBR" },
+    { label: t("language.ptPT", "Português (Portugal)"), code: "ptPT" },
+    { label: t("language.en", "English"), code: "en" },
+    { label: t("language.es", "Español"), code: "es" },
+    { label: t("language.it", "Italiano"), code: "it" },
+    { label: t("language.fr", "Français"), code: "fr" },
+    { label: t("language.ru", "Русский"), code: "ru" },
   ];
 
   const handleToggleSwitch = useCallback(
     async (value: boolean) => {
       setIsSwitchOn(value);
-
       if (value) {
         try {
-          const systemLang = getSystemLanguage();
+          const systemLang = normalizeSystemLang(getSystemLanguage());
           await changeLanguage(systemLang);
         } catch (error) {
           console.error("Erro ao ativar idioma automático:", error);
@@ -191,17 +196,17 @@ export default function IdiomScreen() {
   return (
     <BaseContainer>
       <VStack flex={1} gap="$4">
-        <HeaderContainer title={t("language.title")} />
+        <HeaderContainer title={t("language.title", "Idioma")} />
         <VStack gap="$4" mt="$2">
           <ConfigItem
-            title={t("language.autoTranslate")}
+            title={t("language.autoTranslate", "Usar idioma do sistema")}
             icon={Globe}
             hasSwitch
             switchValue={isSwitchOn}
             onToggle={handleToggleSwitch}
           />
           <Divider />
-             <Title> {t("language.interfaceLanguage")}</Title>
+          <Title>{t("language.interfaceLanguage", "Idioma da interface")}</Title>
           {languages.map((item) => (
             <LanguageItem
               key={item.code}
@@ -219,14 +224,18 @@ export default function IdiomScreen() {
 }
 
 const styles = StyleSheet.create({
-
+  languageItem: {
+    paddingVertical: 10,
+  },
   iconContainer: {
     width: 36,
     height: 36,
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: Colors.gray100,
+  },
+  configItem: {
+    paddingVertical: 6,
   },
   switchContainer: {
     width: 40,
@@ -236,10 +245,9 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   switchThumb: {
-    width: 20, 
+    width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: "#ffffff",
     position: "absolute",
   },
 });

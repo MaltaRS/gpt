@@ -1,4 +1,4 @@
-import { Input } from "@/gluestackComponents";
+import {Input, useToken} from "@/gluestackComponents";
 
 import MaskInput from "react-native-mask-input";
 import { Controller, useFormContext } from "react-hook-form";
@@ -31,11 +31,11 @@ export function MaskedInput({
                         onChangeText={(text, rawText) => onChange(text)}
                         mask={mask}
                         placeholder={placeholder}
-                        placeholderTextColor="#9ca3af"
+                        placeholderTextColor="$gray400"
                         keyboardType={keyboardType}
                         style={{
                             fontSize: 16,
-                            color: "#111827",
+                            color: "$gray900",
                             flex: 1,
                             paddingVertical: 12,
                             paddingHorizontal: 0,

@@ -1,174 +1,149 @@
-import { useToken } from "@gluestack-style/react";
 import { useRef, useState, Fragment } from "react";
-
 import { useQuery } from "@tanstack/react-query";
 import { Heading, Paragraph, Title } from "@/components/typography";
-
-import { Colors } from "@/constants/Colors";
-
 import {
-    ScrollView,
-    TouchableOpacity,
-    LayoutChangeEvent,
-    NativeSyntheticEvent,
-    NativeScrollEvent,
+  ScrollView,
+  TouchableOpacity,
+  LayoutChangeEvent,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
 } from "react-native";
-
-import { Text, Box } from "@/gluestackComponents";
-
+import { Box, Text } from "@/gluestackComponents";
 import { useTranslation } from "react-i18next";
 
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { GetAllPrivacySections } from "@/connection/privacy/PrivacyConnection";
-
 import { PolicySkeleton } from "@/components/skeletons/PolicySkeleton";
+import { useToken } from "@gluestack-style/react";
 
 const TermsScreen = () => {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
-    const scrollViewRef = useRef<ScrollView>(null);
+  // resolve tokens que o RN precisa como string (sem hexa hardcoded)
+  const [primaryDefault] = useToken("colors", ["primaryDefault"]);
 
-    const [sectionPositions, setSectionPositions] = useState<{
-        [key: string]: number;
-    }>({});
-    const [showBackToTop, setShowBackToTop] = useState(false);
+  const scrollViewRef = useRef<ScrollView>(null);
 
-    const {
-        data: sections = [],
-        isLoading: loading,
-        error,
-    } = useQuery({
-        queryKey: ["privacySections"],
-        queryFn: GetAllPrivacySections,
-    });
+  const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
-    const handleLayout = (event: LayoutChangeEvent, id: number | string) => {
-        const { y } = event.nativeEvent.layout;
-        const stringId = id.toString();
-        setSectionPositions((prev) => ({ ...prev, [stringId]: y }));
-    };
+  const {
+    data: sections = [],
+    isLoading: loading,
+    error,
+  } = useQuery({
+    queryKey: ["privacySections"],
+    queryFn: GetAllPrivacySections,
+  });
 
-    const handlePress = (id: number | string) => {
-        const stringId = id.toString();
-        const position = sectionPositions[stringId];
-        if (position !== undefined) {
-            scrollViewRef.current?.scrollTo({
-                y: position - 10,
-                animated: true,
-            });
-        }
-    };
+  const handleLayout = (event: LayoutChangeEvent, id: number | string) => {
+    const { y } = event.nativeEvent.layout;
+    const stringId = String(id);
+    setSectionPositions((prev) => ({ ...prev, [stringId]: y }));
+  };
 
-    const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-        const offsetY = event.nativeEvent.contentOffset.y;
-        setShowBackToTop(offsetY > 200);
-    };
+  const handlePress = (id: number | string) => {
+    const stringId = String(id);
+    const position = sectionPositions[stringId];
+    if (position !== undefined) {
+      scrollViewRef.current?.scrollTo({ y: position - 10, animated: true });
+    }
+  };
 
-    const scrollToTop = () => {
-        scrollViewRef.current?.scrollTo({ y: 0, animated: true });
-    };
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+    setShowBackToTop(offsetY > 200);
+  };
 
-    return (
-        <BaseContainer >
-        <HeaderContainer title={t("Política de Privacidade")} />
-            <ScrollView
-                ref={scrollViewRef}
-                onScroll={handleScroll}
-                scrollEventThrottle={16}
-                showsVerticalScrollIndicator={false}
-                showsHorizontalScrollIndicator={false}
-            >
-                <Title mb="$1" px="$1" mt="$6">
-                    {t("Índice")}
-                </Title>
-                {loading ? (
-                    <PolicySkeleton />
-                ) : error ? (
-                    <Text color="red">
-                        Erro ao carregar política de privacidade
-                    </Text>
-                ) : (
-                    <Fragment>
-                        <Box mb="$2" px="$1">
-                            {sections.map((section) => (
-                                <TouchableOpacity
-                                    key={section.id}
-                                    onPress={() => handlePress(section.id)}
-                                    style={{ paddingVertical: 6 }}
-                                >
-                                    <Paragraph
-                                        size="sm"
-                                        color="$blue700"
-                                    >
-                                        {section.title}
-                                    </Paragraph>
-                                </TouchableOpacity>
-                            ))}
-                        </Box>
-                        {sections.map((section) => (
-                            <Box
-                                key={section.id}
-                                onLayout={(event) =>
-                                    handleLayout(event, section.id)
-                                }
-                                mb="$2"
-                                px="$1"
-                            >
-                                <Title size="sm" mb="$3">
-                                    {section.title}
-                                </Title>
-                                {section.contents
-                                    .slice(0, 5)
-                                    .map((paragraph: string, idx: number) => (
-                                        <Box
-                                            key={idx}
-                                            flexDirection="row"
-                                            alignItems="flex-start"
-                                            mb="$2"
-                                        >
-                                            <Paragraph
-                                                size="sm"
-                                                mr="$2"
-                                            >
-                                                {"•"}
-                                            </Paragraph>
-                                            <Paragraph
-                                                flex={1}
-                                                size="sm"
-                                            >
-                                                {paragraph}
-                                            </Paragraph>
-                                        </Box>
-                                    ))}
-                            </Box>
-                        ))}
-                    </Fragment>
-                )}
-            </ScrollView>
+  const scrollToTop = () => {
+    scrollViewRef.current?.scrollTo({ y: 0, animated: true });
+  };
 
-            {showBackToTop && (
+  return (
+    <BaseContainer>
+      <HeaderContainer title={t("Política de Privacidade")} />
+
+      <ScrollView
+        ref={scrollViewRef}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+      >
+        <Title mb="$1" px="$1" mt="$6">
+          {t("Índice")}
+        </Title>
+
+        {loading ? (
+          <PolicySkeleton />
+        ) : error ? (
+          <Text color="$red600">Erro ao carregar política de privacidade</Text>
+        ) : (
+          <Fragment>
+            <Box mb="$2" px="$1">
+              {sections.map((section) => (
                 <TouchableOpacity
-                    style={{
-                        position: "absolute",
-                        bottom: 30,
-                        right: 20,
-                        backgroundColor: Colors.primaryDefault,
-                        paddingVertical: 10,
-                        paddingHorizontal: 12,
-                        borderRadius: 20,
-                        elevation: 4,
-                    }}
-                    onPress={scrollToTop}
+                  key={section.id}
+                  onPress={() => handlePress(section.id)}
+                  style={{ paddingVertical: 6 }}
                 >
-                    <Text color="#FFF" size="sm" fontFamily="Inter_500Medium">
-                        {t("Voltar ao topo")}
-                    </Text>
+                  <Paragraph size="sm" color="$blue700">
+                    {section.title}
+                  </Paragraph>
                 </TouchableOpacity>
-            )}
-        </BaseContainer>
-    );
+              ))}
+            </Box>
+
+            {sections.map((section) => (
+              <Box
+                key={section.id}
+                onLayout={(event) => handleLayout(event, section.id)}
+                mb="$2"
+                px="$1"
+              >
+                <Title size="sm" mb="$3">
+                  {section.title}
+                </Title>
+
+                {section.contents.slice(0, 5).map((paragraph: string, idx: number) => (
+                  <Box key={idx} flexDirection="row" alignItems="flex-start" mb="$2">
+                    <Paragraph size="sm" mr="$2">
+                      {"•"}
+                    </Paragraph>
+                    <Paragraph flex={1} size="sm">
+                      {paragraph}
+                    </Paragraph>
+                  </Box>
+                ))}
+              </Box>
+            ))}
+          </Fragment>
+        )}
+      </ScrollView>
+
+      {showBackToTop && (
+        <TouchableOpacity
+          onPress={scrollToTop}
+          style={{
+            position: "absolute",
+            bottom: 30,
+            right: 20,
+            backgroundColor: primaryDefault, // token resolvido
+            paddingVertical: 10,
+            paddingHorizontal: 12,
+            borderRadius: 20,
+            elevation: 4,
+          }}
+        >
+          <Text color="$white" size="sm" fontFamily="Inter_500Medium">
+            {t("Voltar ao topo")}
+          </Text>
+        </TouchableOpacity>
+      )}
+    </BaseContainer>
+  );
 };
 
 export default TermsScreen;

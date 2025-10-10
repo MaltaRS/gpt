@@ -21,11 +21,11 @@ const BalanceCard = ({
   const getStatusColor = (status: string) => {
     const [text700, background100] = useToken("colors", ["text700", "background100"]);
     const lowerStatus = status.toLowerCase();
-    if (lowerStatus === "disponível") return Colors.green500;
-    if (lowerStatus === "vinculado") return Colors.yellow600;
-    if (lowerStatus === "bloqueado") return Colors.red600;
-    if (lowerStatus === "aguardando") return Colors.orange500;
-    return Colors.gray500;
+    if (lowerStatus === "disponível") return green500;
+    if (lowerStatus === "vinculado") return yellow600;
+    if (lowerStatus === "bloqueado") return red600;
+    if (lowerStatus === "aguardando") return orange500;
+    return gray500;
   };
 
   const getStatusIcon = (status: string) => {
@@ -45,7 +45,7 @@ const BalanceCard = ({
           borderRadius="$lg"
           padding="$4"
           marginBottom="$4"
-          shadowColor="#f8f8f8"
+          shadowColor="$warmGray50"
           elevation={0.1}
           shadowRadius={3}
         >

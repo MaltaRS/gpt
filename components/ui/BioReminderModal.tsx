@@ -17,6 +17,8 @@ import { User, Edit3 } from "lucide-react-native";
 
 import { Button } from "@/components/ui/Button";
 
+const primaryDefault = useToken("colors", "primaryDefault");
+
 type BioReminderModalProps = {
     isVisible: boolean;
     onClose: () => void;

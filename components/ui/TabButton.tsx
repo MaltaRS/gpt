@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { Box, HStack, Pressable, Text } from "@/gluestackComponents";
+import {Box, HStack, Pressable, Text, useToken} from "@/gluestackComponents";
 
 import { Colors } from "@/constants/Colors";
 

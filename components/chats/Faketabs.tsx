@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { useRouter, useSegments } from "expo-router";
 
-import { Box, HStack, Pressable } from "@/gluestackComponents";
+import {Box, HStack, Pressable, useToken} from "@/gluestackComponents";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
@@ -69,7 +69,7 @@ export const FakeTabs = () => {
                 bg="$white"
                 elevation={12}
                 sx={{
-                    shadowColor: "#000",
+                    shadowColor: "$black",
                     shadowOffset: {
                         width: 0,
                         height: 2,

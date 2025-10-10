@@ -6,7 +6,7 @@ import {
     FlatList,
     Pressable,
 } from "react-native";
-import { Text, VStack, HStack, Box } from "@/gluestackComponents";
+import {Text, VStack, HStack, Box, useToken} from "@/gluestackComponents";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import  { Caption, Heading, Label, ProfileName, Paragraph, Title  } from "@/components/typography";
 
@@ -47,7 +47,7 @@ export const PercentageSelect = ({
                 style={{
                     width: "100%",
                     borderWidth: 1,
-                    borderColor: "#999",
+                    borderColor: "$background0",
                     paddingVertical: 10,
                     borderRadius: 10,
                     marginTop: 10,
@@ -112,15 +112,15 @@ export const PercentageSelect = ({
                                     style={{
                                         paddingVertical: 15,
                                         borderBottomWidth: 1,
-                                        borderBottomColor: "#eee",
+                                        borderBottomColor: "$background0",
                                     }}
                                 >
                                     <Text
                                         fontSize={16}
                                         color={
                                             value === item.toString()
-                                                ? "#007AFF"
-                                                : "#000"
+                                                ? "$darkBlue500"
+                                                : "$black"
                                         }
                                         fontWeight={
                                             value === item.toString()

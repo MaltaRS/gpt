@@ -1,6 +1,6 @@
 import { Linking } from "react-native";
 
-import { VStack, HStack, Text, Pressable, Box } from "@/gluestackComponents";
+import {VStack, HStack, Text, Pressable, Box, useToken} from "@/gluestackComponents";
 
 import TitleInfo from "@/components/ui/TitleInfo";
 
@@ -12,12 +12,12 @@ import Youtube from "@/assets/icons/socialIcons/youtube.svg";
 import Tiktok from "@/assets/icons/socialIcons/tiktok.svg";
 
 const socialNetworks = [
-    { name: "Facebook", icon: "facebook", color: "#4267B2" },
-    { name: "Instagram", icon: "instagram", color: "#C13584" },
-    { name: "TikTok", icon: "music", color: "#000000" },
-    { name: "YouTube", icon: "youtube", color: "#FF0000" },
-    { name: "LinkedIn", icon: "linkedin", color: "#0077B5" },
-    { name: "Twitter", icon: "twitter", color: "#1DA1F2" },
+    { name: "Facebook", icon: "facebook", color: "$indigo700" },
+    { name: "Instagram", icon: "instagram", color: "$pink600" },
+    { name: "TikTok", icon: "music", color: "$black" },
+    { name: "YouTube", icon: "youtube", color: "$red600" },
+    { name: "LinkedIn", icon: "linkedin", color: "$primaryDark" },
+    { name: "Twitter", icon: "twitter", color: "$lightBlue500" },
 ];
 
 interface SocialLinksProps {

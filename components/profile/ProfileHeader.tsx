@@ -1,16 +1,7 @@
 import { useRouter } from "expo-router";
 import { Colors } from "@/constants/Colors";
 
-import {
-  HStack,
-  VStack,
-  Avatar,
-  AvatarImage,
-  AvatarFallbackText,
-  Pressable,
-  Box,
-  AvatarBadge,
-} from "@/gluestackComponents";
+import {HStack, VStack, Avatar, AvatarImage, AvatarFallbackText, Pressable, Box, AvatarBadge, useToken} from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Heart } from "lucide-react-native";
@@ -172,8 +163,8 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           >
             <Heart
               size={18}
-              color={isFavorited ? "#ea5f82" : "#D1D5DB"}
-              fill={isFavorited ? "#ea5f82" : "none"}
+              color={isFavorited ? "$rose400" : "$gray300"}
+              fill={isFavorited ? "$rose400" : "none"}
             />
           </Pressable>
         )}

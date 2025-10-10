@@ -1,26 +1,6 @@
 import { useState } from "react";
 
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetItem,
-    VStack,
-    ButtonText,
-    Text,
-    Box,
-    Accordion,
-    AccordionContent,
-    AccordionContentText,
-    AccordionHeader,
-    AccordionIcon,
-    AccordionItem,
-    AccordionTitleText,
-    AccordionTrigger,
-    HStack,
-    ScrollView,
-    Pressable,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetItem, VStack, ButtonText, Text, Box, Accordion, AccordionContent, AccordionContentText, AccordionHeader, AccordionIcon, AccordionItem, AccordionTitleText, AccordionTrigger, HStack, ScrollView, Pressable, useToken} from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
 
@@ -129,7 +109,7 @@ export const Filter = ({ isOpen, onClose }: FilterProps) => {
 
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose} zIndex={999}>
-            <ActionsheetBackdrop bgColor="#000" />
+            <ActionsheetBackdrop bgColor="$black" />
             <ActionsheetContent zIndex={999} bgColor="white">
                 <ActionsheetItem>
                     <VStack pt="$2" gap="$2" w="$full" position="relative">

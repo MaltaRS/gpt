@@ -1,5 +1,4 @@
-import { useToken } from "@gluestack-style/react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -9,13 +8,13 @@ import {
   AvatarImage,
   HStack,
   VStack,
-  Button,
-  ButtonText,
   Pressable,
   Box as GlueBox,
   Divider,
-  useColorMode, // <- vem do barrel (styled)
+  Icon as GSIcon, // <- usar GSIcon para tokens em ícones SVG
 } from "@/gluestackComponents";
+import { useToken } from "@gluestack-style/react";
+
 import { MainTitle } from "@/components/ui/MainTitle";
 import { useNotifications } from "@/hooks/NotificationHook";
 import { ProfileName, Paragraph, Title } from "@/components/typography";
@@ -34,26 +33,28 @@ import {
   Globe,
   CircleAlert,
   BadgePercent,
-  SunMoon
+  SunMoon,
 } from "lucide-react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useGoogleAuth } from "@/Context/GoogleAuthProvider";
 import { useAuth } from "@/Context/AuthProvider";
-import { Colors } from "@/constants/Colors";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
-import { BaseContainer } from "@/components/ui/BaseContainer";
 import ConfigItem from "@/components/config/ConfigItem";
+import { BaseContainer } from "@/components/ui/BaseContainer";
 
 const ConfigScreen = () => {
-  const [text700, background100] = useToken("colors", ["text700", "background100"]);
+  // Só resolvemos HEX para componentes RN puros (MaterialIcons, StyleSheet)
+  const [primaryDefault, gray100] = useToken("colors", [
+    "primaryDefault",
+    "gray100",
+  ]);
+
   const router = useRouter();
   const { notificationsCount } = useNotifications();
   const { user } = useAuth();
   const { signOut } = useGoogleAuth();
   const { t } = useTranslation();
   const [modalVisible, setModalVisible] = useState(false);
-
-  const { colorMode, setColorMode } = useColorMode(); // <- tem setColorMode
 
   const verifiedAt = user?.verifiedAt ?? null;
   const isVerified = verifiedAt !== null;
@@ -63,6 +64,24 @@ const ConfigScreen = () => {
     await signOut();
   };
 
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        profileContainer: {
+          paddingVertical: 8,
+        },
+        iconContainer: {
+          width: 36,
+          height: 36,
+          borderRadius: 18,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: gray100,
+        },
+      }),
+    [gray100]
+  );
+
   return (
     <BaseContainer disableBottomSafePadding={true} statusBarStyle="auto">
       <VStack flex={1} gap="$2">
@@ -70,7 +89,7 @@ const ConfigScreen = () => {
           title={t("config.title")}
           onPressNotifications={() => router.push("/notifications")}
           notificationsCount={notificationsCount}
-          hide={true}
+          hide
         />
 
         <ScrollView
@@ -86,7 +105,7 @@ const ConfigScreen = () => {
                 <HStack px="$1" flex={1} gap="$4" alignItems="center">
                   <GlueBox position="relative" width={82} height={82}>
                     <Avatar width={82} height={82}>
-                      <AvatarFallbackText size="2xl">
+                      <AvatarFallbackText size="$2xl">
                         {user?.name}
                       </AvatarFallbackText>
                       <AvatarImage
@@ -98,7 +117,11 @@ const ConfigScreen = () => {
 
                   <VStack flex={1} gap="$1">
                     <HStack alignItems="center" gap="$1">
-                      <ProfileName size="md" numberOfLines={1} style={{ flexShrink: 1 }}>
+                      <ProfileName
+                        size="md"
+                        numberOfLines={1}
+                        style={{ flexShrink: 1 }}
+                      >
                         {user?.name}
                       </ProfileName>
 
@@ -106,7 +129,7 @@ const ConfigScreen = () => {
                         <MaterialIcons
                           name="verified"
                           size={12}
-                          color={Colors.primaryDefault}
+                          color={primaryDefault} // HEX ok em RN puro
                           style={{ marginTop: 2 }}
                         />
                       )}
@@ -117,7 +140,8 @@ const ConfigScreen = () => {
                     </Paragraph>
                   </VStack>
 
-                  <ChevronRight size={20} color={Colors.gray300} />
+                  {/* Usa GSIcon para passar token direto */}
+                  <GSIcon as={ChevronRight} size="sm" color="$gray300" />
                 </HStack>
               </Pressable>
             </GlueBox>
@@ -127,19 +151,15 @@ const ConfigScreen = () => {
             <GlueBox px="$1" py="$2">
               <Title>{t("config.sections.theme")}</Title>
               <VStack space="xs" mt="$2">
- 
                 <ConfigItem
                   title={t("config.theme.darkMode")}
                   icon={SunMoon}
-                  onPress={() =>router.push("/(config)/(app)/themes")}
+                  onPress={() => router.push("/(config)/(app)/themes")}
                 />
-
               </VStack>
             </GlueBox>
 
-
-          <Divider />
-
+            <Divider />
 
             <GlueBox px="$1" py="$2">
               <Title>{t("config.sections.messages")}</Title>
@@ -147,7 +167,9 @@ const ConfigScreen = () => {
                 <ConfigItem
                   title={t("config.items.notifications")}
                   icon={Bell}
-                  onPress={() => router.push("/(config)/(message)/notifications")}
+                  onPress={() =>
+                    router.push("/(config)/(message)/notifications")
+                  }
                 />
                 <ConfigItem
                   title={t("config.items.setValues")}
@@ -220,16 +242,11 @@ const ConfigScreen = () => {
                     }
                   />
                 )}
-                <ConfigItem
-                  title={t("config.items.about")}
-                  icon={CircleAlert}
-                  onPress={() => router.push("/(config)/(app)/about")}
-                />
+                {/* Agora pode passar token direto — ConfigItem usa GSIcon */}
                 <ConfigItem
                   title={t("config.items.signOut")}
                   icon={LogOut}
-                  color="#FF3B30"
-                  textColor="#FF3B30"
+                  color="$negative"
                   onPress={() => setModalVisible(true)}
                 />
               </VStack>
@@ -248,22 +265,5 @@ const ConfigScreen = () => {
     </BaseContainer>
   );
 };
-
-const styles = StyleSheet.create({
-  profileContainer: {
-    paddingVertical: 8,
-  },
-  configItem: {
-    paddingVertical: 8,
-  },
-  iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Colors.gray100,
-  },
-});
 
 export default ConfigScreen;

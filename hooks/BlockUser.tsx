@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToken } from "tamagui";
 
 import { blockUser, unblockUser } from "@/connection/auth/UserConnection";
 

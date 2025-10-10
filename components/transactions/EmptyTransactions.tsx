@@ -1,6 +1,6 @@
 import React from "react";
 import { TouchableOpacity } from "react-native";
-import { Text, VStack, Box } from "@/gluestackComponents";
+import {Text, VStack, Box, useToken} from "@/gluestackComponents";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import { useTranslation } from "react-i18next";

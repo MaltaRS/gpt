@@ -15,16 +15,7 @@ import {
   Price,
 } from "@/components/typography";
 
-import {
-  HStack,
-  Avatar,
-  AvatarFallbackText,
-  AvatarImage,
-  VStack,
-  Pressable,
-  Box,
-  AvatarBadge,
-} from "@/gluestackComponents";
+import {HStack, Avatar, AvatarFallbackText, AvatarImage, VStack, Pressable, Box, AvatarBadge, useToken} from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { formatCentsToMoney } from "@/utils/money";
@@ -79,8 +70,8 @@ const RatingLikeButton = ({
   >
     <Heart
       size={15}
-      color={liked ? "#ea5f82" : "#D1D5DB"}
-      fill={liked ? "#ea5f82" : "none"}
+      color={liked ? "$rose400" : "$gray300"}
+      fill={liked ? "$rose400" : "none"}
     />
   </Pressable>
 );
@@ -274,7 +265,7 @@ export const ExploreCardList = ({
                 py="$2"
                 bgColor={Colors.primaryDefault}
                 borderRadius="$full"
-                shadowColor="#000000"
+                shadowColor="$black"
                 shadowOffset={{ width: 0, height: 3 }}
                 shadowOpacity={0.15}
                 shadowRadius={4}

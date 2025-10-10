@@ -7,15 +7,7 @@ import { Paragraph, Label } from "@/components/typography";
 import { useRouter } from "expo-router";
 
 import SimpleLineIcons from "@expo/vector-icons/SimpleLineIcons";
-import {
-    VStack,
-    ScrollView,
-    Box,
-    Input,
-    InputField,
-    InputIcon,
-    InputSlot,
-} from "@/gluestackComponents";
+import {VStack, ScrollView, Box, Input, InputField, InputIcon, InputSlot, useToken} from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
@@ -29,7 +21,7 @@ import { HeaderEdit } from "@/components/ui/HeaderEdit";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 // ===== Cor única (monocromática) =====
-const ICON_COLOR = "#000"; // Altere para qualquer cor
+const ICON_COLOR = "$black"; // Altere para qualquer cor
 
 type SocialIcon = {
     name: string;

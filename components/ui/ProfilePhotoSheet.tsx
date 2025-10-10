@@ -1,16 +1,4 @@
-import {
-    Button,
-    ButtonText,
-    VStack,
-    Text,
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    HStack,
-    Divider,
-} from "@/gluestackComponents";
+import {Button, ButtonText, VStack, Text, Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, HStack, Divider, useToken} from "@/gluestackComponents";
 
 import { Camera, ImagePlus, Trash2 } from "lucide-react-native";
 import { HeaderModal } from "./HeaderModal";
@@ -94,10 +82,10 @@ export const ProfilePhotoSheet = ({
                             $pressed={{ bg: "$gray100" }}
                         >
                             <HStack gap="$3" alignItems="center">
-                                <Trash2 size={24} color="#FF3B30" />
+                                <Trash2 size={24} color="$error500" />
                                 <ButtonText
                                     height="100%"
-                                    color="#FF3B30"
+                                    color="$error500"
                                     fontSize={17}
                                     textAlign="left"
                                 >

@@ -1,4 +1,4 @@
-import { HStack, VStack, Text, Image } from "@/gluestackComponents";
+import {HStack, VStack, Text, Image, useToken} from "@/gluestackComponents";
 import { Copy, Check } from "lucide-react-native";
 import React, { useState } from "react";
 import { ScrollView } from "react-native";
@@ -33,8 +33,8 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                 p="$4"
                 borderRadius={12}
                 borderWidth={1}
-                borderColor="#E0E0E0"
-                bgColor="#F9F9F9"
+                borderColor="$trueGray200"
+                bgColor="$warmGray50"
                 alignItems="center"
                 gap="$2"
                 w="100%"
@@ -42,7 +42,7 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                 <HStack alignItems="center" justifyContent="center" mb={2}>
                     <Check
                         size={64}
-                        color="#00B686"
+                        color="$emerald500"
                         style={{ marginRight: 8 }}
                     />
                 </HStack>
@@ -59,8 +59,8 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
             p="$4"
             borderRadius={12}
             borderWidth={1}
-            borderColor="#E0E0E0"
-            bgColor="#F9F9F9"
+            borderColor="$trueGray200"
+            bgColor="$warmGray50"
             alignItems="center"
             gap="$2"
             w="100%"
@@ -86,8 +86,8 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                 p="$2"
                 borderRadius={8}
                 borderWidth={1}
-                borderColor="#E0E0E0"
-                bgColor="#FFF"
+                borderColor="$trueGray200"
+                bgColor="$white"
                 w="100%"
                 alignItems="center"
                 justifyContent="space-between"
@@ -101,7 +101,7 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                     <Text
                         selectable
                         size="lg"
-                        color="#000"
+                        color="$black"
                         textAlign="left"
                         py="$1"
                         numberOfLines={1}
@@ -114,13 +114,13 @@ export const PixPaymentCard: React.FC<PixPaymentCardProps> = ({
                 {copied ? (
                     <Check
                         size={22}
-                        color="#00B686"
+                        color="$emerald500"
                         style={{ marginLeft: 8 }}
                     />
                 ) : (
                     <Copy
                         size={22}
-                        color="#00B686"
+                        color="$emerald500"
                         style={{ marginLeft: 8 }}
                         onPress={handleCopy}
                     />

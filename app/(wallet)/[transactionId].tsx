@@ -1,5 +1,4 @@
 import React, { Fragment, useState } from "react";
-import { useToken } from "@gluestack-style/react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -16,14 +15,13 @@ import {
   Avatar,
   AvatarFallbackText,
   AvatarImage,
+  Icon,
 } from "@/gluestackComponents";
 
-import { Download, Shield, Info, MessageCircle } from "lucide-react-native";
+import { Download, Shield, Info, MessageCircle, MoreVertical } from "lucide-react-native";
 
 import { PaymentMethodsDetails } from "@/components/payment/PaymentMethodsDetails";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { Feather } from "@expo/vector-icons";
-import { Colors } from "@/constants/Colors";
 import { GoBack } from "@/components/ui/GoBack";
 import TitleInfo from "@/components/ui/TitleInfo";
 import { Notice } from "@/components/ui/Notice";
@@ -36,7 +34,7 @@ import { PaymentMediation } from "@/components/payment/PaymentMediation";
 
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatDate } from "@/utils/formatters";
-import { Paragraph, ProfileName, Tag, Title,Label } from "@/components/typography";
+import { Paragraph, ProfileName, Tag, Title, Label } from "@/components/typography";
 
 export default function DetailInfoMsgScreen() {
   const { t } = useTranslation();
@@ -67,29 +65,25 @@ export default function DetailInfoMsgScreen() {
   const LocalHeaderContainer = () => (
     <HStack justifyContent="space-between" alignItems="center">
       <GoBack onPress={() => router.back()} />
-      <Title
-        flex={1}
-        textAlign="center"
-        size="md"
-      >
+      <Title flex={1} textAlign="center" size="md">
         {t("transactionDetails.title")}
       </Title>
+
       <Menu
         placement="bottom right"
-        bgColor="$white"
+        bg="$white"
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
           <Pressable
             p="$2"
-            borderRadius="full"
+            rounded="$full"
             alignItems="center"
             justifyContent="center"
-            backgroundColor={Colors.gray100}
-            rounded={18}
+            bg="$background100"
             {...triggerProps}
           >
-            <Feather name="more-vertical" size={18} color={Colors.gray800} />
+            <Icon as={MoreVertical} size="sm" color="$text800" />
           </Pressable>
         )}
       >
@@ -101,10 +95,10 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue={t("transactionDetails.menu.receipt")}
         >
-          <Download size={16} color={Colors.gray800} style={{marginRight: 12}} />
-          <Paragraph size="sm" >
-            {t("transactionDetails.menu.receipt")}
-          </Paragraph>
+          <HStack alignItems="center" space="sm">
+            <Icon as={Download} size="sm" color="$text800" />
+            <Paragraph size="sm">{t("transactionDetails.menu.receipt")}</Paragraph>
+          </HStack>
         </Menu.Item>
 
         <Menu.Item
@@ -115,11 +109,10 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue={t("transactionDetails.menu.mediation")}
         >
-          <Shield size={16} color={Colors.gray800} style={{marginRight: 12}} />
-           <Paragraph size="sm" >
-            {t("transactionDetails.menu.mediation")}
-          </Paragraph>
-         
+          <HStack alignItems="center" space="sm">
+            <Icon as={Shield} size="sm" color="$text800" />
+            <Paragraph size="sm">{t("transactionDetails.menu.mediation")}</Paragraph>
+          </HStack>
         </Menu.Item>
 
         <Menu.Item
@@ -135,10 +128,10 @@ export default function DetailInfoMsgScreen() {
           pl="$4"
           textValue={t("transactionDetails.menu.help")}
         >
-          <Info size={16} color={Colors.gray800} style={{marginRight: 12}} />
-          <Paragraph size="sm" >
-            {t("transactionDetails.menu.help")}
-          </Paragraph>
+          <HStack alignItems="center" space="sm">
+            <Icon as={Info} size="sm" color="$text800" />
+            <Paragraph size="sm">{t("transactionDetails.menu.help")}</Paragraph>
+          </HStack>
         </Menu.Item>
       </Menu>
     </HStack>
@@ -157,21 +150,14 @@ export default function DetailInfoMsgScreen() {
       <TitleInfo title={t("transactionDetails.senderInfo")} />
 
       <HStack alignItems="center" px="$2" gap="$4">
-        <Avatar
-          size="md"
-        >
+        <Avatar size="md">
           <AvatarFallbackText size="2xl">{name}</AvatarFallbackText>
-          <AvatarImage
-            source={logo ? { uri: logo } : undefined}
-            alt={`Foto de perfil de ${name}`}
-          />
+          <AvatarImage source={logo ? { uri: logo } : undefined} alt={`Foto de perfil de ${name}`} />
         </Avatar>
 
         <VStack flex={1}>
-          <ProfileName>
-            {name}
-          </ProfileName>
-          <Tag size="xs" color="$gray500" >
+          <ProfileName>{name}</ProfileName>
+          <Tag size="xs" color="$gray500">
             {description}
           </Tag>
         </VStack>
@@ -180,12 +166,12 @@ export default function DetailInfoMsgScreen() {
           <Pressable
             onPress={() => router.push(`/(conversations)/${conversationId}`)}
             p="$2"
-            borderRadius="$md"
-            backgroundColor={Colors.blue50}
+            rounded="$md"
+            bg="$primaryLight"
             borderWidth={1}
-            borderColor={Colors.blue200}
+            borderColor="$primaryDefault"
           >
-            <MessageCircle size={20} color={Colors.blue600} />
+            <Icon as={MessageCircle} size="sm" color="$primaryDefault" />
           </Pressable>
         )}
       </HStack>
@@ -202,14 +188,8 @@ export default function DetailInfoMsgScreen() {
     description?: string;
   }) => (
     <HStack gap="$4" alignItems="center" justifyContent="space-between">
-      <Paragraph size="sm" >
-        {title}
-      </Paragraph>
-      {description && (
-        <Paragraph size="sm"  >
-          {description}
-        </Paragraph>
-      )}
+      <Paragraph size="sm">{title}</Paragraph>
+      {description && <Paragraph size="sm">{description}</Paragraph>}
     </HStack>
   );
 
@@ -231,19 +211,15 @@ export default function DetailInfoMsgScreen() {
   const TitleTypeMensage = () => (
     <VStack>
       <VStack gap="$2">
-        <Label >{t("transactionDetails.transactionDetails")}</Label>
+        <Label>{t("transactionDetails.transactionDetails")}</Label>
         <HStack justifyContent="space-between">
-          <Paragraph size="sm" >
-            {t("transactionDetails.type")}
-          </Paragraph>
+          <Paragraph size="sm">{t("transactionDetails.type")}</Paragraph>
           <Paragraph size="sm" weight="semibold">
             {getTransactionTypeDescription()}
           </Paragraph>
         </HStack>
         <HStack justifyContent="space-between">
-          <Paragraph size="sm" >
-            {t("transactionDetails.subject")}
-          </Paragraph>
+          <Paragraph size="sm">{t("transactionDetails.subject")}</Paragraph>
           <Paragraph size="sm" weight="semibold">
             {getTitleTypeMensage()}
           </Paragraph>
@@ -282,20 +258,21 @@ export default function DetailInfoMsgScreen() {
     }
   };
 
+  // Usa apenas tokens existentes do tema
   const getStatusColor = (availability: string) => {
     switch (availability) {
       case "AVAILABLE":
-        return { bg: "#E4FAE6", text: "green", label: t("transactionDetails.status.available") };
+        return { bg: "$green100", text: "$green700", label: t("transactionDetails.status.available") };
       case "WAITING":
-        return { bg: "#FEF3C7", text: "#D97706", label: t("transactionDetails.status.pending") };
+        return { bg: "$amber100", text: "$amber600", label: t("transactionDetails.status.pending") };
       case "PENDING":
-        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.waiting") };
+        return { bg: "$gray100", text: "$gray600", label: t("transactionDetails.status.waiting") };
       case "ANALYSIS":
-        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.underAnalysis") };
+        return { bg: "$gray100", text: "$gray600", label: t("transactionDetails.status.underAnalysis") };
       case "CANCELLED":
-        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.status.cancelled") };
+        return { bg: "$gray100", text: "$gray600", label: t("transactionDetails.status.cancelled") };
       default:
-        return { bg: "#F3F4F6", text: "#6B7280", label: t("transactionDetails.notInformed") };
+        return { bg: "$gray100", text: "$gray600", label: t("transactionDetails.notInformed") };
     }
   };
 
@@ -360,12 +337,7 @@ export default function DetailInfoMsgScreen() {
           <VStack width="$full" gap="$2">
             <HStack alignItems="center" justifyContent="space-between">
               <Label>{t("transactionDetails.paymentDetails")}</Label>
-              <VStack
-                alignItems="center"
-                justifyContent="center"
-                borderRadius={30}
-                backgroundColor={statusInfo.bg}
-              >
+              <VStack alignItems="center" justifyContent="center" rounded={30} bg={statusInfo.bg}>
                 <Text px="$4" py="$2" fontSize="$2xs" color={statusInfo.text} bold>
                   {statusInfo.label}
                 </Text>
@@ -406,12 +378,12 @@ export default function DetailInfoMsgScreen() {
                 />
               </VStack>
               <Divider />
-              
-                            <ValorDetails
-                              title={t("transactionDetails.totalAmount")}
-                              description={formatAmount(transaction.amount)}
-                            />
-                            <Divider />
+
+              <ValorDetails
+                title={t("transactionDetails.totalAmount")}
+                description={formatAmount(transaction.amount)}
+              />
+              <Divider />
             </Fragment>
           )}
 
@@ -441,4 +413,3 @@ export default function DetailInfoMsgScreen() {
     </Fragment>
   );
 }
-

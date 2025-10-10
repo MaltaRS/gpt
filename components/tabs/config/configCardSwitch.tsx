@@ -1,12 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-    Divider,
-    HStack,
-    Pressable,
-    Text,
-    VStack,
-    Switch,
-} from "@/gluestackComponents";
+import {Divider, HStack, Pressable, Text, VStack, Switch, useToken} from "@/gluestackComponents";
 
 type ConfigCardItem = {
     title: string;
@@ -46,7 +39,7 @@ export const ConfigCardSwitch = ({ items }: ConfigCardProps) => {
     };
 
     return (
-        <VStack bgColor="#fff" pl="$4" borderRadius={20} elevation={2}>
+        <VStack bgColor="$white" pl="$4" borderRadius={20} elevation={2}>
             {items.map((item, index) => (
                 <Pressable key={item.title}>
                     <HStack
@@ -66,9 +59,9 @@ export const ConfigCardSwitch = ({ items }: ConfigCardProps) => {
                         <Switch
                             value={switchStates[item.title] ?? false}
                             onValueChange={() => toggleSwitch(item.title)}
-                            trackColor={{ false: "#ccc", true: "#00A8FF" }}
+                            trackColor={{ false: "$background0", true: "$primaryDefault" }}
                             thumbColor={
-                                switchStates[item.title] ? "#fff" : "#f4f4f4"
+                                switchStates[item.title] ? "$white" : "$warmGray100"
                             }
                         />
                     </HStack>

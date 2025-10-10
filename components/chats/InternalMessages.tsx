@@ -6,19 +6,7 @@ import { PaymentItems } from "@/app/(conversations)/[conversationId]";
 import { MessagesPayload } from "@/connection/conversations/ConversationConnection";
 import { useTranslation } from "react-i18next";
 
-import {
-  Actionsheet,
-  ActionsheetDragIndicatorWrapper,
-  ActionsheetDragIndicator,
-  ActionsheetBackdrop,
-  ActionsheetContent,
-  ActionsheetItem,
-  ButtonText,
-  Divider,
-  HStack,
-  Text,
-  VStack,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetDragIndicatorWrapper, ActionsheetDragIndicator, ActionsheetBackdrop, ActionsheetContent, ActionsheetItem, ButtonText, Divider, HStack, Text, VStack, useToken} from "@/gluestackComponents";
 import { toast } from "burnt";
 
 import { ConversationPriority } from "@/Context/ChatProvider";
@@ -505,7 +493,7 @@ export const InternalMessages = ({
         statusBarTranslucent
         onRequestClose={() => setNewCardOpen(false)}
       >
-        <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: "$white" }}>
           <NewCard onClose={() => setNewCardOpen(false)} />
         </SafeAreaView>
       </Modal>

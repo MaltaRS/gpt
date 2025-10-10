@@ -49,6 +49,8 @@ import {
 } from "@/connection/wallet/InstitutionConnection";
 
 export default function ListInstitution() {
+  const [gray400, gray800, primaryDefault, secondary500] = useToken('colors', ['gray400', 'gray800', 'primaryDefault', 'secondary500']);
+
   const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
   const { t } = useTranslation();
@@ -184,7 +186,7 @@ export default function ListInstitution() {
           <Image
             source={{ uri: institution.image }}
             alt={institution.name}
-            style={{ marginLeft: 1, height: 72, width: 72, borderRadius: 10, shadowColor: "#000000", shadowOpacity: 0.15, shadowRadius: 2, elevation: 2 }}
+            style={{ marginLeft: 1, height: 72, width: 72, borderRadius: 10, shadowColor: "$black", shadowOpacity: 0.15, shadowRadius: 2, elevation: 2 }}
           />
 
           <VStack
@@ -201,7 +203,7 @@ export default function ListInstitution() {
               <MaterialIcons
                 name="verified"
                 size={12}
-                color={Colors.primaryDefault}
+                color={primaryDefault}
               />
             </HStack>
 
@@ -228,7 +230,7 @@ export default function ListInstitution() {
         textAlign="center"
         fontFamily="$Inter_500Medium"
         fontSize={16}
-        color={Colors.gray800}
+        color={gray800}
         lineHeight={24}
       >
         {t("donations.title")}
@@ -242,7 +244,7 @@ export default function ListInstitution() {
             params: { category:  t("donations.title") },
           })
         }>
-            <MaterialCommunityIcons name="help-circle-outline" size={22} color={Colors.gray800} />
+            <MaterialCommunityIcons name="help-circle-outline" size={22} color={gray800} />
               
           </Pressable>
       
@@ -284,14 +286,14 @@ export default function ListInstitution() {
         >
           <InputSlot pl="$5" alignItems="center">
             <InputIcon>
-              <Search size={18} color={Colors.gray400} />
+              <Search size={18} color={gray400} />
             </InputIcon>
           </InputSlot>
           <InputField
             pl="$3"
             bgColor="$gray100"
             placeholder={t("donations.searchPlaceholder")}
-            placeholderTextColor={Colors.gray400}
+            placeholderTextColor={gray400}
             size="md"
             value={search}
             onChangeText={setSearch}
@@ -299,7 +301,7 @@ export default function ListInstitution() {
           {search.trim() !== "" && (
             <InputSlot bgColor="$gray100" pr="$3" pt="$1" onPress={() => setSearch("")}>
               <InputIcon>
-                <X size={20} color="#62656b" />
+                <X size={20} color={secondary500} />
               </InputIcon>
             </InputSlot>
           )}

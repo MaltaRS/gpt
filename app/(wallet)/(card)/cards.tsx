@@ -42,7 +42,7 @@ export default function MyCartsScreen() {
                                 <Fragment key={index}>
                                     <HStack
                                         borderWidth={1}
-                                        borderColor="#999"
+                                        borderColor="$background0"
                                         padding={15}
                                         borderRadius={10}
                                         alignItems="center"
@@ -50,7 +50,7 @@ export default function MyCartsScreen() {
                                         height={85}
                                         justifyContent="space-between"
                                         marginTop={20}
-                                        backgroundColor="#fff"
+                                        backgroundColor="$white"
                                     >
                                         <HStack alignItems="center" gap="$4">
                                             <SkeletonBox

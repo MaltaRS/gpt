@@ -1,34 +1,31 @@
 import React, { useMemo, useState } from "react";
-import { useToken } from "@gluestack-style/react";
 import { KeyboardAvoidingView, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-
 import {
-  VStack,
-  HStack,
-  Text,
-  Input,
-  InputSlot,
-  InputIcon,
-  InputField,
-  Pressable,
-  Menu,
-  Spinner,
-  Box,
-  Divider,
   Actionsheet,
   ActionsheetBackdrop,
   ActionsheetContent,
   ActionsheetDragIndicator,
   ActionsheetDragIndicatorWrapper,
-  Textarea,
-  TextareaInput,
   Avatar,
   AvatarFallbackText,
+  Box,
+  Divider,
+  HStack,
+  Input,
+  InputField,
+  InputIcon,
+  InputSlot,
+  Menu,
+  Pressable,
+  Spinner,
+  Text,
+  Textarea,
+  TextareaInput,
+  VStack,
+  Icon,
 } from "@/gluestackComponents";
-
-import { Colors } from "@/constants/Colors";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { GoBack } from "@/components/ui/GoBack";
 import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
@@ -37,7 +34,6 @@ import {
   Search,
   X,
   RefreshCcw,
-  LifeBuoy,
   FilePlus2,
   ChevronRight,
   Inbox,
@@ -56,35 +52,37 @@ import {
 } from "@/connection/help/SupportService";
 import { formatDate } from "@/utils/formatters";
 
-// helpers visuais
+/** Chips de status -> sempre retornam TOKENS, não hex */
 function statusChip(status?: HelpTicket["status"]) {
   switch (status) {
     case "OPEN":
-      return { bg: "#E0F2FE", text: "#0369A1", label: "Aberto" };
+      return { bg: "$blue100", text: "$blue800", label: "Aberto" };
     case "IN_PROGRESS":
-      return { bg: "#FEF3C7", text: "#B45309", label: "Em andamento" };
+      return { bg: "$amber100", text: "$amber800", label: "Em andamento" };
     case "PENDING":
-      return { bg: "#F3F4F6", text: "#6B7280", label: "Pendente" };
+      return { bg: "$gray100", text: "$gray600", label: "Pendente" };
     case "RESOLVED":
-      return { bg: "#ECFDF5", text: "#065F46", label: "Resolvido" };
+      return { bg: "$emerald100", text: "$emerald800", label: "Resolvido" };
     case "CLOSED":
-      return { bg: "#F3F4F6", text: "#6B7280", label: "Fechado" };
+      return { bg: "$gray100", text: "$gray600", label: "Fechado" };
     default:
-      return { bg: "#F3F4F6", text: "#6B7280", label: "—" };
+      return { bg: "$gray100", text: "$gray600", label: "—" };
   }
 }
 
-function categoryIcon(cat: HelpCategoryCode) {
+/** Ícone por categoria -> usa <Icon as={...} color="$token" /> */
+function CategoryIcon({ cat }: { cat: HelpCategoryCode }) {
+  const baseProps = { size: "sm" as const, color: "$blue600" };
   switch (cat) {
     case "payment":
-      return <Octicons name="credit-card" size={18} color={Colors.blue600} />;
+      return <Icon as={Octicons} name="credit-card" {...baseProps} />;
     case "account":
-      return <Octicons name="person" size={18} color={Colors.blue600} />;
+      return <Icon as={Octicons} name="person" {...baseProps} />;
     case "message":
-      return <Octicons name="comment-discussion" size={18} color={Colors.blue600} />;
+      return <Icon as={Octicons} name="comment-discussion" {...baseProps} />;
     case "other":
     default:
-      return <Octicons name="question" size={18} color={Colors.blue600} />;
+      return <Icon as={Octicons} name="question" {...baseProps} />;
   }
 }
 
@@ -179,25 +177,26 @@ export default function TicketsScreen() {
         textAlign="center"
         fontFamily="$Inter_500Medium"
         fontSize={16}
-        color={Colors.gray800}
+        color="$gray800"
         lineHeight={24}
       >
         Meus chamados
       </Text>
+
       <Menu
         placement="bottom right"
-        bgColor="$white"
+        bgColor="$background0"
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
           <Pressable
             p="$2"
-            borderRadius="full"
+            borderRadius="$full"
             alignItems="center"
             justifyContent="center"
             {...triggerProps}
           >
-            <MaterialIcons name="support-agent" size={24} color={Colors.gray800} />
+            <Icon as={MaterialIcons} name="support-agent" size="lg" color="$gray800" />
           </Pressable>
         )}
       >
@@ -209,8 +208,8 @@ export default function TicketsScreen() {
           pl="$4"
           textValue="Abrir chamado"
         >
-          <FilePlus2 size={16} color={Colors.gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+          <Icon as={FilePlus2} size="sm" color="$gray800" />
+          <Text ml="$3" fontSize={14} color="$text900" fontWeight="$medium">
             Abrir chamado
           </Text>
         </Menu.Item>
@@ -223,8 +222,8 @@ export default function TicketsScreen() {
           pl="$4"
           textValue="Atualizar"
         >
-          <RefreshCcw size={16} color={Colors.gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+          <Icon as={RefreshCcw} size="sm" color="$gray800" />
+          <Text ml="$3" fontSize={14} color="$text900" fontWeight="$medium">
             Atualizar
           </Text>
         </Menu.Item>
@@ -248,7 +247,7 @@ export default function TicketsScreen() {
         >
           <InputSlot bgColor="$gray100" pl="$5">
             <InputIcon>
-              <Search size={18} color={Colors.gray400} />
+              <Icon as={Search} size="sm" color="$text400" />
             </InputIcon>
           </InputSlot>
 
@@ -257,7 +256,7 @@ export default function TicketsScreen() {
             bgColor="$gray100"
             placeholder="Pesquisar chamados"
             fontFamily="$Inter_400Regular"
-            placeholderTextColor={Colors.gray400}
+            placeholderTextColor="$text400"
             size="md"
             value={search}
             onChangeText={setSearch}
@@ -266,7 +265,7 @@ export default function TicketsScreen() {
           {search.trim() !== "" && (
             <InputSlot pr="$3" pt="$1" onPress={() => setSearch("")}>
               <InputIcon>
-                <X size={18} color="#62656b" />
+                <Icon as={X} size="sm" color="$secondary500" />
               </InputIcon>
             </InputSlot>
           )}
@@ -283,8 +282,8 @@ export default function TicketsScreen() {
 
         {!ticketsQuery.isLoading && latestTickets.length === 0 && (
           <VStack alignItems="center" justifyContent="center" py="$10" gap="$3">
-            <Inbox size={28} color={Colors.gray400} />
-            <Text color="$gray500">Nenhum chamado encontrado</Text>
+            <Icon as={Inbox} size="md" color="$text400" />
+            <Text color="$text500">Nenhum chamado encontrado</Text>
           </VStack>
         )}
 
@@ -295,10 +294,10 @@ export default function TicketsScreen() {
               key={t.id}
               onPress={() => setOpenDetailsId(t.id)}
               p="$3"
-              bg="$white"
+              bg="$background0"
               rounded="$lg"
               borderWidth={1}
-              borderColor="$gray200"
+              borderColor="$border200"
               mb="$2"
             >
               <HStack alignItems="center" justifyContent="space-between" gap="$3">
@@ -311,8 +310,9 @@ export default function TicketsScreen() {
                     alignItems="center"
                     justifyContent="center"
                   >
-                    {categoryIcon(t.category)}
+                    <CategoryIcon cat={t.category} />
                   </Box>
+
                   <VStack flex={1} gap="$1">
                     <HStack alignItems="center" justifyContent="space-between">
                       <Text
@@ -322,13 +322,15 @@ export default function TicketsScreen() {
                       >
                         {t.subject || labelFromCategory(t.category)}
                       </Text>
-                      <Text fontSize="$2xs" color="$gray500" ml="$2">
+                      <Text fontSize="$2xs" color="$text500" ml="$2">
                         {formatDate(t.updatedAt)}
                       </Text>
                     </HStack>
-                    <Text numberOfLines={1} color="$gray600" fontSize="$xs">
+
+                    <Text numberOfLines={1} color="$text600" fontSize="$xs">
                       {t.lastMessagePreview || "Sem mensagens"}
                     </Text>
+
                     <HStack mt="$1" alignItems="center" gap="$2">
                       <Box
                         bg={chip.bg}
@@ -342,6 +344,7 @@ export default function TicketsScreen() {
                           {chip.label}
                         </Text>
                       </Box>
+
                       {t.unread ? (
                         <Box
                           bg="$red500"
@@ -355,7 +358,8 @@ export default function TicketsScreen() {
                     </HStack>
                   </VStack>
                 </HStack>
-                <ChevronRight size={18} color={Colors.gray400} />
+
+                <Icon as={ChevronRight} size="sm" color="$text400" />
               </HStack>
             </Pressable>
           );
@@ -364,23 +368,17 @@ export default function TicketsScreen() {
 
       {/* Actionsheet de Detalhes */}
       <Actionsheet isOpen={!!openDetailsId} onClose={() => setOpenDetailsId(null)} zIndex={999}>
-        <ActionsheetBackdrop backgroundColor="#0006" />
+        <ActionsheetBackdrop backgroundColor="$black6" />
         <ActionsheetContent
-          bgColor="#FFF"
+          bgColor="$background0"
           borderTopLeftRadius={18}
           borderTopRightRadius={18}
           px={0}
           pt={0}
-          style={{
-            minHeight: 420,
-            borderTopWidth: 0,
-            shadowColor: "#000",
-            shadowOpacity: 0.03,
-            elevation: 5,
-          }}
+          // sem shadowColor em RN (evita hexa) — rely no tema
         >
           <ActionsheetDragIndicatorWrapper>
-            <ActionsheetDragIndicator bgColor="#E5E5E5" />
+            <ActionsheetDragIndicator bgColor="$text100" />
           </ActionsheetDragIndicatorWrapper>
 
           {/* Header do detalhe */}
@@ -397,18 +395,18 @@ export default function TicketsScreen() {
 
             <Menu
               placement="bottom right"
-              bgColor="$white"
+              bgColor="$background0"
               rounded={12}
               py="$0"
               trigger={({ ...triggerProps }) => (
                 <Pressable
                   p="$2"
-                  borderRadius="full"
+                  borderRadius="$full"
                   alignItems="center"
                   justifyContent="center"
                   {...triggerProps}
                 >
-                  <RefreshCcw size={18} color={Colors.gray800} />
+                  <Icon as={RefreshCcw} size="sm" color="$gray800" />
                 </Pressable>
               )}
             >
@@ -430,9 +428,9 @@ export default function TicketsScreen() {
                 {closeMutation.isPending ? (
                   <Spinner size="small" />
                 ) : (
-                  <CheckCircle2 size={16} color={Colors.gray800} />
+                  <Icon as={CheckCircle2} size="sm" color="$gray800" />
                 )}
-                <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+                <Text ml="$3" fontSize={14} color="$text900" fontWeight="$medium">
                   Encerrar chamado
                 </Text>
               </Menu.Item>
@@ -457,9 +455,9 @@ export default function TicketsScreen() {
                 {reopenMutation.isPending ? (
                   <Spinner size="small" />
                 ) : (
-                  <RefreshCcw size={16} color={Colors.gray800} />
+                  <Icon as={RefreshCcw} size="sm" color="$gray800" />
                 )}
-                <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
+                <Text ml="$3" fontSize={14} color="$text900" fontWeight="$medium">
                   Reabrir chamado
                 </Text>
               </Menu.Item>
@@ -490,17 +488,18 @@ export default function TicketsScreen() {
                         <AvatarFallbackText>Suporte</AvatarFallbackText>
                       </Avatar>
                     )}
+
                     <Box
                       maxWidth="80%"
-                      bg={isMine ? Colors.blue50 : "$gray100"}
+                      bg={isMine ? "$blue50" : "$gray100"}
                       px="$3"
                       py="$2"
                       rounded="$lg"
                       borderWidth={1}
-                      borderColor={isMine ? Colors.blue200 : "$gray200"}
+                      borderColor={isMine ? "$blue200" : "$gray200"}
                     >
                       <Text color="$gray800">{m.body}</Text>
-                      <Text mt="$1" fontSize="$2xs" color="$gray500">
+                      <Text mt="$1" fontSize="$2xs" color="$text500">
                         {formatDate(m.createdAt)}
                       </Text>
                     </Box>
@@ -511,8 +510,8 @@ export default function TicketsScreen() {
             {!selectedTicketQuery.isLoading &&
               !selectedTicketQuery.data?.messages?.length && (
                 <HStack alignItems="center" justifyContent="center" py="$6" gap="$2">
-                  <Inbox size={18} color={Colors.gray400} />
-                  <Text color="$gray500">Sem mensagens ainda</Text>
+                  <Icon as={Inbox} size="sm" color="$text400" />
+                  <Text color="$text500">Sem mensagens ainda</Text>
                 </HStack>
               )}
           </VStack>
@@ -537,7 +536,7 @@ export default function TicketsScreen() {
                   value={replyText}
                   onChangeText={setReplyText}
                   placeholder="Escreva sua mensagem..."
-                  style={{ color: "#222", fontSize: 15, backgroundColor: "transparent" }}
+                  // sem color hexa aqui; deixamos o tema cuidar do texto
                   maxLength={1000}
                   multiline
                 />
@@ -556,8 +555,8 @@ export default function TicketsScreen() {
                   borderColor="$gray200"
                 >
                   <HStack alignItems="center" gap="$2">
-                    <Paperclip size={16} color={Colors.gray600} />
-                    <Text color="$gray600">Anexar</Text>
+                    <Icon as={Paperclip} size="sm" color="$text600" />
+                    <Text color="$text600">Anexar</Text>
                   </HStack>
                 </Pressable>
 
@@ -567,15 +566,15 @@ export default function TicketsScreen() {
                   px="$4"
                   py="$3"
                   rounded="$full"
-                  bg={replyText.trim() ? Colors.primaryDefault : "#B2D4F7"}
+                  bg={replyText.trim() ? "$primaryDefault" : "$primaryLight"}
                 >
                   <HStack alignItems="center" gap="$2">
                     {replyMutation.isPending ? (
-                      <Spinner color="$white" />
+                      <Spinner color="$background0" />
                     ) : (
-                      <Send size={16} color="#fff" />
+                      <Icon as={Send} size="sm" color="$background0" />
                     )}
-                    <Text color="$white" fontFamily="$Inter_600SemiBold">
+                    <Text color="$background0" fontFamily="$Inter_600SemiBold">
                       Enviar
                     </Text>
                   </HStack>
@@ -586,7 +585,6 @@ export default function TicketsScreen() {
         </ActionsheetContent>
       </Actionsheet>
 
-      {/* Modal: Abrir novo chamado */}
       <HelpNewTicket isOpen={showNewTicket} onClose={() => setShowNewTicket(false)} />
     </BaseContainer>
   );

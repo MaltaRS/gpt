@@ -51,9 +51,9 @@ export const FaceTecVerificationModal: React.FC<
     const toText = (val: unknown) =>
         typeof val === "string" ? val : ((val as any)?.message ?? String(val));
 
-    const COLOR_READY = (Colors as any)?.error600 ?? "#DC2626";
-    const COLOR_SCANNING = (Colors as any)?.primaryDefault ?? "#1E90FF";
-    const COLOR_PROCESSING = (Colors as any)?.success600 ?? "#16A34A";
+    const COLOR_READY = (Colors as any)?.error600 ?? "$red600";
+    const COLOR_SCANNING = (Colors as any)?.primaryDefault ?? "$darkBlue400";
+    const COLOR_PROCESSING = (Colors as any)?.success600 ?? "$green600";
 
     const handleStartVerification = async () => {
         if (!isInitialized) {
@@ -124,8 +124,8 @@ export const FaceTecVerificationModal: React.FC<
 
     return (
         <Modal isOpen={isOpen} onClose={handleCancel} size="md">
-            <ModalBackdrop bgColor="#000" />
-            <ModalContent bgColor="#fff">
+            <ModalBackdrop bgColor="$black" />
+            <ModalContent bgColor="$white">
                 <ModalBody>
                     <VStack space="lg" alignItems="center" py="$4">
                         <VStack alignItems="center" space="md">
@@ -210,7 +210,7 @@ export const FaceTecVerificationModal: React.FC<
                                     onPress={handleCancel}
                                     disabled={isVerifying}
                                 >
-                                    <ButtonText color="#fff">
+                                    <ButtonText color="$white">
                                         Cancelar
                                     </ButtonText>
                                 </Button>
@@ -223,7 +223,7 @@ export const FaceTecVerificationModal: React.FC<
                                         isVerifying
                                     }
                                 >
-                                    <ButtonText color="#fff">
+                                    <ButtonText color="$white">
                                         Verificar
                                     </ButtonText>
                                 </Button>

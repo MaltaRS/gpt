@@ -1,15 +1,7 @@
 import { View, ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { 
-    Text,
-    VStack,
-    HStack,
-    Heading,
-    Box,
-    Button,
-    ButtonText
-} from "@/gluestackComponents";
+import {Text, VStack, HStack, Heading, Box, Button, ButtonText, useToken} from "@/gluestackComponents";
 
 import AntDesign from '@expo/vector-icons/AntDesign';
 
@@ -64,7 +56,7 @@ export default function ModalScreen() {
                         style={{
                             width: 356, 
                             height: 48,
-                            backgroundColor: '#C82844', 
+                            backgroundColor: '$negative', 
                             borderRadius: 40, 
                             marginTop: 20
                         }}
@@ -158,8 +150,8 @@ export default function ModalScreen() {
     };
 
     return (
-        <ScrollView style={{ flex: 1, backgroundColor: '#fff' }}>
-            <View style={{ flex: 1, backgroundColor: '#FFF' }}>
+        <ScrollView style={{ flex: 1, backgroundColor: '$white' }}>
+            <View style={{ flex: 1, backgroundColor: '$white' }}>
                 <VStack style={{ marginTop: 20 }}>
                     <VStack style={{ width: '100%', padding: 15 }}>
                         <Heading size="md">

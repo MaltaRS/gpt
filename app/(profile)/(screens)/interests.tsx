@@ -220,7 +220,7 @@ const InterestsScreen = () => {
                     onPress={handleSave}
                 >
                     {isPending ? (
-                        <ActivityIndicator size="small" color="#fff" />
+                        <ActivityIndicator size="small" color="$white" />
                     ) : (
                         <ButtonText>Salvar</ButtonText>
                     )}

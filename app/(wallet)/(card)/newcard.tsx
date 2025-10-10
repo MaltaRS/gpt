@@ -219,14 +219,14 @@ export default function NewCard({ onClose }: NewCardProps) {
                 onChangeText={onChange}
                 mask={documentMask}
                 placeholder={documentPlaceholder}
-                placeholderTextColor="#9ca3af"
+                placeholderTextColor="$gray400"
                 keyboardType="numeric"
                 style={{
                   fontSize: 16,
                   fontFamily: "Inter_400Regular",
                   flex: 1,
                   paddingHorizontal: 16,
-                  color: errors.document ? "#ef4444" : "#111827",
+                  color: errors.document ? "$red500" : "$gray900",
                   height: "100%",
                 }}
               />

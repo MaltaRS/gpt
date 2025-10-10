@@ -1,5 +1,5 @@
 import React from "react";
-import { Box, HStack, VStack, Text } from "@/gluestackComponents";
+import {Box, HStack, VStack, Text, useToken} from "@/gluestackComponents";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import type { ComponentProps } from "react";

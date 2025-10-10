@@ -1,10 +1,11 @@
-// src/components/branding/AppLogo.tsx
 import { HStack, View } from "@/gluestackComponents";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
+import { useToken } from "@/gluestackComponents";
+const colorVar = useToken("colors", "primaryDefault"); // ou outro token apropriado
 
 type AppLogoProps = {
-  color?: string; // ✅ nova prop para cor
+  color?: string; 
   iconWidth?: number;
   iconHeight?: number;
   wordmarkWidth?: number;

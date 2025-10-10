@@ -1,4 +1,4 @@
-import { Input as InputThemed } from "@/gluestackComponents";
+import {Input as InputThemed, useToken} from "@/gluestackComponents";
 
 import { Colors } from "@/constants/Colors";
 

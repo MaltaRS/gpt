@@ -1,12 +1,5 @@
 import { User } from "@/Context/AuthProvider";
-import {
-    HStack,
-    Box,
-    VStack,
-    Text,
-    Image,
-    Pressable,
-} from "@/gluestackComponents";
+import {HStack, Box, VStack, Text, Image, Pressable, useToken} from "@/gluestackComponents";
 
 import { useDateFormatters } from "@/utils/dateFormat"; // <-- usa o HOOK
 import Read from "@/assets/icons/appIcons/read.svg";
@@ -83,7 +76,7 @@ export const Message = ({ isFirst, message, user, contact }: MessageProps) => {
         <VStack mb="$3" mt={isFirst ? "$2" : "$0"}>
             <HStack justifyContent={isLoggedUser ? "flex-end" : "flex-start"}>
                 <Box
-                    bgColor={isLoggedUser ? "$gray200" : "#DDF4FE"}
+                    bgColor={isLoggedUser ? "$gray200" : "$chatBackground"}
                     px="$4"
                     py="$2"
                     rounded={20}

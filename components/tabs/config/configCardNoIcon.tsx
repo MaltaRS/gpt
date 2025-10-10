@@ -1,10 +1,4 @@
-import {
-    Divider,
-    HStack,
-    Pressable,
-    Text,
-    VStack,
-} from "@/gluestackComponents";
+import {Divider, HStack, Pressable, Text, VStack, useToken} from "@/gluestackComponents";
 import { useRouter } from "expo-router";
 import { Colors } from "@/constants/Colors";
 
@@ -24,7 +18,7 @@ export const ConfigCardNoIcon = ({ items }: ConfigCardProps) => {
     const router = useRouter();
 
     return (
-        <VStack bgColor="#fff" pl="$4" borderRadius={20} elevation={2}>
+        <VStack bgColor="$white" pl="$4" borderRadius={20} elevation={2}>
             {items.map((item, index) => (
                 <Pressable
                     key={item.title}

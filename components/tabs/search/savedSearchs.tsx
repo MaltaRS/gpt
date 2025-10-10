@@ -1,14 +1,6 @@
 import React from "react";
 
-import {
-    HStack,
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
-    VStack,
-    Divider,
-    Pressable,
-} from "@/gluestackComponents";
+import {HStack, Avatar, AvatarFallbackText, AvatarImage, VStack, Divider, Pressable, useToken} from "@/gluestackComponents";
 
 import { Text, Title, Caption, Heading, Label, Paragraph } from "@/components/typography";
 
@@ -95,7 +87,7 @@ export const SavedSearchCard = ({
                                         <MaterialIcons
                                             name="verified"
                                             size={12}
-                                            color="#00A8FF"
+                                            color="$primaryDefault"
                                             style={{ marginLeft: 6 }}
                                         />
                                     )}
@@ -107,7 +99,7 @@ export const SavedSearchCard = ({
                                         : "Nenhumas"}
                                 </Caption>
                             </VStack>
-                            <HStack bg="#00a8ff">
+                            <HStack bg="$primaryDefault">
                                 <Title>{sanitizedName}</Title>
                             </HStack>
                         </HStack>

@@ -1,24 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
-import {
-  Actionsheet,
-  ActionsheetBackdrop,
-  ActionsheetContent,
-  ActionsheetDragIndicator,
-  ActionsheetDragIndicatorWrapper,
-  VStack,
-  HStack,
-  Pressable,
-  Divider,
-  Text,
-  ButtonIcon,
-  ButtonText,
-  Spinner,
-  Box,
-  Textarea,
-  TextareaInput,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
@@ -171,7 +154,7 @@ export const PaymentMediation = ({
           style={{
             minHeight: step === 3 ? 400 : 380,
             borderTopWidth: 0,
-            shadowColor: "#000",
+            shadowColor: "$black",
             shadowOpacity: 0.03,
             elevation: 5,
           }}
@@ -209,7 +192,7 @@ export const PaymentMediation = ({
               <Box key={option.code}>
                 <Pressable
                   onPress={() => handleSelectReason(option)}
-                  bg="#FFF"
+                  bg="$white"
                   w="100%"
                   py={16}
                   px={18}
@@ -218,7 +201,7 @@ export const PaymentMediation = ({
                   flexDirection="row"
                   justifyContent="space-between"
                   style={({ pressed }) => ({
-                    backgroundColor: pressed ? "#F8F9FA" : "#FFF",
+                    backgroundColor: pressed ? "$coolGray50" : "$white",
                   })}
                 >
                   <HStack alignItems="center" flex={1} gap="$3">
@@ -304,7 +287,7 @@ export const PaymentMediation = ({
                 value={description}
                 onChangeText={setDescription}
                 placeholder={t("mediation.placeholder")}
-                style={{ color: "#222", fontSize: 16, backgroundColor: "transparent" }}
+                style={{ color: "$background0", fontSize: 16, backgroundColor: "transparent" }}
                 maxLength={500}
                 autoFocus
                 multiline
@@ -319,17 +302,17 @@ export const PaymentMediation = ({
               mt={1}
               py={3}
               px={2}
-              bgColor={description.trim().length > 0 ? Colors.primaryDefault : "#B2D4F7"}
+              bgColor={description.trim().length > 0 ? Colors.primaryDefault : "$darkBlue100"}
               onPress={handleSubmit}
               isDisabled={isSubmitting || description.trim().length === 0}
               w="100%"
             >
               {isSubmitting ? (
                 <ButtonIcon>
-                  <Spinner color="#FFF" />
+                  <Spinner color="$white" />
                 </ButtonIcon>
               ) : (
-                <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="#FFF">
+                <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="$white">
                   {t("mediation.send")}
                 </ButtonText>
               )}
@@ -369,7 +352,7 @@ export const PaymentMediation = ({
             </Tag>
 
             <Button py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
-              <ButtonText  color="#FFF">
+              <ButtonText  color="$white">
                 {t("mediation.close")}
               </ButtonText>
             </Button>

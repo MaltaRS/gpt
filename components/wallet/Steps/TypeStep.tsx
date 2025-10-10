@@ -6,15 +6,7 @@ import { Controller, useFormContext } from "react-hook-form";
 
 import { toast } from "burnt";
 
-import {
-    Text,
-    VStack,
-    HStack,
-    Radio,
-    RadioIndicator,
-    RadioGroup,
-    InputField,
-} from "@/gluestackComponents";
+import {Text, VStack, HStack, Radio, RadioIndicator, RadioGroup, InputField, useToken} from "@/gluestackComponents";
 
 import { CircleIcon } from "lucide-react-native";
 
@@ -111,7 +103,7 @@ export function TypeStep() {
                                     <Input
                                         size="md"
                                         borderWidth={1}
-                                        borderColor="#999"
+                                        borderColor="$background0"
                                         borderRadius={10}
                                         height={48}
                                         alignItems="center"

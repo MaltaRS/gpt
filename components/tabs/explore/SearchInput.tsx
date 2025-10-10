@@ -144,7 +144,7 @@ export const SearchInput = ({
                 message={t("search.clearHistoryMessage")}
             />
 
-            <HStack gap="$2" alignItems="center" bg="#fff">
+            <HStack gap="$2" alignItems="center" bg="$white">
                 <Input
                     w={isSearching ? "100%" : "$full"}
                     variant="rounded"
@@ -183,7 +183,7 @@ export const SearchInput = ({
                             onPress={() => setFilterOpen(true)}
                         >
                             <InputIcon>
-                                <SlidersHorizontal size={20} color="#62656b" />
+                                <SlidersHorizontal size={20} color="$secondary500" />
                             </InputIcon>
                         </InputSlot>
                     ) : (

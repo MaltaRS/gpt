@@ -3,6 +3,8 @@ import { View, TextInput, StyleSheet } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { Colors } from "@/constants/Colors";
 
+import { useToken } from "@/gluestackComponents";
+
 type OTPInputProps = {
     code: string;
     setCode: (code: string) => void;

@@ -1,15 +1,6 @@
 import React from "react";
 
-import {
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogBody,
-    AlertDialogContent,
-    VStack,
-    Box,
-    Text,
-    Pressable,
-} from "@/gluestackComponents";
+import {AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, VStack, Box, Text, Pressable, useToken} from "@/gluestackComponents";
 
 import { MessageCircleWarning } from "lucide-react-native";
 

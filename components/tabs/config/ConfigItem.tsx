@@ -1,10 +1,10 @@
 import React from "react";
 
-import { Pressable, HStack, Text, Box, VStack } from "@/gluestackComponents";
+import {Pressable, HStack, Text, Box, VStack, useToken} from "@/gluestackComponents";
 
-import { ChevronRight, LucideIcon, UserRoundX } from "lucide-react-native";
+import {ChevronRight, LucideIcon, UserRoundX} from "lucide-react-native";
 
-import { Colors } from "@/constants/Colors";
+import {Colors} from "@/constants/Colors";
 
 // Importar os ícones necessários para as categorias
 import {
@@ -22,7 +22,8 @@ import {
     CircleAlert,
     BadgePercent,
 } from "lucide-react-native";
-import { Paragraph } from "@/components/typography";
+import {Paragraph} from "@/components/typography";
+
 
 export type Category = {
     iconColor: string;
@@ -37,75 +38,75 @@ export type Category = {
 // Mapeamento de estilos para as categorias
 const categoryStyles: Record<string, Category> = {
     notifications: {
-        iconColor: "#1890FF", // Azul
-        backgroundColor: "#E6F7FF",
+        iconColor: "$darkBlue400", // Azul
+        backgroundColor: "$backgroundLightInfo",
         iconComponent: Bell,
     },
     setValues: {
-        iconColor: "#FA8C16", // Laranja
-        backgroundColor: "#FFF7E6",
+        iconColor: "$amber500", // Laranja
+        backgroundColor: "$yellow50",
         iconComponent: BadgePercent,
     },
     permissions: {
-        iconColor: "#52C41A", // Verde
-        backgroundColor: "#F6FFED",
+        iconColor: "$lime600", // Verde
+        backgroundColor: "$lime50",
         iconComponent: Shield,
     },
     conversations: {
-        iconColor: "#13C2C2", // Ciano
-        backgroundColor: "#E6FFFB",
+        iconColor: "$cyan500", // Ciano
+        backgroundColor: "$cyan50",
         iconComponent: MessageCircle,
     },
     accountType: {
-        iconColor: "#722ED1", // Roxo
-        backgroundColor: "#F9F0FF",
+        iconColor: "$violet700", // Roxo
+        backgroundColor: "$violet50",
         iconComponent: User,
     },
     privacy: {
-        iconColor: "#F5222D", // Vermelho
-        backgroundColor: "#FFF1F0",
+        iconColor: "$error500", // Vermelho
+        backgroundColor: "$backgroundLightError",
         iconComponent: ShieldCheck,
     },
     security: {
-        iconColor: "#000000", // Preto
-        backgroundColor: "#F0F0F0",
+        iconColor: "$black", // Preto
+        backgroundColor: "$backgroundLight100",
         iconComponent: Lock,
     },
     help: {
-        iconColor: "#A0D911", // Verde limão
-        backgroundColor: "#FCFFE6",
+        iconColor: "$lime500", // Verde limão
+        backgroundColor: "$yellow50",
         iconComponent: HelpCircle,
     },
     language: {
-        iconColor: "#2F54EB", // Azul escuro
-        backgroundColor: "#F0F5FF",
+        iconColor: "$blue600", // Azul escuro
+        backgroundColor: "$blue50",
         iconComponent: Globe,
     },
     inviteFriends: {
-        iconColor: "#EB2F96", // Rosa
-        backgroundColor: "#FFF0F6",
+        iconColor: "$pink500", // Rosa
+        backgroundColor: "$pink50",
         iconComponent: UserPlus,
     },
     invitePersonalities: {
-        iconColor: "#D43808", // Laranja avermelhado
-        backgroundColor: "#FFF2E8",
+        iconColor: "$orange700", // Laranja avermelhado
+        backgroundColor: "$orange50",
         iconComponent: HandCoins,
     },
     about: {
-        iconColor: "#595959", // Cinza escuro
-        backgroundColor: "#FAFAFA",
+        iconColor: "$secondary500", // Cinza escuro
+        backgroundColor: "$trueGray50",
         iconComponent: CircleAlert,
     },
     signOut: {
-        iconColor: "#FF3B30", // Vermelho padrão para sair
-        backgroundColor: "#FFF1F0",
+        iconColor: "$error500", // Vermelho padrão para sair
+        backgroundColor: "$backgroundLightError",
         iconComponent: LogOut,
     },
     deleteAccount: {
-        iconColor: "#FF3B30", // Vermelho padrão para sair
-        backgroundColor: "#FFF1F0",
+        iconColor: "$error500", // Vermelho padrão para sair
+        backgroundColor: "$backgroundLightError",
         iconComponent: UserRoundX,
-        textColor: "#FF3B30",
+        textColor: "$error500",
     },
 };
 
@@ -120,6 +121,8 @@ export const ConfigItem = ({
     onPress: () => void;
     category?: keyof typeof categoryStyles;
 }) => {
+    const primaryDefault = useToken("colors", "primaryDefault");
+
     const itemStyle = category ? categoryStyles[category] : undefined;
     const IconComponent =
         itemStyle && "iconComponent" in itemStyle && itemStyle.iconComponent
@@ -139,7 +142,7 @@ export const ConfigItem = ({
                         itemStyle?.backgroundColor || Colors.gray100
                     }
                     style={{
-                        shadowColor: itemStyle?.iconColor || "#000",
+                        shadowColor: itemStyle?.iconColor || "$black",
                         shadowOffset: { width: 0, height: 2 },
                         shadowOpacity: 0.2,
                         shadowRadius: 3,
@@ -149,7 +152,7 @@ export const ConfigItem = ({
                     {IconComponent && (
                         <IconComponent
                             size={20}
-                            color={itemStyle?.iconColor || Colors.gray800}
+                            color={primaryDefault}
                         />
                     )}
                 </Box>
@@ -163,12 +166,12 @@ export const ConfigItem = ({
                                 px="$1.5"
                                 py="$0.5"
                                 borderRadius={4}
-                                backgroundColor={`${itemStyle.iconColor || Colors.gray800}20`} // 20% de opacidade
+                                backgroundColor={`${itemStyle.iconColor || primaryDefault}20`} // 20% de opacidade
                             >
                                 <Paragraph
                                     size="2xs"
                                     color={
-                                        itemStyle.iconColor || Colors.gray800
+                                        itemStyle.iconColor || primaryDefault
                                     }
                                 >
                                     {itemStyle?.label}

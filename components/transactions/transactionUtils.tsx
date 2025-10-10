@@ -22,6 +22,8 @@ import { CreditCard, CirclePlus, CircleMinus, CircleOff, BadgeDollarSign} from "
 
 
 
+import { useToken } from "@/gluestackComponents";
+
 export interface TransactionCategory {
     icon: React.ReactNode;
     backgroundColor: string;
@@ -64,14 +66,14 @@ export const getTransactionCategory = (
                 <FontAwesome5
                     name="money-bill-wave"
                     size={16}
-                    color="#FFFFFF"
+                    color="$white"
                 />
             ),
             backgroundColor: "$gray100",
         },
         expense: {
             icon: (
-                <SimpleLineIcons name="arrow-down" size={18} color="#FFFFFF" />
+                <SimpleLineIcons name="arrow-down" size={18} color="$white" />
             ),
             backgroundColor: "$gray100",
         },
@@ -79,7 +81,7 @@ export const getTransactionCategory = (
         // Transações de reembolso/devolução (laranja)
         refund: {
             icon: (
-                <Receipt width={28} height={28} color="#FFFFFF" />
+                <Receipt width={28} height={28} color="$white" />
             ),
             backgroundColor: "$gray100",
         },

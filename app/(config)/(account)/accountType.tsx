@@ -1,5 +1,4 @@
 import { useToken } from "@gluestack-style/react";
-/* eslint-disable prettier/prettier */
 import { useState, useEffect, Fragment } from "react";
 import { useRouter } from "expo-router";
 import {
@@ -34,7 +33,6 @@ import { UseInvitation } from "@/connection/invite/InviteConnection";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import MaskInput from "react-native-mask-input";
 import { validateDocument } from "@/utils/documentValidation";
-import { Colors } from "@/constants/Colors";
 import { ProfessionalOnboardingFlow } from "@/components/signup/ProfessionalOnboardingFlow";
 
 const AccountType = () => {
@@ -55,6 +53,10 @@ const AccountType = () => {
     const [codeSuccess, setCodeSuccess] = useState(false);
     const [cpfError, setCpfError] = useState<string | null>(null);
     const [showProfessionalFlow, setShowProfessionalFlow] = useState(false);
+    const white = useToken("colors", "white");
+    const gray600  = useToken("colors", "gray600");
+    const gray500 = useToken("colors", "gray500");
+
 
     const { mutate: updateUserProfile, isPending: isUpdatingProfile } =
         useMutation({
@@ -200,17 +202,17 @@ const AccountType = () => {
             borderColor={isSelected ? "$primaryDefault" : "$gray200"}
             borderRadius="$xl"
             p="$4"
-            bg={isSelected ? "$white" : "$white"}
+            bg={isSelected ? "$background0" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$primaryDefault" : "$gray100"}
+                    bg={isSelected ? "$primaryLight" : "$gray100"}
                     p="$3"
                     borderRadius="$full"
                 >
                     <IconComponent
                         size={24}
-                        color={isSelected ? Colors.white : Colors.gray500}
+                        color={isSelected ? white : gray600 }
                     />
                 </Box>
                 <VStack flex={1}>
@@ -255,7 +257,7 @@ const AccountType = () => {
                             width="100%"
                             alignItems="center"
                         >
-                            <Briefcase size={48} color={Colors.gray600} />
+                            <Briefcase size={48} color={gray600} />
                             <Heading level={1} mt="$4" textAlign="center">
                                  {t("accountType.approval.title")}
                             </Heading>

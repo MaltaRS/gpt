@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import { HStack, VStack, Divider, Box } from "@/gluestackComponents";
+import {HStack, VStack, Divider, Box, useToken} from "@/gluestackComponents";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
 export const TransactionCardSkeleton = () => {
@@ -21,14 +21,14 @@ export const TransactionCardSkeleton = () => {
                     alignItems="center"
                     justifyContent="center"
                     style={{
-                        backgroundColor: "#E4EAF1", // cor de fundo tipo placeholder
+                        backgroundColor: "$blueGray200", // cor de fundo tipo placeholder
                     }}
                 >
                     <SkeletonBox width={22} height={22} borderRadius={11} />
                 </Box>
                 <HStack
                     borderBottomWidth={1}
-                    borderColor="#E4EAF1"
+                    borderColor="$blueGray200"
                     py="$4"
                     alignItems="center"
                     width="87%"

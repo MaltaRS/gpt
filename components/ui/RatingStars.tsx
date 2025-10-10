@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from "react";
 import { View } from "react-native";
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
-import { HStack, VStack } from "@/gluestackComponents";
+import {HStack, VStack, useToken} from "@/gluestackComponents";
 import { Caption, Paragraph, Label, Heading } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
 import { useTranslation } from "react-i18next";
@@ -41,9 +41,9 @@ const StarIcon = ({ filled, half, size = 12, idSuffix = "" }: { filled: boolean;
             <Rect x="0" y="0" width="12" height="24" />
           </ClipPath>
         </Defs>
-        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
+        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$gray200" />
         <G clipPath={`url(#${clipId})`}>
-          <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#FFD700" />
+          <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$yellow400" />
         </G>
       </Svg>
     );
@@ -52,19 +52,19 @@ const StarIcon = ({ filled, half, size = 12, idSuffix = "" }: { filled: boolean;
   if (filled) {
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#FFD700" />
+        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$yellow400" />
       </Svg>
     );
   }
 
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
+      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$gray200" />
     </Svg>
   );
 };
 
-export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCount, showCount = true, variant = "inline", size = "xs", starColor = "#FFD700", emptyColor = "#E5E7EB", gap = "$1", }) => {
+export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCount, showCount = true, variant = "inline", size = "xs", starColor = "$yellow400", emptyColor = "$gray200", gap = "$1", }) => {
   const valid = typeof rating === "number" && !isNaN(rating) ? rating : 0;
   const clipPrefix = useMemo(() => Math.random().toString(36).slice(2), []);
   const px = starPxBySize[size];

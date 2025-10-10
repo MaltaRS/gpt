@@ -1,4 +1,4 @@
-import { Input, InputField, Text } from "@/gluestackComponents";
+import {Input, InputField, Text, useToken} from "@/gluestackComponents";
 
 interface PriceInputProps {
     value: string;
@@ -28,7 +28,7 @@ export function PriceInput({
             mt={10}
             size="lg"
             borderWidth={1}
-            borderColor="#999"
+            borderColor="$background0"
             borderRadius={10}
             alignItems="center"
             justifyContent="space-between"

@@ -1,13 +1,6 @@
 import { View } from "react-native";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import {
-    Text,
-    Heading,
-    VStack,
-    HStack,
-    Input,
-    InputField,
-} from "@/gluestackComponents";
+import {Text, Heading, VStack, HStack, Input, InputField, useToken} from "@/gluestackComponents";
 
 type ValueInputProps = {
     title: string;
@@ -46,7 +39,7 @@ export const ValueInput = ({
         <View>
             <VStack marginTop={20}>
                 <Heading>{title}</Heading>
-                <Text fontSize={15} color="#374151">
+                <Text fontSize={15} color="$gray700">
                     {description}
                 </Text>
             </VStack>
@@ -56,7 +49,7 @@ export const ValueInput = ({
                     width: "100%",
                     alignItems: "center",
                     borderWidth: 1,
-                    borderColor: "#999",
+                    borderColor: "$background0",
                     paddingTop: 6,
                     paddingBottom: 6,
                     borderRadius: 10,
@@ -75,7 +68,7 @@ export const ValueInput = ({
                             justifyContent: "center",
                         }}
                     >
-                        <Input borderColor="#fff" size="lg">
+                        <Input borderColor="$white" size="lg">
                             <InputField
                                 fontSize={15}
                                 placeholder={placeholder}

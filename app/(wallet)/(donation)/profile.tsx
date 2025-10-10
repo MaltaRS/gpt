@@ -215,7 +215,7 @@ export default function ProfileInstitution() {
             <VStack gap="$2">
                 <Title>{t("institution.sections.website")}</Title>
                 <Pressable onPress={() => handleOpenLink(institutionData.link)}>
-                    <Paragraph color="#0097E6" size="sm">
+                    <Paragraph color="$blueText" size="sm">
                         {institutionData.link ||
                             t("institution.sections.noLinkProvided")}
                     </Paragraph>

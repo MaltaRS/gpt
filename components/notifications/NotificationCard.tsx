@@ -1,4 +1,4 @@
-import { HStack, VStack, Box, Divider } from "@/gluestackComponents";
+import {HStack, VStack, Box, Divider, useToken} from "@/gluestackComponents";
 
 import Answer from "@/assets/icons/appIcons/answer.svg";
 import Config from "@/assets/icons/appIcons/config.svg";

@@ -1,16 +1,4 @@
-import {
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogBody,
-    AlertDialogCloseButton,
-    AlertDialogContent,
-    AlertDialogHeader,
-    AlertDialogFooter,
-    Button,
-    ButtonText,
-    HStack,
-    Text,
-} from "@/gluestackComponents";
+import {AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogCloseButton, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, Button, ButtonText, HStack, Text, useToken} from "@/gluestackComponents";
 
 import { X } from "lucide-react-native";
 import { MaterialIcons } from "@expo/vector-icons";

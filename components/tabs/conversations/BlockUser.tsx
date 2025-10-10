@@ -1,17 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 
-import {
-  Actionsheet,
-  ActionsheetBackdrop,
-  ActionsheetContent,
-  ButtonIcon,
-  ButtonText,
-  Pressable,
-  Spinner,
-  Text,
-  VStack,
-  Box,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ButtonIcon, ButtonText, Pressable, Spinner, Text, VStack, Box, useToken} from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
 import { useTranslation } from "react-i18next";
@@ -107,10 +96,10 @@ export const BlockUser = ({
                 <Octicons
                   name="circle-slash"
                   size={16}
-                  color={isBlocked ? "#007BFF" : "$negative"}
+                  color={isBlocked ? "$darkBlue500" : "$negative"}
                 />
               </Box>
-              <Paragraph color={isBlocked ? "#007BFF" : "$negative"}>
+              <Paragraph color={isBlocked ? "$darkBlue500" : "$negative"}>
                 {isBlocked
                   ? t("blockUser.trigger.unblock")
                   : t("blockUser.trigger.block")}

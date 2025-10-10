@@ -3,15 +3,7 @@ import { Heading, Paragraph } from "@/components/typography";
 
 import { Alert } from "react-native";
 
-import {
-    VStack,
-    Text,
-    HStack,
-    Spinner,
-    Box,
-    ButtonIcon,
-    ButtonText,
-} from "@/gluestackComponents";
+import {VStack, Text, HStack, Spinner, Box, ButtonIcon, ButtonText, useToken} from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
 
@@ -125,11 +117,11 @@ export const FaceTecFlow = ({
             case "processing":
                 return <Spinner size="large" color="$primaryDefault" />;
             case "success":
-                return <CheckCircle size={48} color="#10B981" />;
+                return <CheckCircle size={48} color="$emerald500" />;
             case "error":
-                return <AlertCircle size={48} color="#EF4444" />;
+                return <AlertCircle size={48} color="$red500" />;
             default:
-                return <Camera size={48} color="#6B7280" />;
+                return <Camera size={48} color="$gray500" />;
         }
     };
 
@@ -160,7 +152,7 @@ export const FaceTecFlow = ({
     if (faceTecError) {
         return (
             <VStack alignItems="center" gap="$4" py="$8">
-                <AlertCircle size={48} color="#EF4444" />
+                <AlertCircle size={48} color="$red500" />
                 <Paragraph
                     textAlign="center"
                     color="$red600"
@@ -273,7 +265,7 @@ export const FaceTecFlow = ({
                     variant="outline"
                     mt="$2"
                 >
-                    <ButtonText color="#fff">{t("common.cancel")}</ButtonText>
+                    <ButtonText color="$white">{t("common.cancel")}</ButtonText>
                 </Button>
             )}
 

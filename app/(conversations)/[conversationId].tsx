@@ -1,34 +1,34 @@
 import { useToken } from "@gluestack-style/react";
 import { Fragment, useEffect, useRef, useState, useMemo } from "react";
-
 import { ScrollView } from "react-native";
 
 import { ProfileName, Label, Tag } from "@/components/typography";
-
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Report from "@/assets/icons/appIcons/report.svg";
 
-// ✅ ADICIONAR: Import do modal FaceTec
+const CHAT_BG_LIGHT = require("@/assets/images/chatBackground.png");
+const CHAT_BG_DARK = require("@/assets/images/chatBackgroundDark.png");
+
 import { FaceTecVerificationModal } from "@/components/facetec/FaceTecVerificationModal";
+import { useAppColorMode } from "@/src/theme/ColorModeProvider";
 
 import {
-    Avatar,
-    AvatarBadge,
-    AvatarFallbackText,
-    AvatarImage,
-    Box,
-    HStack,
-    ImageBackground,
-    Input,
-    InputField,
-    InputSlot,
-    Pressable,
-    Text,
-    VStack,
+  Avatar,
+  AvatarBadge,
+  AvatarFallbackText,
+  AvatarImage,
+  Box,
+  HStack,
+  ImageBackground,
+  Input,
+  InputField,
+  InputSlot,
+  Pressable,
+  Text,
+  VStack,
 } from "@/gluestackComponents";
 
 import { useTranslation } from "react-i18next";
-
 import { useQuery } from "@tanstack/react-query";
 
 import { useAuth } from "@/Context/AuthProvider";
@@ -36,7 +36,6 @@ import { ConversationPriority, useChatContext } from "@/Context/ChatProvider";
 import { User } from "@/Context/AuthProvider";
 
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
-
 import { ConversationHeaderSkeleton } from "@/components/chats/ConversationHeaderSkeleton";
 import { findConversationById } from "@/connection/conversations/ConversationConnection";
 import { ConversationSkeleton } from "@/components/chats/ConversationSkeleton";
@@ -46,828 +45,580 @@ import { SendMessageForm } from "@/components/chats/SendMessageForm";
 import { Message } from "@/components/tabs/conversations/Message";
 import { Confirmation } from "@/components/payment/Confirmation";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-
 import { ActionMenuItem } from "@/components/ui/ActionMenu";
 import { ProfileMenu } from "@/components/profile/ProfileMenu";
-
 import { FakeTabs } from "@/components/chats/Faketabs";
 import { GoBack } from "@/components/ui/GoBack";
-import {
-    AllAnswersSentModal,
-    ReviewModal,
-} from "@/components/chats/ConversationModals";
+import { AllAnswersSentModal, ReviewModal } from "@/components/chats/ConversationModals";
 
 import { formatCentsToMoney } from "@/utils/money";
-
 import { toast } from "burnt";
-
 import { MaterialIcons } from "@expo/vector-icons";
 
-import { Colors } from "@/constants/Colors";
-
 export type PaymentItems = {
-    name: string;
-    description?: string;
-    amount: number;
-    quantity: number;
+  name: string;
+  description?: string;
+  amount: number;
+  quantity: number;
 }[];
 
 const ChatsScreen = () => {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { user } = useAuth();
 
-    const router = useRouter();
-    const { user } = useAuth();
+  const [paymentItems, setPaymentItems] = useState<PaymentItems>([]);
+  const [sendToPayment, setSendToPayment] = useState(false);
 
-    const [paymentItems, setPaymentItems] = useState<PaymentItems>([]);
+  const [showFaceTecModal, setShowFaceTecModal] = useState(false);
+  const [pendingMessage, setPendingMessage] = useState("");
 
-    const [sendToPayment, setSendToPayment] = useState(false);
+  const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
+  const [showReviewModal, setShowReviewModal] = useState(false);
 
-    const [showFaceTecModal, setShowFaceTecModal] = useState(false);
-    const [pendingMessage, setPendingMessage] = useState("");
+  const { effectiveMode } = useAppColorMode();
+  const isDark = effectiveMode === "dark";
 
-    const [showAllAnswersModal, setShowAllAnswersModal] = useState(false);
-    const [showReviewModal, setShowReviewModal] = useState(false);
+  const chatBgSource = useMemo(() => (isDark ? CHAT_BG_DARK : CHAT_BG_LIGHT), [isDark]);
 
-    const handleBlock = () => {}; // depois pluga seu modal de bloqueio
-    const handlePayments = () => {}; // depois abre seu fluxo de pagamento
-    const handleReport = () => {};
+  // === CORES (hex) para componentes que não entendem tokens "$..." ===
+  const [gray700, primaryDefault] = useToken("colors", ["gray700", "primaryDefault"]);
 
-    const chatMenuItems: ActionMenuItem[] = [
-        {
-            key: "refund",
-            label: "Estorno",
-            // icon: <Refund width={16} height={16} />, // use seu SVG se existir
-            icon: (
-                <MaterialIcons name="undo" size={18} color={Colors.gray700} />
-            ), // fallback
-        },
-        {
-            key: "report",
-            label: "Denunciar",
-            icon: <Report width={17} height={17} />,
-            danger: true,
-        },
-        {
-            key: "mediation",
-            label: "Mediação",
-            // icon: <Mediation width={16} height={16} />, // use seu SVG se existir
-            icon: (
-                <MaterialIcons
-                    name="handshake"
-                    size={18}
-                    color={Colors.gray700}
-                />
-            ), // fallback
-        },
-    ];
+  const handleBlock = () => {};
+  const handlePayments = () => {};
+  const handleReport = () => {};
 
-    const { conversationId } = useLocalSearchParams<{
-        conversationId: string;
-    }>();
+  // Agora que as cores estão carregadas, montamos o menu
+  const chatMenuItems: ActionMenuItem[] = [
+    {
+      key: "refund",
+      label: "Estorno",
+      icon: <MaterialIcons name="undo" size={18} color={gray700} />,
+    },
+    {
+      key: "report",
+      label: "Denunciar",
+      icon: <Report width={17} height={17} />,
+      danger: true,
+    },
+    {
+      key: "mediation",
+      label: "Mediação",
+      icon: <MaterialIcons name="handshake" size={18} color={gray700} />,
+    },
+  ];
 
-    const {
-        data: contactConversation,
-        isLoading,
-        error,
-    } = useQuery({
-        queryKey: ["conversationMessage", conversationId],
-        queryFn: () => findConversationById(conversationId),
-        staleTime: 20000,
-    });
+  const { conversationId } = useLocalSearchParams<{ conversationId: string }>();
 
-    // Se houver erro (conversa bloqueada), voltar
-    useEffect(() => {
-        if (error && !isLoading) {
-            console.warn("Acesso negado à conversa, voltando...");
-            router.back();
-        }
-    }, [error, isLoading, router]);
+  const {
+    data: contactConversation,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["conversationMessage", conversationId],
+    queryFn: () => findConversationById(conversationId),
+    staleTime: 20000,
+  });
 
-    const shouldShowFakeTabs = (
-        user: User | null | undefined,
-        contactConversation: any,
-        isLoading: boolean,
-    ) => {
-        if (!user || user.type !== "PROFESSIONAL") {
-            return false;
-        }
-
-        if (isLoading) {
-            return false;
-        }
-
-        if (!contactConversation) {
-            return false;
-        }
-
-        const {
-            isCreator,
-            isFinished,
-            needReply,
-            answersCount,
-            messages,
-            isPresenting,
-            contactAnswersCount,
-            contactTotalAnswers,
-            priority,
-        } = contactConversation;
-
-        if (isFinished && !isCreator) {
-            return true;
-        }
-
-        if (
-            user &&
-            user.type === "PROFESSIONAL" &&
-            answersCount > 0 &&
-            !isCreator &&
-            !needReply
-        ) {
-            const hasToPay =
-                messages.every((message: any) => message.deliveredAt == null) &&
-                isCreator;
-            const hasOtherBlockingConditions =
-                hasToPay ||
-                (isPresenting && messages.length === 0) ||
-                ((isPresenting ||
-                    (contactTotalAnswers > 1 && answersCount > 0)) &&
-                    !isCreator &&
-                    messages.length > 0) ||
-                (!isCreator &&
-                    contactAnswersCount === 0 &&
-                    contactTotalAnswers <= 2) ||
-                (!isCreator && contactTotalAnswers > 2) ||
-                (!isCreator && priority === "LOW");
-
-            if (!hasOtherBlockingConditions) return true;
-        }
-
-        const blockingConditions = [
-            // 1. Precisa pagar para enviar mensagem
-            () =>
-                messages.every((message: any) => message.deliveredAt == null) &&
-                isCreator,
-
-            // 2. Aguardando apresentação
-            () => isPresenting && messages.length === 0,
-
-            // 3. Resposta obrigatória pendente
-            () => needReply,
-
-            // 4. Precisa responder mensagem opcional
-            () =>
-                (isPresenting ||
-                    (contactTotalAnswers > 0 && answersCount > 0)) &&
-                !isCreator &&
-                messages.length > 0,
-
-            // 5. precisa responder
-            () => answersCount > 0 && isCreator,
-
-            // 6. Precisa conceder direitos de resposta
-            () =>
-                !isCreator &&
-                contactAnswersCount === 0 &&
-                contactTotalAnswers <= 2,
-
-            // 7. Já deu todos os direitos de resposta
-            () => !isCreator && contactTotalAnswers > 2,
-
-            // 8. Precisa definir prioridade
-            () => !isCreator && priority === "LOW",
-        ];
-
-        return !blockingConditions.some((condition) => condition());
-    };
-
-    const {
-        joinConversation,
-        leaveConversation,
-        sendMessage,
-        gaveAnswerRight,
-        finishConversation,
-        markMessagesAsRead,
-        changeConversationPriority,
-    } = useChatContext();
-
-    const [formActive, setFormActive] = useState(false);
-
-    const [message, setMessage] = useState("");
-
-    const [needAnswerOpen, setNeedAnswerOpen] = useState<boolean | undefined>(
-        undefined,
-    );
-
-    const scrollViewRef = useRef<ScrollView | null>(null);
-
-    const isObligatoryReply = () => {
-        if (!contactConversation || !user) return false;
-
-        if (
-            user.type === "PROFESSIONAL" &&
-            !contactConversation.isCreator &&
-            contactConversation.needReply &&
-            contactConversation.totalAnswers === 0
-        ) {
-            return true;
-        }
-
-        return false;
-    };
-
-    const handleSendMessage = () => {
-        if (!message.trim()) return;
-
-        if (isObligatoryReply()) {
-            setPendingMessage(message);
-            setShowFaceTecModal(true);
-            return;
-        }
-
-        setMessage("");
-        sendMessage({
-            conversationId,
-            content: message,
-        });
-    };
-
-    const handleFaceTecSuccess = (verificationData: any) => {
-        try {
-            sendMessage({
-                conversationId,
-                content: pendingMessage,
-            });
-
-            setMessage("");
-            setPendingMessage("");
-            setShowFaceTecModal(false);
-
-            toast({
-                title: "Verificação concluída",
-                message: "Resposta obrigatória enviada com sucesso",
-                preset: "done",
-                haptic: "success",
-            });
-        } catch (error) {
-            console.error("❌ Erro ao enviar mensagem após FaceTec:", error);
-
-            toast({
-                title: "Erro ao enviar",
-                message: "Tente novamente",
-                preset: "error",
-            });
-        }
-    };
-
-    const handleFaceTecError = (error: string) => {
-        console.log("❌ FaceTec erro:", error);
-
-        toast({
-            title: "Erro ao validar sua identidade, tente novamente!",
-            preset: "error",
-        });
-
-        setShowFaceTecModal(false);
-        setPendingMessage("");
-    };
-
-    const likeAnswer = (need: boolean) => {
-        setPaymentItems((prev) => [
-            ...prev,
-            {
-                name: "Resposta",
-                amount: Number(
-                    (
-                        (contactConversation?.contact.price ?? 10000) * 0.1
-                    ).toFixed(2),
-                ),
-                quantity: need ? 1 : 0,
-            },
-        ]);
-    };
-
-    useEffect(() => {
-        if (!conversationId) return;
-
-        joinConversation({ conversationId });
-
-        markMessagesAsRead({ conversationId });
-        return () => {
-            leaveConversation({ conversationId });
-        };
-    }, [
-        conversationId,
-        joinConversation,
-        leaveConversation,
-        markMessagesAsRead,
-    ]);
-
-    useEffect(() => {
-        if (!scrollViewRef.current) return;
-        scrollViewRef.current.scrollToEnd({ animated: true });
-    }, [
-        contactConversation?.answersCount,
-        contactConversation?.isFinished,
-        contactConversation?.messages,
-    ]);
-
-    useEffect(() => {
-        const messages = contactConversation?.messages ?? [];
-        const priceSettings =
-            contactConversation?.contactSettings?.priceSettings;
-        const basePrice = contactConversation?.contact.price ?? 10000;
-
-        markMessagesAsRead({ conversationId });
-
-        if (
-            (messages.length ?? 0) === 0 &&
-            (contactConversation?.isCreator ?? true) &&
-            !isLoading
-        ) {
-            setFormActive(true);
-        } else if (
-            messages.every(
-                (message) =>
-                    message.senderId === user?.id &&
-                    message.deliveredAt === null,
-            )
-        ) {
-            const calculateMediaAmount = (
-                type: "image" | "video" | "document",
-            ) => {
-                if (!priceSettings) return basePrice * 0.1;
-
-                const percentage =
-                    type === "image"
-                        ? (priceSettings.imagePercentage ?? 10)
-                        : type === "video"
-                          ? (priceSettings.videoPercentage ?? 10)
-                          : (priceSettings.attachmentPercentage ?? 10);
-
-                return Math.round(basePrice * (percentage / 100));
-            };
-
-            setPaymentItems([
-                {
-                    name: "Mensagem",
-                    amount: basePrice,
-                    quantity: 1,
-                },
-                ...messages.slice(1).map((message) => ({
-                    name: message.document
-                        ? "Documento"
-                        : message.image
-                          ? "Imagem"
-                          : "Vídeo",
-                    amount: calculateMediaAmount(
-                        message.document
-                            ? "document"
-                            : message.image
-                              ? "image"
-                              : "video",
-                    ),
-                    quantity: 1,
-                })),
-            ]);
-        }
-    }, [
-        user,
-        isLoading,
-        contactConversation,
-        conversationId,
-        markMessagesAsRead,
-    ]);
-
-    useEffect(() => {
-        if (
-            !isLoading &&
-            contactConversation &&
-            user &&
-            contactConversation.isCreator
-        ) {
-            const shouldShowModal =
-                // eslint-disable-next-line prettier/prettier
-                !contactConversation.isReviewed &&
-                    // eslint-disable-next-line prettier/prettier
-                    (contactConversation.contactTotalAnswers === 4 &&
-                    !contactConversation.isFinished) ||
-                (contactConversation.isFinished &&
-                    !contactConversation.isReviewed);
-
-            if (shouldShowModal) {
-                setShowAllAnswersModal(true);
-            }
-        }
-    }, [contactConversation, isLoading, user]);
-
-    const contact = contactConversation?.contact;
-
-    const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
-    const isOnline = onlineUsers.includes(Number(contact?.id));
-
+  useEffect(() => {
     if (error && !isLoading) {
-        return (
-            <BaseContainer px="$0" pt={36}>
-                <GoBack onPress={() => router.back()} />
-                <VStack
-                    mt="$4"
-                    alignItems="center"
-                    justifyContent="center"
-                    flex={1}
-                >
-                    <Text fontSize="$lg" color="#6B7280" textAlign="center">
-                        Acesso negado à conversa
-                    </Text>
-                    <Text
-                        fontSize="$sm"
-                        color="#9CA3AF"
-                        textAlign="center"
-                        mt="$2"
-                    >
-                        Esta conversa não está disponível no momento.
-                    </Text>
-                </VStack>
-            </BaseContainer>
-        );
+      console.warn("Acesso negado à conversa, voltando...");
+      router.back();
+    }
+  }, [error, isLoading, router]);
+
+  const shouldShowFakeTabs = (user: User | null | undefined, contactConversation: any, isLoading: boolean) => {
+    if (!user || user.type !== "PROFESSIONAL") return false;
+    if (isLoading) return false;
+    if (!contactConversation) return false;
+
+    const {
+      isCreator,
+      isFinished,
+      needReply,
+      answersCount,
+      messages,
+      isPresenting,
+      contactAnswersCount,
+      contactTotalAnswers,
+      priority,
+    } = contactConversation;
+
+    if (isFinished && !isCreator) return true;
+
+    if (user.type === "PROFESSIONAL" && answersCount > 0 && !isCreator && !needReply) {
+      const hasToPay = messages.every((message: any) => message.deliveredAt == null) && isCreator;
+      const hasOtherBlockingConditions =
+        hasToPay ||
+        (isPresenting && messages.length === 0) ||
+        ((isPresenting || (contactTotalAnswers > 1 && answersCount > 0)) && !isCreator && messages.length > 0) ||
+        (!isCreator && contactAnswersCount === 0 && contactTotalAnswers <= 2) ||
+        (!isCreator && contactTotalAnswers > 2) ||
+        (!isCreator && priority === "LOW");
+
+      if (!hasOtherBlockingConditions) return true;
     }
 
+    const blockingConditions = [
+      () => messages.every((message: any) => message.deliveredAt == null) && isCreator,
+      () => isPresenting && messages.length === 0,
+      () => needReply,
+      () =>
+        (isPresenting || (contactTotalAnswers > 0 && answersCount > 0)) &&
+        !isCreator &&
+        messages.length > 0,
+      () => answersCount > 0 && isCreator,
+      () => !isCreator && contactAnswersCount === 0 && contactTotalAnswers <= 2,
+      () => !isCreator && contactTotalAnswers > 2,
+      () => !isCreator && priority === "LOW",
+    ];
+
+    return !blockingConditions.some((condition) => condition());
+  };
+
+  const { joinConversation, leaveConversation, sendMessage, gaveAnswerRight, finishConversation, markMessagesAsRead, changeConversationPriority } =
+    useChatContext();
+
+  const [formActive, setFormActive] = useState(false);
+  const [message, setMessage] = useState("");
+  const [needAnswerOpen, setNeedAnswerOpen] = useState<boolean | undefined>(undefined);
+  const scrollViewRef = useRef<ScrollView | null>(null);
+
+  const isObligatoryReply = () => {
+    if (!contactConversation || !user) return false;
+    if (user.type === "PROFESSIONAL" && !contactConversation.isCreator && contactConversation.needReply && contactConversation.totalAnswers === 0) {
+      return true;
+    }
+    return false;
+  };
+
+  const handleSendMessage = () => {
+    if (!message.trim()) return;
+
+    if (isObligatoryReply()) {
+      setPendingMessage(message);
+      setShowFaceTecModal(true);
+      return;
+    }
+
+    setMessage("");
+    sendMessage({
+      conversationId,
+      content: message,
+    });
+  };
+
+  const handleFaceTecSuccess = (verificationData: any) => {
+    try {
+      sendMessage({
+        conversationId,
+        content: pendingMessage,
+      });
+
+      setMessage("");
+      setPendingMessage("");
+      setShowFaceTecModal(false);
+
+      toast({
+        title: "Verificação concluída",
+        message: "Resposta obrigatória enviada com sucesso",
+        preset: "done",
+        haptic: "success",
+      });
+    } catch (error) {
+      console.error("❌ Erro ao enviar mensagem após FaceTec:", error);
+
+      toast({
+        title: "Erro ao enviar",
+        message: "Tente novamente",
+        preset: "error",
+      });
+    }
+  };
+
+  const handleFaceTecError = (error: string) => {
+    console.log("❌ FaceTec erro:", error);
+
+    toast({
+      title: "Erro ao validar sua identidade, tente novamente!",
+      preset: "error",
+    });
+
+    setShowFaceTecModal(false);
+    setPendingMessage("");
+  };
+
+  const likeAnswer = (need: boolean) => {
+    setPaymentItems((prev) => [
+      ...prev,
+      {
+        name: "Resposta",
+        amount: Number(((contactConversation?.contact.price ?? 10000) * 0.1).toFixed(2)),
+        quantity: need ? 1 : 0,
+      },
+    ]);
+  };
+
+  useEffect(() => {
+    if (!conversationId) return;
+    joinConversation({ conversationId });
+    markMessagesAsRead({ conversationId });
+    return () => {
+      leaveConversation({ conversationId });
+    };
+  }, [conversationId, joinConversation, leaveConversation, markMessagesAsRead]);
+
+  useEffect(() => {
+    if (!scrollViewRef.current) return;
+    scrollViewRef.current.scrollToEnd({ animated: true });
+  }, [contactConversation?.answersCount, contactConversation?.isFinished, contactConversation?.messages]);
+
+  useEffect(() => {
+    const messages = contactConversation?.messages ?? [];
+    const priceSettings = contactConversation?.contactSettings?.priceSettings;
+    const basePrice = contactConversation?.contact.price ?? 10000;
+
+    markMessagesAsRead({ conversationId });
+
+    if ((messages.length ?? 0) === 0 && (contactConversation?.isCreator ?? true) && !isLoading) {
+      setFormActive(true);
+    } else if (
+      messages.every((message) => message.senderId === user?.id && message.deliveredAt === null)
+    ) {
+      const calculateMediaAmount = (type: "image" | "video" | "document") => {
+        if (!priceSettings) return basePrice * 0.1;
+
+        const percentage =
+          type === "image"
+            ? (priceSettings.imagePercentage ?? 10)
+            : type === "video"
+            ? (priceSettings.videoPercentage ?? 10)
+            : (priceSettings.attachmentPercentage ?? 10);
+
+        return Math.round(basePrice * (percentage / 100));
+      };
+
+      setPaymentItems([
+        {
+          name: "Mensagem",
+          amount: basePrice,
+          quantity: 1,
+        },
+        ...messages.slice(1).map((message) => ({
+          name: message.document ? "Documento" : message.image ? "Imagem" : "Vídeo",
+          amount: calculateMediaAmount(message.document ? "document" : message.image ? "image" : "video"),
+          quantity: 1,
+        })),
+      ]);
+    }
+  }, [user, isLoading, contactConversation, conversationId, markMessagesAsRead]);
+
+  useEffect(() => {
+    if (!isLoading && contactConversation && user && contactConversation.isCreator) {
+      const shouldShowModal =
+        (!contactConversation.isReviewed &&
+          (contactConversation.contactTotalAnswers === 4 && !contactConversation.isFinished)) ||
+        (contactConversation.isFinished && !contactConversation.isReviewed);
+
+      if (shouldShowModal) {
+        setShowAllAnswersModal(true);
+      }
+    }
+  }, [contactConversation, isLoading, user]);
+
+  const contact = contactConversation?.contact;
+
+  const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
+  const isOnline = onlineUsers.includes(Number(contact?.id));
+
+  if (error && !isLoading) {
     return (
-        <BaseContainer px="$0" pt={36}>
-            <>
-                <HStack
-                    gap="$3"
-                    px="$3"
-                    py="$2"
-                    alignItems="center"
-                    borderColor="$gray200"
-                    bgColor="$white"
-                    borderBottomWidth={1}
-                    justifyContent="space-between"
-                >
-                    <HStack gap="$3" alignItems="center" flex={1}>
-                        <GoBack
-                            onPress={() => {
-                                if (
-                                    formActive &&
-                                    (contactConversation?.messages.length ??
-                                        0) > 0
-                                ) {
-                                    setFormActive(false);
-                                    return;
-                                }
-                                router.back();
-                            }}
-                        />
-
-                        <Pressable
-                            gap="$3"
-                            alignItems="center"
-                            flexDirection="row"
-                            onPress={() => {
-                                if (!contact || isLoading) return;
-                                router.push(`/(profile)/${contact.uuid}`);
-                            }}
-                            flex={1}
-                        >
-                            {isLoading ? (
-                                <ConversationHeaderSkeleton />
-                            ) : (
-                                contact && (
-                                    <>
-                                        {isLoading ? (
-                                            <ConversationHeaderSkeleton />
-                                        ) : (
-                                            contact && (
-                                                <>
-                                                    <Avatar size="sm">
-                                                        <AvatarFallbackText>
-                                                            {contact.name}
-                                                        </AvatarFallbackText>
-                                                        {contact.icon && (
-                                                            <AvatarImage
-                                                                source={{
-                                                                    uri: contact.icon,
-                                                                }}
-                                                                alt={`Foto de perfil de ${contact.name}`}
-                                                            />
-                                                        )}
-                                                        {isOnline && (
-                                                            <AvatarBadge />
-                                                        )}
-                                                    </Avatar>
-
-                                                    <VStack gap={2}>
-                                                        <HStack
-                                                            alignItems="center"
-                                                            gap="$1"
-                                                        >
-                                                            <ProfileName size="md">
-                                                                {contact.name}
-                                                            </ProfileName>
-                                                            {contact.verifiedAt !==
-                                                                null && (
-                                                                <MaterialIcons
-                                                                    name="verified"
-                                                                    size={12}
-                                                                    color={
-                                                                        Colors.primaryDefault
-                                                                    }
-                                                                    style={{
-                                                                        marginTop: 2,
-                                                                    }}
-                                                                />
-                                                            )}
-                                                        </HStack>
-
-                                                        <HStack
-                                                            alignItems="center"
-                                                            gap="$1"
-                                                        >
-                                                            <Tag
-                                                                size="xs"
-                                                                color="$gray500"
-                                                            >
-                                                                {formatCentsToMoney(
-                                                                    contact.price ??
-                                                                        6000,
-                                                                )}
-                                                            </Tag>
-                                                            {isOnline && (
-                                                                <Label
-                                                                    size="sm"
-                                                                    color="$green600"
-                                                                >
-                                                                    • Online
-                                                                </Label>
-                                                            )}
-                                                        </HStack>
-                                                    </VStack>
-                                                </>
-                                            )
-                                        )}
-                                    </>
-                                )
-                            )}
-                        </Pressable>
-                    </HStack>
-
-                    {contact?.id ? (
-                        <ProfileMenu
-                            userId={String(contact.id)}
-                            onBlock={handleBlock}
-                            onPayments={handlePayments}
-                            onReport={handleReport}
-                        />
-                    ) : (
-                        <Box width={40} />
-                    )}
-                </HStack>
-
-                <VStack flex={1}>
-                    {formActive ? (
-                        <SendMessageForm
-                            setPaymentItems={setPaymentItems}
-                            sendMessage={sendMessage}
-                            setFormActive={setFormActive}
-                            conversationId={conversationId}
-                            contactPrice={contact?.price ?? 10000}
-                            recipientSettings={
-                                contactConversation?.contactSettings
-                            }
-                        />
-                    ) : (
-                        <VStack flex={1}>
-                            <ImageBackground
-                                source={require("@/assets/images/chatBackground.png")}
-                                w="$full"
-                                h="$full"
-                                resizeMode="cover"
-                                zIndex={2}
-                                position="relative"
-                                alt="Imagem de fundo do chat"
-                            >
-                                {!contactConversation && isLoading ? (
-                                    <ConversationSkeleton />
-                                ) : !contactConversation ? (
-                                    <VStack
-                                        px="$3"
-                                        alignItems="center"
-                                        justifyContent="center"
-                                        flex={1}
-                                        mb="$4"
-                                    >
-                                        <Box>
-                                            <Text
-                                                fontSize="$lg"
-                                                color="#6B7280"
-                                            >
-                                                Nenhuma mensagem encontrada
-                                            </Text>
-                                        </Box>
-                                    </VStack>
-                                ) : (
-                                    <ScrollView
-                                        ref={scrollViewRef}
-                                        showsVerticalScrollIndicator={false}
-                                        contentContainerStyle={{
-                                            zIndex: 3,
-                                            paddingHorizontal: 12,
-                                            paddingBottom:
-                                                contactConversation?.isFinished &&
-                                                !contactConversation?.isCreator
-                                                    ? 96
-                                                    : 12,
-                                        }}
-                                    >
-                                        {contact &&
-                                            contactConversation.messages.map(
-                                                (message, index) => (
-                                                    <Message
-                                                        key={index}
-                                                        message={message}
-                                                        contact={contact}
-                                                        isFirst={index === 0}
-                                                        user={user}
-                                                    />
-                                                ),
-                                            )}
-                                        <InternalMessages
-                                            isLoading={isLoading}
-                                            handleSendToPayment={() => {
-                                                setSendToPayment(true);
-                                            }}
-                                            sendToPayment={sendToPayment}
-                                            likeToAnswer={likeAnswer}
-                                            contactConversation={
-                                                contactConversation
-                                            }
-                                            gaveRightAnswer={() =>
-                                                gaveAnswerRight({
-                                                    conversationId,
-                                                })
-                                            }
-                                            finishChat={() =>
-                                                finishConversation({
-                                                    conversationId,
-                                                })
-                                            }
-                                            changePriority={(
-                                                priority: ConversationPriority,
-                                            ) =>
-                                                changeConversationPriority({
-                                                    conversationId,
-                                                    priority,
-                                                })
-                                            }
-                                            paymentItems={paymentItems}
-                                            contactName={contact?.name}
-                                            needAnswerOpen={needAnswerOpen}
-                                            setNeedAnswerOpen={
-                                                setNeedAnswerOpen
-                                            }
-                                            shouldNotShowAnything={
-                                                showAllAnswersModal ||
-                                                showReviewModal
-                                            }
-                                        />
-                                    </ScrollView>
-                                )}
-                                {shouldShowFakeTabs(
-                                    user,
-                                    contactConversation,
-                                    isLoading,
-                                ) && <FakeTabs />}
-                                {(contactConversation?.answersCount ?? 1) > 0 &&
-                                    (contactConversation?.messages.length ??
-                                        0) > 0 &&
-                                    !contactConversation?.isFinished && (
-                                        <HStack
-                                            bgColor="$background100"
-                                            px="$2"
-                                            py="$3"
-                                            zIndex={4}
-                                            justifyContent="space-between"
-                                            alignItems="center"
-                                            borderTopWidth={0.5}
-                                            borderTopColor="$border300"
-                                            gap="$2"
-                                        >
-                                            <AttachmentsMenu
-                                                conversationId={conversationId}
-                                                sendMessage={sendMessage}
-                                            />
-                                            <Input
-                                                flex={1}
-                                                variant="rounded"
-                                                bgColor="$white"
-                                                size="xl"
-                                                borderWidth={0}
-                                                alignItems="center"
-                                            >
-                                                <InputField
-                                                    pl="$5"
-                                                    bgColor="$white"
-                                                    placeholder="Mensagem..."
-                                                    placeholderTextColor="#6B7280"
-                                                    size="lg"
-                                                    value={message}
-                                                    onChangeText={setMessage}
-                                                />
-                                                <InputSlot>
-                                                    <Pressable
-                                                        rounded="$full"
-                                                        px="$4"
-                                                        py="$2"
-                                                        mr="$1"
-                                                        bgColor="$bluePrimary"
-                                                        onPress={
-                                                            handleSendMessage
-                                                        }
-                                                    >
-                                                        <Text
-                                                            color="white"
-                                                            fontWeight="$bold"
-                                                        >
-                                                            Enviar
-                                                        </Text>
-                                                    </Pressable>
-                                                </InputSlot>
-                                            </Input>
-                                            <Text
-                                                fontSize={16}
-                                                fontFamily="$arialHeading"
-                                                color="$primaryDefault"
-                                            >
-                                                {Math.abs(
-                                                    (contactConversation?.totalAnswers ??
-                                                        3) - 3,
-                                                )}
-                                                /3
-                                            </Text>
-                                        </HStack>
-                                    )}
-                            </ImageBackground>
-                        </VStack>
-                    )}
-                </VStack>
-                {sendToPayment && (
-                    <Confirmation
-                        contact={contactConversation?.contact}
-                        conversationId={conversationId}
-                        paymentItems={paymentItems}
-                        setSendToPayment={setSendToPayment}
-                    />
-                )}
-                <FaceTecVerificationModal
-                    isOpen={showFaceTecModal}
-                    onClose={() => {
-                        setShowFaceTecModal(false);
-                        setPendingMessage("");
-                    }}
-                    onVerificationSuccess={handleFaceTecSuccess}
-                    onVerificationError={handleFaceTecError}
-                    title="Resposta Obrigatória"
-                    description="Esta é sua primeira resposta a uma mensagem paga. Para garantir a autenticidade, precisamos verificar sua identidade."
-                />
-
-                <AllAnswersSentModal
-                    isOpen={showAllAnswersModal}
-                    onClose={() => setShowAllAnswersModal(false)}
-                    onReview={() => {
-                        setShowAllAnswersModal(false);
-                        setShowReviewModal(true);
-                    }}
-                    variant={
-                        contactConversation?.isFinished &&
-                        !contactConversation?.isReviewed
-                            ? "conversation_finished"
-                            : "all_answers"
-                    }
-                />
-
-                {user && contact && conversationId && (
-                    <ReviewModal
-                        isOpen={showReviewModal}
-                        onClose={() => setShowReviewModal(false)}
-                        reviewerId={Number(user.id)}
-                        reviewedUserId={Number(contact.id)}
-                        conversationId={Number(conversationId)}
-                        onSuccess={() => {
-                            toast({
-                                title: t(
-                                    "review.success",
-                                    "Avaliação enviada com sucesso!",
-                                ),
-                                haptic: "success",
-                                preset: "done",
-                            });
-                            router.back();
-                        }}
-                    />
-                )}
-            </>
-        </BaseContainer>
+      <BaseContainer px="$0" pt={36}>
+        <GoBack onPress={() => router.back()} />
+        <VStack mt="$4" alignItems="center" justifyContent="center" flex={1}>
+          <Text fontSize="$lg" color="$gray500" textAlign="center">
+            Acesso negado à conversa
+          </Text>
+          <Text fontSize="$sm" color="$gray400" textAlign="center" mt="$2">
+            Esta conversa não está disponível no momento.
+          </Text>
+        </VStack>
+      </BaseContainer>
     );
+  }
+
+  return (
+    <BaseContainer px="$0" pt={36}>
+      <>
+        <HStack
+          gap="$3"
+          px="$3"
+          py="$2"
+          alignItems="center"
+          borderColor="$gray200"
+          bgColor="$background0"
+          borderBottomWidth={1}
+          justifyContent="space-between"
+        >
+          <HStack gap="$3" alignItems="center" flex={1}>
+            <GoBack
+              onPress={() => {
+                if (formActive && (contactConversation?.messages.length ?? 0) > 0) {
+                  setFormActive(false);
+                  return;
+                }
+                router.back();
+              }}
+            />
+
+            <Pressable
+              gap="$3"
+              alignItems="center"
+              flexDirection="row"
+              onPress={() => {
+                if (!contact || isLoading) return;
+                router.push(`/(profile)/${contact.uuid}`);
+              }}
+              flex={1}
+            >
+              {isLoading ? (
+                <ConversationHeaderSkeleton />
+              ) : (
+                contact && (
+                  <>
+                    {isLoading ? (
+                      <ConversationHeaderSkeleton />
+                    ) : (
+                      contact && (
+                        <>
+                          <Avatar size="sm">
+                            <AvatarFallbackText>{contact.name}</AvatarFallbackText>
+                            {contact.icon && (
+                              <AvatarImage
+                                source={{ uri: contact.icon }}
+                                alt={`Foto de perfil de ${contact.name}`}
+                              />
+                            )}
+                            {isOnline && <AvatarBadge />}
+                          </Avatar>
+
+                          <VStack gap={2}>
+                            <HStack alignItems="center" gap="$1">
+                              <ProfileName size="md">{contact.name}</ProfileName>
+                              {contact.verifiedAt !== null && (
+                                <MaterialIcons
+                                  name="verified"
+                                  size={12}
+                                  color={primaryDefault}
+                                  style={{ marginTop: 2 }}
+                                />
+                              )}
+                            </HStack>
+
+                            <HStack alignItems="center" gap="$1">
+                              <Tag size="xs" color="$text500">
+                                {formatCentsToMoney(contact.price ?? 6000)}
+                              </Tag>
+                              {isOnline && (
+                                <Label size="sm" color="$text600">
+                                  • Online
+                                </Label>
+                              )}
+                            </HStack>
+                          </VStack>
+                        </>
+                      )
+                    )}
+                  </>
+                )
+              )}
+            </Pressable>
+          </HStack>
+
+          {contact?.id ? (
+            <ProfileMenu
+              userId={String(contact.id)}
+              onBlock={handleBlock}
+              onPayments={handlePayments}
+              onReport={handleReport}
+            />
+          ) : (
+            <Box width={40} />
+          )}
+        </HStack>
+
+        <VStack flex={1}>
+          {formActive ? (
+            <SendMessageForm
+              setPaymentItems={setPaymentItems}
+              sendMessage={sendMessage}
+              setFormActive={setFormActive}
+              conversationId={conversationId}
+              contactPrice={contact?.price ?? 10000}
+              recipientSettings={contactConversation?.contactSettings}
+            />
+          ) : (
+            <VStack flex={1}>
+              <ImageBackground
+                source={chatBgSource}
+                w="$full"
+                h="$full"
+                resizeMode="cover"
+                zIndex={2}
+                position="relative"
+                alt={isDark ? "Fundo do chat (dark)" : "Fundo do chat (light)"}
+              >
+                {!contactConversation && isLoading ? (
+                  <ConversationSkeleton />
+                ) : !contactConversation ? (
+                  <VStack px="$3" alignItems="center" justifyContent="center" flex={1} mb="$4">
+                    <Box>
+                      <Text fontSize="$lg" color="$gray500">
+                        Nenhuma mensagem encontrada
+                      </Text>
+                    </Box>
+                  </VStack>
+                ) : (
+                  <ScrollView
+                    ref={scrollViewRef}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{
+                      zIndex: 3,
+                      paddingHorizontal: 12,
+                      paddingBottom:
+                        contactConversation?.isFinished && !contactConversation?.isCreator ? 96 : 12,
+                    }}
+                  >
+                    {contact &&
+                      contactConversation.messages.map((message, index) => (
+                        <Message
+                          key={index}
+                          message={message}
+                          contact={contact}
+                          isFirst={index === 0}
+                          user={user}
+                        />
+                      ))}
+                    <InternalMessages
+                      isLoading={isLoading}
+                      handleSendToPayment={() => {
+                        setSendToPayment(true);
+                      }}
+                      sendToPayment={sendToPayment}
+                      likeToAnswer={likeAnswer}
+                      contactConversation={contactConversation}
+                      gaveRightAnswer={() => gaveAnswerRight({ conversationId })}
+                      finishChat={() => finishConversation({ conversationId })}
+                      changePriority={(priority: ConversationPriority) =>
+                        changeConversationPriority({ conversationId, priority })
+                      }
+                      paymentItems={paymentItems}
+                      contactName={contact?.name}
+                      needAnswerOpen={needAnswerOpen}
+                      setNeedAnswerOpen={setNeedAnswerOpen}
+                      shouldNotShowAnything={showAllAnswersModal || showReviewModal}
+                    />
+                  </ScrollView>
+                )}
+                {shouldShowFakeTabs(user, contactConversation, isLoading) && <FakeTabs />}
+                {(contactConversation?.answersCount ?? 1) > 0 &&
+                  (contactConversation?.messages.length ?? 0) > 0 &&
+                  !contactConversation?.isFinished && (
+                    <HStack
+                      bgColor="$background100"
+                      px="$2"
+                      py="$3"
+                      zIndex={4}
+                      justifyContent="space-between"
+                      alignItems="center"
+                      borderTopWidth={0.5}
+                      borderTopColor="$border300"
+                      gap="$2"
+                    >
+                      <AttachmentsMenu conversationId={conversationId} sendMessage={sendMessage} />
+                      <Input flex={1} variant="rounded" bgColor="$white" size="xl" borderWidth={0} alignItems="center">
+                        <InputField
+                          pl="$5"
+                          bgColor="$white"
+                          placeholder="Mensagem..."
+                          placeholderTextColor="$gray500"
+                          size="lg"
+                          value={message}
+                          onChangeText={setMessage}
+                        />
+                        <InputSlot>
+                          <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$bluePrimary" onPress={handleSendMessage}>
+                            <Text color="$white" fontWeight="$bold">
+                              Enviar
+                            </Text>
+                          </Pressable>
+                        </InputSlot>
+                      </Input>
+                      <Text fontSize={16} fontFamily="$arialHeading" color="$primaryDefault">
+                        {Math.abs((contactConversation?.totalAnswers ?? 3) - 3)}/3
+                      </Text>
+                    </HStack>
+                  )}
+              </ImageBackground>
+            </VStack>
+          )}
+        </VStack>
+
+        {sendToPayment && (
+          <Confirmation
+            contact={contactConversation?.contact}
+            conversationId={conversationId}
+            paymentItems={paymentItems}
+            setSendToPayment={setSendToPayment}
+          />
+        )}
+
+        <FaceTecVerificationModal
+          isOpen={showFaceTecModal}
+          onClose={() => {
+            setShowFaceTecModal(false);
+            setPendingMessage("");
+          }}
+          onVerificationSuccess={handleFaceTecSuccess}
+          onVerificationError={handleFaceTecError}
+          title="Resposta Obrigatória"
+          description="Esta é sua primeira resposta a uma mensagem paga. Para garantir a autenticidade, precisamos verificar sua identidade."
+        />
+
+        <AllAnswersSentModal
+          isOpen={showAllAnswersModal}
+          onClose={() => setShowAllAnswersModal(false)}
+          onReview={() => {
+            setShowAllAnswersModal(false);
+            setShowReviewModal(true);
+          }}
+          variant={
+            contactConversation?.isFinished && !contactConversation?.isReviewed
+              ? "conversation_finished"
+              : "all_answers"
+          }
+        />
+
+        {user && contact && conversationId && (
+          <ReviewModal
+            isOpen={showReviewModal}
+            onClose={() => setShowReviewModal(false)}
+            reviewerId={Number(user.id)}
+            reviewedUserId={Number(contact.id)}
+            conversationId={Number(conversationId)}
+            onSuccess={() => {
+              toast({
+                title: t("review.success", "Avaliação enviada com sucesso!"),
+                haptic: "success",
+                preset: "done",
+              });
+              router.back();
+            }}
+          />
+        )}
+      </>
+    </BaseContainer>
+  );
 };
 
 export default ChatsScreen;

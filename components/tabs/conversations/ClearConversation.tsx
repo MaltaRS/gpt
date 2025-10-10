@@ -9,20 +9,7 @@ import  {
     Paragraph, 
     Title  } from "@/components/typography";
 
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ButtonIcon,
-    ButtonText,
-    HStack,
-    Pressable,
-    Spinner,
-    Text,
-    VStack,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ButtonIcon, ButtonText, HStack, Pressable, Spinner, Text, VStack, useToken} from "@/gluestackComponents";
 
 import { Button } from "@/components/ui/Button";
 
@@ -76,7 +63,7 @@ export const ClearConversation = ({
         <Fragment>
             <Pressable onPress={() => setIsOpen(true)}>
                 <HStack py="$3" px="$3" alignItems="center" gap="$3">
-                    <XCircle size={20} color="#000" />
+                    <XCircle size={20} color="$black" />
                         <Paragraph
                         >
                           {t("clearConversation.action")}

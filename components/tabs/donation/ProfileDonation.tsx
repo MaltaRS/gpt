@@ -4,14 +4,7 @@ import { Colors } from "@/constants/Colors";
 import { ProfileName, Tag } from "@/components/typography";
 import { useTranslation } from "react-i18next";
 
-import {
-    HStack,
-    VStack,
-    Text,
-    Avatar,
-    AvatarImage,
-    AvatarFallbackText,
-} from "@/gluestackComponents";
+import {HStack, VStack, Text, Avatar, AvatarImage, AvatarFallbackText, useToken} from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
@@ -67,10 +60,10 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 alignItems="center"
             >
                 <HStack flex={1} alignItems="center" gap="$4">
-                    <Avatar size="xl" rounded="$lg" bg="#fff">
+                    <Avatar size="xl" rounded="$lg" bg="$white">
                         {image ? (
                             <AvatarImage
-                                bg="#fff"
+                                bg="$white"
                                 source={{ uri: image }}
                                 accessibilityLabel={safeName}
                                 style={{

@@ -1,20 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import {
-    Input,
-    InputField,
-    Modal,
-    ModalBackdrop,
-    ModalContent,
-    ModalHeader,
-    ModalBody,
-    ModalFooter,
-    Text,
-    Box,
-    Pressable,
-    HStack,
-    ImageBackground,
-} from "@/gluestackComponents";
+import {Input, InputField, Modal, ModalBackdrop, ModalContent, ModalHeader, ModalBody, ModalFooter, Text, Box, Pressable, HStack, ImageBackground, useToken} from "@/gluestackComponents";
 
 import { SelectedFile } from "./attachmentsMenu";
 
@@ -69,7 +55,7 @@ export const AttachmentModal = ({
             size="full"
             borderRadius={0}
         >
-            <ModalBackdrop backgroundColor="#000" />
+            <ModalBackdrop backgroundColor="$black" />
             <ModalContent
                 flex={1}
                 justifyContent="space-between"
@@ -172,7 +158,7 @@ export const AttachmentModal = ({
                             <InputField
                                 pl="$5"
                                 placeholder="Legenda..."
-                                placeholderTextColor="#6B7280"
+                                placeholderTextColor="$gray500"
                                 size="lg"
                                 onChangeText={setCaption}
                             />

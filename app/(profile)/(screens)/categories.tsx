@@ -1,10 +1,9 @@
+// app/(config)/(account)/CategoryScreen.tsx
 import { useToken } from "@gluestack-style/react";
-import { useState, useEffect, useMemo } from "react";
-import { ActivityIndicator } from "react-native";
-
-import { Heading, Paragraph, Title, TabText } from "@/components/typography";
-import { Colors } from "@/constants/Colors";
+import { useState, useEffect } from "react";
 import { useRouter } from "expo-router";
+
+import { Paragraph, Title, TabText } from "@/components/typography";
 
 import {
   VStack,
@@ -47,7 +46,29 @@ import { getSubcategoryLabel } from "@/utils/genderUtils";
 const MAX_SUBCATEGORIES = 4;
 
 export default function CategoryScreen() {
-  const [text700, background100] = useToken("colors", ["text700", "background100"]);
+  // Pegamos os valores reais das cores (hex) para usar em ícones/placeholder etc.
+  const [
+    gray100,
+    gray300,
+    gray400,
+    gray700,
+    gray800,
+    primaryDefault,
+    primaryLight,
+    red600,
+    white,
+  ] = useToken("colors", [
+    "gray100",
+    "gray300",
+    "gray400",
+    "gray700",
+    "gray800",
+    "primaryDefault",
+    "primaryLight",
+    "red600",
+    "white",
+  ]);
+
   const router = useRouter();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -90,6 +111,7 @@ export default function CategoryScreen() {
       router.replace(`/(profile)/${user?.uuid}`);
     },
     onError: (e) => {
+      // eslint-disable-next-line no-console
       console.log(e);
       toast({
         title: "Erro ao atualizar categorias",
@@ -97,20 +119,6 @@ export default function CategoryScreen() {
       });
     },
   });
-
-  // Mapa global id -> Subcategory (garante acesso ao metadata mesmo com busca/filtro)
-  const subById = useMemo(() => {
-    const map = new Map<number, Subcategory>();
-    if (categories) {
-      for (const cat of categories) {
-        for (const sub of cat.subcategories) {
-          // anexa a categoria no objeto para uso em agrupamentos locais
-          map.set(sub.id, { ...sub, category: cat.name } as Subcategory & { category?: string });
-        }
-      }
-    }
-    return map;
-  }, [categories]);
 
   // Filtra subcategorias por categoria e busca
   const getFilteredSubcategories = () => {
@@ -167,7 +175,7 @@ export default function CategoryScreen() {
         rounded="$full"
         alignItems="center"
         justifyContent="center"
-        shadowColor="#000"
+        shadowColor="$black"
         shadowOffset={{ width: 0, height: 1 }}
         shadowOpacity={0.05}
         shadowRadius={1.5}
@@ -183,6 +191,7 @@ export default function CategoryScreen() {
         <Pressable
           key={cat.id}
           onPress={() => setCategory(cat.name)}
+          // Mantive o efeito “pill” com leve alpha do primary
           bg={category === cat.name ? "#00A8FF25" : "$gray100"}
           px="$3"
           py="$2"
@@ -241,7 +250,7 @@ export default function CategoryScreen() {
                       alignItems="center"
                       justifyContent="center"
                     >
-                      {isSelected && <Check size={12} color="white" />}
+                      {isSelected && <Check size={12} color={white} />}
                     </Box>
                   </HStack>
                 </Pressable>
@@ -261,66 +270,66 @@ export default function CategoryScreen() {
   return (
     <BaseContainer>
       <HeaderContainer title="Categorias e Subcategorias" />
-         <ScrollView
-                        showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{ paddingBottom: 20 }}
-                        flex={1}
-                      >
-      <VStack flex={1} gap="$2" pt="$6">
-        <Input w="100%" variant="rounded" bgColor="$gray100" size="md" borderWidth={0} alignItems="center">
-          <InputSlot bgColor="$gray100" pl="$5">
-            <InputIcon>
-              <Search size={18} color={Colors.gray400} />
-            </InputIcon>
-          </InputSlot>
-          <InputField
-            pl="$3"
-            bgColor="$gray100"
-            placeholder="Pesquisar"
-            fontFamily="$Inter_400Regular"
-            placeholderTextColor={Colors.gray400}
-            size="md"
-            value={search}
-            onChangeText={setSearch}
-          />
-          {search.trim() !== "" && (
-            <InputSlot pr="$3" pt="$1" onPress={() => setSearch("")}>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 20 }}
+        flex={1}
+      >
+        <VStack flex={1} gap="$2" pt="$6">
+          <Input w="100%" variant="rounded" bg="$gray100" size="md" borderWidth={0} alignItems="center">
+            <InputSlot pl="$5" bg="$gray100">
               <InputIcon>
-                <X size={20} color={Colors.gray800} />
+                <Search size={18} color={gray400} />
               </InputIcon>
             </InputSlot>
-          )}
-        </Input>
-      
 
-        <CategoryTabs />
+            <InputField
+              pl="$3"
+              bg="$gray100"
+              placeholder="Pesquisar"
+              fontFamily="$Inter_400Regular"
+              placeholderTextColor={gray400}
+              size="md"
+              value={search}
+              onChangeText={setSearch}
+            />
+
+            {search.trim() !== "" && (
+              <Pressable onPress={() => setSearch("")}>
+                <InputSlot pr="$3" pt="$1">
+                  <InputIcon>
+                    <X size={20} color={gray800} />
+                  </InputIcon>
+                </InputSlot>
+              </Pressable>
+            )}
+          </Input>
+
+          <CategoryTabs />
 
           {isLoadingCategories ? <CategoriesSkeleton /> : <SubcategoryList />}
-          </VStack>
-            </ScrollView>
+        </VStack>
+      </ScrollView>
 
-        
-   
-
-   <VStack>
+      <VStack>
         <Button
           mt="$2"
           mb="$2"
           variant="solid"
           action="primary"
+          isDisabled={isPending}
           onPress={() => {
             updateUserProfile({
               categories: selectedSubcategories.map((s) => s.id),
             });
           }}
         >
-      
-            <ButtonText textAlign="center">Salvar</ButtonText>
-        
+          <ButtonText textAlign="center">
+            {isPending ? "Salvando..." : "Salvar"}
+          </ButtonText>
         </Button>
       </VStack>
-    
-      
 
       {/* Alerta de limite atingido */}
       {showLimitAlert && (
@@ -330,7 +339,7 @@ export default function CategoryScreen() {
             <VStack space="md" p="$4">
               <HStack space="sm" alignItems="center" justifyContent="center" mr="$8">
                 <Box bg="$red100" p="$2" borderRadius="$full">
-                  <AlertCircle size={20} color={Colors.red600} />
+                  <AlertCircle size={20} color={red600} />
                 </Box>
                 <Text size="md" fontFamily="$Inter_600SemiBold" color="$gray900">
                   Limite atingido
@@ -339,12 +348,13 @@ export default function CategoryScreen() {
               <Text size="sm" fontFamily="$Inter_400Regular" textAlign="justify" color="$gray700">
                 Você já selecionou {MAX_SUBCATEGORIES} subcategorias. Remova alguma antes de adicionar uma nova.
               </Text>
-              <Button size="md"
+              <Button
+                size="md"
                 variant="solid"
                 mt="$2"
                 onPress={() => setShowLimitAlert(false)}
               >
-                <ButtonText textAlign="center" >
+                <ButtonText textAlign="center">
                   Entendi
                 </ButtonText>
               </Button>

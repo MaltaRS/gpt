@@ -1,11 +1,11 @@
-import { Text } from "@/gluestackComponents";
+import {Text, useToken} from "@/gluestackComponents";
 
 export default function TitleContainerProfile(title) {
     return (
         <Text
             fontSize={16}
             fontFamily="$medium"
-            color="#15161E"
+            color="$trueGray900"
             lineHeight={20}
         >
             {title.name}

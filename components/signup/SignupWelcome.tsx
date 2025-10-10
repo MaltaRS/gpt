@@ -1,4 +1,4 @@
-import { VStack, Text, Box, ButtonText } from "@/gluestackComponents";
+import {VStack, Text, Box, ButtonText, useToken} from "@/gluestackComponents";
 
 import { useTranslation } from "react-i18next";
 
@@ -35,11 +35,11 @@ export const SignupWelcome = ({ onFinish }: SignupWelcomeProps) => {
                         size="2xl"
                         fontWeight="$bold"
                         textAlign="center"
-                        color="#222"
+                        color="$background0"
                     >
                         {t("signup.welcome.title")}
                     </Text>
-                    <Text fontSize="$md" textAlign="center" color="#555">
+                    <Text fontSize="$md" textAlign="center" color="$background0">
                         {t(
                             "signup.welcome.subtitle"
                         )}

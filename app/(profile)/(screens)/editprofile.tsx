@@ -440,8 +440,8 @@ const EditProfileScreen = () => {
                                     title={t(
                                         "editProfile.sections.verifyAccount",
                                     )}
-                                    color="#FF3B30"
-                                    textColor="#FF3B30"
+                                    color="$error500"
+                                    textColor="$error500"
                                     icon={CheckCircle}
                                     onPress={() => {
                                         toast({

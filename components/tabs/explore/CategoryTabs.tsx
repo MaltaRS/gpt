@@ -1,10 +1,4 @@
-import {
-    HStack,
-    Text,
-    Pressable,
-    ScrollView,
-    Box,
-} from "@/gluestackComponents";
+import {HStack, Text, Pressable, ScrollView, Box, useToken} from "@/gluestackComponents";
 
 import { TabText } from "@/components/typography";
 
@@ -49,7 +43,7 @@ export const CategoryTabs = ({
                             rounded="$full"
                             alignItems="center"
                             justifyContent="center"
-                            shadowColor="#000"
+                            shadowColor="$black"
                             shadowOffset={{ width: 0, height: 1 }}
                             shadowOpacity={0.05}
                             shadowRadius={1.5}

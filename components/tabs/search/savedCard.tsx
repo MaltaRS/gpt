@@ -2,14 +2,7 @@ import type { ViewStyle } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { useMemo } from "react";
 import { Tag, ProfileName, Price } from "@/components/typography";
-import {
-    HStack,
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
-    VStack,
-    Pressable,
-} from "@/gluestackComponents";
+import {HStack, Avatar, AvatarFallbackText, AvatarImage, VStack, Pressable, useToken} from "@/gluestackComponents";
 
 import { MaterialIcons } from "@expo/vector-icons";
 

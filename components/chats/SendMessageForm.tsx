@@ -4,24 +4,7 @@ import { Heading, Paragraph } from '@/components/typography';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Paperclip } from 'lucide-react-native';
 
-import {
-  Actionsheet,
-  ActionsheetBackdrop,
-  ActionsheetContent,
-  ActionsheetDragIndicator,
-  ActionsheetDragIndicatorWrapper,
-  ActionsheetItem,
-  ButtonText,
-  HStack,
-  Input,
-  InputField,
-  Pressable,
-  ScrollView,
-  Text,
-  Textarea,
-  TextareaInput,
-  VStack,
-} from '@/gluestackComponents';
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ActionsheetItem, ButtonText, HStack, Input, InputField, Pressable, ScrollView, Text, Textarea, TextareaInput, VStack, useToken} from '@/gluestackComponents';
 
 import Camera from '@/assets/icons/appIcons/camera.svg';
 import ImageSquare from '@/assets/icons/appIcons/imageSquare.svg';
@@ -456,16 +439,16 @@ export const SendMessageForm = ({
           onClose={handleClose}
           zIndex={999}
         >
-          <ActionsheetBackdrop bgColor="#000" />
+          <ActionsheetBackdrop bgColor="$black" />
           <ActionsheetContent h="$72" zIndex={999} bgColor="white">
             <ActionsheetDragIndicatorWrapper>
-              <ActionsheetDragIndicator bgColor="#000" />
+              <ActionsheetDragIndicator bgColor="$black" />
             </ActionsheetDragIndicatorWrapper>
             <ActionsheetItem>
               <VStack pt="$2" gap="$2">
                 <Text
                   size="xl"
-                  color="#000"
+                  color="$black"
                   fontFamily="$heading"
                   lineHeight={20}
                 >
@@ -473,7 +456,7 @@ export const SendMessageForm = ({
                 </Text>
                 <Text
                   size="md"
-                  color="#374151"
+                  color="$gray700"
                   fontFamily="$arialBody"
                   lineHeight={24}
                 >
@@ -528,13 +511,13 @@ export const SendMessageForm = ({
                     flex={1}
                     variant="underlined"
                     size="lg"
-                    borderBottomColor="#9CA3AF"
+                    borderBottomColor="$gray400"
                     isInvalid={!!errors.title}
                     $invalid-borderColor="$negative"
                   >
                     <InputField
                       placeholder="Assunto:"
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor="$gray400"
                       size="md"
                       value={value}
                       onChangeText={onChange}
@@ -562,8 +545,8 @@ export const SendMessageForm = ({
                     size="md"
                     value={value}
                     onChangeText={onChange}
-                    placeholderTextColor="#9CA3AF"
-                    borderBottomColor="#9CA3AF"
+                    placeholderTextColor="$gray400"
+                    borderBottomColor="$gray400"
                   />
                 </Textarea>
               )}
@@ -650,14 +633,14 @@ export const SendMessageForm = ({
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'document' })}
               >
-                <Paperclip size={22} color="#374151" />
+                <Paperclip size={22} color="$gray700" />
               </Pressable>
             )}
             {canSendImages && (
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'image' })}
               >
-                <ImageSquare width={20} height={20} color="#374151" />
+                <ImageSquare width={20} height={20} color="$gray700" />
               </Pressable>
             )}
             {canSendVideos && (

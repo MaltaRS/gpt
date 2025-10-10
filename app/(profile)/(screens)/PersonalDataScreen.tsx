@@ -264,8 +264,8 @@ const UserProfileForm = () => {
 
             {isCpfValidNow && !errors.cpf && (
               <HStack mt="$1" alignItems="center" space="xs">
-                <CheckCircle size={16} color="#16A34A" />
-                <Text fontSize="$sm" style={{ color: "#16A34A" }}>
+                <CheckCircle size={16} color="$green600" />
+                <Text fontSize="$sm" style={{ color: "$green600" }}>
                   {t("validations.cpfValid") || "CPF válido"}
                 </Text>
               </HStack>
@@ -299,8 +299,8 @@ const UserProfileForm = () => {
           <Title>{t("editProfile.verifyAccount")}</Title>
           <ConfigItem
             title={t("editProfile.sections.verifyAccount")}
-            color="#FF3B30"
-            textColor="#FF3B30"
+            color="$error500"
+            textColor="$error500"
             icon={CheckCircle}
             onPress={() => {
               toast({
@@ -352,7 +352,7 @@ const UserProfileForm = () => {
 const styles = StyleSheet.create({
   maskInput: {
     fontSize: 16,
-    color: "#111827",
+    color: "$gray900",
     flex: 1,
     paddingVertical: 12,
     paddingHorizontal: 12,

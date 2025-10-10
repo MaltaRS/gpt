@@ -1,4 +1,4 @@
-import { Text, VStack, HStack, Box as GlueBox } from "@/gluestackComponents";
+import {Text, VStack, HStack, Box as GlueBox, useToken} from "@/gluestackComponents";
 import { useTranslation } from "react-i18next";
 
 import { Colors } from "@/constants/Colors";
@@ -23,7 +23,7 @@ const MetricCard = ({
     number,
     change,
     icon: Icon,
-    color = "#333333",
+    color = "$backgroundDarkError",
     isPositive = true,
 }: {
     title: string;
@@ -61,14 +61,14 @@ const MetricCard = ({
                 </Text>
                 <HStack alignItems="center" space="xs" mt="$1">
                     {isPositive ? (
-                        <TrendingUp size={12} color="#00C853" />
+                        <TrendingUp size={12} color="$green500" />
                     ) : (
-                        <TrendingDown size={12} color="#FF3B30" />
+                        <TrendingDown size={12} color="$error500" />
                     )}
                     <Text
                         fontSize={11}
                         fontFamily="$Inter_500Medium"
-                        color={isPositive ? "#00C853" : "#FF3B30"}
+                        color={isPositive ? "$green500" : "$error500"}
                     >
                         {change}%
                     </Text>
@@ -199,7 +199,7 @@ export const ProfileStatistics = ({
                         number={last7Days?.favorites.toString() ?? "0"}
                         change={last7Days?.favoritesVariation.toString() ?? "0"}
                         icon={Heart}
-                        color="#FF3B30"
+                        color="$error500"
                         isPositive={true}
                     />
                     <MetricCard
@@ -207,7 +207,7 @@ export const ProfileStatistics = ({
                         number={((last7Days?.rating ?? 0) / 2).toString()}
                         change={last7Days?.ratingVariation.toString() ?? "0"}
                         icon={Star}
-                        color="#FFD700"
+                        color="$yellow400"
                         isPositive={true}
                     />
                 </HStack>
@@ -218,7 +218,7 @@ export const ProfileStatistics = ({
                         number={Math.round(last7Days?.views ?? 0).toString()}
                         change={(last7Days?.viewsVariation ?? 0).toFixed(0)}
                         icon={Eye}
-                        color="#00C853"
+                        color="$green500"
                         isPositive={false}
                     />
                     <MetricCard
@@ -226,7 +226,7 @@ export const ProfileStatistics = ({
                         number={last7Days?.messages.toString() ?? "0"}
                         change={last7Days?.messagesVariation.toString() ?? "0"}
                         icon={MessageCircle}
-                        color="#007AFF"
+                        color="$darkBlue500"
                         isPositive={true}
                     />
                 </HStack>

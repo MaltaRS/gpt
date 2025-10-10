@@ -1,16 +1,4 @@
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicatorWrapper,
-    ActionsheetDragIndicator,
-    ActionsheetItem,
-    VStack,
-    HStack,
-    Divider,
-    Text,
-    Pressable,
-} from "@/gluestackComponents";
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicatorWrapper, ActionsheetDragIndicator, ActionsheetItem, VStack, HStack, Divider, Text, Pressable, useToken} from "@/gluestackComponents";
 
 import { Download } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -107,7 +95,7 @@ export const Receipt = ({
                                 <LogoDimber
                                     height={24}
                                     width={98}
-                                    style={{ color: '#7D8697' }} 
+                                    style={{ color: '$text500' }} 
                                 />
                             </HStack>
                             

@@ -2,14 +2,7 @@ import React, { memo, useEffect, useRef, useState } from "react";
 
 import { Link } from "expo-router";
 
-import {
-    VStack,
-    Input,
-    InputField,
-    Text,
-    HStack,
-    Pressable,
-} from "@/gluestackComponents";
+import {VStack, Input, InputField, Text, HStack, Pressable, useToken} from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
 

@@ -1,24 +1,7 @@
 import { Fragment, useState } from "react";
-
 import { deleteConversation } from "@/connection/conversations/ConversationConnection";
-
-import {
-    Actionsheet,
-    ActionsheetBackdrop,
-    ActionsheetContent,
-    ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper,
-    ButtonIcon,
-    ButtonText,
-    HStack,
-    Pressable,
-    Spinner,
-    Text,
-    VStack,
-} from "@/gluestackComponents";
-
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ButtonIcon, ButtonText, HStack, Pressable, Spinner, Text, VStack, useToken} from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
-
 import  { 
     Caption, 
     Heading, 
@@ -26,11 +9,10 @@ import  {
     ProfileName, 
     Paragraph, 
     Title  } from "@/components/typography";
-
 import Ionicons from "@expo/vector-icons/Ionicons";
-
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { HeaderModal } from "@/components/ui/HeaderModal";
+
 
 type DeleteConversationProps = {
     conversationId: string;
@@ -44,6 +26,8 @@ export const DeleteConversation = ({
     onClose,
 }: DeleteConversationProps) => {
     const queryClient = useQueryClient();
+    const negative = useToken("colors", "negative");
+
 
     const [isOpen, setIsOpen] = useState(false);
 
@@ -78,9 +62,8 @@ export const DeleteConversation = ({
         <Fragment>
             <Pressable onPress={() => setIsOpen(true)}>
                 <HStack py="$3" px="$3" alignItems="center" gap="$3">
-                    <Ionicons name="trash-outline" size={20} color="#D32F2F" />
-                        <Paragraph color="$negative"
-                        >
+                    <Ionicons name="trash-outline" size={20} color="$borderNegative" />
+                        <Paragraph color={negative}>
                             Excluir conversa
                         </Paragraph>
                 </HStack>

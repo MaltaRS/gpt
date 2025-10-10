@@ -2,14 +2,7 @@ import React, { memo } from "react";
 import type { ComponentType } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
-import {
-  VStack,
-  Box,
-  Text,
-  Icon,
-  Pressable,
-  type VStackProps,
-} from "@/gluestackComponents";
+import {VStack, Box, Text, Icon, Pressable, type VStackProps, useToken} from "@/gluestackComponents";
 
 export type EmptyListProps = {
   title?: string;

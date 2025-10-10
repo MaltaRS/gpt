@@ -1,12 +1,4 @@
-import {
-    Avatar,
-    AvatarFallbackText,
-    AvatarImage,
-    AvatarBadge,
-    Text,
-    Pressable,
-    Box,
-} from "@/gluestackComponents";
+import {Avatar, AvatarFallbackText, AvatarImage, AvatarBadge, Text, Pressable, Box, useToken} from "@/gluestackComponents";
 import { Title } from "@/components/typography";
 
 export type FavoriteCardProps = {
@@ -41,14 +33,14 @@ export const FavoriteCard = ({
                         position="absolute"
                         top={1}
                         right={-2}
-                        bg="#00A8FF"
+                        bg="$primaryDefault"
                         px={4}
                         py={1}
                         borderBottomLeftRadius={8}
                         borderTopRightRadius={10}
                         zIndex={1}
                     >
-                        <Text fontSize={10} fontWeight="bold" color="#FFF">
+                        <Text fontSize={10} fontWeight="bold" color="$white">
                             {positionRank}º
                         </Text>
                     </Box>

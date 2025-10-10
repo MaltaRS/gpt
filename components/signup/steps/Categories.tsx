@@ -11,23 +11,7 @@ import {
     Subcategory,
 } from "@/connection/category/CategoryConnection";
 
-import {
-    HStack,
-    VStack,
-    Divider,
-    Input,
-    InputSlot,
-    InputIcon,
-    InputField,
-    AlertDialog,
-    AlertDialogBackdrop,
-    AlertDialogContent,
-    ButtonText,
-    Box,
-    Pressable,
-    ScrollView,
-    Text,
-} from "@/gluestackComponents";
+import {HStack, VStack, Divider, Input, InputSlot, InputIcon, InputField, AlertDialog, AlertDialogBackdrop, AlertDialogContent, ButtonText, Box, Pressable, ScrollView, Text, useToken} from "@/gluestackComponents";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -182,7 +166,7 @@ export const StepCategories = memo(() => {
                     rounded="$full"
                     alignItems="center"
                     justifyContent="center"
-                    shadowColor="#000"
+                    shadowColor="$black"
                     shadowOffset={{ width: 0, height: 1 }}
                     shadowOpacity={0.05}
                     shadowRadius={1.5}
