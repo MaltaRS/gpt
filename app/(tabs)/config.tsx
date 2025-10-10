@@ -126,12 +126,7 @@ const ConfigScreen = () => {
                       </ProfileName>
 
                       {isVerified && (
-                        <MaterialIcons
-                          name="verified"
-                          size={12}
-                          color="$bluePrimary" // HEX ok em RN puro
-                          style={{ marginTop: 2 }}
-                        />
+                        <GSIcon as={MaterialIcons} name="verified" size="xs" color="$bluePrimary"  style={{ marginTop: 2 }}/>                   
                       )}
                     </HStack>
 
