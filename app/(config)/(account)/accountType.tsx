@@ -53,6 +53,7 @@ const AccountType = () => {
     const [codeSuccess, setCodeSuccess] = useState(false);
     const [cpfError, setCpfError] = useState<string | null>(null);
     const [showProfessionalFlow, setShowProfessionalFlow] = useState(false);
+
     const white = useToken("colors", "white");
     const gray600  = useToken("colors", "gray600");
     const gray500 = useToken("colors", "gray500");
@@ -199,14 +200,14 @@ const AccountType = () => {
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
-            borderColor={isSelected ? "$primaryDefault" : "$gray200"}
+            borderColor={isSelected ? "$bluePrimary" : "$gray200"}
             borderRadius="$xl"
             p="$4"
             bg={isSelected ? "$background0" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$primaryLight" : "$gray100"}
+                    bg={isSelected ? "$bluePrimary" : "$gray100"}
                     p="$3"
                     borderRadius="$full"
                 >
@@ -227,7 +228,7 @@ const AccountType = () => {
                     borderRadius="$full"
                     borderWidth={1}
                     borderColor={isSelected ? "$primaryDefault" : "$gray300"}
-                    bg={isSelected ? "$primaryDefault" : "transparent"}
+                    bg={isSelected ? "$bluePrimary" : "transparent"}
                     alignItems="center"
                     justifyContent="center"
                 >
@@ -638,7 +639,7 @@ const AccountType = () => {
                 {(selectedAccountType === "REGULAR" ||
                     (selectedAccountType === "PROFESSIONAL" &&
                         user?.wasProfessional)) && (
-                        <VStack pt="$2" bg="$white">
+                        <VStack pt="$2" bg="$background0">
                             <Button
                                 mb="$4"
                                 isDisabled={

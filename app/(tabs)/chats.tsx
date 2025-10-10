@@ -27,6 +27,7 @@ import {
     Pressable,
     Text,
     VStack,
+    Icon
 } from "@/gluestackComponents";
 
 import { useNotifications } from "@/hooks/NotificationHook";
@@ -57,6 +58,8 @@ import { useToken } from "@gluestack-style/react";
 
 const ChatsScreen = () => {
   const [black, gray400] = useToken('colors', ['black', 'gray400']);
+  const iconColor = useToken("colors", "text800");
+  
 
     const router = useRouter();
     const { notificationsCount } = useNotifications();
@@ -197,15 +200,12 @@ const ChatsScreen = () => {
             >
                 <InputSlot bgColor="$background100" pl="$5">
                     <InputIcon>
-                        <Search size={18} color={gray400} />
+                        <Icon as={Search} size="md" color="$gray500" />
                     </InputIcon>
                 </InputSlot>
                 <InputField
                     pl="$3"
-                    bgColor="$background100"
                     placeholder={t("chatsScreen.searchPlaceholder")}
-                    placeholderTextColor={gray400}
-                    size="md"
                     onChangeText={(text) => handleSearch(text)}
                 />
             </Input>

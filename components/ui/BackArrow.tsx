@@ -108,7 +108,7 @@ export const BackLeft = ({
                 alignItems="center"
                 justifyContent="center"
                 rounded="$full"
-                bgColor="$background100"
+                bgColor="$background0"
                 onPress={verifyIfShouldGoBack}
             >
                 <ArrowLeft size={20} color="$text900" />

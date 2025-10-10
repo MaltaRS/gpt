@@ -9,7 +9,7 @@ export const ChatCardSkeleton = () => {
         <Pressable
             marginTop={8}
             onLongPress={() => {}}
-            bg="$white"
+            bg="$background0"
             borderBottomColor="$gray200"
             paddingVertical={4}
         >

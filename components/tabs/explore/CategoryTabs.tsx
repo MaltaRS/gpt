@@ -57,7 +57,7 @@ export const CategoryTabs = ({
                                         isSelectedCategory
                                             ? type === "darkBlue"
                                                 ? "$bluePrimary"
-                                                : "$primaryDefault"
+                                                : "$bluePrimary"
                                             : ""
                                     }
                                 

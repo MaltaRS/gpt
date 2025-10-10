@@ -13,15 +13,16 @@ import {
   ScrollView,
   Text,
   VStack,
-  Spinner,
-  useToken,
+  Spinner, // 👈 Import do spinner
 } from "@/gluestackComponents";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+
 
 import { useKeyboardVisibility } from "@/hooks/KeyboardVisibilityHook";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import DimberLogo from "@/assets/icons/dimberLogo.svg";
 import GoogleLogo from "@/assets/icons/google.svg";
+import { useToken } from "@gluestack-style/react";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { Button } from "@/components/ui/Button";
@@ -50,10 +51,7 @@ const WelcomeScreen = () => {
   const isKeyboardVisible = useKeyboardVisibility();
   const router = useRouter();
 
-  const [isLoading, setIsLoading] = useState(false);
-
-  // cores reais p/ RN/SVG
-  const primaryDefault = useToken("colors", "primaryDefault");
+  const [isLoading, setIsLoading] = useState(false); // 👈 Estado de loading
 
   const loginSchema = z.object({
     emailOrUsername: z
@@ -83,7 +81,7 @@ const WelcomeScreen = () => {
 
   const HandleLogin = async (data: LoginData) => {
     try {
-      setIsLoading(true);
+      setIsLoading(true); // 👈 Ativa spinner
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.emailOrUsername);
       let response;
 
@@ -114,7 +112,7 @@ const WelcomeScreen = () => {
         message: t("welcome.userNotFound"),
       });
     } finally {
-      setIsLoading(false);
+      setIsLoading(false); // 👈 Desativa spinner
     }
   };
 
@@ -153,17 +151,13 @@ const WelcomeScreen = () => {
             <Box mb={-10} ml={-2}>
               <DimberLogo width={44} height={28} />
             </Box>
-            {/* SVG precisa cor real, não token string */}
-            <LogoDimber width={148} height={35} color={primaryDefault} />
+            <LogoDimber width={148} height={35} style={{ color: '$bluePrimary' }} />
           </HStack>
-
           <Heading level={1}>{t("welcome.title")}</Heading>
-
           <VStack gap="$4">
             <Paragraph weight="semibold">
               {t("welcome.emailOrUsernameLabel")}
             </Paragraph>
-
             <VStack gap="$2" mb="$4">
               <Controller
                 control={control}
@@ -185,55 +179,53 @@ const WelcomeScreen = () => {
                 </Paragraph>
               )}
             </VStack>
-          </VStack>
-
+          </VStack >
           <Button
-            mt="$4"
-            isDisabled={
-              isLoading ||
-              watch("emailOrUsername") === "" ||
-              watch("emailOrUsername") == null
-            }
-            onPress={handleSubmit(HandleLogin)}
+              mt="$4"
+              isDisabled={
+                  isLoading ||
+                  watch("emailOrUsername") === "" ||
+                  watch("emailOrUsername") == null
+              }
+              onPress={handleSubmit(HandleLogin)} 
           >
-            {isLoading ? (
-              <ButtonIcon>
-                <Spinner />
-              </ButtonIcon>
-            ) : (
-              <ButtonText>{t("welcome.continueButton")}</ButtonText>
-            )}
+              {isLoading && (
+                  <ButtonIcon>
+                      <Spinner />
+                  </ButtonIcon>
+              )}
+              {!isLoading && (
+                  <ButtonText > {t("welcome.continueButton")}</ButtonText>
+              )}
           </Button>
-
           <Link href="/(auth)/signup" asChild>
             <Text
               size="sm"
               textAlign="center"
               mt="$2"
-              color="$primaryDefault"
+              textDecorationColor="$primaryDefault"
               textDecorationLine="underline"
+              color="$primaryDefault"
             >
               {t("welcome.signupLink")}
             </Text>
           </Link>
         </VStack>
       </ScrollView>
-
-      {/* Rodapé quando teclado fechado */}
-      {!useKeyboardVisibility() && (
+      {!isKeyboardVisible && (
         <VStack gap="$12" pb="$4" pt="$2">
           <VStack gap="$8">
             <HStack alignItems="center" gap="$3" justifyContent="center">
               <Divider w="45%" />
-              <Text color="$text400" size="md" mb="$1">
+              <Text color="$background500" size="md" mb="$1">
                 {t("welcome.or")}
               </Text>
-              <Divider w="45%" />
+              <Divider w="45%" bgColor="$background300" />
             </HStack>
-
             <VStack gap="$2">
               <Button
                 bgColor="transparent"
+                borderColor="$black"
                 variant="outline"
                 justifyContent="flex-start"
                 alignItems="center"
@@ -245,7 +237,7 @@ const WelcomeScreen = () => {
                 <ButtonText
                   flex={1}
                   textAlign="center"
-                  color="$text900"
+                  color="$background0"
                   size="md"
                   fontFamily="$jakartMedium"
                 >
@@ -254,7 +246,6 @@ const WelcomeScreen = () => {
               </Button>
             </VStack>
           </VStack>
-
           <Terms />
         </VStack>
       )}

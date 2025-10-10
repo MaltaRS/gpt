@@ -22,6 +22,7 @@ import {
   Text,
   useToken,
   VStack,
+  Icon
 } from "@/gluestackComponents";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import {
@@ -51,7 +52,7 @@ import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
 
 export default function HelpScreen() {
   // ✅ useToken sempre com array
-  const [gray400, gray800] = useToken("colors", ["gray400", "gray800"]);
+  const [gray400, gray800, gray600] = useToken("colors", ["gray400", "gray800", "gray600" ]);
   const [white, secondary500] = useToken("colors", ["white", "secondary500"]);
 
   const router = useRouter();
@@ -181,19 +182,19 @@ export default function HelpScreen() {
         textAlign="center"
         fontFamily="$Inter_500Medium"
         fontSize={16}
-        color={gray800}
+        color="$text900"
         lineHeight={24}
       >
         Ajuda
       </Text>
       <Menu
         placement="bottom right"
-        bgColor="$white"
+        bgColor="$background100"
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
-          <Pressable p="$2" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
-            <MaterialIcons name="support-agent" size={24} color={gray800} />
+         <Pressable p="$3" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
+            <Icon as={MaterialIcons} name="support-agent" size="md" color="$gray800" />
           </Pressable>
         )}
       >
@@ -240,7 +241,7 @@ export default function HelpScreen() {
   );
 
   const FAQSkeletonItem = () => (
-    <VStack bgColor="$white" rounded="$xl" borderWidth={1} borderColor="$gray200" overflow="hidden" gap="$4">
+    <VStack bgColor="$background0" rounded="$xl" borderWidth={1} borderColor="$gray200" overflow="hidden" gap="$4">
       <HStack px="$6" py="$7" alignItems="center" justifyContent="space-between" width="100%">
         <SkeletonBox height={16} width={"90%"} borderRadius={6} {...shimmerProps} />
         <SkeletonBox height={16} width={16} borderRadius={999} {...shimmerProps} />
@@ -261,21 +262,17 @@ export default function HelpScreen() {
     <BaseContainer>
       <LocalHeaderContainer />
 
-      <VStack pt="$6" gap="$4">
+      <VStack pt="$6" gap="$4" backgroundColor="$background0" >
         <Input w="100%" variant="rounded" bgColor="$gray100" size="md" borderWidth={0} alignItems="center">
           <InputSlot bgColor="$gray100" pl="$5">
             <InputIcon>
-              <Search size={18} color={gray400} />
+              <Icon as={Search} size="md" color="$gray500" />
             </InputIcon>
           </InputSlot>
 
           <InputField
             pl="$3"
-            bgColor="$gray100"
             placeholder="Pesquisar"
-            fontFamily="$Inter_400Regular"
-            placeholderTextColor={gray400}
-            size="md"
             value={search}
             onChangeText={setSearch}
           />
@@ -300,15 +297,17 @@ export default function HelpScreen() {
           />
         )}
 
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} >
           {itemsLoading ? (
             <FAQSkeletonList count={6} />
           ) : (
-            <Accordion type="single" isCollapsible className="w-full" onValueChange={handleAccordionValueChange}>
+            <Accordion 
+            backgroundColor="$background0"
+            type="single" isCollapsible className="w-full" onValueChange={handleAccordionValueChange}>
               <VStack gap="$3">
                 {filteredItems.map((item) => (
                   <VStack key={item.id.toString()} bgColor="$white" rounded="$xl" borderWidth={1} borderColor="$gray200" overflow="hidden">
-                    <AccordionItem value={item.id.toString()} style={{ backgroundColor: white }}>
+                    <AccordionItem value={item.id.toString()} backgroundColor="$background0" >
                       <AccordionHeader>
                         <AccordionTrigger>
                           {({ isExpanded }) => (

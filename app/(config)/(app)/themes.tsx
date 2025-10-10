@@ -116,7 +116,7 @@ function ConfigRowWithSwitch({
         aria-label={title}
       >
         {/* Trilho */}
-        <Box bg={value ? "$primaryDefault" : "$gray200"} rounded="$full" style={styles.switchContainer}>
+        <Box bg={value ? "$bluePrimary" : "$gray200"} rounded="$full" style={styles.switchContainer}>
           {/* Thumb */}
           <Box
             bg="$background0"
