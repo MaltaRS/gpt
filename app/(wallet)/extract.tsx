@@ -387,19 +387,15 @@ export default function ExtractsPay() {
     <BaseContainer gap="$4">
       <HeaderContainer title={t("extracts.headerTitle")} />
 
-      <Input mt="$2" variant="rounded" bg="$background100" size="md" borderWidth={0}>
-        <InputSlot bg="$background100" pl="$5">
+      <Input mt="$2" variant="rounded" size="md" borderWidth={0}>
+        <InputSlot >
           <InputIcon>
-            <Icon as={Search} size="sm" color="$text400" />
+            <Icon as={Search} size="md" color="$text500" />
           </InputIcon>
         </InputSlot>
 
         <InputField
-          pl="$3"
-          bg="$background100"
           placeholder={t("extracts.searchPlaceholder")}
-          placeholderTextColor="$text400"
-          size="md"
           value={searchQuery}
           onChangeText={(text) => {
             setSearchQuery(text);

@@ -148,15 +148,14 @@ export const SearchInput = ({
                 <Input
                     w={isSearching ? "100%" : "$full"}
                     variant="rounded"
-                    bgColor="$background100"
                     borderWidth={0}
                     alignItems="center"
                     ref={inputRef as any}
                     zIndex={9999}
                 >
-                    <InputSlot bgColor="$background100" pl="$5" pt="$0">
+                    <InputSlot>
                         <InputIcon>
-                            <Search size={18} color={Colors.gray400} />
+                            <GSIcon as={Search} color="$gray500"  />
                         </InputIcon>
                     </InputSlot>
 
@@ -178,8 +177,8 @@ export const SearchInput = ({
                             pt="$1"
                             onPress={() => setFilterOpen(true)}
                         >
-                            <InputIcon>
-                                <SlidersHorizontal size={20} color="$secondary500" />
+                            <InputIcon  >
+                            <GSIcon as={SlidersHorizontal}  size="lg" color="$gray500" />
                             </InputIcon>
                         </InputSlot>
                     ) : (
@@ -187,14 +186,14 @@ export const SearchInput = ({
                             <InputSlot
                                 bgColor="$background100"
                                 pr="$4"
-                                pb="$1"
+                                pt="$1"
                                 onPress={() => {
                                     setValue("");
                                     setDebouncedValue("");
                                 }}
                             >
                                 <InputIcon>
-                                    <X size={20} color={Colors.gray600} />
+                                <GSIcon as={X}  size="lg" color="$gray500"  />
                                 </InputIcon>
                             </InputSlot>
                         )
@@ -317,6 +316,7 @@ export const SearchInput = ({
                                     createdAt={item.createdAt ?? ""}
                                     isChecked={item.verifiedAt !== null}
                                     gender={item.gender}
+                                    pronouns={item.pronouns}
                                     index={index}
                                     showFavorite={value !== ""}
                                     liked={item.isFavorited ?? false}

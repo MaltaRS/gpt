@@ -1,23 +1,57 @@
 import { TFunction } from "i18next";
 import { getGenderedName } from "@/utils/genderUtils";
 
-type Gender = "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | "NON_BINARY";
+type Gender =
+  | "MALE"
+  | "FEMALE"
+  | "TRANS_MALE"
+  | "TRANS_FEMALE"
+  | "NON_BINARY";
+
+// Também aceitamos minúsculas e pronouns simples
+type GenderLoose =
+  | Gender
+  | "male"
+  | "female"
+  | "neutral"
+  | "he"
+  | "she"
+  | undefined;
 
 /** Converte “Produtor de Eventos” → “produtor-de-eventos” */
 export function toSlug(name: string) {
   return name
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // remove acentos
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // remove acentos
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
 
-/** normaliza para as chaves do i18n */
-function genderToKey(g: Gender): "male" | "female" | "neutral" {
-  if (g === "TRANS_MALE") return "male";
-  if (g === "TRANS_FEMALE") return "female";
-  if (g === "NON_BINARY") return "neutral";
-  return g === "MALE" ? "male" : "female";
+/** Normaliza qualquer entrada para a chave usada no i18n */
+function normalizeToI18nKey(g: GenderLoose): "male" | "female" | "neutral" | undefined {
+  if (!g) return;
+
+  // strings em minúsculo (ou pronouns)
+  if (typeof g === "string") {
+    const s = g.trim().toLowerCase();
+    if (s === "male" || s === "he" || s === "trans_male") return "male";
+    if (s === "female" || s === "she" || s === "trans_female") return "female";
+    if (s === "neutral" || s === "non_binary" || s === "non-binary") return "neutral";
+  }
+
+  // enums em MAIÚSCULO
+  switch (g) {
+    case "MALE":
+    case "TRANS_MALE":
+      return "male";
+    case "FEMALE":
+    case "TRANS_FEMALE":
+      return "female";
+    case "NON_BINARY":
+      return "neutral";
+  }
+  return;
 }
 
 /**
@@ -29,22 +63,20 @@ function genderToKey(g: Gender): "male" | "female" | "neutral" {
  */
 export function getLocalizedSubcategoryLabel(
   baseName: string,           // texto base (pt-BR) ou já legível
-  gender: Gender | undefined, // pode vir undefined
+  gender: GenderLoose,        // agora aceita MAIÚSCULO, minúsculo e HE/SHE
   t: TFunction
 ): string {
   const slug = toSlug(baseName);
-  const gKey = gender ? genderToKey(gender) : undefined;
+  const gKey = normalizeToI18nKey(gender);
 
-  // tenta forma específica por gênero (quando existir)
   if (gKey) {
     const specific = t(`subcategories.${slug}.${gKey}`, { defaultValue: "" });
-    if (specific) return specific;
+
   }
 
-  // tenta forma base (neutra)
   const base = t(`subcategories.${slug}.base`, { defaultValue: "" });
-  if (base) return base;
 
-  // último recurso: aplica a sua lógica PT para flexionar
-  return gender ? getGenderedName(baseName, gender) : baseName;
+
+  const out = gender ? getGenderedName(baseName, (String(gKey).toUpperCase().includes("MALE") ? "MALE" : "FEMALE") as any) : baseName;
+  return out;
 }

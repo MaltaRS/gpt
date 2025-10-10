@@ -13,15 +13,12 @@ import {
   AvatarImage,
   AvatarFallbackText,
   AvatarBadge,
-  Badge,
-  BadgeText,
   Icon,
   useToken,
 } from "@/gluestackComponents";
 
 import { Heart } from "lucide-react-native";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
 import { ProfileName, Tag, Caption, Price } from "@/components/typography";
@@ -29,36 +26,15 @@ import RatingStars from "@/components/ui/RatingStars";
 import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 import { formatCentsToMoney } from "@/utils/money";
 
-
-type Pronouns =
-  | string
-  | {
-      code?:
-        | "HE_HIM"
-        | "SHE_HER"
-        | "THEY_THEM"
-        | "ELE_DELE"
-        | "ELA_DELA"
-        | "ELU_DELU"
-        | "TRANS_MALE"
-        | "TRANS_FEMALE";
-      label?: string;
-    };
+type PronounsLike = "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string };
 
 export type ExploreCardProps = {
   id: string;
   icon: string;
   name: string;
   tags: string[];
-  gender?:
-    | "MALE"
-    | "FEMALE"
-    | "TRANS_MALE"
-    | "TRANS_FEMALE"
-    | "NB_HE"
-    | "NB_SHE"
-    | "NB_THEY";
-  pronouns?: Pronouns;
+  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE"; // prioriza se não houver pronouns
+  pronouns?: "HE" | "SHE" | PronounsLike; // servidor envia HE/She
   price: number | string;
   averageRating?: number;
   ratingCount: number;
@@ -72,7 +48,6 @@ export type ExploreCardProps = {
   [key: string]: any;
 };
 
-
 const RatingLikeButton = ({
   liked,
   onPress,
@@ -82,7 +57,7 @@ const RatingLikeButton = ({
   liked: boolean;
   onPress: () => void;
   t: (key: string) => string;
-  shadowColorHex: string; // RN precisa de cor real
+  shadowColorHex: string;
 }) => (
   <Pressable
     onPress={onPress}
@@ -106,7 +81,6 @@ const RatingLikeButton = ({
       liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
     }
   >
-    {/* Use o Icon do Gluestack para tokens funcionarem */}
     <Icon
       as={Heart}
       size="sm"
@@ -197,65 +171,21 @@ const PricePill = ({
   </Box>
 );
 
+/* ---------------- helpers ---------------- */
 
-function normalizePronounsLabel(p?: Pronouns): string | undefined {
+// Inferência **estrita**: HE -> MALE; She -> FEMALE (case-insensitive)
+function inferGenderFromPronounsStrict(p?: PronounsLike): "MALE" | "FEMALE" | undefined {
   if (!p) return;
-  if (typeof p === "string") return p.trim();
-
-  if (p.label && p.label.trim()) return p.label.trim();
-
-  switch (p.code) {
-    case "HE_HIM":
-    case "ELE_DELE":
-      return "he/him";
-    case "SHE_HER":
-    case "ELA_DELA":
-      return "she/her";
-    case "THEY_THEM":
-    case "ELU_DELU":
-      return "they/them";
-    case "TRANS_MALE":
-      return "trans (he/him)";
-    case "TRANS_FEMALE":
-      return "trans (she/her)";
-    default:
-      return undefined;
-  }
+  const v = typeof p === "string" ? p : (p.code ?? p.label ?? "");
+  const s = v.trim().toLowerCase();
+  if (s === "he") return "MALE";
+  if (s === "she") return "FEMALE";
+  return;
 }
 
-function inferGenderFromPronouns(
-  p?: Pronouns,
-):
-  | "MALE"
-  | "FEMALE"
-  | "NB_HE"
-  | "NB_SHE"
-  | "NB_THEY"
-  | "TRANS_MALE"
-  | "TRANS_FEMALE"
-  | undefined {
-  if (!p) return;
-
-  const raw =
-    typeof p === "string"
-      ? p.toLowerCase().trim()
-      : (p.code ?? p.label ?? "").toLowerCase().trim();
-
-  if (raw.includes("he") || raw.includes("ele")) return "NB_HE";
-  if (raw.includes("she") || raw.includes("ela")) return "NB_SHE";
-  if (raw.includes("they") || raw.includes("elu")) return "NB_THEY";
-  if (raw.includes("trans_male")) return "TRANS_MALE";
-  if (raw.includes("trans_female")) return "TRANS_FEMALE";
-
-  if (typeof p !== "string" && p.code) {
-    if (p.code === "HE_HIM" || p.code === "ELE_DELE") return "NB_HE";
-    if (p.code === "SHE_HER" || p.code === "ELA_DELA") return "NB_SHE";
-    if (p.code === "THEY_THEM" || p.code === "ELU_DELU") return "NB_THEY";
-    if (p.code === "TRANS_MALE") return "TRANS_MALE";
-    if (p.code === "TRANS_FEMALE") return "TRANS_FEMALE";
-  }
-
-  return;
+// Remove artigo inicial (pt): o, a, os, as
+function stripLeadingArticle(label: string): string {
+  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
 }
 
 /* ---------------- Main component ---------------- */
@@ -285,20 +215,31 @@ export const ExploreCard = ({
   const showNewBadge = isNewUser(createdAt);
   const isVerified = verifiedAt !== null;
 
-  const [primaryDefaultHex, bg0Hex, bg200Hex, bg400Hex, bluePrimary] = useToken("colors", [
+  const [_, bg0Hex, __, bg400Hex] = useToken("colors", [
     "primaryDefault",
     "background0",
     "background300",
     "background400",
-    "bluePrimary",
   ]);
 
-  const effectiveGender = gender ?? inferGenderFromPronouns(pronouns);
-  const pronounsLabel = normalizePronounsLabel(pronouns);
+  // === prioridade: pronouns quando houver; se não houver, usa gender ===
+  const hasPronouns =
+    pronouns !== null &&
+    pronouns !== undefined &&
+    String(typeof pronouns === "string" ? pronouns : (pronouns as any).code ?? (pronouns as any).label ?? "")
+      .trim() !== "";
+
+  const pronounsGender = hasPronouns ? inferGenderFromPronounsStrict(pronouns) : undefined;
+  const effectiveGender = (hasPronouns ? pronounsGender : undefined) ?? gender;
+
+
 
   const handleLike = async () => {
     const prev = liked;
     setLiked(!prev);
+
+
+
     queryClient.invalidateQueries({ queryKey: ["favoritesUsers"] });
     try {
       await onLike(id, !prev);
@@ -308,11 +249,16 @@ export const ExploreCard = ({
     }
   };
 
+  // Localiza + flexiona e **remove artigo** inicial
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
-    return tags
-      .slice(0, 2)
-      .map((tag) => getLocalizedSubcategoryLabel(tag, effectiveGender as any, t));
+    const out = tags.slice(0, 2).map((tag) =>
+      stripLeadingArticle(
+        getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
+      )
+    );
+
+    return out;
   }, [tags, effectiveGender, t]);
 
   return (
@@ -353,26 +299,11 @@ export const ExploreCard = ({
                 <Icon
                   as={MaterialIcons}
                   name="verified"
-                  size="2xs"            
-                  color="$bluePrimary" 
+                  size="2xs"
+                  color="$bluePrimary"
                   style={{ marginTop: 2 }}
                 />
               )}
-
-
-              {pronounsLabel ? (
-                <Badge
-                  rounded="$full"
-                  variant="outline"
-                  borderColor="$gray300"
-                  bg="$gray50"
-                  px="$2"
-                  py="$0.5"
-                  alignSelf="center"
-                >
-                  <BadgeText size="xs">{pronounsLabel}</BadgeText>
-                </Badge>
-              ) : null}
             </HStack>
 
             <Tag textAlign="center" numberOfLines={1} style={{ maxWidth: 250 }}>

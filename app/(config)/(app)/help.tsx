@@ -264,7 +264,7 @@ export default function HelpScreen() {
 
       <VStack pt="$6" gap="$4" backgroundColor="$background0" >
         <Input w="100%" variant="rounded" bgColor="$gray100" size="md" borderWidth={0} alignItems="center">
-          <InputSlot bgColor="$gray100" pl="$5">
+          <InputSlot >
             <InputIcon>
               <Icon as={Search} size="md" color="$gray500" />
             </InputIcon>

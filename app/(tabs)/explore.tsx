@@ -72,6 +72,7 @@ type PopularUser = {
   icon?: string;
   uuid: string;
   gender?: string | null;
+  pronouns?: string | null;
   isChecked?: boolean;
   verifiedAt?: string | null;
   tags?: string[];
@@ -515,7 +516,8 @@ const ExploreScreen = () => {
                             isOnline={isOnline}
                             verifiedAt={u.verifiedAt}
                             tags={u.tags || []}
-                            gender={u.gender as "MALE" | "FEMALE"}
+                            gender={u.gender as "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE"}
+                            pronouns={u.pronouns as "HE" | "SHE"}
                             price={u.price || ""}
                             liked={u.isFavorited || false}
                             averageRating={(u.averageRating ?? 0) / 2}
@@ -578,7 +580,8 @@ const ExploreScreen = () => {
                             verifiedAt={u.verifiedAt}
                             tags={u.tags || []}
                             price={u.price || ""}
-                            gender={u.gender as "MALE" | "FEMALE"}
+                            gender={u.gender as "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE"}
+                            pronouns={u.pronouns as "HE" | "SHE"}
                             liked={u.isFavorited || false}
                             averageRating={(u.averageRating ?? 0) / 2}
                             ratingCount={u.ratingCount || 0}
@@ -612,6 +615,7 @@ const ExploreScreen = () => {
                     createdAt: u.createdAt || "",
                     verifiedAt: u.verifiedAt ?? null,
                     gender: u.gender,
+                    pronouns: u.pronouns,
                   }))}
                   isLoading={isLoadingPopularUsers}
                   onLike={HandleLike}
@@ -629,7 +633,8 @@ const ExploreScreen = () => {
                     createdAt: u.createdAt || "",
                     icon: u.icon || "",
                     tags: u.tags || [],
-                    gender: (u.gender as "MALE" | "FEMALE") ?? "MALE",
+                    gender: (u.gender as "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE") ?? "MALE",
+                    pronouns: u.pronouns,
                     onLike: HandleLike,
                     verifiedAt: u.verifiedAt ?? null,
                   }))}
@@ -683,6 +688,7 @@ const ExploreScreen = () => {
                           price={u.price || ""}
                           liked={u.isFavorited || false}
                           gender={(u.gender as "MALE" | "FEMALE") ?? "MALE"}
+                          pronouns={u.pronouns} 
                           averageRating={(u.averageRating ?? 0) / 2}
                           ratingCount={u.ratingCount || 0}
                           createdAt={u.createdAt}
@@ -741,6 +747,7 @@ const ExploreScreen = () => {
                           averageRating={(u.averageRating ?? 0) / 2}
                           ratingCount={u.ratingCount || 0}
                           gender={(u.gender as "MALE" | "FEMALE") ?? "MALE"}
+                          pronouns={u.pronouns}
                           createdAt={u.createdAt}
                           onLike={HandleLike}
                           onPress={() => router.push(`/(profile)/${u.uuid}`)}

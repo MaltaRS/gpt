@@ -13,8 +13,8 @@ import {
   InputSlot,
   Pressable,
   Text,
-  useToken,
   VStack,
+  Icon,
 } from "@/gluestackComponents";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -24,10 +24,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unblockUser } from "@/connection/auth/UserConnection";
 import { MaterialIcons } from "@expo/vector-icons";
 import { toast } from "burnt";
+import { useToken } from "@gluestack-style/react";
+
 import { useTranslation } from "react-i18next";
 
 const ListBlockUsersScreen = () => {
-  // resolva TODAS as cores que vão para RN / ícones
   const [primaryDefault, gray400, gray500] = useToken("colors", [
     "primaryDefault",
     "gray400",
@@ -122,11 +123,7 @@ const ListBlockUsersScreen = () => {
             </InputSlot>
 
             <InputField
-              pl="$3"
-              bgColor="$background100"
-              placeholder={t("blocked.searchPlaceholder", "Buscar por bloqueados")}
-              placeholderTextColor={gray400}
-              size="md"
+              placeholder={t("blocked.searchPlaceholder")}
               onChangeText={setSearchTerm}
               value={searchTerm}
             />
@@ -134,7 +131,7 @@ const ListBlockUsersScreen = () => {
             {searchTerm ? (
               <InputSlot pr="$3">
                 <Pressable onPress={() => setSearchTerm("")}>
-                  <X size={20} color={gray500} />
+                  <Icon as={X} size="md" color="$gray500" />
                 </Pressable>
               </InputSlot>
             ) : null}

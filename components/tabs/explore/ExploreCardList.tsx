@@ -1,11 +1,11 @@
 import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 import { useState, useCallback, useMemo } from "react";
 import type { ViewStyle } from "react-native";
-import { Heart } from "lucide-react-native";
 import { useQueryClient } from "@tanstack/react-query";
-import { Colors } from "@/constants/Colors";
 import RatingStars from "@/components/ui/RatingStars";
 import { useTranslation } from "react-i18next";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { formatCentsToMoney } from "@/utils/money";
 
 import {
   Caption,
@@ -15,15 +15,19 @@ import {
   Price,
 } from "@/components/typography";
 
-import {HStack, Avatar, AvatarFallbackText, AvatarImage, VStack, Pressable, Box, AvatarBadge, useToken} from "@/gluestackComponents";
+import {
+  HStack,
+  Avatar,
+  AvatarFallbackText,
+  AvatarImage,
+  VStack,
+  Pressable,
+  Box,
+  AvatarBadge,
+  Icon, // usar Icon do Gluestack para aceitar tokens
+} from "@/gluestackComponents";
 
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { formatCentsToMoney } from "@/utils/money";
-import { getGenderedName } from "@/utils/genderUtils";
-import { useEffect } from "react";
-
-
-
+import { Heart } from "lucide-react-native";
 
 export type ExploreCardListProps = {
   id: string;
@@ -34,7 +38,8 @@ export type ExploreCardListProps = {
   averageRating: number; // 0–5
   ratingCount: number;
   createdAt?: string;
-  gender?: string | null;
+  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | string | null;
+  pronouns?: "HE" | "SHE" | string | null;
   positionRank?: number;
   verifiedAt?: string | null;
   liked: boolean;
@@ -56,11 +61,11 @@ const RatingLikeButton = ({
 }) => (
   <Pressable
     onPress={onPress}
-    hitSlop={8}              
+    hitSlop={8}
     zIndex={10}
     rounded="$full"
     p="$1.5"
-    bgColor="$background50"
+    bg="$background50"
     mr="$2"
     elevation={0}
     accessibilityRole="button"
@@ -68,9 +73,11 @@ const RatingLikeButton = ({
       liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
     }
   >
-    <Heart
-      size={15}
+    <Icon
+      as={Heart}
+      size="xs"
       color={liked ? "$rose400" : "$gray300"}
+      // @ts-ignore – Gluestack encaminha para o svg
       fill={liked ? "$rose400" : "none"}
     />
   </Pressable>
@@ -82,7 +89,7 @@ const NewUserBadge = ({ t }: { t: (key: string) => string }) => (
     top={10}
     left={0}
     zIndex={15}
-    bgColor="$orange500"
+    bg="$orange500"
     borderRadius="$full"
     px="$1.5"
     py="$0"
@@ -109,6 +116,24 @@ const isNewUser = (createdAt?: string): boolean => {
   return Date.now() - created < THIRTY_DAYS;
 };
 
+// --- helpers ---
+
+// Inferência estrita: HE -> MALE; SHE -> FEMALE (case-insensitive)
+function inferGenderFromPronounsStrict(
+  p?: "HE" | "SHE" | string | null
+): "MALE" | "FEMALE" | undefined {
+  if (!p) return;
+  const s = String(p).trim().toLowerCase();
+  if (s === "he") return "MALE";
+  if (s === "she") return "FEMALE";
+  return;
+}
+
+// Remove artigo inicial em PT: o, a, os, as
+function stripLeadingArticle(label: string): string {
+  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
+}
+
 export const ExploreCardList = ({
   id,
   icon,
@@ -117,6 +142,7 @@ export const ExploreCardList = ({
   tags,
   price,
   gender,
+  pronouns,            // <<< agora usamos pronouns
   averageRating,
   ratingCount,
   createdAt,
@@ -134,18 +160,39 @@ export const ExploreCardList = ({
   const showNewBadge = isNewUser(createdAt);
   const isVerified = !!verifiedAt;
 
+  // prioridade: pronouns quando vier; senão, usa gender
+  const hasPronouns =
+    pronouns !== null &&
+    pronouns !== undefined &&
+    String(pronouns).trim() !== "";
+
+  const pronounsGender = hasPronouns
+    ? inferGenderFromPronounsStrict(pronouns)
+    : undefined;
+
+  const effectiveGender =
+    (hasPronouns ? pronounsGender : undefined) ?? (gender as any);
+
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
-    // mostramos no máx 2
-    return tags.slice(0, 2).map((tagSlugOrName) =>
-      getLocalizedSubcategoryLabel(tagSlugOrName, gender, t)
-    );
-  }, [tags, gender, t]);
+    const out = tags
+      .slice(0, 2)
+      .map((tag) =>
+        stripLeadingArticle(
+          getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
+        )
+      );
+
+    return out;
+  }, [tags, effectiveGender, t]);
 
   const handleLike = useCallback(() => {
     setLiked((prev) => {
       const next = !prev;
-      // otimista: invalida já
+
+
+
+      // invalidação otimista
       queryClient.invalidateQueries({ queryKey: ["favoritesUsers"] });
 
       (async () => {
@@ -153,15 +200,13 @@ export const ExploreCardList = ({
           await onLike(id, next);
         } catch (error) {
           console.error(t("exploreCard.likeUpdateError"), error);
-          // rollback
-          setLiked(prev);
+          setLiked(prev); // rollback
         }
       })();
 
       return next;
     });
   }, [id, onLike, queryClient, t]);
-
 
   return (
     <Pressable
@@ -171,14 +216,7 @@ export const ExploreCardList = ({
       accessibilityRole="button"
       accessibilityLabel={t("exploreCard.openProfileAlt", { name })}
     >
-      <HStack
-        gap="$2"
-        justifyContent="center"
-        alignItems="center"
-        pr="1"
-        pl="2"
-        p="$2"
-      >
+      <HStack gap="$2" justifyContent="center" alignItems="center" pr="1" pl="2" p="$2">
         <HStack gap="$3" alignItems="center" flex={1}>
           <Avatar size="xl">
             <AvatarFallbackText>{name}</AvatarFallbackText>
@@ -196,7 +234,7 @@ export const ExploreCardList = ({
               position="absolute"
               top={-6}
               right={-6}
-              bgColor={Colors.primaryDefault}
+              bg="$primaryDefault"
               px="$2"
               py="$1"
               minWidth={22}
@@ -221,13 +259,7 @@ export const ExploreCardList = ({
             flex={1}
             py="$2"
           >
-            <HStack
-              alignItems="center"
-              justifyContent="space-between"
-              mb="$2"
-              gap="$2"
-              flex={1}
-            >
+            <HStack alignItems="center" justifyContent="space-between" mb="$2" gap="$2" flex={1}>
               <VStack gap={2} flex={1}>
                 <HStack alignItems="center">
                   <ProfileName style={{ flexShrink: 1 }} numberOfLines={1}>
@@ -235,10 +267,11 @@ export const ExploreCardList = ({
                   </ProfileName>
 
                   {isVerified && (
-                    <MaterialIcons
+                    <Icon
+                      as={MaterialIcons}
                       name="verified"
-                      size={12}
-                      color={Colors.primaryDefault}
+                      size="xs"
+                      color="$primaryDefault"
                       style={{ marginLeft: 4, marginTop: 2 }}
                     />
                   )}
@@ -263,7 +296,7 @@ export const ExploreCardList = ({
                 justifyContent="center"
                 width={82}
                 py="$2"
-                bgColor={Colors.primaryDefault}
+                bg="$primaryDefault"
                 borderRadius="$full"
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 3 }}
@@ -279,6 +312,7 @@ export const ExploreCardList = ({
           </VStack>
         </HStack>
       </HStack>
+
       {showNewBadge && <NewUserBadge t={t} />}
     </Pressable>
   );
