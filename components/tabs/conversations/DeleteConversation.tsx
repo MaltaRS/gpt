@@ -27,8 +27,6 @@ export const DeleteConversation = ({
 }: DeleteConversationProps) => {
     const queryClient = useQueryClient();
     const negative = useToken("colors", "negative");
-
-
     const [isOpen, setIsOpen] = useState(false);
 
     const { mutate, isPending: isLoading } = useMutation({
@@ -71,7 +69,7 @@ export const DeleteConversation = ({
 
             <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ActionsheetBackdrop />
-                <ActionsheetContent>
+                <ActionsheetContent backgroundColor="$background0">
                     
 
                    <HeaderModal
@@ -108,7 +106,7 @@ export const DeleteConversation = ({
                                 p="$2"
                                 onPress={() => setIsOpen(false)}
                             >
-                                <ButtonText>
+                                <ButtonText color="$text500">
                                     Cancelar
                                 </ButtonText>
                             </Pressable>

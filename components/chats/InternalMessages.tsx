@@ -347,7 +347,7 @@ export const InternalMessages = ({
           .filter((msg) => msg.active && msg.type === "floating")
           .map((msg, index) => (
             <HStack key={index} w="$full" py="$6" justifyContent="center" alignContent="center">
-              <VStack maxWidth="92%" bgColor="$white" rounded={20} py={msg.buttons.length > 0 ? "$2" : "$3"} px="$4">
+              <VStack maxWidth="92%" bgColor="$background0" rounded={20} py={msg.buttons.length > 0 ? "$2" : "$3"} px="$4">
                 {msg.text.title && (
                   <Text mt="$1" textAlign="center" fontWeight="$bold" fontSize={17} color="$black" mb="$1">
                     {t(msg.text.title, { firstName: contactName?.split(" ")[0] })}
@@ -368,7 +368,7 @@ export const InternalMessages = ({
 
                 {msg.items && (
                   <Fragment>
-                    <VStack gap="$2">
+                    <VStack gap="$2" >
                       {msg.items
                         .filter((item) => item.value > 0)
                         .map((item, i) => (
@@ -426,12 +426,12 @@ export const InternalMessages = ({
               zIndex={100}
             >
               <ActionsheetBackdrop />
-              <ActionsheetContent>
+              <ActionsheetContent backgroundColor="$background0">
                 <ActionsheetDragIndicatorWrapper>
                   <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>
                 <ActionsheetItem>
-                  <VStack gap="$2" w="$full">
+                  <VStack gap="$2" w="$full" >
                     {msg.text.title && <Title>{t(msg.text.title, { firstName: contactName?.split(" ")[0] })}</Title>}
                     {msg.text.content && <Paragraph mb={msg.buttons.length > 0 ? "$4" : "$0"}>{t(msg.text.content, { firstName: contactName?.split(" ")[0] })}</Paragraph>}
 

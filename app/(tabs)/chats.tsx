@@ -285,7 +285,7 @@ const ChatsScreen = () => {
                 onClose={() => setIdSelectedChat(null)}
             >
                 <ActionsheetBackdrop />
-                <ActionsheetContent bgColor="$background200">
+                <ActionsheetContent bgColor="$background0">
                     <ActionsheetDragIndicatorWrapper>
                         <ActionsheetDragIndicator bgColor="$background0" />
                     </ActionsheetDragIndicatorWrapper>
@@ -329,7 +329,7 @@ const ChatsScreen = () => {
                                 <Text
                                     size="lg"
                                     fontFamily="$heading"
-                                    color="$black"
+                                    color="$text500"
                                 >
                                     {selectedChat?.participant.name}
                                 </Text>

@@ -73,7 +73,7 @@ export const ClearConversation = ({
 
             <Actionsheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ActionsheetBackdrop/>
-                <ActionsheetContent>
+                <ActionsheetContent backgroundColor="$background0" >
                  
 
                     <HeaderModal

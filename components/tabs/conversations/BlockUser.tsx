@@ -117,7 +117,7 @@ export const BlockUser = ({
         }}
       >
         <ActionsheetBackdrop />
-        <ActionsheetContent>
+        <ActionsheetContent  backgroundColor="$background0">
 
         <HeaderModal
             title={
@@ -166,7 +166,7 @@ export const BlockUser = ({
                   onClose();
                 }}
               >
-                <ButtonText alignSelf="center">
+                <ButtonText alignSelf="center" color="$text500">
                   {t("blockUser.cancel")}
                 </ButtonText>
               </Pressable>

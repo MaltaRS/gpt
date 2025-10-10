@@ -167,6 +167,7 @@ export const ReportUser = ({
     <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
       <ActionsheetBackdrop/>
       <ActionsheetContent
+        backgroundColor="$background0"
         style={{
           minHeight: step === 3 ? 400 : 380,
           borderTopWidth: 0,
@@ -197,7 +198,7 @@ export const ReportUser = ({
        
         
         {step === 1 && (
-          <VStack w="100%" px={0}>
+          <VStack w="100%" px={0} backgroundColor="$background0" >
             <VStack gap="$4" px="$4" pt="$2" pb="$2">
               <Title>
                 {t("reports.reasonTitle", { reportedName })}
@@ -208,7 +209,7 @@ export const ReportUser = ({
             </VStack>
 
             {loadingReasons ? (
-              <VStack alignItems="center" justifyContent="center" py="$8">
+              <VStack alignItems="center" justifyContent="center" py="$8"  backgroundColor="$background0">
                 <Spinner size="large" color={Colors.primaryDefault} />
                 <Text mt="$3" color="$gray500">
                   {t("reports.loadingReasons")}
@@ -219,7 +220,7 @@ export const ReportUser = ({
                 <Box key={option.code}>
                   <Pressable
                     onPress={() => handleSelectReason(option)}
-                    bg="$white"
+                    bg="$background0"
                     w="100%"
                     py={16}
                     px={18}
@@ -231,7 +232,7 @@ export const ReportUser = ({
                       backgroundColor: pressed ? "$coolGray50" : "$white",
                     })}
                   >
-                    <HStack alignItems="center" flex={1} gap="$3">
+                    <HStack alignItems="center" flex={1} gap="$3" >
                       <Box
                         bg="$red50"
                         borderRadius={20}
@@ -274,7 +275,7 @@ export const ReportUser = ({
         )}
 
        {step === 2 && selectedReason && (
-        <VStack w="100%" px="$4" pt="$2" pb="$2" gap="$4">
+        <VStack w="100%" px="$4" pt="$2" pb="$2" gap="$4" backgroundColor="$background0">
           <HStack alignItems="center" gap="$3" mb={2}>
             <Box
               bg="$red50"
@@ -357,6 +358,7 @@ export const ReportUser = ({
         {step === 3 && (
           <VStack
             w="100%"
+            backgroundColor="$background0"
             h={280}
             alignItems="center"
             justifyContent="center"
