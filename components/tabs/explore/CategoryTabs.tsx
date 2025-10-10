@@ -30,7 +30,7 @@ export const CategoryTabs = ({
 
                         return (
                             <Pressable
-                                key={category.filterName} // Alterado de `key={i}` para `key={category.filterName}`
+                                key={category.filterName} 
                                 bgColor={
                                     isSelectedCategory
                                         ? type === "darkBlue"
@@ -57,7 +57,7 @@ export const CategoryTabs = ({
                                         isSelectedCategory
                                             ? type === "darkBlue"
                                                 ? "$bluePrimary"
-                                                : "$primaryDefault"
+                                                : "$bluePrimary"
                                             : ""
                                     }
                                 

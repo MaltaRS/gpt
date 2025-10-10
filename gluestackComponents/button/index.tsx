@@ -25,7 +25,7 @@ const StyledRoot = styled(
     variants: {
       action: {
         primary: {
-          bg: "$primaryDefault",
+          bg: "$bluePrimary",
           borderColor: "$primary300",
           ":hover": {
             bg: "$primary600",

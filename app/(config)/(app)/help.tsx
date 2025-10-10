@@ -22,6 +22,7 @@ import {
   Text,
   useToken,
   VStack,
+  Icon,
 } from "@/gluestackComponents";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import {
@@ -50,8 +51,7 @@ import * as Zendesk from "react-native-zendesk-messaging";
 import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
 
 export default function HelpScreen() {
-  // ✅ useToken sempre com array
-  const [gray400, gray800] = useToken("colors", ["gray400", "gray800"]);
+  const [gray400, gray800, gray600] = useToken("colors", ["gray400", "gray800", "gray600"]);
   const [white, secondary500] = useToken("colors", ["white", "secondary500"]);
 
   const router = useRouter();
@@ -192,8 +192,8 @@ export default function HelpScreen() {
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
-          <Pressable p="$2" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
-            <MaterialIcons name="support-agent" size={24} color={gray800} />
+          <Pressable p="$3" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
+            <Icon as={MaterialIcons} name="support-agent" size="lg" color="$gray800" />
           </Pressable>
         )}
       >
@@ -271,11 +271,7 @@ export default function HelpScreen() {
 
           <InputField
             pl="$3"
-            bgColor="$gray100"
             placeholder="Pesquisar"
-            fontFamily="$Inter_400Regular"
-            placeholderTextColor={gray400}
-            size="md"
             value={search}
             onChangeText={setSearch}
           />
@@ -315,7 +311,7 @@ export default function HelpScreen() {
                             <HStack px="$4" py="$0" alignItems="center" justifyContent="space-between" width="100%">
                               <AccordionTitleText>{item.title}</AccordionTitleText>
                               {isExpanded ? (
-                                <ChevronUp size={18} color={gray400} />
+                                <ChevronUp size={18} color={gray600} />
                               ) : (
                                 <ChevronDown size={18} color={gray400} />
                               )}

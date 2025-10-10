@@ -172,7 +172,7 @@ const PricePill = ({
   shadowColorHex: string;
 }) => (
   <Box
-    bg="$primaryDefault"
+    bg="$bluePrimary"
     borderRadius="$full"
     py="$2"
     px="$1"

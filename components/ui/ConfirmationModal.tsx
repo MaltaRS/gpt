@@ -63,9 +63,9 @@ export const ConfirmationModal = ({
                 onClose();
             }}
         >
-            <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
+            <AlertDialogBackdrop bg="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$white"
+                bgColor="$background0"
                 borderRadius={20}
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}

@@ -10,7 +10,7 @@ export const Button = ({
     alignItems = "center",
     justifyContent = "center",
     marginBottom = "$0",
-    bgColor = "$primaryDefault",
+    bgColor = "$bluePrimary",
     children,
     ...props
 }: ButtonProps) => {
