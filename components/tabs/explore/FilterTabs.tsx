@@ -95,7 +95,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
   });
 
   // tokens (hex) pra usar em estilos RN onde precisar
-  const chipBg = useToken("colors", "backgroundMuted");
+  const chipBg = useToken("colors", "background100");
   const chipBorder = useToken("colors", "border200");
   const chipActiveBg = useToken("colors", "primaryLight");
   const primary = useToken("colors", "primaryDefault");

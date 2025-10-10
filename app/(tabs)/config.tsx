@@ -129,7 +129,7 @@ const ConfigScreen = () => {
                         <MaterialIcons
                           name="verified"
                           size={12}
-                          color={primaryDefault} // HEX ok em RN puro
+                          color="$bluePrimary" // HEX ok em RN puro
                           style={{ marginTop: 2 }}
                         />
                       )}

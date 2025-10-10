@@ -132,7 +132,7 @@ export const SearchInput = ({
     }, []);
 
     return (
-        <VStack gap="$2" zIndex={9999} mt="$2">
+        <VStack gap="$2" zIndex={9999} mt="$2" >
             <ConfirmationModal
                 isOpen={showConfirmation}
                 onClose={() => setShowConfirmation(false)}
@@ -144,12 +144,11 @@ export const SearchInput = ({
                 message={t("search.clearHistoryMessage")}
             />
 
-            <HStack gap="$2" alignItems="center" bg="$white">
+            <HStack gap="$2" alignItems="center" bg="$background0">
                 <Input
                     w={isSearching ? "100%" : "$full"}
                     variant="rounded"
                     bgColor="$background100"
-                    size="md"
                     borderWidth={0}
                     alignItems="center"
                     ref={inputRef as any}
@@ -163,10 +162,7 @@ export const SearchInput = ({
 
                     <InputField
                         pl="$3"
-                        bgColor="$background100"
                         placeholder={t("search.placeholder")}
-                        placeholderTextColor={"$background100"}
-                        size="md"
                         value={value}
                         onChangeText={setValue}
                         onFocus={onFocus}

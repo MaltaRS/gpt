@@ -149,9 +149,9 @@ const WelcomeScreen = () => {
         <VStack gap="$4" pt="$8" flex={1}>
           <HStack gap="$2" alignItems="center">
             <Box mb={-10} ml={-2}>
-              <DimberLogo width={48} height={32} />
+              <DimberLogo width={44} height={28} />
             </Box>
-            <LogoDimber width={148} height={35} />
+            <LogoDimber width={148} height={35} style={{ color: '$bluePrimary' }} />
           </HStack>
           <Heading level={1}>{t("welcome.title")}</Heading>
           <VStack gap="$4">
@@ -237,7 +237,7 @@ const WelcomeScreen = () => {
                 <ButtonText
                   flex={1}
                   textAlign="center"
-                  color="$background800"
+                  color="$background0"
                   size="md"
                   fontFamily="$jakartMedium"
                 >
