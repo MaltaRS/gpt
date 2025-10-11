@@ -1,14 +1,23 @@
 import { useState, useCallback, useEffect } from "react";
-import { View, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
+import { useToken } from "@gluestack-style/react";
 
 import { Paragraph, Title } from "@/components/typography";
-
-import { VStack, HStack, Text, Pressable, Icon, Box, Divider, useToken } from "@/gluestackComponents";
+import {
+  VStack,
+  HStack,
+  Text,
+  Pressable,
+  Icon,
+  Box,
+  Divider,
+} from "@/gluestackComponents";
 import { Check, Globe } from "lucide-react-native";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { useLanguage } from "@/hooks/useLanguage";
+
 import FrancaLogo from "@/assets/icons/franca.svg";
 import BrasilLogo from "@/assets/icons/brasil.svg";
 import MexicoLogo from "@/assets/icons/mexico.svg";
@@ -42,8 +51,7 @@ const LanguageItem = ({
   isSelected: boolean;
   isDisabled?: boolean;
 }) => {
-  const [gray100] = useToken("colors", ["gray100"]);
-
+  const iconColor = useToken("colors", "iconColor");
   const getFlag = (languageCode: string) => {
     const flags: Record<string, React.ReactNode> = {
       ptBR: <BrasilLogo width={20} height={20} />,
@@ -53,6 +61,7 @@ const LanguageItem = ({
       it: <ItaliaLogo width={20} height={20} />,
       fr: <FrancaLogo width={20} height={20} />,
       ru: <RussianLogo width={20} height={20} />,
+      mx: <MexicoLogo width={20} height={20} />,
     };
     return flags[languageCode] ?? <WorldLogo width={20} height={20} />;
   };
@@ -61,22 +70,21 @@ const LanguageItem = ({
     <Pressable
       onPress={() => onSelect(code)}
       disabled={isDisabled}
-      style={styles.languageItem}
-      opacity={isDisabled ? 0.6 : 1}
+      style={[styles.languageItem, isDisabled && { opacity: 0.9 }]}
     >
       <HStack alignItems="center" space="md">
-        <Box style={[styles.iconContainer, { backgroundColor: gray100 }]}>
+        <Box style={styles.iconContainer} bg="$gray100">
           {getFlag(code)}
         </Box>
-        <Text
+        <Paragraph
           size="md"
-          color={isDisabled ? "$gray600" : "$gray800"}
-          fontFamily={isSelected ? "$Inter_600SemiBold" : "$Inter_400Regular"}
+          color={isSelected  ? "$gray400" : "$gray800"}
+          fontFamily={isSelected ? "$Inter_300Light" : "$Inter_400Regular"}
           flex={1}
         >
           {name}
-        </Text>
-        {isSelected && <Icon as={Check} size="lg" color="$primaryDefault" />}
+        </Paragraph>
+        {isSelected && <Icon as={Check} size="lg" color="$primaryBlue" />}
       </HStack>
     </Pressable>
   );
@@ -91,13 +99,6 @@ const ConfigItem = ({
   switchValue = false,
   onToggle,
 }: ConfigItemProps) => {
-  const [primaryDefault, gray200, gray100, white] = useToken("colors", [
-    "primaryDefault",
-    "gray200",
-    "gray100",
-    "white",
-  ]);
-
   const handleSwitchPress = useCallback(() => {
     onToggle?.(!switchValue);
   }, [onToggle, switchValue]);
@@ -105,24 +106,25 @@ const ConfigItem = ({
   return (
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
-        <Box style={[styles.iconContainer, { backgroundColor: gray100 }]}>
-          {IconComp ? <Icon as={IconComp} size="lg" color="$gray800" /> : <WorldLogo width={20} height={20} />}
+        <Box style={styles.iconContainer} bg="$gray100">
+          {IconComp ? <Icon as={IconComp} size="lg" color="$iconColor" /> : <WorldLogo width={20} height={20} />}
         </Box>
+
         <Paragraph color={color} flex={1}>
           {title}
         </Paragraph>
+
         {hasSwitch && (
           <Pressable
             onPress={handleSwitchPress}
-            style={[
-              styles.switchContainer,
-              { backgroundColor: switchValue ? primaryDefault : gray200 },
-            ]}
+            bg={switchValue ? "$primaryBlue" : "$gray200"}
+            style={styles.switchContainer}
           >
-            <View
+            <Box
+              bg="$white"
               style={[
                 styles.switchThumb,
-                { backgroundColor: white, transform: [{ translateX: switchValue ? 16 : 2 }] },
+                { transform: [{ translateX: switchValue ? 16 : 2 }] },
               ]}
             />
           </Pressable>
@@ -132,28 +134,34 @@ const ConfigItem = ({
   );
 };
 
-function normalizeSystemLang(code: string): string {
-  const c = code.toLowerCase();
-  if (c.startsWith("pt-br")) return "ptBR";
-  if (c.startsWith("pt-pt") || c === "pt") return "ptPT";
-  if (c.startsWith("en")) return "en";
-  if (c.startsWith("es")) return "es";
-  if (c.startsWith("it")) return "it";
-  if (c.startsWith("fr")) return "fr";
-  if (c.startsWith("ru")) return "ru";
-  return "en";
+// ✅ Corrigido: robusto para pt_BR, pt, pt-PT etc. Fallback definido para ptBR
+function normalizeSystemLang(code?: string):
+  "ptBR" | "ptPT" | "en" | "es" | "it" | "fr" | "ru" {
+  const c = (code || "").toLowerCase().replace(/_/g, "-"); // pt_BR -> pt-br
+  const [base, region] = c.split("-");
+  switch (base) {
+    case "pt":
+      return region === "pt" ? "ptPT" : "ptBR";
+    case "en":
+      return "en";
+    case "es":
+      return "es";
+    case "it":
+      return "it";
+    case "fr":
+      return "fr";
+    case "ru":
+      return "ru";
+    default:
+      return "ptBR";
+  }
 }
 
-export default function LanguagesScreen() {
+export default function IdiomScreen() {
   const { t } = useTranslation();
   const { currentLanguage, changeLanguage, getSystemLanguage, isLoading: isLanguageLoading } = useLanguage();
 
   const [isSwitchOn, setIsSwitchOn] = useState(false);
-
-  useEffect(() => {
-    const sys = normalizeSystemLang(getSystemLanguage());
-    setIsSwitchOn(currentLanguage === sys);
-  }, [currentLanguage, getSystemLanguage]);
 
   const languages = [
     { label: t("language.ptBR", "Português (Brasil)"), code: "ptBR" },
@@ -165,6 +173,12 @@ export default function LanguagesScreen() {
     { label: t("language.ru", "Русский"), code: "ru" },
   ];
 
+  // ✅ Sincroniza o switch com o idioma do device normalizado
+  useEffect(() => {
+    const sys = normalizeSystemLang(getSystemLanguage());
+    setIsSwitchOn(currentLanguage === sys);
+  }, [currentLanguage, getSystemLanguage]);
+
   const handleToggleSwitch = useCallback(
     async (value: boolean) => {
       setIsSwitchOn(value);
@@ -173,7 +187,7 @@ export default function LanguagesScreen() {
           const systemLang = normalizeSystemLang(getSystemLanguage());
           await changeLanguage(systemLang);
         } catch (error) {
-          console.error("Erro ao ativar idioma automático:", error);
+          console.error("language.autoError", error);
           setIsSwitchOn(false);
         }
       }
@@ -187,7 +201,7 @@ export default function LanguagesScreen() {
         await changeLanguage(code);
         setIsSwitchOn(false);
       } catch (error) {
-        console.error("Erro ao trocar idioma:", error);
+        console.error("language.changeError", error);
       }
     },
     [changeLanguage]
@@ -224,9 +238,7 @@ export default function LanguagesScreen() {
 }
 
 const styles = StyleSheet.create({
-  languageItem: {
-    paddingVertical: 10,
-  },
+
   iconContainer: {
     width: 36,
     height: 36,

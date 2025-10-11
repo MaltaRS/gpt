@@ -32,13 +32,13 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
         {LucideIcon ? (
           <GlueBox style={styles.iconContainer} bg="$background100">
             {/* Sempre usar GSIcon: entende token ($...) OU hex */}
-            <GSIcon as={LucideIcon} size="lg" color={color ?? "$text800"} />
+            <GSIcon as={LucideIcon} />
           </GlueBox>
         ) : null}
 
         <Paragraph flex={1}>{title}</Paragraph>
 
-        {rightAccessory ?? <GSIcon as={ChevronRight} size="sm" color="$text400" />}
+        {rightAccessory ?? <GSIcon as={ChevronRight}/>}
       </HStack>
     </Pressable>
   );

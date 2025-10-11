@@ -72,13 +72,13 @@ export default function SharedDimberScreen() {
           </VStack>
 
           <Box
-            bg="$white"
-            borderRadius="2xl"
+            bg="$background0"
+            borderRadius="$2xl"
             p="$6"
             borderWidth={1}
-            borderColor="$gray100"
+            borderColor="$gray200"
           >
-            <VStack alignItems="center" space="lg">
+            <VStack alignItems="center" space="lg" borderRadius="$xl" >
               <Box
                 bg="$gray50"
                 borderRadius="$xl"
@@ -98,7 +98,7 @@ export default function SharedDimberScreen() {
                   <Badge
                     size="sm"
                     variant="solid"
-                    bg="$primaryDefault"
+                    bg="$primaryBlue"
                     borderRadius="$full"
                     px="$3"
                     py="$1"
@@ -113,10 +113,10 @@ export default function SharedDimberScreen() {
           </Box>
         </VStack>
 
-        <VStack position="absolute" bottom={0} left={0} right={0} bg="$white" p="$3" pb="$6">
+        <VStack position="absolute" bottom={0} left={0} right={0} p="$3" pb="$6">
           <Button variant="solid" action="primary" onPress={compartilharCodigo}>
             <HStack alignItems="center" gap="$2">
-              <AntDesign name="sharealt" size={18} color={white} />
+              <Icon as={AntDesign}  name="sharealt" size={18} color="$white" />
               <ButtonText>{t("invite.shareCode")}</ButtonText>
             </HStack>
           </Button>

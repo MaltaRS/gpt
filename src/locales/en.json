@@ -750,7 +750,16 @@
         "nonBinary": "Non-Binary"
     },
     "help": {
-        "title": "Help"
+        "title": "Help",
+        "searchPlaceholder": "Search",
+        "menu": {
+            "openTicket": "Open ticket",
+            "myTickets": "My tickets"
+        },
+        "categories": {
+            "all": "All"
+        },
+        "imageAlt": "Illustrative image"
     },
     "historicbalance": {
         "title": "Available Balance",
@@ -2038,6 +2047,13 @@
         },
         "defaultBalance": "{{defaultBalance}}"
     },
-    "Índice": "Index"
+    "Índice": "Index",
+    "bioReminder": {
+        "title": "Complete your profile",
+        "description": "Add a bio so other users can get to know you better and increase your chances of connecting.",
+        "ctaComplete": "Complete profile",
+        "ctaLater": "Finish later",
+        "doNotShowAgain": "Don't show again"
+    }
 }
 

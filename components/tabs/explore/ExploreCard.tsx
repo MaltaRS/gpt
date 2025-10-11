@@ -146,7 +146,7 @@ const PricePill = ({
   shadowColorHex: string;
 }) => (
   <Box
-    bg="$bluePrimary"
+    bg="$primaryBlue"
     borderRadius="$full"
     py="$2"
     px="$1"
@@ -238,7 +238,7 @@ export const ExploreCard = ({
     const prev = liked;
     setLiked(!prev);
 
-
+ 
 
     queryClient.invalidateQueries({ queryKey: ["favoritesUsers"] });
     try {
@@ -260,6 +260,8 @@ export const ExploreCard = ({
 
     return out;
   }, [tags, effectiveGender, t]);
+
+
 
   return (
     <Pressable style={style} {...rest}>
@@ -300,7 +302,7 @@ export const ExploreCard = ({
                   as={MaterialIcons}
                   name="verified"
                   size="2xs"
-                  color="$bluePrimary"
+                  color="$primaryBlue"
                   style={{ marginTop: 2 }}
                 />
               )}

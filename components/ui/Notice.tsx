@@ -22,7 +22,7 @@ export const Notice: React.FC<NoticeProps> = ({
   Icon = Ionicons,
   iconName,
   iconColor = Colors.primaryDefault,
-  textColor = Colors.gray600,                             
+  textColor = Colors.blue400,                             
   borderLeftColor,
   backgroundColor = Colors.primaryLight,
   ...boxProps                                  

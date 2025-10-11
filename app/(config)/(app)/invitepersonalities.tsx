@@ -44,7 +44,6 @@ export default function SharedDimberScreen() {
   const router = useRouter();
   const { t } = useTranslation();
 
-  // Apenas medidas/layout no StyleSheet (NENHUMA cor aqui)
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -217,11 +216,11 @@ export default function SharedDimberScreen() {
             </VStack>
           </VStack>
 
-          <VStack style={styles.codeSection}>
+          <VStack style={styles.codeSection} bg="$background0">
             {!referralCode ? (
               <VStack
                 bg="$background0"
-                rounded="$lg"
+                rounded="$xl"
                 px="$5"
                 py="$3"
                 alignItems="center"
@@ -250,18 +249,14 @@ export default function SharedDimberScreen() {
               <Animated.View style={[styles.codeContainer, { opacity: fadeAnim }]}>
                 <VStack
                   bg="$background0"
-                  rounded="$lg"
+                  rounded="$2xl"
                   p="$6"
                   borderColor="$border200"
                   borderWidth={1}
-                  shadowColor="$background900"
-                  shadowOffset={{ width: 0, height: 2 }}
-                  shadowOpacity={0.06}
-                  shadowRadius={15}
-                  elevation={3}
+
                 >
                   <HStack alignItems="center" mb="$4" gap="$2">
-                    <Icon as={FontAwesome5} name="ticket-alt" size="sm" color="$primaryDefault" />
+                    <Icon as={FontAwesome5} name="ticket-alt" size="sm" color="$primaryBlue" />
                     <Paragraph textAlign="center">
                       {t("sharedDimber.codeDescription")}
                     </Paragraph>
@@ -271,7 +266,7 @@ export default function SharedDimberScreen() {
                     alignItems="center"
                     justifyContent="space-between"
                     bg="$background100"
-                    rounded="$md"
+                    rounded="$lg"
                     p="$1"
                     mb="$5"
                   >
@@ -282,8 +277,8 @@ export default function SharedDimberScreen() {
                       {referralCode}
                     </Text>
 
-                    <Pressable onPress={handleCopyCode} bg="$primaryDefault" style={styles.copyButton}>
-                      <Icon as={MaterialIcons} name="content-copy" size="md" color="$background0" />
+                    <Pressable onPress={handleCopyCode} bg="$primaryBlue" style={styles.copyButton}>
+                      <Icon as={MaterialIcons} name="content-copy" size="md" color="#fff" />
                     </Pressable>
                   </HStack>
 
@@ -292,13 +287,13 @@ export default function SharedDimberScreen() {
                       variant="outline"
                       onPress={handleGenerateCode}
                       disabled={cooldown > 0}
-                      borderColor="$primaryDefault"
+                      borderColor="$primaryBlue"
                       style={[styles.newCodeButton, cooldown > 0 && styles.disabledButton]}
-                      bg={cooldown > 0 ? "$primaryDefault" : "transparent"}
+                      bg={cooldown > 0 ? "$primaryBlue" : "transparent"}
                     >
                       <ButtonText
                         fontSize="$sm"
-                        color={cooldown > 0 ? "$background0" : "$primaryDefault"}
+                        color={cooldown > 0 ? "$white" : "$primaryBlue"}
                         textAlign="center"
                         fontFamily="$Inter_500Medium"
                       >
@@ -338,10 +333,10 @@ export default function SharedDimberScreen() {
           </Text>
 
           <Pressable onPress={() => router.push("/(config)/(app)/terms")} style={styles.termsButton}>
-            <Paragraph size="sm" color="$primaryDefault">
+            <Paragraph size="sm" color="$primaryBlue">
               {t("sharedDimber.termsText")}
             </Paragraph>
-            <Icon as={MaterialIcons} name="arrow-forward" size="sm" color="$primaryDefault" />
+            <Icon as={MaterialIcons} name="arrow-forward" size="sm" color="$primaryBlue" />
           </Pressable>
         </VStack>
       </VStack>

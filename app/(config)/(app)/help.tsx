@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
+import { Paragraph, Title } from "@/components/typography";
 
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
@@ -20,19 +21,12 @@ import {
   Menu,
   Pressable,
   Text,
-  useToken,
   VStack,
-  Icon
+  Icon,
+  Box,
 } from "@/gluestackComponents";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import {
-  Search,
-  X,
-  ChevronDown,
-  ChevronUp,
-  FilePlus2,
-  FolderOpen,
-} from "lucide-react-native";
+import { Search, X, ChevronDown, ChevronUp, FilePlus2, FolderOpen } from "lucide-react-native";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { CategoryTabs, Category } from "@/components/tabs/explore/CategoryTabs";
@@ -47,14 +41,11 @@ import {
   IHelpScreen,
 } from "@/connection/help/HelpConnection";
 import * as Zendesk from "react-native-zendesk-messaging";
-
 import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
+import { useTranslation } from "react-i18next";
 
 export default function HelpScreen() {
-  // ✅ useToken sempre com array
-  const [gray400, gray800, gray600] = useToken("colors", ["gray400", "gray800", "gray600" ]);
-  const [white, secondary500] = useToken("colors", ["white", "secondary500"]);
-
+  const { t } = useTranslation();
   const router = useRouter();
   const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
 
@@ -63,8 +54,8 @@ export default function HelpScreen() {
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [filteredItems, setFilteredItems] = useState<IHelpScreen[]>([]);
-  const [loading, setLoading] = useState(true); // categorias + carga inicial
-  const [itemsLoading, setItemsLoading] = useState(true); // apenas lista (filtro/busca)
+  const [loading, setLoading] = useState(true);
+  const [itemsLoading, setItemsLoading] = useState(true);
   const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
   const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
   const [showNewTicket, setShowNewTicket] = useState(false);
@@ -73,10 +64,7 @@ export default function HelpScreen() {
     const loadData = async () => {
       try {
         setLoading(true);
-        const [helpScreens, categoriesData] = await Promise.all([
-          GetAllHelpScreens(),
-          GetHelpCategories(),
-        ]);
+        const [helpScreens, categoriesData] = await Promise.all([GetAllHelpScreens(), GetHelpCategories()]);
 
         setHelpData(helpScreens);
 
@@ -87,7 +75,7 @@ export default function HelpScreen() {
         setClickCounts(initialClickCounts);
 
         const categoryOptions: Category[] = [
-          { name: "Todos", filterName: "All" },
+          { name: t("help.categories.all", "Todos"), filterName: "All" },
           ...categoriesData.map((cat) => ({ name: cat, filterName: cat })),
         ];
         setCategories(categoryOptions);
@@ -99,9 +87,8 @@ export default function HelpScreen() {
     };
 
     loadData();
-  }, []);
+  }, [t]);
 
-  // Seleciona a categoria vinda da URL, após carregar as categorias
   useEffect(() => {
     if (!loading && prefCategoryParam && categories.length > 0) {
       const desired = String(prefCategoryParam);
@@ -112,19 +99,15 @@ export default function HelpScreen() {
     }
   }, [loading, prefCategoryParam, categories]);
 
-  // Filtro/Busca com skeleton independente
   useEffect(() => {
     const filterData = async () => {
       try {
         setItemsLoading(true);
-
         let filtered: IHelpScreen[] = [];
 
         if (search.trim() !== "") {
           filtered = await SearchHelpScreens(search);
-          if (category !== "All") {
-            filtered = filtered.filter((item) => item.category === category);
-          }
+          if (category !== "All") filtered = filtered.filter((item) => item.category === category);
         } else if (category !== "All") {
           filtered = await GetHelpScreensByCategory(category);
         } else {
@@ -146,16 +129,13 @@ export default function HelpScreen() {
       }
     };
 
-    if (!loading) {
-      filterData();
-    }
+    if (!loading) filterData();
   }, [search, category, clickCounts, helpData, loading]);
 
   const handleAccordionValueChange = async (value: string | string[] | undefined) => {
     if (!value) return;
     const id = Array.isArray(value) ? value[0] : value;
-    if (!id) return;
-    if (countedIds.has(id)) return;
+    if (!id || countedIds.has(id)) return;
 
     try {
       setClickCounts((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
@@ -167,25 +147,19 @@ export default function HelpScreen() {
       });
     } catch (error) {
       console.error("Error incrementing click count:", error);
-      setClickCounts((prev) => ({
-        ...prev,
-        [id]: Math.max((prev[id] || 1) - 1, 0),
-      }));
+      setClickCounts((prev) => ({ ...prev, [id]: Math.max((prev[id] || 1) - 1, 0) }));
     }
+  };
+
+  const handlePressOpenButton = () => {
+    Zendesk.openMessagingView();
   };
 
   const LocalHeaderContainer = () => (
     <HStack justifyContent="space-between" alignItems="center">
       <GoBack onPress={() => router.back()} />
-      <Text
-        flex={1}
-        textAlign="center"
-        fontFamily="$Inter_500Medium"
-        fontSize={16}
-        color="$text900"
-        lineHeight={24}
-      >
-        Ajuda
+      <Text flex={1} textAlign="center" fontFamily="$Inter_500Medium" fontSize={16} color="$text900" lineHeight={24}>
+        {t("help.title", "Ajuda")}
       </Text>
       <Menu
         placement="bottom right"
@@ -193,8 +167,8 @@ export default function HelpScreen() {
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
-         <Pressable p="$3" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
-            <Icon as={MaterialIcons} name="support-agent" size="md" color="$gray800" />
+          <Pressable p="$2" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
+            <Icon as={MaterialIcons} name="support-agent" size="xl" color="$gray800" />
           </Pressable>
         )}
       >
@@ -204,11 +178,11 @@ export default function HelpScreen() {
           alignItems="center"
           py="$3"
           pl="$4"
-          textValue="Abrir chamado"
+          textValue={t("help.menu.openTicket")}
         >
-          <FilePlus2 size={16} color={gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
-            Abrir chamado
+          <Icon as={FilePlus2}/>
+          <Text   ml="$3">
+            {t("help.menu.openTicket")}
           </Text>
         </Menu.Item>
 
@@ -218,18 +192,17 @@ export default function HelpScreen() {
           alignItems="center"
           py="$3"
           pl="$4"
-          textValue="Meus chamados"
+          textValue={t("help.menu.myTickets", "Meus chamados")}
         >
-          <FolderOpen size={16} color={gray800} />
-          <Text ml="$3" fontSize={14} color="$black" fontWeight="$medium">
-            Meus chamados
+          <Icon as={FolderOpen} />
+          <Text fontFamily="$Inter_300Light" ml="$3">
+            {t("help.menu.myTickets", "Meus chamados")}
           </Text>
         </Menu.Item>
       </Menu>
     </HStack>
   );
 
-  // SKELETONS
   const shimmerProps = { animated: true, shimmer: true, duration: 1200 as const };
 
   const PillSkeletonRow = () => (
@@ -253,34 +226,24 @@ export default function HelpScreen() {
     <VStack gap="$3">{Array.from({ length: count }).map((_, i) => <FAQSkeletonItem key={`faq-skel-${i}`} />)}</VStack>
   );
 
-  const handlePressOpenButton = () => {
-    console.log("Opening Zendesk Messaging View");
-    Zendesk.openMessagingView();
-  };
-
   return (
     <BaseContainer>
       <LocalHeaderContainer />
 
-      <VStack pt="$6" gap="$4" backgroundColor="$background0" >
-        <Input w="100%" variant="rounded" bgColor="$gray100" size="md" borderWidth={0} alignItems="center">
-          <InputSlot >
+      <VStack pt="$6" gap="$4" bg="$background0">
+        <Input w="100%" variant="rounded" borderWidth={0} alignItems="center">
+          <InputSlot>
             <InputIcon>
               <Icon as={Search} size="md" color="$gray500" />
             </InputIcon>
           </InputSlot>
 
-          <InputField
-            pl="$3"
-            placeholder="Pesquisar"
-            value={search}
-            onChangeText={setSearch}
-          />
+          <InputField placeholder={t("help.searchPlaceholder", "Pesquisar")} value={search} onChangeText={setSearch} />
 
           {search.trim() !== "" && (
             <InputSlot pr="$3" pt="$1" onPress={() => setSearch("")}>
               <InputIcon>
-                <X size={20} color={secondary500} />
+                <Icon as={X} size="md" color="$gray500" />
               </InputIcon>
             </InputSlot>
           )}
@@ -289,34 +252,34 @@ export default function HelpScreen() {
         {loading ? (
           <PillSkeletonRow />
         ) : (
-          <CategoryTabs
-            categories={categories}
-            selectedCategory={category}
-            onSelectCategory={setCategory}
-            type="lightBlue"
-          />
+          <CategoryTabs categories={categories} selectedCategory={category} onSelectCategory={setCategory} type="lightBlue" />
         )}
 
-        <ScrollView showsVerticalScrollIndicator={false} >
+        <ScrollView showsVerticalScrollIndicator={false}>
           {itemsLoading ? (
             <FAQSkeletonList count={6} />
           ) : (
-            <Accordion 
-            backgroundColor="$background0"
-            type="single" isCollapsible className="w-full" onValueChange={handleAccordionValueChange}>
+            <Accordion bg="$background0" type="single" isCollapsible className="w-full" onValueChange={handleAccordionValueChange}>
               <VStack gap="$3">
                 {filteredItems.map((item) => (
-                  <VStack key={item.id.toString()} bgColor="$white" rounded="$xl" borderWidth={1} borderColor="$gray200" overflow="hidden">
-                    <AccordionItem value={item.id.toString()} backgroundColor="$background0" >
+                  <VStack
+                    key={item.id.toString()}
+                    bgColor="$white"
+                    rounded="$xl"
+                    borderWidth={1}
+                    borderColor="$gray200"
+                    overflow="hidden"
+                  >
+                    <AccordionItem value={item.id.toString()} bg="$background0">
                       <AccordionHeader>
                         <AccordionTrigger>
                           {({ isExpanded }) => (
                             <HStack px="$4" py="$0" alignItems="center" justifyContent="space-between" width="100%">
                               <AccordionTitleText>{item.title}</AccordionTitleText>
                               {isExpanded ? (
-                                <ChevronUp size={18} color={gray400} />
+                                <Icon as={ChevronUp} size="sm" color="$gray400" />
                               ) : (
-                                <ChevronDown size={18} color={gray400} />
+                                <Icon as={ChevronDown} size="sm" color="$gray400" />
                               )}
                             </HStack>
                           )}
@@ -330,7 +293,7 @@ export default function HelpScreen() {
                           {item.image && (
                             <Image
                               source={{ uri: item.image }}
-                              alt="Imagem ilustrativa"
+                              accessibilityLabel={t("help.imageAlt", "Imagem ilustrativa")}
                               style={{ width: "100%", height: 200, borderRadius: 8, marginTop: 8 }}
                               resizeMode="cover"
                             />

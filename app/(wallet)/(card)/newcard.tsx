@@ -268,7 +268,6 @@ export default function NewCard({ onClose }: NewCardProps) {
           title={t("newCard.securityTitle")}
           description={t("newCard.securityDescription")}
           iconName="shield-checkmark"
-       
         />
       </ScrollView>
 

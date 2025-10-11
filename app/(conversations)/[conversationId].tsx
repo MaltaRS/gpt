@@ -547,7 +547,7 @@ const ChatsScreen = () => {
                           onChangeText={setMessage}
                         />
                         <InputSlot>
-                          <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$bluePrimary" onPress={handleSendMessage}>
+                          <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$primaryBlue" onPress={handleSendMessage}>
                             <Text color="$white" fontWeight="$bold">
                               Enviar
                             </Text>

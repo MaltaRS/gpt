@@ -73,7 +73,7 @@ const MainTitle = React.memo(
                   position="absolute"
                   top={-6}
                   right={-6}
-                  backgroundColor="$bluePrimary"
+                  backgroundColor="$primaryBlue"
                   borderRadius={9999}
                   h={18}
                   w={18}
@@ -125,7 +125,7 @@ const SaldoContainer = React.memo(
             <Divider mt="$1" mb="$1.5" />
 
             <HStack gap="$1" alignItems="center">
-              <Tag color="$bluePrimary" size="sm">
+              <Tag color="$primaryBlue" size="sm">
                 {isBalanceVisible ? formattedCategoryBalance : "****"}
               </Tag>
               <Tag>{categoryTitle}</Tag>
@@ -158,10 +158,7 @@ const SaldoContainer = React.memo(
 );
 SaldoContainer.displayName = "SaldoContainer";
 
-/**
- * TabButton: recebe o componente do ícone (SVG) e renderiza via <Icon as={...}/>
- * para aplicar cor via tokens ($text700 / $bluePrimary) e respeitar light/dark.
- */
+
 const TabButton = React.memo(
   ({
     title,
@@ -190,14 +187,14 @@ const TabButton = React.memo(
             <Icon
               as={IconCmp}
               size="xl"
-              color={isActive ? "$bluePrimary" : "$text700"}
+              color={isActive ? "$primaryBlue" : "$text700"}
             />
           </Box>
 
           <Tag
             fontSize={11}
             fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_300Light"}
-            color={isActive ? "$bluePrimary" : "$text700"}
+            color={isActive ? "$primaryBlue" : "$text700"}
           >
             {title}
           </Tag>

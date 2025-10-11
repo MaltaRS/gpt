@@ -239,6 +239,7 @@ const StyledSlot = styled(
   Pressable,
   {
     justifyContent: "center",
+    marginTop: 1,
     alignItems: "center",
     _web: {
       ":disabled": { cursor: "not-allowed" },

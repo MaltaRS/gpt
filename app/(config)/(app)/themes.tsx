@@ -29,7 +29,6 @@ export default function ThemeScreen() {
   }, [preference]);
 
   useEffect(() => {
-    console.log(`[Theme] preference=${preference} | effectiveMode=${effectiveMode}`);
   }, [preference, effectiveMode]);
 
   const handleToggleSystem = useCallback(
@@ -108,16 +107,13 @@ function ConfigRowWithSwitch({
         <Text size="md">{title}</Text>
       </HStack>
 
-      {/* Switch custom com cores via props do Gluestack */}
       <Pressable
         onPress={() => onToggle(!value)}
         accessibilityRole="switch"
         accessibilityState={{ checked: value }}
         aria-label={title}
       >
-        {/* Trilho */}
-        <Box bg={value ? "$bluePrimary" : "$gray200"} rounded="$full" style={styles.switchContainer}>
-          {/* Thumb */}
+        <Box bg={value ? "$primaryBlue" : "$gray200"} rounded="$full" style={styles.switchContainer}>
           <Box
             bg="$background0"
             rounded="$full"
@@ -172,13 +168,13 @@ function CheckboxRow({
           height="$5"
           borderRadius="$xl"
           borderWidth={2}
-          borderColor={checked ? "$primaryDefault" : "$gray300"}
+          borderColor={checked ? "$primaryBlue" : "$gray300"}
           alignItems="center"
           justifyContent="center"
-          bg={checked ? "$primaryDefault" : "transparent"}
+          bg={checked ? "$primaryBlue" : "transparent"}
         >
           {checked ? (
-            <Text size="xs" color="$text0">
+            <Text size="xs" color="$white">
               ✓
             </Text>
           ) : null}

@@ -236,7 +236,7 @@ const ExploreScreen = () => {
                 position="absolute"
                 top={-6}
                 right={-6}
-                backgroundColor="$bluePrimary"
+                backgroundColor="$primaryBlue"
                 borderRadius={9999}
                 h={18}
                 w={18}
@@ -300,7 +300,7 @@ const ExploreScreen = () => {
       >
         <HStack alignItems="center" gap="$1.5">
           {renderIcon?.(isActive)}
-          <TabText color={isActive ? "$bluePrimary" : "$text800"} numberOfLines={1} fontFamily="$Inter_500Medium">
+          <TabText color={isActive ? "$primaryBlue" : "$text800"} numberOfLines={1} fontFamily="$Inter_500Medium">
             {label}
           </TabText>
         </HStack>
@@ -314,25 +314,25 @@ const ExploreScreen = () => {
             label={t("explorer.highlights")}
             isActive={activeNavTab === "home"}
             onPress={() => { setActiveNavTab("home"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Trophy} size="xs" color={active ? "$bluePrimary" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Trophy} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.explore")}
             isActive={activeNavTab === "explore"}
             onPress={() => { setActiveNavTab("explore"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Compass} size="xs" color={active ? "$bluePrimary" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Compass} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.news")}
             isActive={activeNavTab === "news"}
             onPress={() => { setActiveNavTab("news"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Megaphone} size="xs" color={active ? "$bluePrimary" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Megaphone} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.favorites")}
             isActive={activeNavTab === "favorites"}
             onPress={() => { setActiveNavTab("favorites"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Heart} size="xs" color={active ? "$bluePrimary" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Heart} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
           />
         </HStack>
       </VStack>

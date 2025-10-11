@@ -26,6 +26,10 @@ export const gluestackUIConfig = createConfig({
     } as const,
     tokens: {
         colors: {
+            
+            iconColor: "#374151",  //icon color light mode gray700
+            
+            
             rose50: "#fff1f2",
             rose100: "#ffe4e6",
             rose200: "#fecdd3",
@@ -403,7 +407,7 @@ export const gluestackUIConfig = createConfig({
             backgroundDarkMuted: "#252526",
             white: "#FFFFFF",
             black: "#000000",
-            bluePrimary: "#00A8FF",
+            primaryBlue: "#00A8FF",
             
             
             primaryLight12: "#00A8FF12",
@@ -751,7 +755,9 @@ export const gluestackUIConfig = createConfig({
     themes: {
       dark: {
         colors: {
-          // Texto claro em fundo escuro (mesmas keys do base)
+            
+          iconColor: "#fff",  // icon color
+          
           text950: "#FCFCFC",
           text900: "#F9FAFB", // 900
           text800: "#F5F5F4", // 800

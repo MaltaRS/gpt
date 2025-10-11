@@ -126,7 +126,7 @@ const ConfigScreen = () => {
                       </ProfileName>
 
                       {isVerified && (
-                        <GSIcon as={MaterialIcons} name="verified" size="xs" color="$bluePrimary"  style={{ marginTop: 2 }}/>                   
+                        <GSIcon as={MaterialIcons} name="verified" size="xs" color="$primaryBlue"  style={{ marginTop: 2 }}/>                   
                       )}
                     </HStack>
 
@@ -136,7 +136,7 @@ const ConfigScreen = () => {
                   </VStack>
 
                   {/* Usa GSIcon para passar token direto */}
-                  <GSIcon as={ChevronRight} size="sm" color="$gray300" />
+                  <GSIcon as={ChevronRight} />
                 </HStack>
               </Pressable>
             </GlueBox>

@@ -6,7 +6,7 @@ import { Path } from 'react-native-svg';
 const StyledRoot = styled(
   AsForwarder,
   {
-    color: '$background800',
+    color: '$iconColor',
     variants: {
       size: {
         '2xs': {

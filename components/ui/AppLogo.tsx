@@ -1,11 +1,12 @@
+import { useMemo } from "react";
 import { HStack, View } from "@/gluestackComponents";
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
 import IconLogoDimber from "@/assets/icons/IconLogoDimber.svg";
-import { useToken } from "@/gluestackComponents";
-const colorVar = useToken("colors", "primaryDefault"); // ou outro token apropriado
+import { useToken } from "@gluestack-style/react";
 
 type AppLogoProps = {
-  color?: string; 
+  /** Token (ex.: "primaryDefault" ou "$primaryDefault") ou HEX (ex.: "#00A8FF") */
+  color?: string;
   iconWidth?: number;
   iconHeight?: number;
   wordmarkWidth?: number;
@@ -15,7 +16,7 @@ type AppLogoProps = {
 };
 
 export const AppLogo = ({
-  color = "primaryDefault", 
+  color = "primaryDefault",
   iconWidth = 36,
   iconHeight = 25,
   wordmarkWidth = 117,
@@ -23,20 +24,35 @@ export const AppLogo = ({
   gap = 6,
   alignBottom = true,
 }: AppLogoProps) => {
+  // Normaliza token: "$primaryDefault" -> "primaryDefault"
+  const tokenName = useMemo(
+    () =>
+      typeof color === "string" && !color.startsWith("#")
+        ? color.replace(/^\$/, "")
+        : null,
+    [color]
+  );
+
+  // Resolve token para HEX (se for hex já passado, só usa)
+  const [tokenHex] = useToken("colors", [tokenName ?? "primaryDefault"]);
+  const resolvedColor =
+    typeof color === "string" && color.startsWith("#") ? color : tokenHex;
+
   return (
     <HStack alignItems={alignBottom ? "flex-end" : "center"} gap={gap}>
       <View style={{ marginBottom: alignBottom ? -1 : 0 }}>
         <IconLogoDimber
           width={iconWidth}
           height={iconHeight}
-          fill="$primaryDefault" // Token para cor primária
-          color={color} // compatibilidade extra
+          fill={resolvedColor}
+          color={resolvedColor}
         />
       </View>
       <LogoDimber
         width={wordmarkWidth}
         height={wordmarkHeight}
-        fill="$primaryDefault" // Token para cor primária
+        fill={resolvedColor}
+        color={resolvedColor}
       />
     </HStack>
   );

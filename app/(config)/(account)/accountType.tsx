@@ -200,14 +200,14 @@ const AccountType = () => {
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
-            borderColor={isSelected ? "$bluePrimary" : "$gray200"}
+            borderColor={isSelected ? "$primaryBlue" : "$gray200"}
             borderRadius="$xl"
             p="$4"
             bg={isSelected ? "$background0" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$bluePrimary" : "$gray100"}
+                    bg={isSelected ? "$primaryBlue" : "$gray100"}
                     p="$3"
                     borderRadius="$full"
                 >
@@ -228,7 +228,7 @@ const AccountType = () => {
                     borderRadius="$full"
                     borderWidth={1}
                     borderColor={isSelected ? "$primaryDefault" : "$gray300"}
-                    bg={isSelected ? "$bluePrimary" : "transparent"}
+                    bg={isSelected ? "$primaryBlue" : "transparent"}
                     alignItems="center"
                     justifyContent="center"
                 >

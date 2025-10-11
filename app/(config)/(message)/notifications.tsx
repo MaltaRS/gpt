@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
-import { Box, Divider, HStack, Pressable, VStack } from "@/gluestackComponents";
+import { Box, Divider, HStack, Pressable, VStack, Icon } from "@/gluestackComponents";
 import { useToken } from "@gluestack-style/react";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -24,7 +24,7 @@ const LoadingSkeleton = () => (
         <SkeletonBox width={200} height={28} />
         <VStack bgColor="$white" pl="$4" borderRadius="$lg" elevation={2}>
           {(section === 2 ? [1, 2] : [1, 2]).map((idx) => (
-            <View key={idx}>
+            <Box key={idx}>
               <HStack
                 py="$4"
                 pr="$4"
@@ -35,7 +35,7 @@ const LoadingSkeleton = () => (
                 <SkeletonBox width={40} height={24} borderRadius="$full" />
               </HStack>
               {idx === 1 && <Divider bg="$backgroundLight100" h={1} />}
-            </View>
+            </Box>
           ))}
         </VStack>
         {section < 2 && <Divider />}
@@ -45,15 +45,7 @@ const LoadingSkeleton = () => (
 );
 
 const ConfigNotifications = () => {
-  // ✅ resolva todas as cores que irão em RN/ícones
-  const [gray100, gray200, gray800, primaryDefault, white] = useToken("colors", [
-    "gray100",
-    "gray200",
-    "gray800",
-    "primaryDefault",
-    "white",
-  ]);
-
+  // Só para dimensões no StyleSheet; cores são via tokens nos componentes Gluestack
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -63,7 +55,6 @@ const ConfigNotifications = () => {
           borderRadius: 18,
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: gray100,
         },
         switchContainer: {
           width: 40,
@@ -76,11 +67,10 @@ const ConfigNotifications = () => {
           width: 20,
           height: 20,
           borderRadius: 10,
-          backgroundColor: white,
           position: "absolute",
         },
       }),
-    [gray100, white]
+    []
   );
 
   const { t } = useTranslation();
@@ -146,37 +136,38 @@ const ConfigNotifications = () => {
     }
   };
 
-  // ✅ Defina o ConfigItem **dentro** para capturar os tokens/styles
   const ConfigItem = ({
     title,
-    Icon,
+    IconCmp,
     value,
     onToggle,
   }: {
     title: string;
-    Icon: any;
+    IconCmp: any;
     value: boolean;
     onToggle: (v: boolean) => void;
   }) => (
     <Pressable onPress={() => onToggle(!value)}>
       <HStack gap="$4" alignItems="center" px="$1">
-        <Box style={styles.iconContainer}>
-          <Icon size={18} color={gray800} />
+        <Box style={styles.iconContainer} bg="$background100">
+          <Icon as={IconCmp} />
         </Box>
+
         <Paragraph flex={1}>{title}</Paragraph>
-        <View
-          style={[
-            styles.switchContainer,
-            { backgroundColor: value ? primaryDefault : gray200 },
-          ]}
+
+        <Box
+          style={styles.switchContainer}
+          bg={value ? "$primaryBlue" : "$gray200"}
+          borderWidth={0}
         >
-          <View
+          <Box
             style={[
               styles.switchThumb,
               { transform: [{ translateX: value ? 16 : 2 }] },
             ]}
+            bg="$white"
           />
-        </View>
+        </Box>
       </HStack>
     </Pressable>
   );
@@ -191,18 +182,20 @@ const ConfigNotifications = () => {
         ) : (
           <>
             <VStack gap="$4" mt="$2">
-              <Title>{t("notifications.sectionMessages")} </Title>
+              <Title>{t("notifications.sectionMessages")}</Title>
               <ConfigItem
                 title={t("notifications.showNotifications")}
-                Icon={Bell}
+                IconCmp={Bell}
                 value={local.messageNotifications}
                 onToggle={(v) => handleToggle("messageNotifications", v)}
               />
+
               <Divider />
-              <Title>{t("notifications.sectionEmail")} </Title>
+
+              <Title>{t("notifications.sectionEmail")}</Title>
               <ConfigItem
                 title={t("notifications.solicitation")}
-                Icon={MessageCircle}
+                IconCmp={MessageCircle}
                 value={local.messageSolicitationNotifications}
                 onToggle={(v) =>
                   handleToggle("messageSolicitationNotifications", v)
@@ -210,29 +203,31 @@ const ConfigNotifications = () => {
               />
               <ConfigItem
                 title={t("notifications.payments")}
-                Icon={CircleDollarSign}
+                IconCmp={CircleDollarSign}
                 value={local.paymentNotifications}
                 onToggle={(v) => handleToggle("paymentNotifications", v)}
               />
               <ConfigItem
                 title={t("notifications.support")}
-                Icon={ShieldQuestion}
+                IconCmp={ShieldQuestion}
                 value={local.supportNotifications}
                 onToggle={(v) => handleToggle("supportNotifications", v)}
               />
+
               <Divider />
             </VStack>
+
             <VStack gap="$4" mt="$0">
-              <Title>{t("notifications.sectionSounds")} </Title>
+              <Title>{t("notifications.sectionSounds")}</Title>
               <ConfigItem
                 title={t("notifications.messageSound")}
-                Icon={Volume2}
+                IconCmp={Volume2}
                 value={local.messageSoundEnabled}
                 onToggle={(v) => handleToggle("messageSoundEnabled", v)}
               />
               <ConfigItem
                 title={t("notifications.notificationReadSound")}
-                Icon={Volume2}
+                IconCmp={Volume2}
                 value={local.notificationReadSoundEnabled}
                 onToggle={(v) =>
                   handleToggle("notificationReadSoundEnabled", v)

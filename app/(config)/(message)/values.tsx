@@ -12,7 +12,7 @@ import {
 import { PercentageSelect } from "@/components/tabs/config/PercentageSelect";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { Paragraph, Title } from "@/components/typography";
+import { Paragraph, Title, Label } from "@/components/typography";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useSettings } from "@/hooks/SettingsHook";
 import { Button } from "@/components/ui/Button";
@@ -26,13 +26,7 @@ export default function ConfigDefinedValueMsgScreen() {
   const { settings, updateSettings } = useSettings();
   const hasInitialized = useRef(false);
 
-  // valores reais (hex) que o RN/ícones precisam
-  const [primaryDefault, primaryLight, gray600, gray300] = useToken("colors", [
-    "primaryDefault",
-    "primaryLight",
-    "gray600",
-    "gray300",
-  ]);
+  const [gray300] = useToken("colors", ["gray300"]);
 
   const [values, setValues] = useState({
     basePrice: "",
@@ -53,7 +47,6 @@ export default function ConfigDefinedValueMsgScreen() {
           height: 58,
           marginTop: 10,
           borderWidth: 1,
-          borderColor: gray300, // resolvido via token
           borderRadius: 10,
           justifyContent: "center",
           paddingLeft: 8,
@@ -105,7 +98,6 @@ export default function ConfigDefinedValueMsgScreen() {
 
       router.back();
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.error(error);
       toast({
         title: t("price.errorTitle"),
@@ -136,8 +128,8 @@ export default function ConfigDefinedValueMsgScreen() {
   );
 
   const ContainerDinamic = () => (
-    <VStack style={styles.containerDinamic}>
-      <Paragraph size="lg" color="$gray400">
+    <VStack style={styles.containerDinamic} borderColor = "$background300" >
+      <Paragraph size="md" color="$gray400">
         {t("price.dynamicLabel")}
       </Paragraph>
     </VStack>
@@ -145,8 +137,8 @@ export default function ConfigDefinedValueMsgScreen() {
 
   return (
     <BaseContainer>
-      <VStack flex={1} gap="$4">
-        <HeaderContainer title={t("price.title")} />
+      <VStack flex={1} >
+        <HeaderContainer title={t("price.title")}  />
 
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -156,13 +148,14 @@ export default function ConfigDefinedValueMsgScreen() {
             <LoadingSkeleton />
           ) : (
             <>
-              <VStack px="$1" gap="$4" mt="$2">
-                <GlueBox>
-                  <Paragraph>{t("price.description")}</Paragraph>
-                </GlueBox>
+              <VStack gap="$4" mt="$6">
+              <GlueBox>
+                <Title size="lg">{t("price.subTitle")}</Title>
+                <Paragraph >{t("price.description")}</Paragraph>
+              </GlueBox>
 
                 <GlueBox>
-                  <Title>{t("price.basePriceTitle")}</Title>
+                  <Label size="md">{t("price.basePriceTitle")}</Label>
                   <ContainerDinamic />
                 </GlueBox>
 
@@ -211,13 +204,10 @@ export default function ConfigDefinedValueMsgScreen() {
                   />
                 </GlueBox>
 
-                <Notice
+                <Notice mt="$2"
                   title={t("price.dynamicNotice.title")}
                   description={t("price.dynamicNotice.description")}
                   iconName="alert-circle"
-                  iconColor={primaryDefault}  
-                  textColor={gray600}         // hexa resolvido
-                  backgroundColor={primaryLight} // hexa resolvido (sem string de token)
                 />
               </VStack>
             </>

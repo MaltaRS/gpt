@@ -68,10 +68,7 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
 
   // Log de depuração (apenas em dev)
   useEffect(() => {
-    if (__DEV__) {
-      // eslint-disable-next-line no-console
-      console.log(`[Theme] preference=${preference} | system=${systemScheme} | effective=${effectiveMode}`);
-    }
+   
   }, [preference, systemScheme, effectiveMode]);
 
   const value = useMemo<Ctx>(

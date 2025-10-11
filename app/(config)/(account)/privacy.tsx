@@ -1,7 +1,7 @@
 import { useToken } from "@gluestack-style/react";
-import { useState, useEffect, Fragment, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { StyleSheet, Platform, TouchableOpacity } from "react-native";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   HStack,
   VStack,
@@ -9,6 +9,7 @@ import {
   Pressable,
   Box as GlueBox,
   Divider,
+  Icon, // <= IMPORTANTE: usar Icon do Gluestack para aceitar tokens
 } from "@/gluestackComponents";
 import { useRouter } from "expo-router";
 import {
@@ -46,11 +47,26 @@ const PrivacyScreen = () => {
   const { socket } = useSocket();
   const isInitialized = useRef(false);
 
-  // Resolva todos os tokens que precisa usar em estilos RN/ícones
   const [
-    gray50, gray100, gray200, gray300, gray500, gray700, gray800, white, primaryDefault
+    gray50,
+    gray100,
+    gray200,
+    gray300,
+    gray500,
+    gray700,
+    gray800,
+    white,
+    primaryDefault,
   ] = useToken("colors", [
-    "gray50", "gray100", "gray200", "gray300", "gray500", "gray700", "gray800", "white", "primaryDefault"
+    "gray50",
+    "gray100",
+    "gray200",
+    "gray300",
+    "gray500",
+    "gray700",
+    "gray800",
+    "white",
+    "primaryDefault",
   ]);
 
   const [isInitialLoading, setIsInitialLoading] = useState(true);
@@ -67,8 +83,8 @@ const PrivacyScreen = () => {
   });
 
   const [showDateTimePicker, setShowDateTimePicker] = useState(false);
-  const [pickerMode, setPickerMode] = useState<'date' | 'time'>('date');
-  const [pickerTarget, setPickerTarget] = useState<'start' | 'end'>('start');
+  const [pickerMode, setPickerMode] = useState<"date" | "time">("date");
+  const [pickerTarget, setPickerTarget] = useState<"start" | "end">("start");
 
   useEffect(() => {
     if (settings && !isInitialized.current) {
@@ -78,7 +94,6 @@ const PrivacyScreen = () => {
         ? new Date(settings.privacySettings.vacationStartDate)
         : today;
 
-      // Data final padrão = +1 dia
       const defaultEndDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000);
       const endDate = settings.privacySettings?.vacationEndDate
         ? new Date(settings.privacySettings.vacationEndDate)
@@ -116,7 +131,9 @@ const PrivacyScreen = () => {
       try {
         await updateSettings({ privacySettings: next });
         if (updates.showOnline !== undefined && socket) {
-          socket.emit("updateOnlineStatus", { showOnlineStatus: updates.showOnline });
+          socket.emit("updateOnlineStatus", {
+            showOnlineStatus: updates.showOnline,
+          });
         }
       } catch (error) {
         console.error("Error updating settings:", error);
@@ -126,18 +143,18 @@ const PrivacyScreen = () => {
     [localSettings, updateSettings, socket]
   );
 
-  const handleDateTimePress = (mode: 'date' | 'time', target: 'start' | 'end') => {
+  const handleDateTimePress = (mode: "date" | "time", target: "start" | "end") => {
     setPickerMode(mode);
     setPickerTarget(target);
     setShowDateTimePicker(true);
   };
 
   const handleDateTimeChange = (event: any, selectedValue?: Date) => {
-    setShowDateTimePicker(Platform.OS === 'ios');
+    setShowDateTimePicker(Platform.OS === "ios");
     if (selectedValue) {
       const updates: Partial<typeof localSettings> = {};
-      if (pickerMode === 'date') {
-        if (pickerTarget === 'start') {
+      if (pickerMode === "date") {
+        if (pickerTarget === "start") {
           updates.vacationStartDate = selectedValue;
           if (selectedValue > localSettings.vacationEndDate) {
             updates.vacationEndDate = selectedValue;
@@ -146,10 +163,11 @@ const PrivacyScreen = () => {
           updates.vacationEndDate = selectedValue;
         }
       } else {
-        if (pickerTarget === 'start') {
+        if (pickerTarget === "start") {
           updates.vacationStartTime = selectedValue;
           if (
-            localSettings.vacationStartDate.toDateString() === localSettings.vacationEndDate.toDateString() &&
+            localSettings.vacationStartDate.toDateString() ===
+              localSettings.vacationEndDate.toDateString() &&
             selectedValue > localSettings.vacationEndTime
           ) {
             updates.vacationEndTime = selectedValue;
@@ -167,77 +185,118 @@ const PrivacyScreen = () => {
   }, [router]);
 
   const ConfigItem = useCallback(
-    ({ title, icon: IconCmp, onPress, hasSwitch = false, switchValue = false, onToggle }: ConfigItemProps) => {
+    ({
+      title,
+      icon: IconCmp,
+      onPress,
+      hasSwitch = false,
+      switchValue = false,
+      onToggle,
+    }: ConfigItemProps) => {
       return (
         <Pressable onPress={onPress} style={styles.configItem}>
           <HStack alignItems="center" space="md" px="$1">
             {IconCmp && (
-              <GlueBox style={[styles.iconContainer, { backgroundColor: gray100 }]}>
-                <IconCmp size={18} color={gray800} />
+              <GlueBox style={styles.iconContainer} bg="$gray100">
+               <Icon as={IconCmp} />
               </GlueBox>
             )}
-            {/* Paragraph aceita tokens, mas aqui mantive RN/hex resolvido para ficar consistente */}
+
             <Paragraph size="md" color="$gray800" flex={1}>
               {title}
             </Paragraph>
+
             {hasSwitch ? (
-              <Pressable
+              <Pressable 
+                bg={switchValue ? "$primaryBlue" : "$gray300"}
                 onPress={() => onToggle && onToggle(!switchValue)}
                 style={[
                   styles.switchContainer,
-                  { backgroundColor: switchValue ? primaryDefault : gray200 },
+              
                 ]}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: switchValue }}
               >
-                <GlueBox
+                <GlueBox bg="$gray100"
                   style={[
                     styles.switchThumb,
-                    { backgroundColor: white, transform: [{ translateX: switchValue ? 16 : 2 }] },
+                    {
+                      
+                      transform: [{ translateX: switchValue ? 16 : 2 }],
+                    },
                   ]}
                 />
               </Pressable>
             ) : (
-              <ChevronRight size={18} color={gray300} />
+              <Icon as={ChevronRight} />
             )}
           </HStack>
         </Pressable>
       );
     },
-    [gray100, gray800, primaryDefault, gray200, gray300, white]
+    [primaryDefault, gray200, gray300, white]
   );
 
   const DateTimeSelector = ({
-    label, value, onPress, icon: IconCmp,
-  }: { label: string; value: string; onPress: () => void; icon: any }) => (
-    <TouchableOpacity onPress={onPress} style={[styles.dateInput, { borderColor: gray200, backgroundColor: gray50 }]}>
+    label,
+    value,
+    onPress,
+    icon: IconCmp,
+  }: {
+    label: string;
+    value: string;
+    onPress: () => void;
+    icon: any;
+  }) => (
+    <TouchableOpacity
+      onPress={onPress}
+      style={[
+        styles.dateInput,
+        { borderColor: gray200, backgroundColor: gray50 },
+      ]}
+    >
       <VStack>
-        <Text size="xs" color="$gray500">{label}</Text>
-        <Text size="sm" color="$gray800">{value}</Text>
+        <Text size="xs" color="$gray500">
+          {label}
+        </Text>
+        <Text size="sm" color="$gray800">
+          {value}
+        </Text>
       </VStack>
+      {/* Aqui pode ser HEX resolvido, pois é RN puro; se preferir token, use <Icon as={IconCmp} ... /> */}
       <IconCmp size={18} color={gray500} />
     </TouchableOpacity>
   );
 
   const LoadingSkeleton = () => (
     <VStack>
-      {/* Mantive seu Skeleton */}
-      <GlueBox style={{ height: 200, backgroundColor: gray100, borderRadius: 8 }} />
+      <GlueBox
+        style={{ height: 200, backgroundColor: gray100, borderRadius: 8 }}
+      />
     </VStack>
   );
 
   const getPickerValue = () => {
-    if (pickerMode === 'date') {
-      return pickerTarget === 'start' ? localSettings.vacationStartDate : localSettings.vacationEndDate;
+    if (pickerMode === "date") {
+      return pickerTarget === "start"
+        ? localSettings.vacationStartDate
+        : localSettings.vacationEndDate;
     }
-    return pickerTarget === 'start' ? localSettings.vacationStartTime : localSettings.vacationEndTime;
+    return pickerTarget === "start"
+      ? localSettings.vacationStartTime
+      : localSettings.vacationEndTime;
   };
 
   const getMinimumDate = () => {
-    if (pickerMode === 'date') {
-      return pickerTarget === 'end' ? localSettings.vacationStartDate : new Date();
+    if (pickerMode === "date") {
+      return pickerTarget === "end"
+        ? localSettings.vacationStartDate
+        : new Date();
     }
     if (
-      pickerTarget === 'end' &&
-      localSettings.vacationStartDate.toDateString() === localSettings.vacationEndDate.toDateString()
+      pickerTarget === "end" &&
+      localSettings.vacationStartDate.toDateString() ===
+        localSettings.vacationEndDate.toDateString()
     ) {
       return localSettings.vacationStartTime;
     }
@@ -248,9 +307,15 @@ const PrivacyScreen = () => {
     <BaseContainer>
       <VStack flex={1} gap="$4">
         <HeaderContainer title={t("privacySettings.title")} />
+
         <VStack mt="$2">
-          <ConfigItem title={t("privacySettings.blocked")} icon={UserX} onPress={handleBlockedUsers} />
+          <ConfigItem
+            title={t("privacySettings.blocked")}
+            icon={UserX}
+            onPress={handleBlockedUsers}
+          />
         </VStack>
+
         <Divider />
 
         {isInitialLoading ? (
@@ -269,21 +334,27 @@ const PrivacyScreen = () => {
               icon={EyeOff}
               hasSwitch
               switchValue={localSettings.showLastUpdate}
-              onToggle={(value) => handleSettingUpdate({ showLastUpdate: value })}
+              onToggle={(value) =>
+                handleSettingUpdate({ showLastUpdate: value })
+              }
             />
             <ConfigItem
               title={t("privacySettings.showStatistics")}
               icon={BarChart3}
               hasSwitch
               switchValue={localSettings.showStatistics}
-              onToggle={(value) => handleSettingUpdate({ showStatistics: value })}
+              onToggle={(value) =>
+                handleSettingUpdate({ showStatistics: value })
+              }
             />
             <ConfigItem
               title={t("privacySettings.vacationMode")}
               icon={Plane}
               hasSwitch
               switchValue={localSettings.vacationMode}
-              onToggle={(value) => handleSettingUpdate({ vacationMode: value })}
+              onToggle={(value) =>
+                handleSettingUpdate({ vacationMode: value })
+              }
             />
 
             {localSettings.vacationMode && (
@@ -295,14 +366,18 @@ const PrivacyScreen = () => {
                 <HStack justifyContent="space-between">
                   <DateTimeSelector
                     label={t("common.from")}
-                    value={localSettings.vacationStartDate.toLocaleDateString('pt-BR')}
-                    onPress={() => handleDateTimePress('date', 'start')}
+                    value={localSettings.vacationStartDate.toLocaleDateString(
+                      "pt-BR"
+                    )}
+                    onPress={() => handleDateTimePress("date", "start")}
                     icon={Calendar}
                   />
                   <DateTimeSelector
                     label={t("common.to")}
-                    value={localSettings.vacationEndDate.toLocaleDateString('pt-BR')}
-                    onPress={() => handleDateTimePress('date', 'end')}
+                    value={localSettings.vacationEndDate.toLocaleDateString(
+                      "pt-BR"
+                    )}
+                    onPress={() => handleDateTimePress("date", "end")}
                     icon={Calendar}
                   />
                 </HStack>
@@ -310,14 +385,20 @@ const PrivacyScreen = () => {
                 <HStack justifyContent="space-between">
                   <DateTimeSelector
                     label={t("common.startTime")}
-                    value={localSettings.vacationStartTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
-                    onPress={() => handleDateTimePress('time', 'start')}
+                    value={localSettings.vacationStartTime.toLocaleTimeString(
+                      "pt-BR",
+                      { hour: "2-digit", minute: "2-digit" }
+                    )}
+                    onPress={() => handleDateTimePress("time", "start")}
                     icon={Clock}
                   />
                   <DateTimeSelector
                     label={t("common.endTime")}
-                    value={localSettings.vacationEndTime.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
-                    onPress={() => handleDateTimePress('time', 'end')}
+                    value={localSettings.vacationEndTime.toLocaleTimeString(
+                      "pt-BR",
+                      { hour: "2-digit", minute: "2-digit" }
+                    )}
+                    onPress={() => handleDateTimePress("time", "end")}
                     icon={Clock}
                   />
                 </HStack>
@@ -350,19 +431,36 @@ const PrivacyScreen = () => {
 
 const styles = StyleSheet.create({
   configItem: { paddingVertical: 8 },
-  iconContainer: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  switchContainer: { width: 40, height: 24, borderRadius: 12, justifyContent: 'center', position: 'relative' },
-  switchThumb: { width: 20, height: 20, borderRadius: 10, position: 'absolute' },
+  iconContainer: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  switchContainer: {
+    width: 40,
+    height: 24,
+    borderRadius: 12,
+    justifyContent: "center",
+    position: "relative",
+  },
+  switchThumb: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    position: "absolute",
+  },
   dateInputContainer: { marginTop: 8, paddingHorizontal: 4 },
   dateInput: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    width: '48%',
+    width: "48%",
   },
 });
 

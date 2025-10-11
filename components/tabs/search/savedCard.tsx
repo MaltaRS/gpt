@@ -149,7 +149,7 @@ export const SavedSearchCard = ({
               </VStack>
 
               <HStack
-                bg="$bluePrimary"
+                bg="$primaryBlue"
                 borderRadius="$full"
                 py="$2"
                 px="$4"

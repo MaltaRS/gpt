@@ -634,7 +634,16 @@
     },
 
     "help": {
-        "title": "Ajuda"
+        "title": "Ajuda",
+        "searchPlaceholder": "Pesquisar",
+        "menu": {
+            "myTickets": "Meus chamados",
+            "openTicket": "Abrir chamado"
+        },
+        "categories": {
+            "all": "Todos"
+        },
+        "imageAlt": "Imagem ilustrativa"
     },
 
     "historicBalance": {
@@ -1018,8 +1027,9 @@
     },
 
     "price": {
-        "title": "Definir preços",
-        "description": "Defina o preço que pretende cobrar por cada interação.",
+        "title": "Definir valor",
+        "subTitle": "Valores por intereção",
+        "description": "Defina o valor que pretende cobrar por cada interação.",
         "basePriceTitle": "Preço base",
         "basePriceSubtitle": "Preço mínimo por mensagem",
         "dynamicLabel": "Preços dinâmicos ativados",
@@ -1826,5 +1836,16 @@
             "requestInvite": "Solicitar convite",
             "title": "Validar conta"
         }
+    },
+    "bioReminder": {
+        "title": "Complete seu perfil",
+        "description": "Adicione uma bio para que outros usuários possam conhecer você melhor e aumentar suas chances de conexão.",
+        "ctaComplete": "Completar perfil",
+        "ctaLater": "Terminar mais tarde",
+        "doNotShowAgain": "Não mostrar novamente"
     }
+
+
+
+
 }

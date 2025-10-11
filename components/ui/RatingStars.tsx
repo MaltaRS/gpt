@@ -1,11 +1,9 @@
 import React, { memo, useMemo } from "react";
 import { View } from "react-native";
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
-import {HStack, VStack, useToken} from "@/gluestackComponents";
+import { HStack, VStack } from "@/gluestackComponents";
 import { Caption, Paragraph, Label, Heading } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
-import { useTranslation } from "react-i18next";
-
 
 export type RatingStarsProps = {
   rating?: number;            // 0–5 (aceita decimais)
@@ -41,9 +39,9 @@ const StarIcon = ({ filled, half, size = 12, idSuffix = "" }: { filled: boolean;
             <Rect x="0" y="0" width="12" height="24" />
           </ClipPath>
         </Defs>
-        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$gray200" />
+        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
         <G clipPath={`url(#${clipId})`}>
-          <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$yellow400" />
+          <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#FFD700" />
         </G>
       </Svg>
     );
@@ -52,24 +50,23 @@ const StarIcon = ({ filled, half, size = 12, idSuffix = "" }: { filled: boolean;
   if (filled) {
     return (
       <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$yellow400" />
+        <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#FFD700" />
       </Svg>
     );
   }
 
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="$gray200" />
+      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
     </Svg>
   );
 };
 
-export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCount, showCount = true, variant = "inline", size = "xs", starColor = "$yellow400", emptyColor = "$gray200", gap = "$1", }) => {
+export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCount, showCount = true, variant = "inline", size = "xs", starColor = "#FFD700", emptyColor = "#E5E7EB", gap = "$1", }) => {
   const valid = typeof rating === "number" && !isNaN(rating) ? rating : 0;
   const clipPrefix = useMemo(() => Math.random().toString(36).slice(2), []);
   const px = starPxBySize[size];
   const capSize = captionSizeBySize[size];
-  const { t } = useTranslation();
 
   const stars = [] as React.ReactNode[];
   for (let i = 0; i < 5; i++) {
@@ -95,7 +92,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
             </Label>
             {typeof reviewCount === "number" && (
               <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
-                  ({reviewCount} {reviewCount === 0 ? t("rating.singleReview") : reviewCount === 1 ? t("rating.singleReview") : t("rating.multipleReviews")})
+                ({reviewCount} {reviewCount === 1 ? "avaliação" : "avaliações"})
               </Paragraph>
             )}
           </HStack>
@@ -104,6 +101,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
     );
   }
 
+  // inline
   return (
     <HStack alignItems="center" gap={gap}>
       <HStack gap={gap}>{stars}</HStack>
@@ -114,7 +112,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
           </Heading>
           {typeof reviewCount === "number" && (
             <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
-              ({reviewCount} {reviewCount === 0 ? t("rating.singleReview") : reviewCount === 1 ? t("rating.singleReview") : t("rating.multipleReviews")})
+              ({reviewCount} {reviewCount === 0 ? "avaliação" : reviewCount === 1 ? "avaliação" : "avaliações" })
             </Paragraph>
           )}
         </HStack>
