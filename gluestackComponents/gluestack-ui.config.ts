@@ -494,12 +494,12 @@ const lightColors = {
   
 } as const;
 const darkColors = {
-  white: "#D1D5DB",           // tom escurecido
+  white: "#262626",           // tom escurecgido
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
   iconColor: "#E6E6E6",       // icon color dark mode
   border:  "#1C1C1E",         // bordas cad explorer
-  border200: "#2C2C2E",       // bordas gerais
+  border200: "#2C2C2E",
   surface: "#1C1C1E",         // fundo cards 
   text600: "#F9FAFB",
   text700: "#F9FAFB",
