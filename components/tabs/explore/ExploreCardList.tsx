@@ -308,7 +308,6 @@ export const ExploreCardList = ({
           </VStack>
         </HStack>
       </HStack>
-
       {showNewBadge && <NewUserBadge t={t} />}
     </Pressable>
   );
