@@ -90,7 +90,7 @@ const defaultColorByRole: Partial<Record<TRole, string>> = {
   button: "$textPrimary",
   title: "$yellow500",
   subTitle: "$textSecondary",
-  configTitle: "$textPrimary",
+  configTitle: "red",
   tag: "$textPrimary",
   tabText: "$textPrimary",
   price: "$white",

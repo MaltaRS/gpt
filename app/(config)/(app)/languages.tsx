@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useToken } from "@gluestack-style/react";
 
-import { Paragraph, Title } from "@/components/typography";
+import { ConfigTitle, Paragraph, Title } from "@/components/typography";
 import {
   VStack,
   HStack,
@@ -73,17 +73,17 @@ const LanguageItem = ({
       style={[styles.languageItem, isDisabled && { opacity: 0.9 }]}
     >
       <HStack alignItems="center" space="md">
-        <Box style={styles.iconContainer} bg="$gray100">
+        <Box style={styles.iconContainer} bg="$background100">
           {getFlag(code)}
         </Box>
-        <Paragraph
+        <ConfigTitle
           size="md"
           color={isSelected  ? "$gray400" : "$gray800"}
           fontFamily={isSelected ? "$Inter_300Light" : "$Inter_400Regular"}
           flex={1}
         >
           {name}
-        </Paragraph>
+        </ConfigTitle>
         {isSelected && <Icon as={Check} size="lg" color="$primaryDefault" />}
       </HStack>
     </Pressable>
@@ -106,13 +106,13 @@ const ConfigItem = ({
   return (
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
-        <Box style={styles.iconContainer} bg="$gray100">
+        <Box style={styles.iconContainer} bg="$background100">
           {IconComp ? <Icon as={IconComp} size="lg" color="$iconColor" /> : <WorldLogo width={20} height={20} />}
         </Box>
 
-        <Paragraph color={color} flex={1}>
+        <ConfigTitle color={color} flex={1}>
           {title}
-        </Paragraph>
+        </ConfigTitle>
 
         {hasSwitch && (
           <Pressable

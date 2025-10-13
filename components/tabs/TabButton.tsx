@@ -32,7 +32,7 @@ export const TabButton = forwardRef<any, TabButtonProps>(
 
     return (
       <Pressable {...props} hitSlop={16} ref={ref}>
-        <Box alignItems="center" py="$2" px="$2" bg="$background0">
+        <Box alignItems="center" py="$2" px="$2" >
           {icons[icon] || null}
 
           {isFocused && (

@@ -197,7 +197,7 @@ const PrivacyScreen = () => {
         <Pressable onPress={onPress} style={styles.configItem}>
           <HStack alignItems="center" space="md" px="$1">
             {IconCmp && (
-              <GlueBox style={styles.iconContainer} bg="$gray100">
+              <GlueBox style={styles.iconContainer} bg="$background100">
                <Icon as={IconCmp} />
               </GlueBox>
             )}
@@ -217,7 +217,7 @@ const PrivacyScreen = () => {
                 accessibilityRole="switch"
                 accessibilityState={{ checked: switchValue }}
               >
-                <GlueBox bg="$gray100"
+                <GlueBox bg="$white"
                   style={[
                     styles.switchThumb,
                     {
