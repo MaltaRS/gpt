@@ -6,7 +6,7 @@ import {
   Box as GlueBox,
   Icon as GSIcon, 
 } from "@/gluestackComponents";
-import { Paragraph, Title, Text } from "@/components/typography";
+import { Paragraph, Title, Text, ConfigTitle } from "@/components/typography";
 import { ChevronRight } from "lucide-react-native";
 
 type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
@@ -36,7 +36,7 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
           </GlueBox>
         ) : null}
 
-        <Text role="configTitle" flex={1}>{title}</Text>
+        <ConfigTitle flex={1}>{title}</ConfigTitle>
 
         {rightAccessory ?? <GSIcon as={ChevronRight}/>}
       </HStack>

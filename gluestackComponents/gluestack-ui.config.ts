@@ -494,7 +494,7 @@ const lightColors = {
   
 } as const;
 const darkColors = {
-  white: "$textPrimary",
+  white: "#D1D5DB",           // tom escurecido
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
   iconColor: "#E6E6E6",       // icon color dark mode
@@ -512,7 +512,8 @@ const darkColors = {
   background50:   "#1F2937",     // fundo botao curtir ( cor overlay)
   background100: "#1C1C1E",      // 
   background200: "#2C2C2E",    
-  overlay: "#0000000F",          // background 6% opacidade  [botão curtir, ]
+  overlay: "#0000000F", 
+  primaryBlue: "#00A8FF",        // background 6% opacidade  [botão curtir, ]
 
          // guardei bachup np
   

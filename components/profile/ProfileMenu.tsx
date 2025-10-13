@@ -1,5 +1,4 @@
-import { Text, useToken } from "@/gluestackComponents";
-import { Colors } from "@/constants/Colors";
+import { useToken, Icon } from "@/gluestackComponents";
 import { MoreVertical } from "lucide-react-native";
 
 import AddCard from "@/assets/icons/appIcons/newCard.svg";
@@ -11,7 +10,6 @@ import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { ActionMenu, ActionMenuItem } from "@/components/ui/ActionMenu";
 
 type ProfileMenuProps = {
-  
   userId: string;
   isBlocked?: boolean;
   onBlock: () => void;
@@ -28,11 +26,17 @@ export const ProfileMenu = ({
 }: ProfileMenuProps) => {
   const { t } = useTranslation();
   const { data: blockedUsers = [] } = useBlockedUsers();
+  const iconColor = useToken("colors", "iconColor");
 
-  const negative = useToken("colors", "negative" );
-  const text800 = useToken("colors", "text800" );
-  const primaryDefault = useToken("colors", "primaryDefault" );
+  
 
+  // tokens (sem "$" porque vão para libs externas)
+  const [negative, text800, primaryBlue] = useToken(
+    "colors",
+    "negative",
+    "text800",
+    "primaryBlue",
+  );
 
   const isBlocked =
     blockedUsers.some((user) => user.id === userId) || initialIsBlocked;
@@ -40,8 +44,8 @@ export const ProfileMenu = ({
   const items: ActionMenuItem[] = [
     {
       key: "payments",
-      label:t("profile.menu.payments"),
-      icon: <AddCard width={16} height={16} />,
+      label: t("profile.menu.payments"),
+      icon: <Icon as={AddCard} color={iconColor}  />,
       onPress: onPayments,
     },
     {
@@ -58,11 +62,11 @@ export const ProfileMenu = ({
         <Octicons
           name="circle-slash"
           size={14}
-          color={isBlocked ? primaryDefault: negative }
+          color={isBlocked ? primaryBlue : negative}
         />
       ),
       onPress: onBlock,
-      danger: !isBlocked, 
+      danger: !isBlocked,
     },
   ];
 
@@ -70,7 +74,7 @@ export const ProfileMenu = ({
     <ActionMenu
       placement="bottom right"
       items={items}
-      triggerIcon={<MoreVertical size={18} color={text800} />}
+      triggerIcon={<MoreVertical size={18} color={iconColor} />}
     />
   );
 };

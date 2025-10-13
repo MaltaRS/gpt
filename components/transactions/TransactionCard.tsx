@@ -6,6 +6,7 @@ import { formatCurrency } from "@/utils/formatters";
 import { useDateFormatters } from "@/utils/dateFormat";
 import { getTransactionCategory } from "./transactionUtils";
 import { useTranslation } from "react-i18next";
+import { IconBox } from "../ui";
 
 export interface Transaction {
   id: string;
@@ -33,6 +34,8 @@ export const TransactionCard = ({
   const router = useRouter();
   const { t } = useTranslation();
   const { getRelativeTime } = useDateFormatters();
+  const ColoredIcon = () => (tintLucide(category.icon, iconHex) as any);
+  
 
   if (!transaction) return null;
 
@@ -43,7 +46,7 @@ export const TransactionCard = ({
 
   // --- cor única para TODOS os Lucide daqui ---
   // Troque o token abaixo para mudar a “cor única” global do componente:
-  const ICON_COLOR_TOKEN = "text700" as const; // ex.: "primaryDefault", "text700", etc.
+  const ICON_COLOR_TOKEN = 'iconColor' as const; // ex.: "primaryDefault", "text700", etc.
   const iconHex = useToken("colors", ICON_COLOR_TOKEN);
 
   // Clona o ícone (Lucide) e injeta a cor/size se necessário
@@ -90,23 +93,8 @@ export const TransactionCard = ({
   return (
     <TouchableOpacity onPress={handlePress}>
       <HStack gap="$4" px="$1" alignItems="center" justifyContent="space-between">
-        <Box
-          width={36}
-          height={36}
-          borderRadius={18}
-          alignItems="center"
-          justifyContent="center"
-          bg="$background100" 
-          style={{
-            shadowColor: shadowColorHex,
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.3,
-            shadowRadius: 3,
-            elevation: 0,
-          }}
-        >
-          {tintLucide(category.icon, iconHex)}
-        </Box>
+             
+        <IconBox icon={ColoredIcon} />
 
         <HStack
           borderBottomWidth={1}

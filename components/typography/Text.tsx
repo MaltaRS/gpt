@@ -101,7 +101,7 @@ export interface BaseTextProps
   extends Omit<
     React.ComponentProps<typeof GText>,
     "size" | "lineHeight" | "bold" | "fontFamily"
-  > {
+> {
   size?: TSize;
   lineHeight?: TSize;
   weight?: TWeight;
@@ -121,7 +121,7 @@ export const Text: React.FC<BaseTextProps> = ({
   className,
   ...rest
 }) => {
-  // prioridade de weight: bold -> weight explícito -> default por role -> regular
+  // prioridade de weight: bold -> weight explÃ­cito -> default por role -> regular
   const resolvedWeight: TWeight =
     bold ? "bold" : (weight ?? defaultWeightByRole[role] ?? "regular");
 

@@ -58,7 +58,7 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ links = [] }) => {
                                 <Pressable
                                     key={index}
                                     onPress={() => handleSocialPress(link.url)}
-                                    bg="$gray100"
+                                    bg="$background100"
                                     p="$3"
                                     borderRadius="$lg"
                                     alignItems="center"

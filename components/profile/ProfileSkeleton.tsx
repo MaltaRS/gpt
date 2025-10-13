@@ -71,7 +71,7 @@ export const ProfileSkeleton = () => {
                 bottom={0}
                 left={0}
                 right={0}
-                bg="$white"
+                bg="$background0"
                 width="100%"
                 borderTopColor="$gray200"
                 p="$4"

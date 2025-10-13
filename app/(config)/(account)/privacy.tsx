@@ -29,7 +29,7 @@ import { Notice } from "@/components/ui/Notice";
 import { useSocket } from "@/Context/SocketProvider";
 import { useSettings } from "@/hooks/SettingsHook";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { Paragraph } from "@/components/typography";
+import { ConfigTitle, Paragraph } from "@/components/typography";
 
 interface ConfigItemProps {
   title: string;
@@ -202,9 +202,9 @@ const PrivacyScreen = () => {
               </GlueBox>
             )}
 
-            <Paragraph size="md" color="$gray800" flex={1}>
+            <ConfigTitle flex={1}>
               {title}
-            </Paragraph>
+            </ConfigTitle>
 
             {hasSwitch ? (
               <Pressable 

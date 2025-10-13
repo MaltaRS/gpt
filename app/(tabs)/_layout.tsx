@@ -134,7 +134,7 @@ export default function TabLayout() {
                         left="$1/2"
                         transform={[{ translateX: "-6%" }]}
                         elevation={120}
-                        bg="$background50"
+                        bg="$surface"
                         h={36}
                         w={72}
                         borderBottomLeftRadius="$full"

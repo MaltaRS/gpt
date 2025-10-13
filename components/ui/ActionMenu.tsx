@@ -35,7 +35,7 @@ export function ActionMenu({
   return (
     <Menu
       placement={placement}
-      bgColor="$white"
+      bgColor="$surface"
       rounded={12}
       py="$0"
       isOpen={open}

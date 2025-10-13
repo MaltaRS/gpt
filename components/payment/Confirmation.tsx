@@ -526,7 +526,7 @@ export const Confirmation = ({
     }, [socket, handlePixPaymentConfirmed]);
 
     return (
-        <Fragment>
+        <Fragment  >
             {isPolling && (
                 <Box
                     style={{
@@ -535,7 +535,7 @@ export const Confirmation = ({
                         left: 0,
                         width,
                         height,
-                        backgroundColor: "white",
+                        backgroundColor: "$background0",
                     }}
                     justifyContent="center"
                     alignItems="center"

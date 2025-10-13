@@ -7,7 +7,7 @@ import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useSettings } from "@/hooks/SettingsHook";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
-import { Paragraph, Title } from "@/components/typography";
+import { Paragraph, Title, ConfigTitle } from "@/components/typography";
 
 import {
   Bell,
@@ -153,7 +153,7 @@ const ConfigNotifications = () => {
           <Icon as={IconCmp} />
         </Box>
 
-        <Paragraph flex={1}>{title}</Paragraph>
+        <ConfigTitle flex={1}>{title}</ConfigTitle>
 
         <Box
           style={styles.switchContainer}

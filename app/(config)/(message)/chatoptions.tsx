@@ -6,6 +6,7 @@ import { ChevronRight, Download, Archive, Trash2 } from "lucide-react-native";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { IconBox } from "@/components/ui";
+import { ConfigTitle } from "@/components/typography";
 
 
 interface ConfigItemProps {
@@ -42,9 +43,7 @@ const ChatOptions = () => {
               icon={IconCmp}  />
           ) : null}
 
-          <Text size="md" color="$text800" flex={1}>
-            {title}
-          </Text>
+          <ConfigTitle flex={1}>{title}</ConfigTitle>
 
           <Icon as={ChevronRight}  />
         </HStack>
