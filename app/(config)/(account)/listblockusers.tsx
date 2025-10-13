@@ -2,9 +2,6 @@ import React, { Fragment, useState } from "react";
 import { useRouter } from "expo-router";
 import { Search, X } from "lucide-react-native";
 import {
-  Avatar,
-  AvatarFallbackText,
-  AvatarImage,
   FlatList,
   HStack,
   Input,
@@ -22,22 +19,22 @@ import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { unblockUser } from "@/connection/auth/UserConnection";
-import { MaterialIcons } from "@expo/vector-icons";
 import { toast } from "burnt";
 import { useToken } from "@gluestack-style/react";
-
 import { useTranslation } from "react-i18next";
 
+import { SavedSearchCard } from "@/components/tabs/search/savedCard";
+
 const ListBlockUsersScreen = () => {
-  const [primaryDefault, gray400, gray500] = useToken("colors", [
+  const [primaryDefault, gray400] = useToken("colors", [
     "primaryDefault",
     "gray400",
-    "gray500",
   ]);
 
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const router = useRouter();
+  const iconColor = useToken("colors", "iconColor");
 
   const { data: blockedUsers = [], isLoading, refetch } = useBlockedUsers();
 
@@ -54,7 +51,7 @@ const ListBlockUsersScreen = () => {
   const filteredUsers = blockedUsers.filter(
     (user) =>
       user.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      user.name.toLowerCase().includes(searchTerm.toLowerCase()),
+      user.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleUnblock = async (userId: string) => {
@@ -103,8 +100,8 @@ const ListBlockUsersScreen = () => {
   );
 
   return (
-    <BaseContainer>
-      <VStack gap="$4" flex={1}>
+    <BaseContainer >
+      <VStack gap="$4" flex={1} >
         <HeaderContainer title={t("blocked.title")} />
 
         <VStack mt="$2" gap="$4" flex={1}>
@@ -116,9 +113,9 @@ const ListBlockUsersScreen = () => {
             borderWidth={0}
             alignItems="center"
           >
-            <InputSlot pl="$5" alignItems="center">
+            <InputSlot  alignItems="center">
               <InputIcon>
-                <Search size={18} color={gray400} />
+                <Search size={18} color={iconColor} />
               </InputIcon>
             </InputSlot>
 
@@ -153,68 +150,41 @@ const ListBlockUsersScreen = () => {
               </Text>
             </VStack>
           ) : (
-            <VStack bgColor="$white" borderRadius={20} elevation={2} flex={1}>
+            <VStack bgColor="$background0" borderRadius={20} elevation={2} flex={1}>
               <FlatList
                 data={filteredUsers}
                 keyExtractor={(item: any) => item.id.toString()}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }: { item: any }) => (
                   <Fragment>
-                    <Pressable
+                    <SavedSearchCard
+                      id={item.id}
+                      icon={item.icon}
+                      name={item.name}
+                      tags={item.tags ?? []}              // fallback seguro
+                      price={0}
+                      averageRating={0}
+                      ratingCount={0}
+                      isChecked={Boolean(item.verifiedAt)}
+                      gender={item.gender ?? null}
+                      pronouns={item.pronouns ?? null}
+                      liked={false}
+                      onLike={async () => {}}
+                      // tocar no card abre o perfil (mesma navegação de antes)
                       onPress={() =>
                         router.push(`/myprofile?userUuid=${item.uuid}`)
                       }
-                    >
-                      <HStack
-                        w="100%"
-                        alignItems="center"
-                        justifyContent="space-between"
-                        py="$2"
-                        px="$3"
-                      >
-                        <HStack alignItems="center" gap="$3">
-                          <Avatar margin={3} borderRadius={10} width={60} height={60} rounded="$full">
-                            <AvatarFallbackText fontSize={30}>
-                              {item.name}
-                            </AvatarFallbackText>
-                            <AvatarImage
-                              source={{ uri: item.icon }}
-                              alt={`Foto de perfil de ${item.name}`}
-                            />
-                          </Avatar>
-
-                          <VStack gap={3}>
-                            <HStack alignItems="center">
-                              <Text bold fontSize={18}>
-                                {item.name}
-                              </Text>
-                              {item.verifiedAt && (
-                                <MaterialIcons
-                                  style={{ paddingLeft: 4 }}
-                                  name="verified"
-                                  size={14}
-                                  color={primaryDefault}
-                                />
-                              )}
-                            </HStack>
-                            <Text fontSize={16} color="$gray500">
-                              @{item.username}
-                            </Text>
-                          </VStack>
-                        </HStack>
-
-                        <Pressable
-                          onPress={() => handleUnblock(item.id)}
-                          disabled={isUnblocking === item.id}
-                        >
-                          <Text fontSize={17} color="$primaryDefault">
-                            {isUnblocking === item.id
-                              ? t("blocked.unblocking")
-                              : t("blocked.unblock")}
-                          </Text>
-                        </Pressable>
-                      </HStack>
-                    </Pressable>
+                      // ✅ CTA vira "Desbloquear"
+                      ctaLabel={
+                        isUnblocking === item.id
+                          ? t("blocked.unblocking")
+                          : t("blocked.unblock")
+                      }
+                      ctaLoading={isUnblocking === item.id}
+                      onCtaPress={() => handleUnblock(item.id)}
+                      // estilização opcional por tela
+                      style={{ paddingHorizontal: 4 }}
+                    />
                   </Fragment>
                 )}
               />

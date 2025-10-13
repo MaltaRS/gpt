@@ -2,7 +2,7 @@ import { Fragment } from "react";
 
 import { TouchableOpacity } from "react-native";
 
-import {HStack, VStack, Text, Box, Menu, Pressable, useToken} from "@/gluestackComponents";
+import {HStack, VStack, Text, Box, Menu, Pressable, useToken, Icon, useColorMode} from "@/gluestackComponents";
 
 import Feather from "@expo/vector-icons/Feather";
 
@@ -49,9 +49,16 @@ export const Card = ({
     isSelected,
     showMenu = true,
 }: CardProps) => {
+    
     const queryClient = useQueryClient();
     const { t } = useTranslation();
+    const iconColor = useToken("colors", "text800");
+    const [visaLight, visaDark] = useToken("colors", ["text800", "text50"]); // light vs dark
+
+    const { colorMode } = useColorMode();
+
     const { mutate: removeCard } = useMutation({
+
         mutationFn: removePaymentMethod,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["paymentMethods"] });
@@ -83,7 +90,12 @@ export const Card = ({
 
     const Logos = {
         mastercard: <Mastercard width={34} height={34} />,
-        visa: <Visa width={34} height={34} />,
+      visa:
+    colorMode === "dark" ? (
+      <Visa width={34} height={34} fill={visaDark} stroke={visaDark} />
+    ) : (
+      <Visa width={34} height={34} />
+    ),
     };
 
     const Container = newCard ? TouchableOpacity : Pressable;
@@ -92,7 +104,7 @@ export const Card = ({
         <Container onPress={onPress}>
             <HStack
                 borderWidth={1}
-                borderColor={isSelected ? "$primaryDefault" : "$background300"}
+                borderColor={isSelected ? "$primaryDefault" : "$border200"}
                 padding={15}
                 borderRadius={10}
                 alignItems="center"
@@ -100,7 +112,7 @@ export const Card = ({
                 height={85}
                 justifyContent="space-between"
                 marginTop={20}
-                backgroundColor="$background0"
+                backgroundColor="$surface"
                 flexDirection="row"
             >
                 <HStack justifyContent="center" alignItems="center" gap="$4">
@@ -109,6 +121,8 @@ export const Card = ({
                             <AddCard
                                 width={24}
                                 height={24}
+                                 stroke={iconColor}
+                                 strokeWidth={0.3}
                                 style={{
                                     marginLeft: 6,
                                     marginRight: 6,
@@ -152,7 +166,7 @@ export const Card = ({
                     ) : showMenu ? (
                         <Menu
                             placement="bottom right"
-                            bgColor="$white"
+                            bgColor="$background0"
                             rounded={12}
                             py="$0"
                             trigger={({ ...triggerProps }) => {
@@ -168,7 +182,7 @@ export const Card = ({
                                             <Feather
                                                 name="more-vertical"
                                                 size={18}
-                                                color="$text700"
+                                                color={iconColor}
                                             />
                                         </Box>
                                     </Pressable>

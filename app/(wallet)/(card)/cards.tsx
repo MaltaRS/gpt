@@ -50,7 +50,7 @@ export default function MyCartsScreen() {
                                         height={85}
                                         justifyContent="space-between"
                                         marginTop={20}
-                                        backgroundColor="$white"
+                                        backgroundColor="$background0"
                                     >
                                         <HStack alignItems="center" gap="$4">
                                             <SkeletonBox
