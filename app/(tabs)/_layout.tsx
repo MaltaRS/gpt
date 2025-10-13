@@ -145,7 +145,7 @@ export default function TabLayout() {
                             <Pressable
                                 key={i}
                                 mt="-$16"
-                                bgColor="$primaryBlue"
+                                bgColor="$primaryDefault"
                                 rounded="$full"
                                 w={56}
                                 h={56}

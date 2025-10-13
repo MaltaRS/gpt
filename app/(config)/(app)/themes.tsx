@@ -113,7 +113,7 @@ function ConfigRowWithSwitch({
         accessibilityState={{ checked: value }}
         aria-label={title}
       >
-        <Box bg={value ? "$primaryBlue" : "$gray200"} rounded="$full" style={styles.switchContainer}>
+        <Box bg={value ? "$primaryDefault" : "$gray200"} rounded="$full" style={styles.switchContainer}>
           <Box
             bg="$background0"
             rounded="$full"

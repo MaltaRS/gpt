@@ -98,7 +98,7 @@ export default function SharedDimberScreen() {
                   <Badge
                     size="sm"
                     variant="solid"
-                    bg="$primaryBlue"
+                    bg="$primaryDefault"
                     borderRadius="$full"
                     px="$3"
                     py="$1"

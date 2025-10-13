@@ -64,8 +64,8 @@ const RatingLikeButton = ({
     hitSlop={8}
     zIndex={10}
     rounded="$full"
-    p="$1.5"
-    bg="$background50"
+    p="$2"
+    bg="$transparent"
     mr="$2"
     elevation={0}
     accessibilityRole="button"
@@ -75,9 +75,8 @@ const RatingLikeButton = ({
   >
     <Icon
       as={Heart}
-      size="xs"
+      size="sm"
       color={liked ? "$rose400" : "$gray300"}
-      // @ts-ignore – Gluestack encaminha para o svg
       fill={liked ? "$rose400" : "none"}
     />
   </Pressable>
@@ -259,10 +258,10 @@ export const ExploreCardList = ({
             flex={1}
             py="$2"
           >
-            <HStack alignItems="center" justifyContent="space-between" mb="$2" gap="$2" flex={1}>
+            <HStack alignItems="center" justifyContent="space-between" mb="$2" gap="$0" flex={1}>
               <VStack gap={2} flex={1}>
                 <HStack alignItems="center">
-                  <ProfileName style={{ flexShrink: 1 }} numberOfLines={1}>
+                  <ProfileName fontSize="$md" style={{ flexShrink: 1 }} numberOfLines={1}>
                     {name}
                   </ProfileName>
 
@@ -272,7 +271,7 @@ export const ExploreCardList = ({
                       name="verified"
                       size="xs"
                       color="$primaryDefault"
-                      style={{ marginLeft: 4, marginTop: 2 }}
+                      style={{ marginLeft: 4 }}
                     />
                   )}
                 </HStack>
@@ -294,15 +293,12 @@ export const ExploreCardList = ({
               <HStack
                 alignItems="center"
                 justifyContent="center"
-                width={82}
                 py="$2"
+                px="$1"
+                maxWidth={86}
+                w="$full"
                 bg="$primaryDefault"
                 borderRadius="$full"
-                shadowColor="$black"
-                shadowOffset={{ width: 0, height: 3 }}
-                shadowOpacity={0.15}
-                shadowRadius={4}
-                elevation={4}
               >
                 <Price variant="list">
                   {formatCentsToMoney(Number.isFinite(price) ? price : 0)}

@@ -208,7 +208,7 @@ const PrivacyScreen = () => {
 
             {hasSwitch ? (
               <Pressable 
-                bg={switchValue ? "$primaryBlue" : "$gray300"}
+                bg={switchValue ? "$primaryDefault" : "$gray300"}
                 onPress={() => onToggle && onToggle(!switchValue)}
                 style={[
                   styles.switchContainer,

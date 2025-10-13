@@ -5,10 +5,13 @@ export interface TitleProps extends Omit<BaseTextProps, "role"> {
   uppercase?: boolean;
 }
 
-export const Title: React.FC<TitleProps> = ({ uppercase, children, ...rest }) => {
+export const Title: React.FC<TitleProps> = ({ uppercase = false, children, ...rest }) => {
+  const content =
+    uppercase && typeof children === "string" ? children.toUpperCase() : children;
+
   return (
-    <Text role="title" size="lg" weight="semibold"  {...rest}>
-      {uppercase ? String(children).toUpperCase() : children}
+    <Text role="title" {...rest}>
+      {content}
     </Text>
   );
 };

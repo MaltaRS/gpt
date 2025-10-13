@@ -18,12 +18,11 @@ import {
   FormControl,
   FormControlLabel,
   HStack,
-  Text,
   Input as GluestackInput,
   InputField,
   Divider,
 } from "@/gluestackComponents";
-import { Label, Paragraph, Title, Description } from "@/components/typography";
+import { Label, Paragraph, Title, Description, Text } from "@/components/typography";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { useAuth } from "@/Context/AuthProvider";
@@ -207,8 +206,7 @@ const UserProfileForm = () => {
 
   return (
     <BaseContainer>
-      {/* Header */}
-      <HStack justifyContent="space-between" alignItems="center" mb="$6">
+      <HStack justifyContent="space-between" alignItems="center" mb="$6" bg="$background0">
         <Pressable onPress={handleBack}>
           <Paragraph color="$primaryDefault">{t("editProfile.back")}</Paragraph>
         </Pressable>
@@ -225,9 +223,9 @@ const UserProfileForm = () => {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
         <VStack gap="$4">
           <Title>{t("editProfile.documentData")}</Title>
-          <Description >
+          <Text role="subTitle" >
             {t("editProfile.documentDataDescription")}
-          </Description>
+          </Text>
 
           {/* CPF */}
           <FormControl isInvalid={shouldShowCpfError}>

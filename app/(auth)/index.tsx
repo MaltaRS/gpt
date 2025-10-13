@@ -151,7 +151,7 @@ const WelcomeScreen = () => {
             <Box mb={-10} ml={-2}>
               <DimberLogo width={44} height={28} />
             </Box>
-            <LogoDimber width={148} height={35} style={{ color: '$primaryBlue' }} />
+            <LogoDimber width={148} height={35} style={{ color: '$primaryDefault' }} />
           </HStack>
           <Heading level={1}>{t("welcome.title")}</Heading>
           <VStack gap="$4">
@@ -163,7 +163,7 @@ const WelcomeScreen = () => {
                 control={control}
                 name="emailOrUsername"
                 render={({ field: { onChange, value } }) => (
-                  <Input variant="outline" isInvalid={!!errors.emailOrUsername}>
+                  <Input variant="outline" isInvalid={!!errors.emailOrUsername} borderColor="$primaryDefault" bg={isLoading > 0 ? "$primaryDefault" : "transparent"}>
                     <InputField
                       placeholder={t("welcome.emailOrUsernamePlaceholder")}
                       value={value}

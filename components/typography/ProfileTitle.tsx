@@ -7,7 +7,10 @@ export interface ProfileTitleProps
   uppercase?: boolean;
 }
 
-const sizeByVariant: Record<NonNullable<ProfileTitleProps["variant"]>, BaseTextProps["size"]> = {
+const sizeByVariant: Record<
+  NonNullable<ProfileTitleProps["variant"]>,
+  NonNullable<BaseTextProps["size"]>
+> = {
   grid: "lg",
   list: "lg",
   compact: "md",
@@ -21,7 +24,9 @@ export const ProfileTitle: React.FC<ProfileTitleProps> = ({
   color = "$gray900",
   ...rest
 }) => {
-  const content = uppercase ? String(children).toUpperCase() : children;
+  const content =
+    uppercase && typeof children === "string" ? children.toUpperCase() : children;
+
   return (
     <Text
       role="heading"

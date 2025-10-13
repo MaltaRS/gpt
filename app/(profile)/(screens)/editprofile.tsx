@@ -63,7 +63,7 @@ const EditProfileHeader = ({
     isLoading: boolean;
     t: (key: string) => string;
 }) => (
-    <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
+    <Box bg="$background0" px="$1" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             <Pressable onPress={onBack}>
                 <Paragraph color="$primaryDefault">

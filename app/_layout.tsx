@@ -214,28 +214,28 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ColorModeProvider >
       <LanguageProvider>
         <SocketProvider>
           <AuthProvider>
             <GoogleAuthProvider>
-              <StripeProvider
-                publishableKey={process.env.EXPO_PUBLIC_STRIPE_KEY ?? ''}
-              >
-                <ChatProvider>
-                  <BalanceProvider>
-                    <FaceTecProvider>
-                      <RootLayout />
-                      <PriceUpdateListener />
-                    </FaceTecProvider>
-                  </BalanceProvider>
-                </ChatProvider>
-              </StripeProvider>
+                  <StripeProvider
+                    publishableKey={process.env.EXPO_PUBLIC_STRIPE_KEY ?? ''}
+                  >
+                    <ChatProvider>
+                      <BalanceProvider>
+                        <FaceTecProvider>
+                        <ColorModeProvider>
+                          <RootLayout />
+                          </ColorModeProvider>
+                          <PriceUpdateListener />
+                        </FaceTecProvider>
+                      </BalanceProvider>
+                    </ChatProvider>
+                  </StripeProvider>
             </GoogleAuthProvider>
           </AuthProvider>
         </SocketProvider>
       </LanguageProvider>
-     </ColorModeProvider>
     </QueryClientProvider>
   );
 }

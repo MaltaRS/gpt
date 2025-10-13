@@ -84,7 +84,7 @@ const LanguageItem = ({
         >
           {name}
         </Paragraph>
-        {isSelected && <Icon as={Check} size="lg" color="$primaryBlue" />}
+        {isSelected && <Icon as={Check} size="lg" color="$primaryDefault" />}
       </HStack>
     </Pressable>
   );

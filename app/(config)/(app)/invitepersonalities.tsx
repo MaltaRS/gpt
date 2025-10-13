@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
-import { Share, Alert, StyleSheet, Animated } from "react-native";
+import { Share, Alert, Clipboard, StyleSheet, Animated } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
-import * as Clipboard from "expo-clipboard";
 import { useMutation } from "@tanstack/react-query";
 
 import {
@@ -287,7 +286,7 @@ export default function SharedDimberScreen() {
                       variant="outline"
                       onPress={handleGenerateCode}
                       disabled={cooldown > 0}
-                      borderColor="$primaryBlue"
+                      borderColor="$primaryDefault"
                       style={[styles.newCodeButton, cooldown > 0 && styles.disabledButton]}
                       bg={cooldown > 0 ? "$primaryBlue" : "transparent"}
                     >

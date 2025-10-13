@@ -2,7 +2,7 @@ import React, { memo, useMemo } from "react";
 import { View } from "react-native";
 import Svg, { Path, Defs, ClipPath, Rect, G } from "react-native-svg";
 import { HStack, VStack } from "@/gluestackComponents";
-import { Caption, Paragraph, Label, Heading } from "@/components/typography";
+import { Caption, Paragraph, Label, Heading, Text } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
 
 export type RatingStarsProps = {
@@ -87,13 +87,13 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
         <HStack gap={gap}>{stars}</HStack>
         {showCount && (
           <HStack alignItems="center" gap={gap} justifyContent="center" mt="$0">
-            <Label size={capSize} weight="semibold" color="$gray900">
-              {valid ? valid.toFixed(1) : "-"}
-            </Label>
+          <Text role="caption" size={capSize} weight="bold" numberOfLines={1}>
+            {valid ? valid.toFixed(1) : "-"}
+          </Text>
             {typeof reviewCount === "number" && (
-              <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
+              <Text role="caption" size={capSize} color="$gray500" numberOfLines={1}>
                 ({reviewCount} {reviewCount === 1 ? "avaliação" : "avaliações"})
-              </Paragraph>
+              </Text>
             )}
           </HStack>
         )}
@@ -107,13 +107,13 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
       <HStack gap={gap}>{stars}</HStack>
       {showCount && (
         <HStack alignItems="center" gap={gap} justifyContent="center">
-          <Heading size={capSize} weight="bold" color="$gray900" numberOfLines={1}>
+          <Text role="caption"  size={capSize} weight="bold" color="$gray900" numberOfLines={1}>
             {valid ? valid.toFixed(1) : "-"}
-          </Heading>
+          </Text>
           {typeof reviewCount === "number" && (
-            <Paragraph size={capSize} color="$gray600" numberOfLines={1}>
+            <Text  role="caption" size={capSize} color="$gray500" numberOfLines={1}>
               ({reviewCount} {reviewCount === 0 ? "avaliação" : reviewCount === 1 ? "avaliação" : "avaliações" })
-            </Paragraph>
+            </Text>
           )}
         </HStack>
       )}

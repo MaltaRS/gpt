@@ -18,7 +18,6 @@ type Ctx = {
 const STORAGE_KEY = "@dimber:colorModePreference";
 const CtxColorMode = createContext<Ctx | null>(null);
 
-/** Resolve o modo efetivo a partir da preferência do usuário + SO */
 function resolveEffective(preference: Preference, system: ColorSchemeName): Effective {
   if (preference === "system") return system === "dark" ? "dark" : "light";
   return preference;
@@ -30,10 +29,8 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
     (Appearance.getColorScheme() ?? "light") as Effective
   );
 
-  // Evita sobrescrever a preferência salva antes de terminar a leitura inicial
   const hydrated = useRef(false);
 
-  // Carrega a preferência salva 1x
   useEffect(() => {
     (async () => {
       try {
@@ -47,13 +44,11 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
     })();
   }, []);
 
-  // Persiste somente após hidratar
   useEffect(() => {
     if (!hydrated.current) return;
     AsyncStorage.setItem(STORAGE_KEY, preference).catch(() => {});
   }, [preference]);
 
-  // Observa mudanças do SO
   useEffect(() => {
     const sub = Appearance.addChangeListener((prefs: AppearancePreferences) => {
       setSystemScheme((prefs.colorScheme ?? "light") as Effective);
@@ -66,10 +61,25 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
     [preference, systemScheme]
   );
 
-  // Log de depuração (apenas em dev)
+  // ---------- Anti-jank: pausa animações durante o flip de tema ----------
+  const [isFlipping, setIsFlipping] = useState(false);
+  const lastModeRef = useRef<Effective>(effectiveMode);
+
   useEffect(() => {
-   
-  }, [preference, systemScheme, effectiveMode]);
+    if (lastModeRef.current !== effectiveMode) {
+      lastModeRef.current = effectiveMode;
+      setIsFlipping(true);
+      const id = setTimeout(() => setIsFlipping(false), 250);
+      return () => clearTimeout(id);
+    }
+  }, [effectiveMode]);
+
+  const themedConfig = useMemo(() => {
+    if (!isFlipping) return gluestackUIConfig;
+    // desabilita plugins temporariamente (sem Motion) só durante o flip
+    return { ...gluestackUIConfig, plugins: [] as any[] };
+  }, [isFlipping]);
+  // ----------------------------------------------------------------------
 
   const value = useMemo<Ctx>(
     () => ({ preference, setPreference, effectiveMode }),
@@ -78,7 +88,7 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <CtxColorMode.Provider value={value}>
-      <ThemedProvider config={gluestackUIConfig} colorMode={effectiveMode}>
+      <ThemedProvider config={themedConfig} colorMode={effectiveMode}>
         <OverlayProvider>
           <ToastProvider>{children}</ToastProvider>
         </OverlayProvider>
@@ -90,10 +100,8 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
 export function useAppColorMode(): Ctx {
   const ctx = useContext(CtxColorMode);
   if (!ctx) {
-    // Fallback seguro para evitar "mode = undefined"
     const system = Appearance.getColorScheme() ?? "light";
     if (__DEV__) {
-      // eslint-disable-next-line no-console
       console.warn("useAppColorMode usado fora de <ColorModeProvider>. Usando fallback de sistema.");
     }
     return {

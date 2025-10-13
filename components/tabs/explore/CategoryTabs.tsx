@@ -58,7 +58,7 @@ export const CategoryTabs = ({
                                             ? type === "darkBlue"
                                                 ? "$primaryBlue"
                                                 : "$primaryBlue"
-                                            : ""
+                                            : undefined
                                     }
                                 
                                 >

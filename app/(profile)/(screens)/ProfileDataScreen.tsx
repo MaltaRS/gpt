@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
 
 import { useRouter } from "expo-router";
-import { Title, Label, Paragraph, Description } from "@/components/typography";
+import { Title, Label, Paragraph, Description, SubTitle, Text } from "@/components/typography";
 
 import { Tag, Heart, Share2, CheckCircle } from "lucide-react-native";
 
@@ -18,7 +18,6 @@ import {
     ScrollView,
     HStack,
     Box,
-    Text,
     Input,
 } from "@/gluestackComponents";
 
@@ -52,7 +51,7 @@ const EditProfileHeader = ({
     isLoading: boolean;
     t: (key: string) => string;
 }) => (
-    <Box bg="$white" px="$1" style={{ paddingVertical: 2 }}>
+    <Box bg="$background0" px="$1" style={{ paddingVertical: 2 }}>
         <HStack justifyContent="space-between" alignItems="center">
             <Pressable onPress={onBack}>
                 <Paragraph color="$primaryDefault">{t("editProfile.back")}</Paragraph>
@@ -176,8 +175,10 @@ const ProfileDataScreen = () => {
                     contentContainerStyle={{ paddingBottom: 36 }}
                 >
                     <VStack mt="$2" gap="$4">
+                        <VStack>
                         <Title >{t("editProfile.form.fullName")}</Title>
-                        <Description>{t("editProfile.form.fullNameHelper")}</Description>
+                        <Text>{t("editProfile.form.fullNameHelper")}</Text>
+                        </VStack>
                         <VStack gap="$4">
                             <FormControl>
                                 <Controller

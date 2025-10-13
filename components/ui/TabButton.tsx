@@ -19,16 +19,14 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
         borderRadius="$full"
         elevation={isActive ? 2 : 0}
     >
-        <HStack space="sm" alignItems="center" justifyContent="center">
-            {isActive && (
-                <Box bg="$white" width={4} height={4} borderRadius={2} />
-            )}
+        <HStack alignItems="center" justifyContent="center">
+           
             <Text
                 textAlign="center"
                 size="md"
                 fontFamily={isActive ? "Inter_600SemiBold" : "Inter_500Medium"}
                 lineHeight="$lg"
-                color={isActive ? Colors.primaryDefault : Colors.gray400}
+                color={isActive ? "$primaryDefault" : "$textSecondary"}
             >
                 {title}
             </Text>

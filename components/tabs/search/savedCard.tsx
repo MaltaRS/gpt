@@ -140,7 +140,6 @@ export const SavedSearchCard = ({
                     />
                   )}
                 </HStack>
-
                 <Tag numberOfLines={1}>
                   {renderedTags.length > 0
                     ? renderedTags.join(", ")
@@ -149,7 +148,7 @@ export const SavedSearchCard = ({
               </VStack>
 
               <HStack
-                bg="$primaryBlue"
+                bg="$primaryDefault"
                 borderRadius="$full"
                 py="$2"
                 px="$4"

@@ -1,5 +1,5 @@
 import {Avatar, AvatarFallbackText, AvatarImage, AvatarBadge, Text, Pressable, Box, useToken} from "@/gluestackComponents";
-import { Title } from "@/components/typography";
+import { ProfileName } from "@/components/typography";
 
 export type FavoriteCardProps = {
     icon: string;
@@ -47,17 +47,17 @@ export const FavoriteCard = ({
                 )}
             </Box>
 
-            <Title
+            <ProfileName
                 width="$full"
                 maxWidth={82}
                 textAlign="center"
                 fontFamily="$Inter_500Medium"
                 numberOfLines={1}
-                size="xs"
+                size="sm"
                 mt="$2"
             >
                 {name}
-            </Title>
+            </ProfileName>
         </Pressable>
     );
 };

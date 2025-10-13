@@ -73,7 +73,7 @@ const MainTitle = React.memo(
                   position="absolute"
                   top={-6}
                   right={-6}
-                  backgroundColor="$primaryBlue"
+                  backgroundColor="$primaryDefault"
                   borderRadius={9999}
                   h={18}
                   w={18}
@@ -125,7 +125,7 @@ const SaldoContainer = React.memo(
             <Divider mt="$1" mb="$1.5" />
 
             <HStack gap="$1" alignItems="center">
-              <Tag color="$primaryBlue" size="sm">
+              <Tag color="$primaryDefault" size="sm">
                 {isBalanceVisible ? formattedCategoryBalance : "****"}
               </Tag>
               <Tag>{categoryTitle}</Tag>
@@ -323,7 +323,7 @@ export default function WalletScreen() {
       <VStack
         borderWidth={1}
         bg="$background0"
-        borderColor="$border200"
+        borderColor="$border"
         elevation={0}
         borderRadius={20}
         mt="$6"

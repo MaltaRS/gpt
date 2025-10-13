@@ -62,20 +62,14 @@ const RatingLikeButton = ({
   <Pressable
     onPress={onPress}
     position="absolute"
-    top={-4}
-    right={1}
+    top={-6}
+    right={0}
     hitSlop={8}
     zIndex={10}
     rounded="$full"
     p="$1.5"
-    bg="$background50"
-    style={{
-      shadowColor: shadowColorHex,
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
-      shadowRadius: 6,
-      elevation: 4,
-    }}
+    bg="$transparent"
+
     accessibilityRole="button"
     accessibilityLabel={
       liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
@@ -83,7 +77,7 @@ const RatingLikeButton = ({
   >
     <Icon
       as={Heart}
-      size="sm"
+      size="md"
       color={liked ? "$rose400" : "$gray300"}
       fill={liked ? "$rose400" : "transparent"}
     />
@@ -146,7 +140,7 @@ const PricePill = ({
   shadowColorHex: string;
 }) => (
   <Box
-    bg="$primaryBlue"
+    bg="$primaryDefault"
     borderRadius="$full"
     py="$2"
     px="$1"
@@ -154,13 +148,7 @@ const PricePill = ({
     mb={4}
     w="$full"
     maxWidth={190}
-    style={{
-      shadowColor: shadowColorHex,
-      shadowOffset: { width: 0, height: 3 },
-      shadowOpacity: 0.15,
-      shadowRadius: 4,
-      elevation: 4,
-    }}
+
   >
     <HStack alignItems="center" justifyContent="space-between" gap="$4" paddingLeft={12} paddingRight={12}>
       <DimberLogoWhite width={22} height={20} />
@@ -171,9 +159,7 @@ const PricePill = ({
   </Box>
 );
 
-/* ---------------- helpers ---------------- */
 
-// Inferência **estrita**: HE -> MALE; She -> FEMALE (case-insensitive)
 function inferGenderFromPronounsStrict(p?: PronounsLike): "MALE" | "FEMALE" | undefined {
   if (!p) return;
   const v = typeof p === "string" ? p : (p.code ?? p.label ?? "");
@@ -249,7 +235,6 @@ export const ExploreCard = ({
     }
   };
 
-  // Localiza + flexiona e **remove artigo** inicial
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
     const out = tags.slice(0, 2).map((tag) =>
@@ -268,18 +253,13 @@ export const ExploreCard = ({
       <Card
         variant="ghost"
         p="$2"
-        bg="$background0"
-        borderColor="$background200"
+        bg="$surface"
+        borderColor="$border"
         borderWidth={0.8}
         rounded={14}
         overflow="hidden"
         position="relative"
-        style={{
-          shadowOffset: { width: 3, height: 3 },
-          shadowOpacity: 0.15,
-          shadowRadius: 4,
-          elevation: 0.5,
-        }}
+
       >
         <VStack alignItems="center" mt="$1" gap="$1">
           <Pressable onPress={onPress} px="$2" position="relative">
@@ -289,10 +269,10 @@ export const ExploreCard = ({
 
           <RatingLikeButton liked={liked} onPress={handleLike} t={t} shadowColorHex={bg400Hex} />
 
-          <VStack alignItems="center" w="$full">
+          <VStack alignItems="center" w="$full" >
             <HStack alignItems="center" justifyContent="center" gap="$1" flexWrap="wrap">
               <Pressable onPress={onPress}>
-                <ProfileName numberOfLines={1} style={{ maxWidth: 250 }}>
+                <ProfileName numberOfLines={1} style={{ maxWidth: 1230, lineHeight: 18 }}>
                   {name}
                 </ProfileName>
               </Pressable>
@@ -308,7 +288,7 @@ export const ExploreCard = ({
               )}
             </HStack>
 
-            <Tag textAlign="center" numberOfLines={1} style={{ maxWidth: 250 }}>
+            <Tag textAlign="center" numberOfLines={1} style={{ maxWidth: 250  }} mb="2"> 
               {renderedTags.length > 0 ? renderedTags.join(", ") : t("exploreCard.noCategories")}
             </Tag>
 

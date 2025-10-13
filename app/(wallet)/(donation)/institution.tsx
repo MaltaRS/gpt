@@ -126,7 +126,7 @@ export default function DonationInstitutionValueScreen() {
           <VStack gap="$1" alignItems="center">
             <HStack gap="$1" alignItems="center" justifyContent="center">
               <ProfileName>{institution.name}</ProfileName>
-              <MaterialIcons name="verified" size={12} color={"$primaryBlue"} />
+              <MaterialIcons name="verified" size={12} color={"$primaryDefault"} />
             </HStack>
 
             {!!formattedTags.length && <Tag size="xs">{formattedTags.join(", ")}</Tag>}

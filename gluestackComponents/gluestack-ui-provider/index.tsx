@@ -11,7 +11,7 @@ type Mode = 'light' | 'dark' | 'system';
 
 export function GluestackUIProvider({
   children,
-  colorMode = 'dark', // troque para 'system' p/ seguir o SO
+  colorMode = 'system', // troque para 'system' p/ seguir o SO
 }: {
   children: React.ReactNode;
   colorMode?: Mode;

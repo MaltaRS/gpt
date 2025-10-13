@@ -236,7 +236,7 @@ const ExploreScreen = () => {
                 position="absolute"
                 top={-6}
                 right={-6}
-                backgroundColor="$primaryBlue"
+                backgroundColor="$primaryDefault"
                 borderRadius={9999}
                 h={18}
                 w={18}
@@ -298,11 +298,11 @@ const ExploreScreen = () => {
         accessibilityRole="button"
         accessibilityLabel={label}
       >
-        <HStack alignItems="center" gap="$1.5">
-          {renderIcon?.(isActive)}
-          <TabText color={isActive ? "$primaryBlue" : "$text800"} numberOfLines={1} fontFamily="$Inter_500Medium">
+        <HStack alignItems="center" justifyContent="center">
+          <TabText  color={isActive ? "$primaryDefault" :  undefined} numberOfLines={1}>
             {label}
           </TabText>
+
         </HStack>
       </Pressable>
     );
@@ -478,7 +478,7 @@ const ExploreScreen = () => {
                     accessibilityRole="button"
                     style={styles.pillButton}
                   >
-                    <TabText px="$1" fontFamily="$Inter_600SemiBold" color="$text800">
+                    <TabText px="$1" >
                       {t("wallet.viewAll")}
                     </TabText>
                   </Pressable>
@@ -541,7 +541,7 @@ const ExploreScreen = () => {
                     accessibilityRole="button"
                     style={styles.pillButton}
                   >
-                    <TabText px="$1" fontFamily="$Inter_600SemiBold" color="$text800">
+                    <TabText px="$1">
                       {t("wallet.viewAll")}
                     </TabText>
                   </Pressable>
@@ -776,8 +776,8 @@ const ExploreScreen = () => {
         }}
         notificationsCount={notificationsCount}
         hide={isSearching}
-        iconLogo={<IconLogoDimber width={36} height={25} />}
-        logo={<LogoDimber width={117} height={28} />}
+        iconLogo={<IconLogoDimber width={36} height={25} color="$primaryDefault" />}
+        logo={<LogoDimber width={117} height={28} color="$primaryDefault"  />}
         isSearchIconActive={isSearchIconActive}
       />
       <NavigationTabs />

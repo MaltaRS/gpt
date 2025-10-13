@@ -1,17 +1,21 @@
 import { useRouter } from "expo-router";
-import { Colors } from "@/constants/Colors";
-
-import {HStack, VStack, Avatar, AvatarImage, AvatarFallbackText, Pressable, Box, AvatarBadge, useToken} from "@/gluestackComponents";
+import {
+  HStack,
+  VStack,
+  Avatar,
+  AvatarImage,
+  AvatarFallbackText,
+  Pressable,
+  Box,
+  AvatarBadge,
+  Icon,
+} from "@/gluestackComponents";
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Heart } from "lucide-react-native";
 import { Caption, Paragraph, ProfileName, Tag } from "@/components/typography";
 
-// TROQUE isto:
-// import { formatLastAccess } from "@/utils/dateFormat";
-// POR isto:
 import { useDateFormatters } from "@/utils/dateFormat";
-
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
 import { useTranslation } from "react-i18next";
 
@@ -33,7 +37,6 @@ interface ProfileHeaderProps {
   userId?: string;
 }
 
-/** ---- NEW USER: helper hoisted (function declaration) ---- */
 function isNewUser(createdAt?: string | null): boolean {
   if (!createdAt) return false;
   const userCreationDate = new Date(createdAt);
@@ -61,7 +64,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   userId,
 }) => {
   const { t } = useTranslation();
-  const { formatLastAccess } = useDateFormatters(); // <-- pega do hook
+  const { formatLastAccess } = useDateFormatters();
   const router = useRouter();
   const showNewBadge = isNewUser(createdAt || undefined);
   const onlineUsers = useOnlineUsersStore((state) => state.onlineUsers);
@@ -74,11 +77,12 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       top={2}
       left={-2}
       zIndex={15}
-      bgColor="$orange500"
+      bg="$orange500"
       borderRadius="$full"
       px="$1.5"
       py="$0"
       elevation={3}
+      pointerEvents="none"
     >
       <Caption
         size="2xs"
@@ -109,11 +113,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             <HStack alignItems="center" gap="$1">
               <ProfileName size="md">{name}</ProfileName>
               {isVerified && (
-                <MaterialIcons
-                  name="verified"
-                  size={12}
-                  color={Colors.primaryDefault}
-                />
+                <Icon as={MaterialIcons} name="verified" size="xs" color="$primaryDefault" />
               )}
             </HStack>
 
@@ -139,10 +139,10 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             mx="$10"
             mb="$2"
             borderWidth={1}
-            bgColor="$primaryDefault"
+            bg="$primaryDefault"
             borderColor="$primaryDefault"
           >
-            <MaterialIcons name="edit" size={18} color={Colors.white} />
+            <Icon as={MaterialIcons} name="edit" size="sm" color="$text0" />
           </Pressable>
         ) : (
           <Pressable
@@ -151,20 +151,16 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             p="$2"
             alignItems="center"
             justifyContent="center"
-            borderWidth={1}
-            bg="$background50"
-            borderColor="$border200"
             mx="$10"
-            shadowColor="$background400"
-            shadowOffset={{ width: 0, height: 3 }}
-            shadowOpacity={0.15}
-            shadowRadius={4}
-            elevation={4}
+            bg="$transparent"
+            accessibilityRole="button"
+            accessibilityLabel={isFavorited ? t("profileHeader.unfavorite") : t("profileHeader.favorite")}
           >
-            <Heart
-              size={18}
+            <Icon
+              as={Heart}
+              size="lg"
               color={isFavorited ? "$rose400" : "$gray300"}
-              fill={isFavorited ? "$rose400" : "none"}
+              fill={isFavorited ? "$rose400" : "transparent"}
             />
           </Pressable>
         )}

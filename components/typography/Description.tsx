@@ -5,9 +5,16 @@ export interface DescriptionProps extends Omit<BaseTextProps, "role"> {
   muted?: boolean; // cor mais suave para texto auxiliar
 }
 
-export const Description: React.FC<DescriptionProps> = ({ muted, children, ...rest }) => {
+export const Description: React.FC<DescriptionProps> = ({
+  muted = false,
+  color,
+  children,
+  ...rest
+}) => {
+  const finalColor = color ?? (muted ? "$textSecondary" : undefined);
+
   return (
-    <Text role="description" size="sm" weight="regular" color={muted ? "$gray500" : undefined} {...rest}>
+    <Text role="description" color={finalColor} {...rest}>
       {children}
     </Text>
   );

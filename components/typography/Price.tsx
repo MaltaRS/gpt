@@ -1,16 +1,17 @@
-
 import React from "react";
 import { Text, type BaseTextProps } from "./Text";
 
-export interface PriceProps
-  extends Omit<BaseTextProps, "role" | "weight"> {
+export interface PriceProps extends Omit<BaseTextProps, "role" | "weight"> {
   variant?: "grid" | "list" | "compact";
   uppercase?: boolean;
 }
 
-const sizeByVariant: Record<NonNullable<PriceProps["variant"]>, NonNullable<BaseTextProps["size"]>> = {
-  grid: "sm",
-  list: "xs",
+const sizeByVariant: Record<
+  NonNullable<PriceProps["variant"]>,
+  NonNullable<BaseTextProps["size"]>
+> = {
+  grid: "md",
+  list: "sm",
   compact: "2xs",
 };
 
@@ -20,14 +21,18 @@ export const Price: React.FC<PriceProps> = ({
   numberOfLines = 1,
   color = "$white",
   size,
-  textAlign="center",
+  textAlign = "center",
   children,
   ...rest
 }) => {
-  const content = uppercase && typeof children === "string" ? children.toUpperCase() : children;
+  const content =
+    uppercase && typeof children === "string"
+      ? children.toUpperCase()
+      : children;
+
   return (
     <Text
-      // sem role => cai no padrão "body"
+      role="price" // sem default no Text → respeita o size abaixo
       size={size ?? sizeByVariant[variant]}
       weight="semibold"
       numberOfLines={numberOfLines}

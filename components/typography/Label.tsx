@@ -5,10 +5,13 @@ export interface LabelProps extends Omit<BaseTextProps, "role"> {
   uppercase?: boolean;
 }
 
-export const Label: React.FC<LabelProps> = ({ uppercase, children, ...rest }) => {
+export const Label: React.FC<LabelProps> = ({ uppercase = false, children, ...rest }) => {
+  const content =
+    uppercase && typeof children === "string" ? children.toUpperCase() : children;
+
   return (
-    <Text role="label" size="sm" weight="semibold" {...rest}>
-      {uppercase ? String(children).toUpperCase() : children}
+    <Text role="label" {...rest}>
+      {content}
     </Text>
   );
 };

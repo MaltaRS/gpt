@@ -126,7 +126,7 @@ const ConfigScreen = () => {
                       </ProfileName>
 
                       {isVerified && (
-                        <GSIcon as={MaterialIcons} name="verified" size="xs" color="$primaryBlue"  style={{ marginTop: 2 }}/>                   
+                        <GSIcon as={MaterialIcons} name="verified" size="xs" color="$primaryDefault"  style={{ marginTop: 2 }}/>                   
                       )}
                     </HStack>
 
@@ -135,7 +135,6 @@ const ConfigScreen = () => {
                     </Paragraph>
                   </VStack>
 
-                  {/* Usa GSIcon para passar token direto */}
                   <GSIcon as={ChevronRight} />
                 </HStack>
               </Pressable>
@@ -237,7 +236,11 @@ const ConfigScreen = () => {
                     }
                   />
                 )}
-                {/* Agora pode passar token direto — ConfigItem usa GSIcon */}
+                <ConfigItem
+                  title={t("config.items.about")}
+                  icon={UserPlus}
+                  onPress={() => router.push("/(config)/(app)/about")}
+                />
                 <ConfigItem
                   title={t("config.items.signOut")}
                   icon={LogOut}
