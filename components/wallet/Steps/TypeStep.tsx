@@ -14,6 +14,7 @@ import { Colors } from "@/constants/Colors";
 
 import { MaskedInput } from "@/components/ui/MaskedInput";
 import { Input } from "@/components/ui/Input";
+import { Paragraph } from "@/components/typography";
 
 export function TypeStep() {
     const { control, setValue, watch } = useFormContext();
@@ -41,7 +42,7 @@ export function TypeStep() {
         <TouchableOpacity onPress={() => handleTypeSelect(value)}>
             <HStack
                 borderWidth={1}
-                borderColor="$gray300"
+                borderColor="$border200"
                 p="$5"
                 borderRadius="$lg"
                 alignItems="center"
@@ -58,7 +59,7 @@ export function TypeStep() {
                         </RadioIndicator>
                     </Radio>
                     <Text
-                        color="$gray900"
+                        color="$textPrimary"
                         bold
                         fontFamily="$novaBody"
                         ml="$3"
@@ -75,9 +76,9 @@ export function TypeStep() {
         <Fragment>
             {!withdrawalType ? (
                 <Fragment>
-                    <Text fontSize="$md" color="$gray900" mt="$5">
+                    <Paragraph fontSize="$md" color="$gray900" mt="$5">
                         Escolha como deseja preencher seus dados.
-                    </Text>
+                    </Paragraph>
 
                     <RadioGroup>
                         <RadioOption label="Chave Pix" value="pix" />
@@ -86,15 +87,15 @@ export function TypeStep() {
                 </Fragment>
             ) : (
                 <Fragment>
-                    <Text fontSize="$md" color="$gray900" mt="$5">
+                    <Paragraph fontSize="$md" color="$gray900" mt="$5">
                         Preencha seus dados bancários para realizar o saque
-                    </Text>
+                    </Paragraph>
 
                     <VStack mt="$5">
                         <VStack mt="$5">
-                            <Text fontSize={17.5} bold color="$black">
+                            <Paragraph fontSize={17.5} bold color="$black">
                                 Nome do banco
-                            </Text>
+                            </Paragraph>
 
                             <Controller
                                 control={control}
@@ -128,6 +129,7 @@ export function TypeStep() {
                                 Agencia
                             </Text>
                             <MaskedInput
+                                
                                 name={`bankData.agency`}
                                 placeholder={"0000"}
                                 mask={[/\d/, /\d/, /\d/, /\d/]}

@@ -1,9 +1,9 @@
 import { memo } from "react";
 
-import { VStack, Text } from "@/gluestackComponents";
+import { VStack, Text, useToken } from "@/gluestackComponents";
 
 import { useFormContext } from "react-hook-form";
-import { Heading, Paragraph } from "@/components/typography";
+import { Heading, Paragraph, Title } from "@/components/typography";
 
 import { MaskedInput } from "@/components/ui/MaskedInput";
 import {
@@ -12,6 +12,8 @@ import {
 } from "@/utils/documentValidation";
 
 export const StepDocument = memo(() => {
+      const [textPrimary] = useToken("colors", ["textPrimary"]);
+
     const {
         formState: { errors },
         watch,
@@ -21,12 +23,15 @@ export const StepDocument = memo(() => {
 
     return (
         <>
-            <Heading level={1}>Qual o seu CPF?</Heading>
+            <Title level={1}>Qual o seu CPF?</Title>
             <Paragraph mb="$4">
                 Precisamos do seu CPF para validação de identidade.
             </Paragraph>
             <VStack gap="$4">
                 <MaskedInput
+                 
+                placeholderTextColor="#aaa"   
+
                     name="document"
                     placeholder={getDocumentPlaceholder(document)}
                     mask={getDocumentMask(document)}
