@@ -551,7 +551,7 @@ export const Confirmation = ({
                 onClose={() => handleCloseSummary({ success: false })}
             >
                 <ActionsheetBackdrop />
-                <ActionsheetContent zIndex={999}>
+                <ActionsheetContent zIndex={999} bgColor="$background0" >
                     <HeaderModal
                         title={t("confirmation.payment")}
                         leftIcon="arrow-left"
@@ -582,7 +582,7 @@ export const Confirmation = ({
                 onClose={() => handleCloseSummary({ success: false })}
             >
                 <ActionsheetBackdrop />
-                <ActionsheetContent zIndex={999}>
+                <ActionsheetContent zIndex={999} bgColor="$background0" >
                     <HeaderModal
                         title={t("confirmation.title")}
                         leftIcon="arrow-left"
@@ -627,7 +627,7 @@ export const Confirmation = ({
                 onClose={() => handleCloseSummary({ success: false })}
             >
                 <ActionsheetBackdrop />
-                <ActionsheetContent zIndex={999} bgColor="white" px="$0">
+                <ActionsheetContent zIndex={999}  px="$0" bgColor="$background0">
                     <HeaderModal
                         title={t("confirmation.paymentSummary")}
                         leftIcon="arrow-left"

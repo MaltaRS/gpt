@@ -426,7 +426,7 @@ export const InternalMessages = ({
               zIndex={100}
             >
               <ActionsheetBackdrop />
-              <ActionsheetContent backgroundColor="$background0">
+              <ActionsheetContent>
                 <ActionsheetDragIndicatorWrapper>
                   <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>

@@ -124,12 +124,12 @@ export const PaymentMethodSelection = ({
                     onPress={() => {
                         handleMethodSelection("balance");
                     }}
-                    bgColor="white"
+                    bgColor="$background0"
                     p="$4"
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.balance ? "$primaryDefault" : "$gray200"
+                        selectedMethods.balance ? "$primaryBlue" : "$border200"
                     }
                     opacity={isBalanceDisabled ? 0.5 : 1}
                 >
@@ -166,12 +166,12 @@ export const PaymentMethodSelection = ({
                     onPress={() => {
                         handleMethodSelection("useCard");
                     }}
-                    bgColor="white"
+                    bgColor="$background0"
                     p="$4"
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.useCard ? "$primaryDefault" : "$gray200"
+                        selectedMethods.useCard ? "$primaryBlue" : "$border200"
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">
@@ -186,12 +186,12 @@ export const PaymentMethodSelection = ({
                     onPress={() => {
                         handleMethodSelection("pix");
                     }}
-                    bgColor="white"
+                    bgColor="$background0"
                     p="$4"
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.pix ? "$primaryDefault" : "$gray200"
+                        selectedMethods.pix ? "$primaryBlue" : "$border200"
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">

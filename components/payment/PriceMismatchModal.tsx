@@ -14,7 +14,7 @@ import {
 } from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { HeaderModal } from "../ui/HeaderModal";
-import { Description, Title } from "../typography";
+import { Description, Paragraph, Title } from "../typography";
 
 type PriceMismatchModalProps = {
     isOpen: boolean;
@@ -48,9 +48,9 @@ export const PriceMismatchModal = ({
     return (
         <Actionsheet isOpen={isOpen} onClose={onClose} zIndex={999}>
             <ActionsheetBackdrop />
-            <ActionsheetContent>
+            <ActionsheetContent bgColor="$background0" >
                 <ActionsheetDragIndicatorWrapper>
-                    <ActionsheetDragIndicator bgColor="$black" />
+                    <ActionsheetDragIndicator />
                 </ActionsheetDragIndicatorWrapper>
 
                 <HeaderModal
@@ -77,13 +77,10 @@ export const PriceMismatchModal = ({
 
                     <VStack gap="$8" w="$full">
                         <VStack gap="$5" alignItems="center">
-                            <Text
-                                size="sm"
-                                color="$gray500"
-                                fontWeight="$medium"
-                            >
+                            <Paragraph
+                                size="sm" >
                                 Comparação de valores
-                            </Text>
+                            </Paragraph>
 
                             <HStack
                                 justifyContent="space-between"
@@ -92,33 +89,27 @@ export const PriceMismatchModal = ({
                                 px="$4"
                             >
                                 <VStack gap="$2" alignItems="center" flex={1}>
-                                    <Text
-                                        size="xs"
-                                        color="$gray400"
-                                        textTransform="uppercase"
-                                        fontWeight="$medium"
-                                    >
+                                    <Description >
                                         Anterior
-                                    </Text>
-                                    <Text
+                                    </Description>
+                                    <Paragraph
                                         size="xl"
                                         fontWeight="$semibold"
                                         textAlign="center"
                                     >
                                         {formatMoney(clientTotal)}
-                                    </Text>
+                                    </Paragraph>
                                 </VStack>
 
                                 <VStack gap="$2" alignItems="center" flex={1}>
-                                    <Text
+                                    <Description
                                         size="xs"
-                                        color="$gray400"
+                                        color="$text400"
                                         textTransform="uppercase"
-                                        fontWeight="$medium"
                                     >
                                         Diferença
-                                    </Text>
-                                    <Text
+                                    </Description>
+                                    <Paragraph
                                         size="lg"
                                         color={
                                             isHigher ? "$red600" : "$green600"
@@ -128,26 +119,20 @@ export const PriceMismatchModal = ({
                                     >
                                         {isHigher ? "+" : ""}
                                         {formatMoney(Math.abs(difference))}
-                                    </Text>
+                                    </Paragraph>
                                 </VStack>
 
                                 <VStack gap="$2" alignItems="center" flex={1}>
-                                    <Text
-                                        size="xs"
-                                        color="$primaryDefault"
-                                        textTransform="uppercase"
-                                        fontWeight="$bold"
-                                    >
+                                    <Description  >
                                         Novo
-                                    </Text>
-                                    <Text
+                                    </Description>
+                                    <Paragraph
                                         size="xl"
-                                        fontWeight="$bold"
                                         color="$primaryDefault"
                                         textAlign="center"
                                     >
                                         {formatMoney(serverTotal)}
-                                    </Text>
+                                    </Paragraph>
                                 </VStack>
                             </HStack>
                         </VStack>
@@ -166,13 +151,9 @@ export const PriceMismatchModal = ({
                             alignItems="center"
                             justifyContent="center"
                         >
-                            <Text
-                                color="$gray600"
-                                size="md"
-                                fontWeight="$medium"
-                            >
+                            <Paragraph>
                                 Agora não
-                            </Text>
+                            </Paragraph>
                         </Pressable>
                     </VStack>
                 </VStack>

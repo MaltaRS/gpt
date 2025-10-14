@@ -5,6 +5,7 @@ import {ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, HStack, Press
 import { Title } from "@/components/typography";
 
 type HeaderModalProps = {
+  
   title: React.ReactNode;
 
   leftIcon?: keyof typeof Octicons.glyphMap;
@@ -47,8 +48,7 @@ export function HeaderModal({
   showDragIndicator = true,
   px = 12,
   mt = "$3",
-  iconBg = "$gray100",
-  iconColor = "$background0",
+  iconBg = "$background100",
   leftIconSize = 20,
   rightIconSize = 22,
   titleAlign = "center",
@@ -57,6 +57,9 @@ export function HeaderModal({
   reserveRightSpace = true,
 }: HeaderModalProps) {
   const BTN = 36;
+    const iconColor = useToken("colors", "iconColor");
+  
+  
 
   const Left = () => {
     if (leftSlot) return <>{leftSlot}</>;
@@ -110,7 +113,7 @@ export function HeaderModal({
     <>
       {showDragIndicator && (
         <ActionsheetDragIndicatorWrapper >
-          <ActionsheetDragIndicator />
+          <ActionsheetDragIndicator bgColor="$text400" />
         </ActionsheetDragIndicatorWrapper>
       )}
 

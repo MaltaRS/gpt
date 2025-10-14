@@ -119,7 +119,7 @@ export const CardSelection = ({
               <Fragment key={index}>
                 <HStack
                   borderWidth={1}
-                  borderColor="$background0"
+                  borderColor="$border200"
                   padding={15}
                   borderRadius={10}
                   alignItems="center"
@@ -127,7 +127,7 @@ export const CardSelection = ({
                   height={85}
                   justifyContent="space-between"
                   marginTop={20}
-                  backgroundColor="$white"
+                  backgroundColor="$background0"
                 >
                   <HStack alignItems="center" gap="$4">
                     <SkeletonBox width={34} height={34} borderRadius={17} />
@@ -157,16 +157,16 @@ export const CardSelection = ({
                 >
                   <VStack
                     borderWidth={1}
-                    borderColor={isSelected ? "$primaryDefault" : "$gray300"}
+                    borderColor={isSelected ? "$primaryDefault" : "$border200"}
                     rounded={20}
                     mb="$3"
-                    bgColor="$white"
+                    bgColor="$background0"
                   >
                     <HStack
                       alignItems="center"
                       justifyContent="space-between"
                       borderBottomWidth={isSelected ? 1 : 0}
-                      borderBottomColor={"$gray300"}
+                      borderBottomColor={"$border200"}
                       p="$4"
                     >
                       <HStack alignItems="center" gap="$3">
@@ -179,10 +179,10 @@ export const CardSelection = ({
                         )}
                         <CardIcon width={34} height={34} />
                         <VStack>
-                          <Text fontSize={18} color="$black" bold>
+                          <Text fontSize={18} color="$text700" bold>
                              {t("cardSelection.credit")}
                           </Text>
-                          <Text fontSize={16} color="$gray600">
+                          <Text fontSize={16} color="$text700">
                             {paymentMethod.cardBrand} crédito ••••
                             {paymentMethod.last4}
                           </Text>
@@ -193,10 +193,10 @@ export const CardSelection = ({
                     {isSelected && (
                       <VStack gap="$3" p="$4">
                         <VStack gap="$2">
-                          <Text fontSize={17.5} bold color="$black">
+                          <Text fontSize={17.5} bold color="$text700">
                              {t("cardSelection.installments")}
                           </Text>
-                          <Input borderColor="$gray300">
+                          <Input borderColor="$border200">
                             <InputField
                               value={selectedInstallments}
                               onChangeText={handleInstallmentsChange}

@@ -32,10 +32,10 @@ const StyledContent = styled(
     borderTopRightRadius: '$3xl',
     h: '$full',
     p: '$2',
-    bg: '$white',
+    bg: '$red',
 
     _sectionHeaderBackground: {
-      bg: '$white',
+      bg: '$red',
     },
 
     defaultProps: {

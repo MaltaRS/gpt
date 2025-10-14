@@ -24,6 +24,7 @@ import { PaymentMethodsDetails } from "./PaymentMethodsDetails";
 import { Title, Description, Tag, Label } from "../typography";
 import { HeaderModal } from "../ui/HeaderModal";
 
+
 type ReceiptProps = {
     showReceipt: boolean;
     handleCloseReceipt: () => void;
@@ -53,6 +54,8 @@ export const Receipt = ({
     successfullAt,
 }: ReceiptProps) => {
     const { t } = useTranslation();
+    const iconColor = useToken("colors", "iconColor");
+    
 
     return (
         <Actionsheet
@@ -61,7 +64,7 @@ export const Receipt = ({
             zIndex={999}
         >
             <ActionsheetBackdrop/>
-            <ActionsheetContent>
+            <ActionsheetContent bgColor="$background0">
                
        
             <HeaderModal
@@ -76,7 +79,7 @@ export const Receipt = ({
                 rounded="$full"
                 onPress={() => {}}
                 >
-                <Download size={20} color={Colors.gray700} />
+                <Download size={20} color={iconColor} />
                 </Pressable>
             }
             />
