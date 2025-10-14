@@ -4,6 +4,7 @@ import { X } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import { formatCurrency } from "@/utils/formatters";
 import { useTranslation } from "react-i18next";
+import { Paragraph, Title } from "../typography";
 
 interface InsufficientBalanceModalProps {
     isOpen: boolean;
@@ -19,6 +20,8 @@ export const InsufficientBalanceModal = ({
     availableBalance,
 }: InsufficientBalanceModalProps) => {
     const { t } = useTranslation();
+    const iconColor = useToken("colors", "iconColor");
+    
 
     const formattedRequiredAmount = formatCurrency(requiredAmount / 100);
     const formattedAvailableBalance = formatCurrency(availableBalance / 100);
@@ -27,7 +30,7 @@ export const InsufficientBalanceModal = ({
         <AlertDialog isOpen={isOpen} onClose={onClose}>
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$white"
+                bgColor="$background0"
                 borderRadius={20}
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}
@@ -41,32 +44,24 @@ export const InsufficientBalanceModal = ({
                         justifyContent="space-between"
                         width="100%"
                     >
-                        <Text
-                            fontSize={20}
-                            fontFamily="$Inter_600SemiBold"
+                        <Title
                             color="$gray800"
                         >
                             {t(
                                 "donation.insufficientBalance.title",
                                 "Saldo Insuficiente",
                             )}
-                        </Text>
+                        </Title>
                         <AlertDialogCloseButton
                             bg="$gray100"
                             borderRadius="$full"
                         >
-                            <X size={20} color={Colors.gray800} />
+                            <X size={20} color={iconColor} />
                         </AlertDialogCloseButton>
                     </HStack>
                 </AlertDialogHeader>
                 <AlertDialogBody mb="$1">
-                    <Text
-                        textAlign="center"
-                        fontSize="$md"
-                        color="$gray800"
-                        fontFamily="$Inter_400Regular"
-                        lineHeight="$sm"
-                    >
+                    <Paragraph >
                         {t(
                             "donation.insufficientBalance.message",
                             "Você não possui saldo suficiente para realizar esta doação. Seu saldo atual é {{balance}} e o valor necessário é {{amount}}.",
@@ -75,7 +70,7 @@ export const InsufficientBalanceModal = ({
                                 amount: formattedRequiredAmount,
                             },
                         )}
-                    </Text>
+                    </Paragraph>
                 </AlertDialogBody>
                 <AlertDialogFooter>
                     <Button
