@@ -158,7 +158,7 @@ export default function DonationInstitutionValueScreen() {
             <Pressable
               key={amount}
               onPress={() => handlePredefinedAmountPress(amount)}
-              bgColor={isSelected ? "$primaryLight" : "$gray100"}
+              bgColor={isSelected ? "$primaryLight" : "$background100"}
               px="$4"
               py="$2"
               rounded="$full"
@@ -170,7 +170,7 @@ export default function DonationInstitutionValueScreen() {
               shadowRadius={1.5}
               minWidth="$20"
             >
-              <TabText color={isSelected ? "$primaryDefault" : ""}>
+              <TabText color={isSelected ? "$primaryDefault" : "$gray300"}>
                 R$ {amount.toFixed(2).replace(".", ",")}
               </TabText>
             </Pressable>
@@ -310,7 +310,8 @@ export default function DonationInstitutionValueScreen() {
         </Box>
       </FormProvider>
 
-      <Modal visible={showModal} transparent animationType="fade" onRequestClose={() => setShowModal(false)}>
+      <Modal 
+      visible={showModal} transparent animationType="fade" onRequestClose={() => setShowModal(false)}  >
         <TouchableWithoutFeedback onPress={() => setShowModal(false)}>
           <View style={styles.overlay}>
             <TouchableWithoutFeedback>

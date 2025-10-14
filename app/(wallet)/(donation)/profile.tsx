@@ -244,7 +244,7 @@ export default function ProfileInstitution() {
                     />
 
                     <HStack
-                        backgroundColor="$gray100"
+                        backgroundColor="$background100"
                         p="$1"
                         borderRadius="$full"
                         alignItems="center"
@@ -278,7 +278,7 @@ export default function ProfileInstitution() {
                 bottom={0}
                 left={0}
                 right={0}
-                backgroundColor="$white"
+                backgroundColor="$background0"
                 p="$3"
                 pb="$6"
             >

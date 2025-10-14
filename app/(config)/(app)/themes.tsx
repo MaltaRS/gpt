@@ -12,6 +12,7 @@ import {
   HStack,
   Pressable,
   VStack,
+  Text
 } from "@/gluestackComponents";
 import { Sun, Moon, Smartphone } from "lucide-react-native";
 import { ConfigTitle } from "@/components/typography";
@@ -149,8 +150,8 @@ function CheckboxRow({
           {IconLeft ? <IconBox icon={IconLeft} color="$text900" /> : null}
           <ConfigTitle
             size="md"
-            fontWeight={checked ? "$medium" : "$normal"}
-            color={checked ? "$text900" : "$text700"}
+            fontWeight={checked ? "bold" : "$normal"}
+            color={checked ? undefined : undefined }
           >
             {label}
           </ConfigTitle>
@@ -160,16 +161,15 @@ function CheckboxRow({
           width="$5"
           height="$5"
           borderRadius="$xl"
-          borderWidth={2}
           borderColor={checked ? "$primaryBlue" : "$gray300"}
           alignItems="center"
           justifyContent="center"
           bg={checked ? "$primaryBlue" : "transparent"}
         >
           {checked ? (
-            <ConfigTitle size="xs" color="$white">
+            <Text size="xs" color="$white" >
               ✓
-            </ConfigTitle>
+            </Text>
           ) : null}
         </Box>
       </HStack>

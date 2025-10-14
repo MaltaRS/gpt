@@ -50,6 +50,7 @@ import {
 
 export default function ListInstitution() {
   const [gray400, gray800, primaryDefault, secondary500] = useToken('colors', ['gray400', 'gray800', 'primaryDefault', 'secondary500']);
+  const iconColor = useToken("colors", "iconColor");
 
   const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const router = useRouter();
@@ -230,7 +231,7 @@ export default function ListInstitution() {
         textAlign="center"
         fontFamily="$Inter_500Medium"
         fontSize={16}
-        color={gray800}
+        color="$white"
         lineHeight={24}
       >
         {t("donations.title")}
@@ -244,7 +245,7 @@ export default function ListInstitution() {
             params: { category:  t("donations.title") },
           })
         }>
-            <MaterialCommunityIcons name="help-circle-outline" size={22} color={gray800} />
+            <MaterialCommunityIcons name="help-circle-outline" size={22} color={iconColor} />
               
           </Pressable>
       
