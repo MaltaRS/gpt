@@ -35,7 +35,7 @@ const StyledContent = styled(
     bg: '$red',
 
     _sectionHeaderBackground: {
-      bg: '$red',
+      bg: '$red',    // modais respostas mensagem obrigatória
     },
 
     defaultProps: {
