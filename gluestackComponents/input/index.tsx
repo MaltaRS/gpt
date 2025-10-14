@@ -6,13 +6,13 @@ const StyledRoot = styled(
   View,
   {
     borderWidth: 1,
-    bg: "$background100", 
-    borderColor: "$gray300",
+    bg: "$surface", 
+    borderColor: "$border200",
     borderRadius: "$lg",
     flexDirection: "row",
     overflow: "hidden",
     alignContent: "center",
-    pl: 20, 
+    pl: 0, 
 
     ":hover": {
       borderColor: "$border400",
@@ -26,7 +26,7 @@ const StyledRoot = styled(
     ":disabled": {
       opacity: 0.4,
       ":hover": {
-        borderColor: "$background300",
+        borderColor: "$border200",
       },
     },
 
@@ -35,7 +35,7 @@ const StyledRoot = styled(
       px: "$3",
     },
     _icon: {
-      color: "$text500",
+      color: "$textSecondary",
     },
 
     variants: {
@@ -254,9 +254,9 @@ const StyledInputField = styled(
   TextInput,
   {
     flex: 1,
-    color: "$gray700",
+    color: "$textPrimary",
     props: {
-      placeholderTextColor: "$gray500",
+      placeholderTextColor: "$textSecondary",
       fontFamily: "$Inter_400Regular",
     },
     _web: {

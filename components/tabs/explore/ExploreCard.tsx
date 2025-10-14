@@ -272,7 +272,7 @@ export const ExploreCard = ({
           <VStack alignItems="center" w="$full" >
             <HStack alignItems="center" justifyContent="center" gap="$1" flexWrap="wrap">
               <Pressable onPress={onPress}>
-                <ProfileName numberOfLines={1} style={{ maxWidth: 1230, lineHeight: 18 }}>
+                <ProfileName numberOfLines={1} style={{ maxWidth: 120, lineHeight: 18 }}>
                   {name}
                 </ProfileName>
               </Pressable>

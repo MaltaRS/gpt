@@ -491,19 +491,20 @@ const lightColors = {
     textPrimary: "#262626",           // cor do texto principal 
     textSecondary: "#8C8C8C",        // cor do texto secundária 
     overlay: "#FFFFFF0F",            // background 6% opacidade  [botão curtir, ]
+    tabText: "#374151",
   
 } as const;
 const darkColors = {
-  white: "#262626",           // tom escurecgido
+  white: "#000",           // tom escurecgido
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
-  iconColor: "#E6E6E6",       // icon color dark mode
+  iconColor: "#A3A3A3",       // icon color dark mode
   border:  "#1C1C1E",         // bordas cad explorer
   border200: "#2C2C2E",
   surface: "#1C1C1E",         // fundo cards 
   text600: "#F9FAFB",
   text700: "#F9FAFB",
-  textPrimary: "#D1D5DB",     // cor do texto principal dark
+  textPrimary: "#A3A3A3",     // cor do texto principal dark "#D1D5DB", 
   textSecondary: "#A3A3A3",   // cor do texto secundário dark
   bluePrimary: "#0087CC",
   primaryDefault: "rgba(0,136,204,0.85)",
@@ -514,6 +515,7 @@ const darkColors = {
   background200: "#2C2C2E",    
   overlay: "#0000000F", 
   primaryBlue: "#00A8FF",        // background 6% opacidade  [botão curtir, ]
+  tabText: "#A3A3A3",
 
          // guardei bachup np
   

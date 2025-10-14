@@ -32,7 +32,7 @@ export const Price: React.FC<PriceProps> = ({
 
   return (
     <Text
-      role="price" // sem default no Text → respeita o size abaixo
+      role="price" 
       size={size ?? sizeByVariant[variant]}
       weight="semibold"
       numberOfLines={numberOfLines}

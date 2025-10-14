@@ -16,7 +16,7 @@ export type TabButtonProps = TabTriggerSlotProps & {
   user: User | null | undefined;
 };
 
-const ICON_COLOR_TOKEN = "text700" as const; 
+const ICON_COLOR_TOKEN = "iconColor" as const; 
 
 export const TabButton = forwardRef<any, TabButtonProps>(
   ({ user, icon = "explore", children, isFocused, ...props }, ref) => {
@@ -31,7 +31,7 @@ export const TabButton = forwardRef<any, TabButtonProps>(
     } as const;
 
     return (
-      <Pressable {...props} hitSlop={16} ref={ref}>
+      <Pressable {...props} hitSlop={16} ref={ref} >
         <Box alignItems="center" py="$2" px="$2" >
           {icons[icon] || null}
 

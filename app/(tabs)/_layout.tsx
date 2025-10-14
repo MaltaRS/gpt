@@ -117,9 +117,11 @@ export default function TabLayout() {
                     py="$2"
                     px="$8"
                     bg="$surface"
+                    borderTopLeftRadius={18}
+                    borderTopRightRadius={18}
                     elevation={12}
                     sx={{
-                        shadowColor: "$background900",
+                        shadowColor: "$black",
                         shadowOffset: { width: 0, height: 2 },
                         shadowOpacity: 0.25,
                         shadowRadius: 3.84,
@@ -134,7 +136,7 @@ export default function TabLayout() {
                         left="$1/2"
                         transform={[{ translateX: "-6%" }]}
                         elevation={120}
-                        bg="$background0"
+                        bg="$surface"
                         h={36}
                         w={72}
                         borderBottomLeftRadius="$full"

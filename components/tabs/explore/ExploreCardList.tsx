@@ -115,9 +115,7 @@ const isNewUser = (createdAt?: string): boolean => {
   return Date.now() - created < THIRTY_DAYS;
 };
 
-// --- helpers ---
 
-// Inferência estrita: HE -> MALE; SHE -> FEMALE (case-insensitive)
 function inferGenderFromPronounsStrict(
   p?: "HE" | "SHE" | string | null
 ): "MALE" | "FEMALE" | undefined {
@@ -128,7 +126,6 @@ function inferGenderFromPronounsStrict(
   return;
 }
 
-// Remove artigo inicial em PT: o, a, os, as
 function stripLeadingArticle(label: string): string {
   return label.replace(/^\s*(o|a|os|as)\s+/i, "");
 }
@@ -141,7 +138,7 @@ export const ExploreCardList = ({
   tags,
   price,
   gender,
-  pronouns,            // <<< agora usamos pronouns
+  pronouns,            
   averageRating,
   ratingCount,
   createdAt,

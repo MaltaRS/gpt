@@ -13,7 +13,7 @@ import {
 
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Heart } from "lucide-react-native";
-import { Caption, Paragraph, ProfileName, Tag } from "@/components/typography";
+import { Caption, Paragraph, ProfileName, Tag, SubTitle } from "@/components/typography";
 
 import { useDateFormatters } from "@/utils/dateFormat";
 import { useOnlineUsersStore } from "@/stores/onlineUsersStore";
@@ -117,14 +117,14 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
               )}
             </HStack>
 
-            <Tag size="sm" color="$text500">
+            <SubTitle>
               @{username}
-            </Tag>
+            </SubTitle>
 
             {lastAccessAt && (
-              <Paragraph size="xs" color="$text400">
+              <Tag>
                 {t("profileHeader.lastConnection")} {formatLastAccess(lastAccessAt)}
-              </Paragraph>
+              </Tag>
             )}
           </VStack>
         </HStack>

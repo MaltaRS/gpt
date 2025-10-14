@@ -34,7 +34,7 @@ import { z } from "zod";
 
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal";
 import { ProfilePhotoSheet } from "@/components/ui/ProfilePhotoSheet";
-import { ConfigItem } from "@/components/tabs/config/ConfigItem";
+import { ConfigItem } from "@/components/config/ConfigItem";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 
 import { useAuth } from "@/Context/AuthProvider";
