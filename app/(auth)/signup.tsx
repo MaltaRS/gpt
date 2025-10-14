@@ -1037,7 +1037,7 @@ const SignUp = () => {
 
                             <Button
                                 variant="outline"
-                                bgColor="$white"
+                                bgColor="$background0"
                                 onPress={handleBasicFlowComplete}
                             >
                                 <ButtonText color="$primaryDefault">
