@@ -56,7 +56,7 @@ const AccountType = () => {
 
     const white = useToken("colors", "white");
     const gray600  = useToken("colors", "gray600");
-    const gray500 = useToken("colors", "gray500");
+    const border200 = useToken("colors", "border200");
 
 
     const { mutate: updateUserProfile, isPending: isUpdatingProfile } =
@@ -200,14 +200,14 @@ const AccountType = () => {
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
-            borderColor={isSelected ? "$primaryBlue" : "$gray200"}
+            borderColor={isSelected ? "$primaryBlue" : "$border200"}
             borderRadius="$xl"
             p="$4"
             bg={isSelected ? "$background0" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$primaryBlue" : "$gray100"}
+                    bg={isSelected ? "$primaryBlue" : "$surface"}
                     p="$3"
                     borderRadius="$full"
                 >
@@ -226,8 +226,8 @@ const AccountType = () => {
                     width="$5"
                     height="$5"
                     borderRadius="$full"
-                    borderWidth={1}
-                    borderColor={isSelected ? "$primaryDefault" : "$gray300"}
+                    borderWidth={2}
+                    borderColor={isSelected ? "$primaryDefault" : "$border200"}
                     bg={isSelected ? "$primaryBlue" : "transparent"}
                     alignItems="center"
                     justifyContent="center"

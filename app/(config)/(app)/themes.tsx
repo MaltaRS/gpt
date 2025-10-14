@@ -1,21 +1,22 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useMemo, useCallback, useState } from "react";
 import { StyleSheet } from "react-native";
 import { useTranslation } from "react-i18next";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { useAppColorMode } from "@/src/theme/ColorModeProvider";
 import { IconBox } from "@/components/ui";
+import {ConfigTitle } from "@/components/typography";
 
 import {
   Box,
   Divider,
   HStack,
+  Icon,
   Pressable,
+  Text,
   VStack,
-  Text
 } from "@/gluestackComponents";
 import { Sun, Moon, Smartphone } from "lucide-react-native";
-import { ConfigTitle } from "@/components/typography";
 
 type Mode = "light" | "dark" | "system";
 
@@ -28,6 +29,9 @@ export default function ThemeScreen() {
   useEffect(() => {
     setIsSystemSwitchOn(preference === "system");
   }, [preference]);
+
+  useEffect(() => {
+  }, [preference, effectiveMode]);
 
   const handleToggleSystem = useCallback(
     async (value: boolean) => {
@@ -97,8 +101,10 @@ function ConfigRowWithSwitch({
   return (
     <HStack alignItems="center" justifyContent="space-between" bg="$background0" py="$4">
       <HStack alignItems="center" space="md">
-        {IconLeft ? <IconBox icon={IconLeft} color="$text900" /> : null}
-        <ConfigTitle size="md">{title}</ConfigTitle>
+          <IconBox>
+            <Icon as={IconLeft} color="$iconColor"  />
+          </IconBox>
+        <ConfigTitle >{title}</ConfigTitle>
       </HStack>
 
       <Pressable
@@ -107,13 +113,9 @@ function ConfigRowWithSwitch({
         accessibilityState={{ checked: value }}
         aria-label={title}
       >
-        <Box
-          bg={value ? "$primaryDefault" : "$gray200"}
-          rounded="$full"
-          style={styles.switchContainer}
-        >
+        <Box bg={value ? "$primaryDefault" : "$background200"} rounded="$full" style={styles.switchContainer}>
           <Box
-            bg="$background0"
+            bg={value ? "$surface"  : "$background0" }
             rounded="$full"
             position="absolute"
             style={[styles.switchThumb, { transform: [{ translateX: value ? 18 : 2 }] }]}
@@ -147,11 +149,14 @@ function CheckboxRow({
     >
       <HStack justifyContent="space-between" alignItems="center">
         <HStack alignItems="center" space="md">
-          {IconLeft ? <IconBox icon={IconLeft} color="$text900" /> : null}
+          {IconLeft ? (
+            <IconBox style={styles.iconContainer} bg="$background100">
+              <Icon as={IconLeft} size="md" color="$gray800" />
+            </IconBox>
+          ) : null}
           <ConfigTitle
-            size="md"
-            fontWeight={checked ? "bold" : "$normal"}
-            color={checked ? undefined : undefined }
+            fontWeight={checked ? "$medium" : "$normal"}
+            color={checked ? "$textSecondary" : "$textPrimary"}
           >
             {label}
           </ConfigTitle>
@@ -161,25 +166,32 @@ function CheckboxRow({
           width="$5"
           height="$5"
           borderRadius="$xl"
-          borderColor={checked ? "$primaryBlue" : "$gray300"}
+          borderWidth={2}
+          borderColor={checked ? "$primaryBlue" : "$border200"}
           alignItems="center"
           justifyContent="center"
           bg={checked ? "$primaryBlue" : "transparent"}
         >
           {checked ? (
-            <Text size="xs" color="$white" >
+            <Text size="xs" color="$white">
               ✓
             </Text>
           ) : null}
         </Box>
       </HStack>
 
-      {withDivider ? <Divider mt="$3" /> : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  iconContainer: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   switchContainer: {
     width: 40,
     height: 24,

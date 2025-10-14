@@ -4,6 +4,8 @@ import { useRouter } from "expo-router";
 import { Text, VStack, HStack, Box, useToken } from "@/gluestackComponents";
 import { formatCurrency } from "@/utils/formatters";
 import { useDateFormatters } from "@/utils/dateFormat";
+import { ProfileName,Label, SubTitle, Paragraph, Tag as TextTag, Title, Text as GText, Description } from "@/components/typography";
+
 import { getTransactionCategory } from "./transactionUtils";
 import { useTranslation } from "react-i18next";
 import { IconBox } from "../ui";
@@ -29,7 +31,7 @@ export const TransactionCard = ({
   transaction,
   onPress,
   showRelativeTime = true,
-  maxDescriptionWidth = 200,
+  maxDescriptionWidth = 240,
 }: TransactionCardProps) => {
   const router = useRouter();
   const { t } = useTranslation();
@@ -107,28 +109,24 @@ export const TransactionCard = ({
           <HStack justifyContent="space-between" alignItems="center">
             <VStack>
               <HStack alignItems="center" gap="$1">
-                <Text
+                <Label 
                   maxWidth={maxDescriptionWidth}
-                  size="sm"
-                  lineHeight="$xs"
-                  fontFamily="$Inter_500Medium"
-                  color="$text900"
                   numberOfLines={1}
+                  
                 >
                   {getTransactionTitle()}
-                </Text>
+                </Label>
               </HStack>
 
-              <Text
+              <GText
+                role="subTitle"
                 maxWidth={maxDescriptionWidth}
-                fontSize="$xs"
-                color="$text500"
-                lineHeight="$xs"
-                fontFamily="$Inter_400Regular"
+                size="sm"
                 numberOfLines={1}
+                
               >
                 {transaction.description || t("transactionCard.transaction")}
-              </Text>
+              </GText>
             </VStack>
           </HStack>
 
@@ -136,13 +134,13 @@ export const TransactionCard = ({
             <Text
               fontFamily="$Inter_500Medium"
               size="sm"
-              color={isNegative ? "$negative" : "$text900"}
+              color={isNegative ? "$negative" : "$textPrimary"}
             >
               {isNegative ? `- ${formattedAmount}` : `+ ${formattedAmount}`}
             </Text>
-            <Text size="2xs" color="$text500" fontFamily="$Inter_400Regular">
+            <GText size="xs">
               {showRelativeTime ? getRelativeTime(transaction.createdAt) : transaction.createdAt}
-            </Text>
+            </GText>
           </VStack>
         </HStack>
       </HStack>

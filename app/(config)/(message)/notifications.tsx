@@ -157,7 +157,7 @@ const ConfigNotifications = () => {
 
         <Box
           style={styles.switchContainer}
-          bg={value ? "$primaryBlue" : "$gray200"}
+          bg={value ? "$primaryDefault" : "$background200"}
           borderWidth={0}
         >
           <Box
@@ -165,7 +165,8 @@ const ConfigNotifications = () => {
               styles.switchThumb,
               { transform: [{ translateX: value ? 16 : 2 }] },
             ]}
-            bg="$white"
+            bg={value ? "$surface"  : "$background0" }
+           
           />
         </Box>
       </HStack>

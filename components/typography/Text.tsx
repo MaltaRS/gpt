@@ -54,12 +54,12 @@ const fontByWeight: Record<TWeight, string> = {
 const defaultSizeByRole: Partial<Record<TRole, TSize>> = {
   body: "md",
   paragraph: "md",
-  label: "sm",
+  label: "md",
   caption: "xs",
   button: "md",
   title: "lg",
   subTitle: "md",
-  configTitle: "lg",
+  configTitle: "lg", 
   tag: "xs",
   tabText: "sm",     
   description: "sm",
@@ -89,9 +89,9 @@ const defaultColorByRole: Partial<Record<TRole, string>> = {
   caption: "$text500",
   button: "$textPrimary",
   title: "$textPrimary",
-  subTitle: "$textSecondary",
+  subTitle: "$textSecondary", 
   configTitle: "$textPrimary",
-  tag: "$textSecondary",
+  tag: "$text700",
   tabText: "$tabText",
   price: "$white",
   description: "$textSecondary",
@@ -127,16 +127,18 @@ export const Text: React.FC<BaseTextProps> = ({
 
   const fontFamily = fontByWeight[resolvedWeight];
 
-  // Prioridade de size: role -> sizeMap -> size -> "md"
-  const finalSize: TSize =
-    (defaultSizeByRole[role] as TSize | undefined) ??
-    sizeMap[size] ??
-    size ??
-    "md";
 
+  const finalSize: TSize =
+    (size as TSize | undefined) ??
+    (defaultSizeByRole[role] as TSize | undefined) ??
+    "md";
+  
   const finalLineHeight: TSize = lineHeight
     ? lineHeightMap[lineHeight]
     : lineHeightMap[finalSize];
+
+
+
 
   const finalColor = color ?? defaultColorByRole[role] ?? "$text900";
 

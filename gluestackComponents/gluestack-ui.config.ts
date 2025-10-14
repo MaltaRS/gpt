@@ -352,7 +352,6 @@ const lightColors = {
   text500: "#8C8C8C",
   
   
-  text800: "#404040",
   text900: "#262626",
   text950: "#171717",
 
@@ -488,14 +487,15 @@ const lightColors = {
     primaryBlue: "#00A8FF",
     text600: "#737373",              // tags
     text700: "#374151",               // cor tags, 
-    textPrimary: "#262626",           // cor do texto principal 
+    text800: "#1F2937",
+    textPrimary: "#404040",           // cor do texto principal 
     textSecondary: "#8C8C8C",        // cor do texto secundária 
     overlay: "#FFFFFF0F",            // background 6% opacidade  [botão curtir, ]
     tabText: "#374151",
   
 } as const;
 const darkColors = {
-  white: "#000",           // tom escurecgido
+  white:  "#F5F5F4",          // tom escurecgido  
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
   iconColor: "#A3A3A3",       // icon color dark mode
@@ -503,9 +503,10 @@ const darkColors = {
   border200: "#2C2C2E",
   surface: "#1C1C1E",         // fundo cards 
   text600: "#F9FAFB",
-  text700: "#F9FAFB",
+  text700: "#A3A3A3",
+  text800: "#F9FAFB",
   textPrimary: "#A3A3A3",     // cor do texto principal dark "#D1D5DB", 
-  textSecondary: "#A3A3A3",   // cor do texto secundário dark
+  textSecondary: "#828282",   // cor do texto secundário dark
   bluePrimary: "#0087CC",
   primaryDefault: "rgba(0,136,204,0.85)",
   primaryLight12: "#1F00A8FF",
@@ -523,7 +524,6 @@ const darkColors = {
 
   text950: "#FCFCFC",
   text900: "#F9FAFB",
-  text800: "#F5F5F4",
   text500: "#9CA3AF",
   text400: "#6B7280",
   text300: "#4B5563",

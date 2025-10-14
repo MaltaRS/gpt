@@ -255,7 +255,7 @@ export const ExploreCard = ({
         p="$2"
         bg="$surface"
         borderColor="$border"
-        borderWidth={0.8}
+        borderWidth={1}
         rounded={14}
         overflow="hidden"
         position="relative"
@@ -272,7 +272,7 @@ export const ExploreCard = ({
           <VStack alignItems="center" w="$full" >
             <HStack alignItems="center" justifyContent="center" gap="$1" flexWrap="wrap">
               <Pressable onPress={onPress}>
-                <ProfileName numberOfLines={1} style={{ maxWidth: 120, lineHeight: 18 }}>
+                <ProfileName numberOfLines={1} style={{ maxWidth: 180, lineHeight: 18 }}>
                   {name}
                 </ProfileName>
               </Pressable>

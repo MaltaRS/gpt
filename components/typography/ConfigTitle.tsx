@@ -10,7 +10,7 @@ export const ConfigTitle: React.FC<ConfigTitleProps> = ({ uppercase = false, chi
     uppercase && typeof children === "string" ? children.toUpperCase() : children;
 
   return (
-    <Text role="configTitle" {...rest}>
+    <Text role="configTitle"  size="lg" {...rest}>
       {content}
     </Text>
   );

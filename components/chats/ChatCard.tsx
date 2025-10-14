@@ -138,7 +138,7 @@ export const ChatCard = ({
         </Avatar>
 
         <VStack flex={1}>
-          <ProfileName size="md">{displayName}</ProfileName>
+          <ProfileName size="md" color="$textPrimary">{displayName}</ProfileName>
 
           <HStack alignItems="center">
             {messages.length > 1 ? (
@@ -155,21 +155,21 @@ export const ChatCard = ({
             ) : lastMessage?.image ? (
               <Fragment>
                 <ImageSquare width={14} height={14} color="$gray500" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$iconColor">
                   {t("chatCard.image", "Imagem")}
                 </Text>
               </Fragment>
             ) : lastMessage?.video ? (
               <Fragment>
                 <Camera width={16} height={16} color="$gray500" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$iconColor">
                   {t("chatCard.video", "Vídeo")}
                 </Text>
               </Fragment>
             ) : lastMessage?.document ? (
               <Fragment>
                 <Paperclip size={16} color="$gray500" />
-                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$gray500">
+                <Text ml="$1" fontFamily="$arialBody" size="sm" color="$iconColor">
                   {t("chatCard.document", "Documento")}
                 </Text>
               </Fragment>
@@ -200,7 +200,7 @@ export const ChatCard = ({
           </HStack>
         </VStack>
 
-        <Text fontFamily="$Inter_400Regular" size="xs" color="$gray600">
+        <Text fontFamily="$Inter_400Regular" size="sm" color="$textPrimary">
           {formatMessageTime(lastMessage?.createdAt ?? chat.createdAt)}
         </Text>
       </HStack>

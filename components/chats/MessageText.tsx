@@ -67,8 +67,8 @@ export const MessageText = ({
                     <Paragraph
                         key={index}
                         size={preview ? "sm" : "md"}
-                        color={preview ? "$gray500" : "$gray800"}
-                        weight={part.bold ? "bold" : "normal"}
+                        color={preview ? "$textPrimary" : "$gray600"}
+                        weight={part.bold ? "medium" : "regular"}
                     >
                         {part.text}
                     </Paragraph>

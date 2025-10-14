@@ -16,7 +16,7 @@ export const SubTitle: React.FC<SubTitleProps> = ({
       : children;
 
   return (
-    <Text role="SubTitle" size="md" weight="regular" {...rest}>
+    <Text role="subTitle" weight="regular" {...rest}>
       {content}
     </Text>
   );

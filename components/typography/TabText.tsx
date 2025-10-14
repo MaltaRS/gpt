@@ -5,7 +5,8 @@ export interface TabTextProps extends Omit<BaseTextProps, "role" | "weight" | "s
 
 export const TabText: React.FC<TabTextProps> = ({ children, ...rest }) => (
   <Text
-    role="tabText"      
+    role="tabText" 
+    size="sm"     
     numberOfLines={1}
     {...rest}
   >

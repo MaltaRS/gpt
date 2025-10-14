@@ -218,7 +218,7 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
               <GSIcon as={X} size="xs" color="$primaryDefault" />
             </Pressable>
           ) : (
-            <GSIcon as={ChevronDown} size="xs" color="$text700" />
+            <GSIcon as={ChevronDown} size="xs" color="$iconColor" />
           )}
         </View>
       </TouchableOpacity>

@@ -77,8 +77,7 @@ const LanguageItem = ({
           {getFlag(code)}
         </Box>
         <ConfigTitle
-          size="md"
-          color={isSelected  ? "$gray400" : "$gray800"}
+          color={isSelected  ? "$primaryBlue" : "$textPrimary"}
           fontFamily={isSelected ? "$Inter_300Light" : "$Inter_400Regular"}
           flex={1}
         >

@@ -10,7 +10,7 @@ export const Title: React.FC<TitleProps> = ({ uppercase = false, children, ...re
     uppercase && typeof children === "string" ? children.toUpperCase() : children;
 
   return (
-    <Text role="title" {...rest}>
+    <Text role="title"  size="lg"{...rest}>
       {content}
     </Text>
   );

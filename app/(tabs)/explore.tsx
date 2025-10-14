@@ -224,13 +224,13 @@ const ExploreScreen = () => {
           <Icon
             as={SearchIcon}
             size="xl"
-            color={isSearchIconActive ? "$primaryDefault" : "$text800"}
+            color={isSearchIconActive ? "$primaryDefault" : "$iconColor"}
           />
         </Pressable>
 
         <Pressable onPress={onPressNotifications}>
           <Box position="relative">
-            <Icon as={Bell} size="xl" color="$text800" />
+            <Icon as={Bell} size="xl" color="$iconColor" />
             {notificationsCount > 0 && (
               <Box
                 position="absolute"
