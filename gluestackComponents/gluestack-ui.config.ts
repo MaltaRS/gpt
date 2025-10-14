@@ -493,8 +493,8 @@ const lightColors = {
     overlay: "#FFFFFF0F",            // background 6% opacidade  [botão curtir, ]
     tabText: "#374151",
 
-    backgroundChatUser: "#374151",
-    backgroundChatProfessional: "#374151",
+    backgroundChatUser: "#525252",
+    backgroundChatProfessional: "#00a8ff",
     backgroundAvatar: '#E5E7EB',
 
 
@@ -524,10 +524,9 @@ const darkColors = {
   overlay: "#0000000F", 
   primaryBlue: "#00A8FF",        // background 6% opacidade  [botão curtir, ]
   tabText: "#A3A3A3",
-
-  backgroundChatUser: "red",
+  backgroundChatUser: "#D1D5DB",
   backgroundChatProfessional: "#374151",
-  backgroundAvatar: '#E5E7EB',
+  backgroundAvatar: '#4B5563',
 
 
          // guardei bachup np
