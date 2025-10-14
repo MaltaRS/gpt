@@ -1,8 +1,8 @@
-import React, { useState, Dispatch, SetStateAction } from "react";
+import React, { useState, Dispatch, SetStateAction,  } from "react";
 
 import { useRouter } from "expo-router";
 
-import { Pressable } from "@/gluestackComponents";
+import { Pressable, useToken } from "@/gluestackComponents";
 
 import { useMutation } from "@tanstack/react-query";
 
@@ -32,6 +32,7 @@ export const BackLeft = ({
     isAccountTypeStep,
     onExitAdvanced,
 }: BackLeftProps) => {
+    const iconColor = useToken("colors", "iconColor");
     const router = useRouter();
     const { user: googleUser, signOut } = useGoogleAuth();
     const { setNeedsAdvancedSetup } = useSignupStore();
@@ -108,10 +109,10 @@ export const BackLeft = ({
                 alignItems="center"
                 justifyContent="center"
                 rounded="$full"
-                bgColor="$background0"
+                bgColor="$background100"
                 onPress={verifyIfShouldGoBack}
             >
-                <ArrowLeft size={20} color="$text900" />
+                <ArrowLeft size={20} color={iconColor} />
             </Pressable>
             <ConfirmationModal
                 isOpen={showConfirmation}

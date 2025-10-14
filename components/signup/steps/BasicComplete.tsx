@@ -4,6 +4,7 @@ import { VStack, Heading, Text, Box } from "@/gluestackComponents";
 import { useTranslation } from "react-i18next";
 
 import LogoDimber from "@/assets/icons/LogoDimber.svg";
+import { Paragraph, Title } from "@/components/typography";
 
 export const StepBasicFlowComplete = memo(() => {
     const { t } = useTranslation();
@@ -14,39 +15,38 @@ export const StepBasicFlowComplete = memo(() => {
                 <Box>
                     <LogoDimber height={40} width={160} />
                 </Box>
-                <Heading size="2xl" textAlign="center" color="$black">
+                <Title size="2xl" textAlign="center" color="$textPrimary">
                     {t("stepBasicFlowComplete.title")}
-                </Heading>
+                </Title>
 
                 <VStack gap="$3" alignItems="center">
-                    <Text textAlign="center" size="md" lineHeight="$md">
+                    <Paragraph textAlign="center" size="md" >
                         {t("stepBasicFlowComplete.successMessage.part1")}{" "}
-                        <Text fontWeight="$bold" color="$textDark900">
+                        <Paragraph fontWeight="$bold" color="$textDark900">
                             {t("stepBasicFlowComplete.successMessage.basicRegistration")}
-                        </Text>{" "}
+                        </Paragraph>{" "}
                         {t("stepBasicFlowComplete.successMessage.part2")}{" "}
-                        <Text color="$primaryDefault" fontWeight="$bold">
+                        <Paragraph color="$primaryDefault" fontWeight="$bold">
                             Dimber
-                        </Text>
+                        </Paragraph>
                         .
-                    </Text>
+                    </Paragraph>
 
-                    <Text textAlign="center" size="md" lineHeight="$md">
+                    <Paragraph textAlign="center" size="md" >
                         {t("stepBasicFlowComplete.advancedQuestion.part1")}{" "}
-                        <Text fontWeight="$bold" color="$textDark900">
+                        <Paragraph fontWeight="$bold" color="$textDark900">
                             {t("stepBasicFlowComplete.advancedQuestion.advancedRegistration")}
-                        </Text>
+                        </Paragraph>
                         ?
-                    </Text>
+                    </Paragraph>
 
-                    <Text
+                    <Paragraph
                         textAlign="center"
-                        color="$textDark600"
+                        color="$bluePrimary"
                         size="sm"
-                        lineHeight="$sm"
                     >
                         {t("stepBasicFlowComplete.description")}
-                    </Text>
+                    </Paragraph>
                 </VStack>
             </VStack>
         </VStack>

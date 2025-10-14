@@ -4,7 +4,7 @@ import {VStack, ScrollView, Pressable, Text, HStack, Box, useToken} from "@/glue
 import { MaskedInput } from "@/components/ui/MaskedInput";
 import { CalendarIcon } from "lucide-react-native";
 import { useFormContext, Controller } from "react-hook-form";
-import { Heading, Paragraph } from "@/components/typography";
+import { Heading, Paragraph, Title } from "@/components/typography";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Colors } from "@/constants/Colors";
 import { useTranslation } from "react-i18next";
@@ -118,7 +118,7 @@ export const StepBirthAndGender = memo(() => {
 
     return (
         <>
-            <Heading size="2xl">{t("stepBirthAndGender.title")}</Heading>
+            <Title size="2xl">{t("stepBirthAndGender.title")}</Title>
             <Paragraph mb="$4">
                 {t("stepBirthAndGender.description")}
             </Paragraph>
@@ -130,13 +130,13 @@ export const StepBirthAndGender = memo(() => {
                 contentContainerStyle={{ paddingBottom: 20 }} // Espaço extra no final
             >
                 <VStack gap="$4">
-                    <VStack gap="$2">
-                        <Heading size="md">{t("stepBirthAndGender.birthDateTitle")}</Heading>
+                    <VStack gap="$2" >
+                        <Title size="md">{t("stepBirthAndGender.birthDateTitle")}</Title>
                         <Controller
                             control={control}
                             name="birthDate"
                             render={({ field: { onChange } }) => (
-                                <VStack gap="$2">
+                                <VStack gap="$2" alignItems="center" >
                                     <MaskedInput
                                         mask={[
                                             /\d/, /\d/, "/", /\d/, /\d/, "/", /\d/, /\d/, /\d/, /\d/,
@@ -177,7 +177,7 @@ export const StepBirthAndGender = memo(() => {
                     </VStack>
 
                     <VStack gap="$2">
-                        <Heading size="md">{t("stepBirthAndGender.genderTitle")}</Heading>
+                        <Title size="md">{t("stepBirthAndGender.genderTitle")}</Title>
                         <Controller
                             control={control}
                             name="gender"

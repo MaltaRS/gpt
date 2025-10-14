@@ -11,7 +11,7 @@ import {
 
 import Checkbox from "expo-checkbox";
 import { ScrollView } from "react-native";
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Text, Caption, Heading, Label, Paragraph, Title  } from "@/components/typography";
 
 import { useTranslation } from "react-i18next";
 
@@ -35,8 +35,8 @@ export const StepName = memo(() => {
             contentContainerStyle={{ gap: 16, flexGrow: 1 }}
             showsVerticalScrollIndicator={false} 
         >
-            <Heading size="2xl" >{t("stepName.title")}</Heading>
-            <Paragraph mb="$4" color={useNickname ? undefined : "$textLight400"}>
+            <Title size="2xl" >{t("stepName.title")}</Title>
+            <Paragraph mb="$4" color={useNickname ? undefined : "$text500"}>
                 {t("stepName.description")}
             </Paragraph>
             <VStack gap="$4" pb="$8">

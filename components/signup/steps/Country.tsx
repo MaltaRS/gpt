@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native";
 import {VStack, HStack, Box, ScrollView, Pressable, Text, useToken} from "@/gluestackComponents";
 
 import { useFormContext, Controller } from "react-hook-form";
-import { Heading, Paragraph } from "@/components/typography";
+import { Heading, Paragraph, Title } from "@/components/typography";
 import { Colors } from "@/constants/Colors";
 import { useTranslation } from "react-i18next";
 
@@ -57,7 +57,7 @@ export const StepCountry = memo(() => {
 
   return (
     <>
-      <Heading size="2xl">{t("stepCountry.title")}</Heading>
+      <Title size="2xl">{t("stepCountry.title")}</Title>
       <Paragraph mb="$4">
         {t("stepCountry.description")}
       </Paragraph>
@@ -139,7 +139,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: Colors.gray100,
   },
 });
 

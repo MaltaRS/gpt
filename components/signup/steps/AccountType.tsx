@@ -2,7 +2,7 @@ import { memo } from "react";
 import {VStack, HStack, Box, ScrollView, Pressable, Text, useToken} from "@/gluestackComponents";
 import { useFormContext, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Heading, Paragraph } from "@/components/typography";
+import { Description, Heading, Paragraph, Title } from "@/components/typography";
 import { User, Briefcase } from "lucide-react-native"; // Ícones para diferenciar os tipos de conta
 import { Colors } from "@/constants/Colors";
 
@@ -15,6 +15,8 @@ export const StepAccountType = memo(
         onAccountTypeSelect?: (accountType: "REGULAR" | "PROFESSIONAL") => void;
     }) => {
         const { t } = useTranslation();
+          const iconColor = useToken("colors", "iconColor");
+    
         const gray800 = useToken("colors", "gray800");
         const {
             control,
@@ -39,7 +41,7 @@ export const StepAccountType = memo(
         return (
             <VStack flex={1} gap="$4">
                 <VStack gap="$4">
-                    <Heading size="2xl">{t("stepAccountType.title")}</Heading>
+                    <Title size="2xl">{t("stepAccountType.title")}</Title>
                     <Paragraph>
                         {t("stepAccountType.subtitle")}
                     </Paragraph>
@@ -64,28 +66,28 @@ export const StepAccountType = memo(
                                                 onAccountTypeSelect?.(option.type as "REGULAR" | "PROFESSIONAL");
                                             }}
                                             borderWidth={2}
-                                            borderColor={isSelected ? "$primaryDefault" : "$gray200"}
+                                            borderColor={isSelected ? "$primaryBlue" : "$border200"}
                                             borderRadius="$xl"
                                             p="$4"
-                                            bg={isSelected ? "$white" : "$white"}
+                                            bg={isSelected ? "$background0" : "$background0"}
                                         >
                                             <HStack space="md" alignItems="center">
                                                 <Box 
-                                                    bg={isSelected ? "$primaryDefault" : "$gray100"} 
+                                                    bg={isSelected ? "$primaryDefault" : "$border200"} 
                                                     p="$3" 
                                                     borderRadius="$full"
                                                 >
                                                     <IconComponent 
                                                         size={24} 
-                                                        color={isSelected ? Colors.white : Colors.gray500} 
+                                                        color={isSelected ? iconColor : Colors.gray500} 
                                                     />
                                                 </Box>
 
                                                 {/* Textos */}
                                                 <VStack flex={1}>
-                                                    <Heading size="md">
+                                                    <Title size="md">
                                                         {option.title}
-                                                    </Heading>
+                                                    </Title>
                                                     <Paragraph size="sm" mt="$1">
                                                         {option.description}
                                                     </Paragraph>
@@ -97,12 +99,12 @@ export const StepAccountType = memo(
                                                     height="$5"
                                                     borderRadius="$full"
                                                     borderWidth={2}
-                                                    borderColor={isSelected ? "$primaryDefault" : "$gray300"}
+                                                    borderColor={isSelected ? "$primaryDefault" : "$border200"}
                                                     bg={isSelected ? "$primaryDefault" : "transparent"}
                                                     alignItems="center"
                                                     justifyContent="center"
                                                 >
-                                                    {isSelected && <Text color="white" size="xs">✓</Text>}
+                                                    {isSelected && <Text color={iconColor} size="xs">✓</Text>}
                                                 </Box>
                                             </HStack>
                                         </Pressable>

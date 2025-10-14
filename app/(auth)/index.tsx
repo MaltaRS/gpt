@@ -237,7 +237,7 @@ const WelcomeScreen = () => {
                 <ButtonText
                   flex={1}
                   textAlign="center"
-                  color="$background0"
+                  color="$textPrimary"
                   size="md"
                   fontFamily="$jakartMedium"
                 >
