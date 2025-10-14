@@ -8,11 +8,9 @@ export const TransactionCardSkeleton = () => {
         <View>
             <HStack
                 gap="$4"
-                px="$1"
                 alignItems="center"
                 justifyContent="space-between"
                 style={{ width: "100%", marginTop: 10 }}
-                className="bg-white"
             >
                 <Box
                     width={36}
@@ -28,7 +26,6 @@ export const TransactionCardSkeleton = () => {
                 </Box>
                 <HStack
                     borderBottomWidth={1}
-                    borderColor="$blueGray200"
                     py="$4"
                     alignItems="center"
                     width="87%"

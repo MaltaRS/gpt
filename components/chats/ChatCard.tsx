@@ -66,7 +66,7 @@ export const ChatCard = ({
       return {
         type: "initial",
         content: name.charAt(0).toUpperCase(),
-        bgColor: "$gray300",
+        bgColor: "$backgroundAvatar",
       };
     }
 
@@ -76,7 +76,7 @@ export const ChatCard = ({
       if (gender === "female") return { type: "gender", content: "F", bgColor: "$pink200" };
     }
 
-    return { type: "initial", content: "?", bgColor: "$gray300" };
+    return { type: "initial", content: "?", bgColor: "$backgroundAvatar" };
   };
 
   const avatarContent = getAvatarContent();
@@ -122,14 +122,14 @@ export const ChatCard = ({
                   left={0}
                   right={0}
                   bottom={0}
-                  bgColor="$gray200"
+                  bgColor="$background200"
                   opacity={0.6}
                   borderRadius="$full"
                 />
               )}
             </>
           ) : (
-            <AvatarFallbackText color="$white">
+            <AvatarFallbackText>
               {(avatarContent as any).content}
             </AvatarFallbackText>
           )}

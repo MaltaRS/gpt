@@ -194,7 +194,7 @@ export default function ListInstitution() {
             flex={1}
             justifyContent="center"
             borderBottomWidth={0.8}
-            borderBottomColor="$gray200"
+            borderBottomColor="$border200"
             py="$2"
           >
             <HStack alignItems="center" gap="$1">
@@ -280,29 +280,27 @@ export default function ListInstitution() {
         <Input
           w="100%"
           variant="rounded"
-          bgColor="$gray100"
+          bgColor="$background100"
           size="md"
           borderWidth={0}
           alignItems="center"
         >
           <InputSlot pl="$5" alignItems="center">
             <InputIcon>
-              <Search size={18} color={gray400} />
+              <Search size={18} color={iconColor} />
             </InputIcon>
           </InputSlot>
-          <InputField
-            pl="$3"
-            bgColor="$gray100"
+          <InputField         
             placeholder={t("donations.searchPlaceholder")}
-            placeholderTextColor={gray400}
+          
             size="md"
             value={search}
             onChangeText={setSearch}
           />
           {search.trim() !== "" && (
-            <InputSlot bgColor="$gray100" pr="$3" pt="$1" onPress={() => setSearch("")}>
+            <InputSlot bgColor="$gray100" pr="$5"  onPress={() => setSearch("")}>
               <InputIcon>
-                <X size={20} color={secondary500} />
+                <X size={20} color={iconColor} />
               </InputIcon>
             </InputSlot>
           )}

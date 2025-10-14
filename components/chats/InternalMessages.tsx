@@ -368,7 +368,7 @@ export const InternalMessages = ({
 
                 {msg.items && (
                   <Fragment>
-                    <VStack gap="$2" >
+                    <VStack gap="$2"  >
                       {msg.items
                         .filter((item) => item.value > 0)
                         .map((item, i) => (
@@ -392,7 +392,7 @@ export const InternalMessages = ({
                   </Fragment>
                 )}
 
-                <VStack gap="$2">
+                <VStack gap="$2" >
                   {msg.buttons.map((button, i) => (
                     <Button key={i} w={"$full"} bgColor="$gray100" rounded="$lg" height={36} onPress={button.action}>
                       <ButtonText
@@ -437,7 +437,7 @@ export const InternalMessages = ({
 
                     {msg.items && (
                       <Fragment>
-                        <VStack gap="$2">
+                        <VStack gap="$2" >
                           {msg.items
                             .filter((item) => item.value > 0)
                             .map((item, i) => (
@@ -457,7 +457,7 @@ export const InternalMessages = ({
                       </Fragment>
                     )}
 
-                    <VStack gap="$2">
+                    <VStack gap="$2" >
                       {msg.buttons.map((button, i) => (
                         <Button
                           key={i}

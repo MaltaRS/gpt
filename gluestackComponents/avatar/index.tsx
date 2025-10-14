@@ -8,7 +8,7 @@ const StyledRoot = styled(
         justifyContent: "center",
         alignItems: "center",
         position: "relative",
-        bg: "$gray200",
+        bg: "$backgroundAvatar",
 
         variants: {
             size: {
@@ -277,7 +277,7 @@ const StyledText = styled(
 const StyledFallbackText = styled(
     StyledText,
     {
-        color: "$text0",
+        color: "$white",
         fontWeight: "$semibold",
         props: {
             size: "xl",

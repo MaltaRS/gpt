@@ -26,7 +26,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { useBalance } from "@/providers/BalanceProvider";
 import { formatCurrency } from "@/utils/formatters";
 
-import { Title, Heading, Tag } from "@/components/typography";
+import { Title, Heading, Tag, TabText } from "@/components/typography";
 
 import Available from "@/assets/icons/appIcons/available.svg";
 import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
@@ -366,7 +366,9 @@ export default function WalletScreen() {
             bg="$background100"
             style={styles.pillButton}
           >
-            <Tag px="$1">{t("wallet.viewAll")}</Tag>
+             <TabText px="$1">
+                {t("wallet.viewAll")}
+            </TabText>
           </GPressable>
         </HStack>
 
