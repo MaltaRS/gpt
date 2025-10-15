@@ -5,21 +5,31 @@ import {
   Icon,
 } from "@/gluestackComponents";
 
-type IconComponent = React.ComponentType<{ size?: string; color?: string }>;
+type IconComponent = React.ComponentType<any>;
 
 interface IconBoxProps {
-  icon?: IconComponent;
-  color?: string; 
+  icon?: IconComponent;        // opcional: pode passar o componente do ícone
+  color?: string;              // token de cor, ex: "$text800"
+  bg?: string;                 // token de cor de fundo, ex: "$background100"
+  size?: "xs" | "sm" | "md" | "lg" | "xl"; // tamanho do ícone (gluestack)
+  children?: React.ReactNode;  // opcional: pode passar <Icon .../> como filho
 }
 
 export const IconBox: React.FC<IconBoxProps> = ({
-  icon: LucideIcon,
-  color,
+  icon: AsIcon,
+  color = "$text800",
+  bg = "$background100",
+  size = "md",
+  children,
 }) => {
   return (
-          <Box style={styles.iconContainer} bg="$background100">
-            <Icon as={LucideIcon} color={color} />
-          </Box>
+    <Box style={styles.iconContainer} bg={bg}>
+      {AsIcon ? (
+        <Icon as={AsIcon} size={size} color={color} />
+      ) : (
+        children
+      )}
+    </Box>
   );
 };
 

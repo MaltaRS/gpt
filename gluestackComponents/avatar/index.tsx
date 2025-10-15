@@ -8,7 +8,7 @@ const StyledRoot = styled(
         justifyContent: "center",
         alignItems: "center",
         position: "relative",
-        bg: "$backgroundAvatar",
+        bg: "$backgroundGray",
 
         variants: {
             size: {

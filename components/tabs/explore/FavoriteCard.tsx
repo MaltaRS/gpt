@@ -47,14 +47,14 @@ export const FavoriteCard = ({
                 )}
             </Box>
 
-            <ProfileName
+            <ProfileName 
                 width="$full"
                 maxWidth={82}
                 textAlign="center"
                 fontFamily="$Inter_500Medium"
                 numberOfLines={1}
                 size="sm"
-                mt="$2"
+                mt="$1.5"
             >
                 {name}
             </ProfileName>

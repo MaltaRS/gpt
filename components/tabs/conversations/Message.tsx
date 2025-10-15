@@ -34,11 +34,12 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
   const read = !!readAt;
   const widthOfTimeContainer = isLoggedUser ? 56 : 36;
 
-  const [primaryDefaultHex, gray600Hex, backgroundChatUser, backgroundChatProfessional] = useToken("colors", [
+  const [primaryDefaultHex, gray600Hex, backgroundChatUser, backgroundChatProfessional, iconColor] = useToken("colors", [
     "primaryDefault",
     "gray600",
     "backgroundChatUser",
-    "backgroundChatProfessional"
+    "backgroundChatProfessional",
+    "iconColor"
   ]);
 
   const openDocument = async (uri: string) => {
@@ -99,9 +100,9 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
             {document && (
               <Pressable onPress={() => openDocument(document)}>
                 <HStack alignItems="center" gap="$2">
-                  <Icon as={FileText} size="sm" color="$gray600" />
+                  <Icon as={FileText} size="sm" color="$iconColor" />
                   <Text
-                    color="$primaryDefault"
+                    color="$red"
                     fontFamily="$heading"
                     fontWeight="$bold"
                     size="md"
@@ -133,7 +134,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
                     style={{ marginTop: 2 }}
                   />
                 ) : (
-                  <Icon as={Check} size="xs" color="$gray600" style={{ marginTop: 2 }} />
+                  <Icon as={Check} size="xs" color="$iconColor" style={{ marginTop: 2 }} />
                 ))}
             </HStack>
           </Box>

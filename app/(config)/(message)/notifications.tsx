@@ -45,7 +45,6 @@ const LoadingSkeleton = () => (
 );
 
 const ConfigNotifications = () => {
-  // Só para dimensões no StyleSheet; cores são via tokens nos componentes Gluestack
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -165,7 +164,7 @@ const ConfigNotifications = () => {
               styles.switchThumb,
               { transform: [{ translateX: value ? 16 : 2 }] },
             ]}
-            bg={value ? "$surface"  : "$background0" }
+            bg={value ? "$background0"  : "$background0" }
            
           />
         </Box>

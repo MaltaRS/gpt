@@ -115,7 +115,7 @@ function ConfigRowWithSwitch({
       >
         <Box bg={value ? "$primaryDefault" : "$background200"} rounded="$full" style={styles.switchContainer}>
           <Box
-            bg={value ? "$surface"  : "$background0" }
+            bg={value ? "$background0"  : "$background0" }
             rounded="$full"
             position="absolute"
             style={[styles.switchThumb, { transform: [{ translateX: value ? 18 : 2 }] }]}
@@ -150,18 +150,15 @@ function CheckboxRow({
       <HStack justifyContent="space-between" alignItems="center">
         <HStack alignItems="center" space="md">
           {IconLeft ? (
-            <IconBox style={styles.iconContainer} bg="$background100">
-              <Icon as={IconLeft} size="md" color="$gray800" />
+            <IconBox>
+              <Icon as={IconLeft}/>
             </IconBox>
           ) : null}
           <ConfigTitle
-            fontWeight={checked ? "$medium" : "$normal"}
-            color={checked ? "$textSecondary" : "$textPrimary"}
           >
             {label}
           </ConfigTitle>
         </HStack>
-
         <Box
           width="$5"
           height="$5"
@@ -179,7 +176,6 @@ function CheckboxRow({
           ) : null}
         </Box>
       </HStack>
-
     </Pressable>
   );
 }
