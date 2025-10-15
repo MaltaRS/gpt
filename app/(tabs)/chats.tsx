@@ -3,7 +3,7 @@ import { Paragraph, ProfileName } from "@/components/typography";
 import { SecureStoreUnencrypted } from "@/utils/SecureStorage";
 import { NewConversationsModal } from "@/components/ui/NewConversationsModal";
 import { useTranslation } from "react-i18next";
-
+import { SearchInput } from "@/components/ui/SearchInput";
 import { useLocalSearchParams, useRouter, useFocusEffect } from "expo-router";
 
 import {
@@ -189,27 +189,12 @@ const ChatsScreen = () => {
                 notificationsCount={notificationsCount}
                 hide={true}
             />
-
-            <Input
-                mt="$2"
-                mb="$2"
-                variant="rounded"
-                borderWidth={0}
-                alignItems="center"
-                color="$red"
-
-            >
-                <InputSlot>
-                    <InputIcon>
-                        <Icon as={Search} size="md" color="$gray500" />
-                    </InputIcon>
-                </InputSlot>
-                <InputField
-                    placeholder={t("chatsScreen.searchPlaceholder")}
-                    onChangeText={(text) => handleSearch(text)}
-                />
-            </Input>
-
+           <SearchInput
+             placeholder={t("chatsScreen.searchPlaceholder")}
+             onChangeText={(text) => handleSearch(text)}
+             debounceMs={250}
+             inputSize="md"
+           />  
             <VStack gap="$2" flex={1}>
                 <CategoryTabs
                     categories={categories}

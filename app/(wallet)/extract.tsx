@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { TouchableOpacity, StyleSheet, Platform } from "react-native";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import Payment from "@/assets/icons/appIcons/payment.svg";
@@ -386,23 +387,16 @@ export default function ExtractsPay() {
   return (
     <BaseContainer gap="$4">
       <HeaderContainer title={t("extracts.headerTitle")} />
-
-      <Input mt="$2" variant="rounded" size="md" borderWidth={0}>
-        <InputSlot >
-          <InputIcon>
-            <Icon as={Search} size="md" color="$text500" />
-          </InputIcon>
-        </InputSlot>
-
-        <InputField
-          placeholder={t("extracts.searchPlaceholder")}
-          value={searchQuery}
-          onChangeText={(text) => {
-            setSearchQuery(text);
-            if (text === "") setActiveTab("all");
-          }}
-        />
-      </Input>
+      <SearchInput
+       placeholder={t("extracts.searchPlaceholder")}
+       onChangeText={(text) => {
+           setSearchQuery(text);
+           if (text === "") setActiveTab("all");
+         }}
+       value={searchQuery}
+       debounceMs={250}
+       inputSize="md"
+     />  
 
       <TabsContainer />
       <FilterChips />

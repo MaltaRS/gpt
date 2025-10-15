@@ -520,7 +520,7 @@ const darkColors = {
   background0:   "#0C0C0C",      // background geral dark
   background50:   "#1F2937",     // fundo botao curtir ( cor overlay)
   background100: "#1C1C1E",      // 
-  background200: "#2C2C2E",    
+  background200: "#2C2C2E",      // 
   overlay: "#0000000F", 
   primaryBlue: "#00A8FF",        // background 6% opacidade  [botão curtir, ]
   tabText: "#A3A3A3",

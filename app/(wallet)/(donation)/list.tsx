@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { TouchableOpacity } from "react-native";
 import { Colors } from "@/constants/Colors";
 import { Caption, Heading, Tag, Label, ProfileName, Paragraph, Title} from "@/components/typography";
-
+import { SearchInput } from "@/components/ui/SearchInput";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import Feather from '@expo/vector-icons/Feather';
 import { FilePlus2, FolderOpen } from "lucide-react-native";
@@ -277,35 +277,13 @@ export default function ListInstitution() {
       <LocalHeaderContainer />
 
       <VStack gap="$4" width="100%" pt="$6" flex={1}>
-        <Input
-          w="100%"
-          variant="rounded"
-          bgColor="$background100"
-          size="md"
-          borderWidth={0}
-          alignItems="center"
-        >
-          <InputSlot pl="$5" alignItems="center">
-            <InputIcon>
-              <Search size={18} color={iconColor} />
-            </InputIcon>
-          </InputSlot>
-          <InputField         
-            placeholder={t("donations.searchPlaceholder")}
-          
-            size="md"
-            value={search}
-            onChangeText={setSearch}
-          />
-          {search.trim() !== "" && (
-            <InputSlot bgColor="$gray100" pr="$5"  onPress={() => setSearch("")}>
-              <InputIcon>
-                <X size={20} color={iconColor} />
-              </InputIcon>
-            </InputSlot>
-          )}
-        </Input>
-
+       <SearchInput
+         placeholder={t("donations.searchPlaceholder")}
+         onChangeText={setSearch}
+         clearSlotBg="transparent"
+         debounceMs={250}
+       />
+      
         {tabsLoading ? (
           <Text color="$gray500">{t("donations.loading.categories")}</Text>
         ) : tabsError ? (

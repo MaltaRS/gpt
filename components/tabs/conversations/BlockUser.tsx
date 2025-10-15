@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
+import { SearchInput } from "@/components/ui/SearchInput";
 
 import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ButtonIcon, ButtonText, Pressable, Spinner, Text, VStack, Box, useToken} from "@/gluestackComponents";
 

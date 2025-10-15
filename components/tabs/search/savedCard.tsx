@@ -1,5 +1,5 @@
+import React, { useMemo } from "react";
 import type { ViewStyle } from "react-native";
-import { useMemo } from "react";
 import { Tag, ProfileName, Price } from "@/components/typography";
 import {
   HStack,
@@ -10,7 +10,7 @@ import {
   Pressable,
   Icon,
 } from "@/gluestackComponents";
-import { MaterialIcons } from "@expo/vector-icons";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useTranslation } from "react-i18next";
 import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 
@@ -26,15 +26,29 @@ export type SavedSearchCardProps = {
   isChecked?: boolean;
   createdAt?: string;
   gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | null;
-  pronouns?: "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string } | null;
-  liked: boolean; 
-  onLike: (id: string, newLikedState: boolean) => Promise<void>; 
+  pronouns?:
+    | "HE"
+    | "SHE"
+    | string
+    | { code?: "HE" | "SHE"; label?: string }
+    | null;
+  liked: boolean;
+  onLike: (id: string, newLikedState: boolean) => Promise<void>;
+  // CTA extras (eram usados mas não existiam nas props)
+  rightLabel?: string;
+  onCtaPress?: () => void;
+  ctaLoading?: boolean;
   style?: ViewStyle;
   [key: string]: any;
 };
 
 function inferGenderFromPronounsStrict(
-  p?: "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string } | null
+  p?:
+    | "HE"
+    | "SHE"
+    | string
+    | { code?: "HE" | "SHE"; label?: string }
+    | null
 ): "MALE" | "FEMALE" | undefined {
   if (!p) return;
   const v = typeof p === "string" ? p : (p?.code ?? p?.label ?? "");
@@ -63,28 +77,37 @@ export const SavedSearchCard = ({
   onPress,
   liked: _initialLiked,
   onLike: _onLike,
+  rightLabel = "",
+  onCtaPress,
+  ctaLoading,
   style,
   ...rest
 }: SavedSearchCardProps) => {
   const { t } = useTranslation();
 
-
   const hasPronouns =
     pronouns !== null &&
     pronouns !== undefined &&
-    String(typeof pronouns === "string" ? pronouns : (pronouns as any).code ?? (pronouns as any).label ?? "")
-      .trim() !== "";
+    String(
+      typeof pronouns === "string"
+        ? pronouns
+        : (pronouns as any).code ?? (pronouns as any).label ?? ""
+    ).trim() !== "";
 
-  const pronounsGender = hasPronouns ? inferGenderFromPronounsStrict(pronouns ?? undefined) : undefined;
+  const pronounsGender = hasPronouns
+    ? inferGenderFromPronounsStrict(pronouns ?? undefined)
+    : undefined;
   const effectiveGender = (hasPronouns ? pronounsGender : undefined) ?? gender;
-
 
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
-    const out = tags.slice(0, 2).map((tag) =>
-      stripLeadingArticle(getLocalizedSubcategoryLabel(tag, effectiveGender as any, t))
-    );
-
+    const out = tags
+      .slice(0, 2)
+      .map((tag) =>
+        stripLeadingArticle(
+          getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
+        )
+      );
     return out;
   }, [tags, effectiveGender, t]);
 
@@ -95,13 +118,13 @@ export const SavedSearchCard = ({
         justifyContent="center"
         alignItems="center"
         pr="$0"
-        pl="1.5"
-        padding="$2"
+        px="$2"           // px em vez de pl="1.5"
+        p="$2"            // p (token) em vez de padding
       >
         <HStack gap="$3" alignItems="center" flex={1}>
           <Avatar size="xl">
             <AvatarFallbackText>{name}</AvatarFallbackText>
-            {icon && (
+            {!!icon && (
               <AvatarImage
                 source={{ uri: icon }}
                 alt={t("savedSearchCard.profilePhotoAlt", { name })}
@@ -114,6 +137,7 @@ export const SavedSearchCard = ({
             borderBottomWidth="$1"
             borderColor="$gray100"
             flex={1}
+            py="$2"
           >
             <HStack
               alignItems="center"
@@ -122,7 +146,7 @@ export const SavedSearchCard = ({
               gap="$2"
               flex={1}
             >
-              <VStack gap={2} flex={1}>
+              <VStack gap="$1" flex={1}>
                 <HStack alignItems="center">
                   <ProfileName
                     size="md"
@@ -131,15 +155,18 @@ export const SavedSearchCard = ({
                   >
                     {name}
                   </ProfileName>
+
                   {isChecked && (
-                    <Icon as={MaterialIcons}
+                    <Icon
+                      as={MaterialIcons}
                       name="verified"
-                      size={12}
+                      size="xs"
                       color="$primaryDefault"
                       style={{ marginLeft: 4, marginTop: 2 }}
                     />
                   )}
                 </HStack>
+
                 <Tag numberOfLines={1}>
                   {renderedTags.length > 0
                     ? renderedTags.join(", ")
@@ -147,47 +174,51 @@ export const SavedSearchCard = ({
                 </Tag>
               </VStack>
 
-            {/* ✅ renderização condicional do botão */}
-            {onCtaPress ? (
-              <Pressable
-                onPress={(e: any) => {
-                  // impede que o toque dispare o onPress do card
-                  if (e?.stopPropagation) e.stopPropagation();
-                  onCtaPress();
-                }}
-                disabled={Boolean(ctaLoading)}
-                accessibilityRole="button"
-                hitSlop={8}
-              >
-                <HStack
-                  bg="$primaryDefault"
-                  opacity={ctaLoading ? 0.7 : 1}
-                  borderRadius="$full"
-                  py="$2"
-                  px="$4"
-                >
-                  <Price size="2xs">
-                    {ctaLoading ? t("common.loading") : rightLabel}
-                  </Price>
-                </HStack>
-              </Pressable>
-            ) : (
-              // 🔒 sem onCtaPress: não bloquear o toque do card
-              <HStack
-                bg="$primaryDefault"
-                borderRadius="$full"
-                py="$2"
-                px="$4"
-                // evita capturar o toque; deixa o card navegar
-                pointerEvents="none"
-              >
-                <Price size="2xs">{rightLabel}</Price>
-              </HStack>
-            )}
-          </HStack>
-        </VStack>
+              {/* CTA à direita */}
+              {rightLabel ? (
+                onCtaPress ? (
+                  <Pressable
+                    onPress={(e: any) => {
+                      e?.stopPropagation?.();
+                      onCtaPress();
+                    }}
+                    disabled={Boolean(ctaLoading)}
+                    accessibilityRole="button"
+                    hitSlop={8}
+                  >
+                    <HStack
+                      bg="$primaryDefault"
+                      opacity={ctaLoading ? 0.7 : 1}
+                      borderRadius="$full"
+                      py="$2"
+                      px="$4"
+                    >
+                      <Price size="2xs">
+                        {ctaLoading ? t("common.loading") : rightLabel}
+                      </Price>
+                    </HStack>
+                  </Pressable>
+                ) : (
+                  <HStack
+                      alignItems="center"
+                      justifyContent="center"
+                      py="$2"
+                      px="$1"
+                      maxWidth={86}
+                      w="$full"
+                      bg="$primaryDefault"
+                      borderRadius="$full"
+                    >
+                      <Price variant="list">
+                        {rightLabel}
+                      </Price>  
+                  </HStack>
+                )
+              ) : null}
+            </HStack>
+          </VStack>
+        </HStack>
       </HStack>
-    </HStack>
-  </Pressable>
-);
+    </Pressable>
+  );
 };

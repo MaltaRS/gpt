@@ -18,6 +18,7 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { SearchInput } from "@/components/ui/SearchInput";
 import { unblockUser } from "@/connection/auth/UserConnection";
 import { toast } from "burnt";
 import { useToken } from "@gluestack-style/react";
@@ -105,42 +106,20 @@ const ListBlockUsersScreen = () => {
         <HeaderContainer title={t("blocked.title")} />
 
         <VStack mt="$2" gap="$4" flex={1}>
-          <Input
-            w="100%"
-            variant="rounded"
-            bgColor="$background100"
-            size="md"
-            borderWidth={0}
-            alignItems="center"
-          >
-            <InputSlot  alignItems="center">
-              <InputIcon>
-                <Search size={18} color={iconColor} />
-              </InputIcon>
-            </InputSlot>
-
-            <InputField
-              placeholder={t("blocked.searchPlaceholder")}
-              onChangeText={setSearchTerm}
-              value={searchTerm}
-            />
-
-            {searchTerm ? (
-              <InputSlot pr="$3">
-                <Pressable onPress={() => setSearchTerm("")}>
-                  <Icon as={X} size="md" color="$gray500" />
-                </Pressable>
-              </InputSlot>
-            ) : null}
-          </Input>
-
+          <SearchInput
+           placeholder={t("blocked.searchPlaceholder")}
+           onChangeText={setSearchTerm}
+           value={searchTerm}
+             clearSlotBg="transparent"
+             debounceMs={250}
+           />
           {isLoading ? (
             <LoadingSkeleton />
           ) : filteredUsers.length === 0 ? (
             <VStack alignItems="center" py="$8">
               <Text
                 fontSize="$md"
-                color="$gray700"
+                color="$textPrimary"
                 textAlign="center"
                 fontFamily="Inter_400Regular"
               >
