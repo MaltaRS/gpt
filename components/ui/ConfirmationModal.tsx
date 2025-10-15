@@ -21,7 +21,7 @@ import { X } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 
 
-import { Heading, Description, Paragraph } from "@/components/typography";
+import { Heading, Description, Paragraph, Title } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -65,8 +65,9 @@ export const ConfirmationModal = ({
         >
             <AlertDialogBackdrop bg="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$background0"
+                bgColor="$surface"
                 borderRadius={20}
+                borderColor="$border200"
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}
                 shadowOpacity={0.25}
@@ -77,15 +78,15 @@ export const ConfirmationModal = ({
                 <AlertDialogHeader alignItems="center">
                     <HStack
                         alignItems="center"
-                        justifyContent="centers"
+                        justifyContent="center"
                         width="100%"
                     >
-                        <Heading 
+                        <Title 
                             size="lg"
                             textAlign="center"
                         >
                             {title}
-                        </Heading>
+                        </Title>
               
                     </HStack>
                 </AlertDialogHeader>
@@ -94,8 +95,7 @@ export const ConfirmationModal = ({
                     <VStack gap="$4" alignItems="center">
                         <VStack gap="$2" alignItems="center">
                             <Paragraph size="sm"
-                                textAlign="center"
-                            >
+                                textAlign="center" >
                                 {message}
                             </Paragraph>
                         </VStack>
@@ -114,11 +114,11 @@ export const ConfirmationModal = ({
                                             size="md"
                                             mb="$2"
                                             onPress={onClose}
-                                            bg="$gray100"
-                                            $pressed={{ bg: "$gray200" }}
+                                            bg="$background200"
+                                            $pressed={{ bg: "$background0" }}
                                         >
                                             <ButtonText
-                                                color="$gray600"
+                                                color="$textPrimary"
                                                 textAlign="center"
                                             >
                                                 {t(cancelText)}
@@ -154,11 +154,9 @@ export const ConfirmationModal = ({
                                         }}
                                         $pressed={{ bg: "$primary600" }}
                                     >
-                                        <ButtonText
-                                            color="white"
-                                            textAlign="center"
-                                        >
-                                             {t(confirmText)}
+                                        <ButtonText                                          
+                                            textAlign="center" >
+                                            {t(confirmText)}
                                         </ButtonText>
                                     </Button>
                                     {showCloseButton && (

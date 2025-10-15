@@ -196,15 +196,16 @@ const ChatsScreen = () => {
                 variant="rounded"
                 borderWidth={0}
                 alignItems="center"
-                color="$red"
-
+                 bgColor="$background100"
+                 pl="$5"
             >
-                <InputSlot>
+                <InputSlot >
                     <InputIcon>
                         <Icon as={Search} size="md" color="$gray500" />
                     </InputIcon>
                 </InputSlot>
                 <InputField
+                   
                     placeholder={t("chatsScreen.searchPlaceholder")}
                     onChangeText={(text) => handleSearch(text)}
                 />

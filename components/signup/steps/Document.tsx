@@ -12,8 +12,7 @@ import {
 } from "@/utils/documentValidation";
 
 export const StepDocument = memo(() => {
-      const [textPrimary] = useToken("colors", ["textPrimary"]);
-
+    
     const {
         formState: { errors },
         watch,
@@ -28,10 +27,7 @@ export const StepDocument = memo(() => {
                 Precisamos do seu CPF para validação de identidade.
             </Paragraph>
             <VStack gap="$4">
-                <MaskedInput
-                 
-                placeholderTextColor="#aaa"   
-
+                <MaskedInput                
                     name="document"
                     placeholder={getDocumentPlaceholder(document)}
                     mask={getDocumentMask(document)}

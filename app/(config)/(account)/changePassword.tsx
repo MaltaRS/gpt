@@ -241,7 +241,7 @@ export default function ChangePasswordScreen() {
           bottom={0}
           left={0}
           right={0}
-          backgroundColor="$white"
+          backgroundColor="$background0"
           pb="$6"
         >
           <Button onPress={handleSubmit(onSubmit)} isDisabled={isLoading}>

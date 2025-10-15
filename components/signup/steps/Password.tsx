@@ -6,10 +6,10 @@ import {
     InputField,
     InputSlot,
     InputIcon,
-
+    useToken   
 } from "@/gluestackComponents";
 
-import  {Text, Caption, Heading, Label, Paragraph  } from "@/components/typography";
+import  {Text, Caption, Heading, Label, Paragraph, Title  } from "@/components/typography";
 
 import { EyeOff, Eye } from "lucide-react-native";
 
@@ -24,6 +24,8 @@ export const StepPassword = memo(() => {
     } = useFormContext();
 
     const { t } = useTranslation();
+    const iconColor = useToken("colors", "iconColor");
+    
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -33,7 +35,7 @@ export const StepPassword = memo(() => {
 
     return (
         <>
-            <Heading size="2xl">{t("stepPassword.title")}</Heading>
+            <Title size="2xl">{t("stepPassword.title")}</Title>
             <Paragraph size="md" mb="$4">
                 {t("stepPassword.description")}
             </Paragraph>
@@ -54,13 +56,14 @@ export const StepPassword = memo(() => {
                                 value={value}
                                 ref={ref}
                                 secureTextEntry={!showPassword}
+                                pl="$4"
                             />
                             <InputSlot
                                 pr="$3"
                                 onPress={() => setShowPassword(!showPassword)}
                             >
                                 <InputIcon>
-                                    <PasswordShowIcon size={20} color="black" />
+                                    <PasswordShowIcon size={20} color={iconColor} />
                                 </InputIcon>
                             </InputSlot>
                         </Input>
@@ -89,6 +92,7 @@ export const StepPassword = memo(() => {
                                 value={value}
                                 ref={ref}
                                 secureTextEntry={!showConfirmPassword}
+                                pl="$4"
                             />
                             <InputSlot
                                 pr="$3"
@@ -99,7 +103,7 @@ export const StepPassword = memo(() => {
                                 <InputIcon>
                                     <ConfirmPasswordShowIcon
                                         size={20}
-                                        color="black"
+                                        color={iconColor}
                                     />
                                 </InputIcon>
                             </InputSlot>
