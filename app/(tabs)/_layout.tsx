@@ -117,8 +117,6 @@ export default function TabLayout() {
                     py="$2"
                     px="$8"
                     bg="$surface"
-                    borderTopLeftRadius={18}
-                    borderTopRightRadius={18}
                     elevation={12}
                     sx={{
                         shadowColor: "$black",
@@ -136,7 +134,7 @@ export default function TabLayout() {
                         left="$1/2"
                         transform={[{ translateX: "-6%" }]}
                         elevation={120}
-                        bg="$surface"
+                        bg="#00000010"
                         h={36}
                         w={72}
                         borderBottomLeftRadius="$full"
@@ -151,18 +149,40 @@ export default function TabLayout() {
                                 rounded="$full"
                                 w={56}
                                 h={56}
-                                elevation={120}
                                 alignItems="center"
                                 justifyContent="center"
                                 onPress={handleLogoPress}
                                 disabled={isLoading}
-                                shadowColor="$background400"
-                                shadowOffset={{ width: 0, height: 3 }}
-                                shadowOpacity={0.15}
-                                shadowRadius={4}
+                                // Remova as propriedades de sombra e elevação fixas daqui
+                                // elevation={120}
+                                // shadowColor="$background400"
+                                // shadowOffset={{ width: 0, height: 3 }}
+                                // shadowOpacity={0.15}
+                                // shadowRadius={4}
+                                style={({ pressed }) => [
+                                    {
+                                        // Estilos base que não mudam
+                                        elevation: 120, // Elevação padrão
+                                        shadowColor: "$background400",
+                                        shadowOffset: { width: 0, height: 3 },
+                                        shadowOpacity: 0.15,
+                                        shadowRadius: 4,
+                                    },
+                                    pressed && {
+                                        // Estilos que aplicam o efeito de brilho quando pressionado
+                                        elevation: 150, // Aumenta a elevação para um efeito de "salto" (apenas Android)
+                                        shadowOpacity: 0.3, // Aumenta a opacidade da sombra para um brilho mais forte
+                                        shadowRadius: 8,    // Aumenta o raio da sombra para espalhar o brilho
+                                        // Opcional: uma leve escala para um feedback tátil
+                                        transform: [{ scale: 0.98 }],
+                                        // Opcional: uma cor de fundo ligeiramente mais clara para simular brilho
+                                        // backgroundColor: "#FFD700", // Exemplo de cor mais clara
+                                    },
+                                ]}
                             >
                                 <DimberLogoWhite width={32} height={32} />
                             </Pressable>
+
                         ) : (
                             <TabTrigger
                                 key={i}

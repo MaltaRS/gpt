@@ -248,7 +248,7 @@ export default function SharedDimberScreen() {
               <Animated.View style={[styles.codeContainer, { opacity: fadeAnim }]}>
                 <VStack
                   bg="$background0"
-                  rounded="$2xl"
+                  rounded={18}
                   p="$6"
                   borderColor="$border200"
                   borderWidth={1}

@@ -119,7 +119,7 @@ export const FaceTecFlow = ({
             case "success":
                 return <CheckCircle size={48} color="$emerald500" />;
             case "error":
-                return <AlertCircle size={48} color="$red500" />;
+                return <AlertCircle size={48} color="$negative" />;
             default:
                 return <Camera size={48} color="$gray500" />;
         }
@@ -130,7 +130,7 @@ export const FaceTecFlow = ({
             case "success":
                 return "$green600";
             case "error":
-                return "$red600";
+                return "$negative";
             case "processing":
                 return "$primaryDefault";
             default:
@@ -152,7 +152,7 @@ export const FaceTecFlow = ({
     if (faceTecError) {
         return (
             <VStack alignItems="center" gap="$4" py="$8">
-                <AlertCircle size={48} color="$red500" />
+                <AlertCircle size={48} color="$negative" />
                 <Paragraph
                     textAlign="center"
                     color="$red600"
@@ -194,8 +194,8 @@ export const FaceTecFlow = ({
             <Box
                 borderRadius={24}
                 borderWidth={8}
-                borderColor="$gray200"
-                bg="$gray50"
+                borderColor="$border200"
+                bg="$surface"
                 p="$6"
                 alignItems="center"
                 gap="$4"

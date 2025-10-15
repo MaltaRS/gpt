@@ -932,9 +932,9 @@
     },
 
     "password": {
-        "title": "Bem-vindo de volta.",
+        "title": "Bem-vindo de volta",
         "placeholder": "Digite sua senha",
-        "description": "Digite sua senha para continuar.",
+        "description": "Digite sua senha para continuar",
         "label": "Senha",
         "password": "Senha",
         "loginButton": "Entrar",

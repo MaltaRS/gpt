@@ -488,7 +488,7 @@ const lightColors = {
     text600: "#737373",              // tags
     text700: "#374151",               // cor tags, 
     text800: "#1F2937",
-    textPrimary: "#404040",           // cor do texto principal 
+    textPrimary: "#000",           // cor do texto principal 
     textSecondary: "#8C8C8C",        // cor do texto secundária 
     overlay: "#FFFFFF0F",            // background 6% opacidade  [botão curtir, ]
     tabText: "#374151",

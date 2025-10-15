@@ -50,6 +50,7 @@ export const FavoriteCard = ({
             <ProfileName 
                 width="$full"
                 maxWidth={82}
+                color="$textPrimary"
                 textAlign="center"
                 fontFamily="$Inter_500Medium"
                 numberOfLines={1}

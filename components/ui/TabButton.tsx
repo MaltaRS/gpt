@@ -15,7 +15,7 @@ export const TabButton = ({ title, isActive, onPress }: TabButtonProps) => (
         onPress={onPress}
         flex={1}
         py={6}
-        backgroundColor={isActive ? "$background500" : "transparent"}
+        backgroundColor={isActive ? "$background0" : "transparent"}
         borderRadius="$full"
         elevation={isActive ? 2 : 0}
     >

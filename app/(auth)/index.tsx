@@ -149,9 +149,9 @@ const WelcomeScreen = () => {
         <VStack gap="$4" pt="$8" flex={1}>
           <HStack gap="$2" alignItems="center">
             <Box mb={-10} ml={-2}>
-              <DimberLogo width={44} height={28} />
+              <DimberLogo width={44} height={28}  />
             </Box>
-            <LogoDimber width={148} height={35} style={{ color: '$primaryDefault' }} />
+            <LogoDimber width={148} height={35} />
           </HStack>
           <Heading level={1}>{t("welcome.title")}</Heading>
           <VStack gap="$4">
@@ -163,7 +163,7 @@ const WelcomeScreen = () => {
                 control={control}
                 name="emailOrUsername"
                 render={({ field: { onChange, value } }) => (
-                  <Input variant="outline" isInvalid={!!errors.emailOrUsername} borderColor="$primaryDefault" bg={isLoading > 0 ? "$primaryDefault" : "transparent"}>
+                  <Input variant="outline" isInvalid={!!errors.emailOrUsername} borderColor="$border200" bg={isLoading > 0 ? "$primaryDefault" : "transparent"}>
                     <InputField
                       placeholder={t("welcome.emailOrUsernamePlaceholder")}
                       value={value}
@@ -217,15 +217,15 @@ const WelcomeScreen = () => {
           <VStack gap="$8">
             <HStack alignItems="center" gap="$3" justifyContent="center">
               <Divider w="45%" />
-              <Text color="$background500" size="md" mb="$1">
+              <Text color="$textSecondary" size="md" mb="$1">
                 {t("welcome.or")}
               </Text>
-              <Divider w="45%" bgColor="$background300" />
+              <Divider w="45%"/>
             </HStack>
             <VStack gap="$2">
               <Button
                 bgColor="transparent"
-                borderColor="$black"
+                borderColor="$textPrimary"
                 variant="outline"
                 justifyContent="flex-start"
                 alignItems="center"

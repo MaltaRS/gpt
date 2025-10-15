@@ -44,9 +44,11 @@ import { BaseContainer } from "@/components/ui/BaseContainer";
 
 const ConfigScreen = () => {
   // Só resolvemos HEX para componentes RN puros (MaterialIcons, StyleSheet)
-  const [primaryDefault, gray100] = useToken("colors", [
+  const [primaryDefault, gray100, iconColor] = useToken("colors", [
     "primaryDefault",
     "gray100",
+    "iconColor"
+    
   ]);
 
   const router = useRouter();
@@ -105,7 +107,7 @@ const ConfigScreen = () => {
                 <HStack px="$1" flex={1} gap="$4" alignItems="center">
                   <GlueBox position="relative" width={82} height={82}>
                     <Avatar width={82} height={82}>
-                      <AvatarFallbackText size="$2xl">
+                      <AvatarFallbackText size="2xl">
                         {user?.name}
                       </AvatarFallbackText>
                       <AvatarImage
@@ -161,10 +163,9 @@ const ConfigScreen = () => {
                 <ConfigItem
                   title={t("config.items.notifications")}
                   icon={Bell}
-                  onPress={() =>
-                    router.push("/(config)/(message)/notifications")
-                  }
+                  onPress={() => router.push("/(config)/(message)/notifications")}
                 />
+
                 <ConfigItem
                   title={t("config.items.setValues")}
                   icon={BadgePercent}
@@ -245,6 +246,7 @@ const ConfigScreen = () => {
                   title={t("config.items.signOut")}
                   icon={LogOut}
                   color="$negative"
+                  textColor="#FF3B30"
                   onPress={() => setModalVisible(true)}
                 />
               </VStack>

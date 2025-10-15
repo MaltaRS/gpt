@@ -73,10 +73,10 @@ export default function SharedDimberScreen() {
 
           <Box
             bg="$background0"
-            borderRadius="$2xl"
+            borderRadius={18}
             p="$6"
             borderWidth={1}
-            borderColor="$gray200"
+            borderColor="$border200"
           >
             <VStack alignItems="center" space="lg" borderRadius="$xl" >
               <Box

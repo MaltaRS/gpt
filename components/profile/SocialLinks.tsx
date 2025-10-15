@@ -1,7 +1,5 @@
 import { Linking } from "react-native";
-
-import {VStack, HStack, Text, Pressable, Box, useToken} from "@/gluestackComponents";
-
+import { VStack, HStack, Pressable, useToken } from "@/gluestackComponents";
 import TitleInfo from "@/components/ui/TitleInfo";
 
 import Linkedin from "@/assets/icons/socialIcons/linkedin.svg";
@@ -12,64 +10,84 @@ import Youtube from "@/assets/icons/socialIcons/youtube.svg";
 import Tiktok from "@/assets/icons/socialIcons/tiktok.svg";
 
 const socialNetworks = [
-    { name: "Facebook", icon: "facebook", color: "$indigo700" },
-    { name: "Instagram", icon: "instagram", color: "$pink600" },
-    { name: "TikTok", icon: "music", color: "$black" },
-    { name: "YouTube", icon: "youtube", color: "$red600" },
-    { name: "LinkedIn", icon: "linkedin", color: "$primaryDark" },
-    { name: "Twitter", icon: "twitter", color: "$lightBlue500" },
+  { name: "Facebook",  colorToken: "indigo700",  Icon: Facebook },
+  { name: "Instagram", colorToken: "pink600",    Icon: Instagram },
+  { name: "TikTok",    colorToken: "black",      Icon: Tiktok },
+  { name: "YouTube",   colorToken: "red600",     Icon: Youtube },
+  { name: "LinkedIn",  colorToken: "primaryDark",Icon: Linkedin },
+  { name: "Twitter",   colorToken: "lightBlue500", Icon: Twitter },
 ];
 
 interface SocialLinksProps {
-    links?: { name: string; url: string }[];
+  links?: { name: string; url: string }[];
 }
 
 export const SocialLinks: React.FC<SocialLinksProps> = ({ links = [] }) => {
-    const handleSocialPress = (url: string) => {
-        if (!url) return;
-        Linking.openURL(url);
-    };
+  // Resolva todos os tokens que usará
+  const [
+    indigo700,
+    pink600,
+    black,
+    red600,
+    primaryDark,
+    lightBlue500,
+    background100
+  ] = useToken("colors", [
+    "indigo700",
+    "pink600",
+    "black",
+    "red600",
+    "primaryDark",
+    "lightBlue500",
+    "background100",
+  ]);
 
-    return (
-        <VStack>
-            <VStack gap="$4" >
-            <TitleInfo title="Social" />
+  // Mapa nome-do-token -> hex
+  const colorMap: Record<string, string> = {
+    indigo700,
+    pink600,
+    black,
+    red600,
+    primaryDark,
+    lightBlue500,
+  };
 
-                <HStack flexWrap="wrap" gap="$4">
-                    {links != null &&
-                        Array.isArray(links) &&
-                        links.map((link, index) => {
-                            const social = socialNetworks.find(
-                                (s) => s.name === link.name,
-                            );
-                            if (!social) return null;
+  const handleSocialPress = async (url: string) => {
+    if (!url) return;
+    try {
+      const supported = await Linking.canOpenURL(url);
+      if (supported) Linking.openURL(url);
+    } catch {}
+  };
 
-                            const Icon =
-                                {
-                                    Facebook: Facebook,
-                                    Instagram: Instagram,
-                                    TikTok: Tiktok,
-                                    YouTube: Youtube,
-                                    LinkedIn: Linkedin,
-                                    Twitter: Twitter,
-                                }[social.name] ?? null;
+  return (
+    <VStack>
+      <VStack gap="$4">
+        <TitleInfo title="Social" />
+        <HStack flexWrap="wrap" gap="$4">
+          {Array.isArray(links) &&
+            links.map((link, idx) => {
+              const meta = socialNetworks.find(s => s.name === link.name);
+              if (!meta) return null;
+              const Icon = meta.Icon;
+              const fill = colorMap[meta.colorToken] ?? black;
 
-                            return (
-                                <Pressable
-                                    key={index}
-                                    onPress={() => handleSocialPress(link.url)}
-                                    bg="$background100"
-                                    p="$3"
-                                    borderRadius="$lg"
-                                    alignItems="center"
-                                    justifyContent="center"
-                                >
-                                    {Icon && <Icon width={18} height={18} />}
-                                </Pressable>
-                            );
-                        })}
-                </HStack>
-            </VStack>
-        </VStack>
-    );
+              return (
+                <Pressable
+                  key={`${link.name}-${idx}`}
+                  onPress={() => handleSocialPress(link.url)}
+                  bg="$background100"
+                  p="$3"
+                  borderRadius="$lg"
+                  alignItems="center"
+                  justifyContent="center"
+                >
+                  <Icon width={18} height={18} color={fill} />
+                </Pressable>
+              );
+            })}
+        </HStack>
+      </VStack>
+    </VStack>
+  );
 };

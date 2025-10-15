@@ -30,10 +30,10 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
     <Pressable onPress={onPress} style={styles.configItem}>
       <HStack alignItems="center" space="md">
         {LucideIcon ? (
-          <GlueBox style={styles.iconContainer} bg="$background100">
-            {/* Sempre usar GSIcon: entende token ($...) OU hex */}
-            <GSIcon as={LucideIcon} />
+          <GlueBox style={styles.iconContainer} bgColor="$background100">
+            <GSIcon as={LucideIcon} color={color ?? "$iconColor"} />
           </GlueBox>
+
         ) : null}
 
         <ConfigTitle flex={1}>{title}</ConfigTitle>

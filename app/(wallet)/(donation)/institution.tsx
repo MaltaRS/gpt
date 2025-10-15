@@ -170,7 +170,7 @@ export default function DonationInstitutionValueScreen() {
               shadowRadius={1.5}
               minWidth="$20"
             >
-              <TabText color={isSelected ? "$primaryDefault" : "$gray300"}>
+              <TabText color={isSelected ? "$primaryDefault" : "$tabText"}>
                 R$ {amount.toFixed(2).replace(".", ",")}
               </TabText>
             </Pressable>
@@ -187,11 +187,11 @@ export default function DonationInstitutionValueScreen() {
       <PredefinedAmountPills />
 
       <HStack alignItems="center" space="sm">
-        <Box flex={1} height={1} backgroundColor="$gray200" />
-        <Paragraph size="xs" color="$gray500">
+        <Box flex={1} height={1} backgroundColor="$border200" />
+        <Paragraph size="xs" color="$textSecondary">
           {t("donation.orEnterAmount")}
         </Paragraph>
-        <Box flex={1} height={1} backgroundColor="$gray200" />
+        <Box flex={1} height={1} backgroundColor="$border200" />
       </HStack>
 
       <HStack alignItems="center">

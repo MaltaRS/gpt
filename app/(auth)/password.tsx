@@ -10,6 +10,7 @@ import {
   InputField,
   InputIcon,
   InputSlot,
+  Icon,
   Text } from
 "@/gluestackComponents";
 
@@ -152,9 +153,9 @@ const PasswordScreen = () => {
                   }>
                   
                                         <InputIcon>
-                                            <PasswordShowIcon
+                                            <Icon as={PasswordShowIcon}
                       size={20}
-                      color="black" />
+                      color="$iconColor" />
                     
                                         </InputIcon>
                                     </InputSlot>

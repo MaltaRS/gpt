@@ -79,7 +79,7 @@ const StyledItem = styled(
     },
 
     ':focus': {
-      bg: '$background100',
+      bg: '$background0',
     },
 
     '_web': {
@@ -309,7 +309,7 @@ const StyledItemText = styled(
 const StyledDragIndicator = styled(View, {
   w: '$16',
   h: '$1',
-  bg: "$gray200",
+  bg: "$backgroundGray",
   rounded: '$full',
 });
 
@@ -337,7 +337,7 @@ const StyledBackdrop = styled(AnimatedPressable, {
   'top': 0,
   'right': 0,
   'bottom': 0,
-  'bg': '$black',
+  'bg': '$background100',  // cor backdrop ( opacidade)
 
   '_web': {
     cursor: 'default',

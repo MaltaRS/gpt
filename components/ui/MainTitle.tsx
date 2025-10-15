@@ -47,7 +47,7 @@ export const MainTitle = ({
                  <HStack gap="$4">
                     <Pressable onPress={onPressNotifications} pr={6}>
                         <Box position="relative">
-                            <Icon as={Bell} size="xl" color="$background900" />
+                            <Icon as={Bell} size="xl" color="$iconColor" />
                             {notificationsCount > 0 && (
                                 <Box
                                     position="absolute"

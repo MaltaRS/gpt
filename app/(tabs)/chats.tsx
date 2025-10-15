@@ -196,6 +196,7 @@ const ChatsScreen = () => {
                 variant="rounded"
                 borderWidth={0}
                 alignItems="center"
+                color="$red"
 
             >
                 <InputSlot>

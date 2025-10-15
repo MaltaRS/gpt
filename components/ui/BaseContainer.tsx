@@ -1,6 +1,6 @@
 import React from "react";
 import { Platform } from "react-native";
-import { VStack, useColorMode, useToken } from "@/gluestackComponents";
+import { VStack, useColorMode, useToken, Box } from "@/gluestackComponents";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,13 +15,9 @@ function sanitizeAndroidHex(color?: string): string | undefined {
   if (!color || typeof color !== "string") return undefined;
   const c = color.trim();
   if (!c) return undefined;
-  // nomes tipo "transparent", "rgba(...)" etc. -> deixa passar
-  if (!c.startsWith("#")) return c;
-  // #RGB ou #RRGGBB -> ok
-  if (c.length === 4 || c.length === 7) return c;
-  // #AARRGGBB -> remove alpha para evitar o warn no Android
-  if (c.length === 9) return `#${c.slice(3)}`;
-  // formato desconhecido -> não passa
+  if (!c.startsWith("#")) return c;          // allow named/rgba
+  if (c.length === 4 || c.length === 7) return c; // #RGB or #RRGGBB
+  if (c.length === 9) return `#${c.slice(3)}`;    // strip alpha for Android
   return undefined;
 }
 
@@ -44,7 +40,6 @@ export const BaseContainer = ({
   const [tokenHex] = useToken("colors", [tokenKey]);
   const resolvedSBColor = isToken ? tokenHex : statusBarColor;
 
-  // Android só aceita #RRGGBB de forma consistente; sanitiza aqui
   const androidBg =
     Platform.OS === "android" ? sanitizeAndroidHex(resolvedSBColor) : undefined;
 
@@ -58,7 +53,8 @@ export const BaseContainer = ({
       pb={bottomPadding}
       px={horizontalPadding}
       flex={1}
-      bgColor="$background0"
+      bg="$background0"
+      position="relative"   // necessário para o overlay absoluto
       zIndex={1}
       {...props}
     >
@@ -68,7 +64,21 @@ export const BaseContainer = ({
         animated
         translucent
       />
+
       {children}
+
+      {/* Overlay sutil apenas no modo dark */}
+      {colorMode === "dark" && (
+        <Box
+          position="absolute"
+          left={0}
+          right={0}
+          top={0}
+          bottom={0}
+          bg="rgba(1,0,0,0.32)"  // ajuste a intensidade (0.04–0.12)
+          pointerEvents="none"    // não bloqueia toques
+        />
+      )}
     </VStack>
   );
 };
