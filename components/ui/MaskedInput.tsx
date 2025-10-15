@@ -19,6 +19,7 @@ export function MaskedInput({
     keyboardType = "default",
 }: MaskedInputProps) {
     const { control } = useFormContext();
+    
 
     return (
         <Controller
@@ -31,11 +32,11 @@ export function MaskedInput({
                         onChangeText={(text, rawText) => onChange(text)}
                         mask={mask}
                         placeholder={placeholder}
-                        placeholderTextColor="$gray400"
+                        placeholderTextColor="white"
                         keyboardType={keyboardType}
                         style={{
                             fontSize: 16,
-                            color: "$gray900",
+                            color:'white',
                             flex: 1,
                             paddingVertical: 12,
                             paddingHorizontal: 0,
