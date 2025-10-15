@@ -479,8 +479,8 @@ const lightColors = {
     titleColor: "$textPrimary",
     background100: "#F5F5F4",
     orange500: "#f97316",            //badge "new" explorer card
-    iconColor: "#404040",            //icon color light mode
-    white: "#FFFFFF",
+    iconColor: "red",            // 404040 icon color light mode
+    white: "#020202ff",
     black: "#000000",
     border:  "#E5E7EB",              // bordas cad explorer
     surface: "#FFFFFF",                 // fundo cards light
@@ -505,7 +505,7 @@ const darkColors = {
   white:  "#F5F5F4",          // tom escurecgido  
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
-  iconColor: "#A3A3A3",       // icon color dark mode
+  iconColor: "red",       // A3A3A3 icon color dark mode
   border:  "#1C1C1E",         // bordas cad explorer
   border200: "#2C2C2E",
   surface: "#1C1C1E",         // fundo cards 

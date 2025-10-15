@@ -536,10 +536,9 @@ const ChatsScreen = () => {
                       gap="$2"
                     >
                       <AttachmentsMenu conversationId={conversationId} sendMessage={sendMessage} />
-                      <Input flex={1} variant="rounded" bgColor="$white" size="xl" borderWidth={0} alignItems="center">
+                      <Input flex={1} variant="rounded" bgColor="$background0" size="xl" borderWidth={0} alignItems="center">
                         <InputField
                           pl="$5"
-                          bgColor="$white"
                           placeholder="Mensagem..."
                           placeholderTextColor="$gray500"
                           size="lg"
@@ -548,7 +547,7 @@ const ChatsScreen = () => {
                         />
                         <InputSlot>
                           <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$primaryBlue" onPress={handleSendMessage}>
-                            <Text color="$white" fontWeight="$bold">
+                            <Text color="#textPrimary" fontWeight="$bold">
                               Enviar
                             </Text>
                           </Pressable>

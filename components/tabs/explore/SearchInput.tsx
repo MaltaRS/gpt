@@ -152,6 +152,7 @@ export const SearchInput = ({
                     alignItems="center"
                     ref={inputRef as any}
                     zIndex={9999}
+                    pl="$4"
                 >
                     <InputSlot>
                         <InputIcon>
