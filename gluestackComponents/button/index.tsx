@@ -11,7 +11,7 @@ const StyledRoot = styled(
     justifyContent: "center",
     alignItems: "center",
     _text: {
-      color: "$text0",
+      color: "$white",
       fontFamily: "Inter_600SemiBold"
     },
     _icon: {
@@ -25,7 +25,7 @@ const StyledRoot = styled(
     variants: {
       action: {
         primary: {
-          bg: "$primaryBlue",
+          bg: "$primaryDefault",
           borderColor: "$primary300",
           ":hover": {
             bg: "$primary600",
@@ -660,7 +660,7 @@ const StyledRoot = styled(
 const StyledText = styled(
   Text,
   {
-    color: "$text700",
+    color: "$white",
     fontWeight: "$normal",
     fontFamily: "$Inter_600SemiBold",
     fontStyle: "normal",

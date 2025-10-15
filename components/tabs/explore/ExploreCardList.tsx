@@ -251,7 +251,7 @@ export const ExploreCardList = ({
           <VStack
             justifyContent="space-between"
             borderBottomWidth="$1"
-            borderColor="$gray100"
+            borderColor="$border"
             flex={1}
             py="$2"
           >

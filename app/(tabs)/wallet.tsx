@@ -62,12 +62,12 @@ const MainTitle = React.memo(
 
         <HStack gap="$4" mr={6} alignItems="center">
           <GPressable onPress={onToggleBalance} hitSlop={10} pr="$3">
-            <Icon as={isBalanceVisible ? Eye : EyeOff} size="xl" color="$text800" />
+            <Icon as={isBalanceVisible ? Eye : EyeOff} size="xl" />
           </GPressable>
 
           <GPressable onPress={onPressNotifications} pr="$1.5">
             <Box position="relative">
-              <Icon as={Bell} size="xl" color="$text800" />
+              <Icon as={Bell} size="xl"  />
               {notificationsCount > 0 && (
                 <Box
                   position="absolute"
@@ -109,7 +109,6 @@ const SaldoContainer = React.memo(
     return (
       <VStack w="$full" alignItems="center">
         <HStack width="$full" alignItems="flex-start" justifyContent="space-between" gap="$4">
-          {/* Bloco de Saldo */}
           <VStack
             paddingVertical="$2"
             borderRadius={16}
@@ -187,7 +186,7 @@ const TabButton = React.memo(
             <Icon
               as={IconCmp}
               size="xl"
-              color={isActive ? "$primaryBlue" : "$text700"}
+              color={isActive ? "$primaryBlue" : "$iconColor"}
             />
           </Box>
 

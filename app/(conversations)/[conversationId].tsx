@@ -355,7 +355,7 @@ const ChatsScreen = () => {
           px="$3"
           py="$2"
           alignItems="center"
-          borderColor="$gray200"
+          borderColor="$border200"
           bgColor="$background0"
           borderBottomWidth={1}
           justifyContent="space-between"
@@ -531,22 +531,22 @@ const ChatsScreen = () => {
                       zIndex={4}
                       justifyContent="space-between"
                       alignItems="center"
-                      borderTopWidth={0.5}
-                      borderTopColor="$border300"
+                      borderTopWidth={1}
+                      borderTopColor="$red"
                       gap="$2"
                     >
                       <AttachmentsMenu conversationId={conversationId} sendMessage={sendMessage} />
-                      <Input flex={1} variant="rounded" bgColor="$background0" size="xl" borderWidth={0} alignItems="center">
+                      <Input flex={1} variant="rounded" bgColor="$background0" size="xl" borderWidth={2} alignItems="center">
                         <InputField
-                          pl="$5"
+                          pl="$6"
                           placeholder="Mensagem..."
-                          placeholderTextColor="$gray500"
+                          placeholderTextColor="$textSecondary"
                           size="lg"
                           value={message}
                           onChangeText={setMessage}
                         />
                         <InputSlot>
-                          <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$primaryBlue" onPress={handleSendMessage}>
+                          <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$primaryDefault" onPress={handleSendMessage}>
                             <Text color="#textPrimary" fontWeight="$bold">
                               Enviar
                             </Text>

@@ -156,7 +156,7 @@ export const SearchInput = ({
                 >
                     <InputSlot>
                         <InputIcon>
-                            <GSIcon as={Search} color="$gray500"  />
+                            <GSIcon as={Search}  />
                         </InputIcon>
                     </InputSlot>
 

@@ -564,13 +564,13 @@ export const SendMessageForm = ({
                   px="$4"
                   borderRadius="$full"
                   borderWidth={isAIEnabled ? 0.7 : 0.7}
-                  borderColor={isAIEnabled ? '$primaryDefault' : '$gray200'}
+                  borderColor={isAIEnabled ? '$primaryDefault' : '$border200'}
                 >
                   <HStack alignItems="center" gap="$2">
                     <AIIcon width={20} height={20} isActive={isAIEnabled} />
                     <Text
                       fontSize="$xs"
-                      color={isAIEnabled ? '$gray9§00' : '$gray400'}
+                      color={isAIEnabled ? '$textPrimary' : '$textSecondary'}
                     >
                       Revise com Dimber IA
                     </Text>
@@ -583,7 +583,6 @@ export const SendMessageForm = ({
               )}
             </HStack>
 
-            {/* Componente de revisão da IA simplificado */}
             {isAIEnabled && (
               <SimpleAITextReview
                 contentContainerStyle={{ paddingBottom: 120 }}

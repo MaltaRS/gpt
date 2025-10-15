@@ -6,7 +6,7 @@ const StyledRoot = styled(
   View,
   {
     borderWidth: 1,
-    bg: "$surface", 
+    bg: "$background100", 
     borderColor: "$border200",
     borderRadius: "$lg",
     flexDirection: "row",

@@ -52,7 +52,7 @@ export const SearchInput = forwardRef<any, SearchInputProps>(function SearchInpu
     onChangeText,
     placeholder = "Search...",
     icon: LeftIcon = SearchIcon,
-    iconColor = "$iconColor",
+    iconColor = "$textSecondary",
     inputSize = "md",
     variant = "rounded",
     borderWidth = 0,
