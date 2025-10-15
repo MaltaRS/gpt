@@ -53,6 +53,7 @@
         "expo-font": "~13.0.1",
         "expo-image-picker": "~16.0.3",
         "expo-linking": "~7.0.4",
+        "expo-local-authentication": "~15.0.2",
         "expo-localization": "~16.0.1",
         "expo-network-security-config": "~1.0.1",
         "expo-notifications": "~0.29.13",
