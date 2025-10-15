@@ -1,10 +1,12 @@
 import React, { useCallback, useState } from "react";
 
-import {Box, Menu, Pressable, Text, useToken} from "@/gluestackComponents";
+import {Box, Menu, Pressable, Text, useToken, Icon} from "@/gluestackComponents";
 
 import { Colors } from "@/constants/Colors";
 
 import { FileText, Image, Plus, Video } from "lucide-react-native";
+
+
 
 import {
     OpenCameraAttachment,
@@ -39,6 +41,8 @@ export const AttachmentsMenu = ({
 }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedFile, setSelectedFile] = useState<SelectedFile>(null);
+    const [iconColor] = useToken("colors", "iconColor");
+    
 
     const handleAttachment = useCallback(async (type: AttachmentType) => {
         try {
@@ -102,7 +106,7 @@ export const AttachmentsMenu = ({
         <>
             <Menu
                 placement="top left"
-                bgColor="$white"
+                bgColor="$background0"
                 rounded={12}
                 py="$0"
                 trigger={({ ...triggerProps }) => {
@@ -110,12 +114,13 @@ export const AttachmentsMenu = ({
                         <Pressable {...triggerProps}>
                             <Box
                                 p="$2"
-                                bgColor="$white"
+                                bgColor="$background0"
                                 rounded="$full"
                                 alignItems="center"
                                 justifyContent="center"
                             >
-                                <Plus size={24} color={Colors.gray700} />
+                                 <Icon as={Plus} name="content-copy" size="md" color="$iconColor" />
+                               
                             </Box>
                         </Pressable>
                     );

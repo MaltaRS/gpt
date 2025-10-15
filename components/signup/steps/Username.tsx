@@ -15,7 +15,7 @@ import {
     InputField,
 } from "@/gluestackComponents";
 
-import { Text, Heading, Paragraph } from "@/components/typography";
+import { Text, Heading, Paragraph, Title } from "@/components/typography";
 
 import { CheckCircle, XCircle } from "lucide-react-native";
 
@@ -136,7 +136,7 @@ export const StepUsername = memo(
 
         return (
             <>
-                <Heading size="2xl">{t("stepUsername.title")}</Heading>
+                <Title size="2xl">{t("stepUsername.title")}</Title>
                 <Paragraph mb="$4">{t("stepUsername.description")}
                 </Paragraph>
                 <Controller
@@ -159,6 +159,7 @@ export const StepUsername = memo(
                                 value={value}
                                 ref={ref}
                                 autoCapitalize="none"
+                                pl="$4"
                             />
                             <InputSlot pr="$3">
                                 <InputIcon>

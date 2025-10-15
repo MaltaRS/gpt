@@ -153,7 +153,7 @@ const WithdrawScreen = () => {
           paddingLeft: 2,
         },
         suggestionButton: {
-          backgroundColor: gray100,
+          backgroundColor: white,
           borderRadius: 20,
           paddingVertical: 8,
           paddingHorizontal: 14,
@@ -204,7 +204,7 @@ const WithdrawScreen = () => {
           marginRight: 6,
         },
         iconContainer: {
-          backgroundColor: gray100,
+          backgroundColor: white,
           borderRadius: 30,
           padding: 6,
           marginLeft: 6,
@@ -327,14 +327,14 @@ const WithdrawScreen = () => {
           elevation: 1,
         },
         pill: {
-          backgroundColor: gray100,
+          backgroundColor: white,
           borderRadius: 999,
           paddingVertical: 8,
           paddingHorizontal: 16,
           alignItems: "center",
           minWidth: 66,
           borderWidth: 1,
-          borderColor: gray100,
+          borderColor: gray200,
         },
         pillSelected: {
           backgroundColor: primaryLight,

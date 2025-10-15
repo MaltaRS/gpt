@@ -100,7 +100,7 @@ export const StepEmail = memo(
         return (
             <>
                 <Heading size="2xl">{t("stepEmail.title")}</Heading>
-                 <Paragraph>
+                 <Paragraph  >
                      {t("stepEmail.description")}
                  </Paragraph>
                 <Controller
@@ -119,6 +119,7 @@ export const StepEmail = memo(
                             $invalid-borderColor="$negative"
                         >
                             <InputField
+                                pl="$4"
                                 placeholder={t("stepEmail.placeholder")}
                                 onChangeText={onChange}
                                 onBlur={onBlur}

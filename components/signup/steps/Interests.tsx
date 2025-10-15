@@ -99,7 +99,7 @@ export const StepInterests = memo(() => {
     return (
         <VStack space="md" flex={1}>
             <VStack space="sm">
-                <Heading size="2xl">{t("Interesses")}</Heading>
+                <Title size="2xl">{t("Interesses")}</Title>
                 <Paragraph>
                     Selecione pelo menos 3 interesses que melhor representam
                     você

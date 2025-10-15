@@ -77,7 +77,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
     <VStack mb="$3" mt={isFirst ? "$2" : "$0"}>
       <HStack justifyContent={isLoggedUser ? "flex-end" : "flex-start"}>
         <Box
-          bgColor={isLoggedUser ? "$backgroundChatUser" : "backgroundChatProfessional"}
+          bgColor={isLoggedUser ? "$background0" : "$surface"}
           px="$4"
           py="$2"
           rounded={20}

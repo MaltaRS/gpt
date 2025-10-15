@@ -26,6 +26,7 @@ import OTPCodeInput from "@/components/signup/OtpCodeInput";
 
 
 import { VerifyOtpCode } from "@/connection/auth/resetPasswordConnection";
+import { Paragraph } from "../typography";
 
 export const StepEmailOrUsername = memo(() => {
     const {
@@ -138,25 +139,26 @@ export const StepEmailCode = memo(
         return (
             <>
                 <Heading size="xl">Confirme sua conta</Heading>
-                <Text fontFamily="$arialBody" lineHeight="$md" mb="$3">
+                <Paragraph color="red" mb="$3">
                     Enviamos um código de 6 digitos para o email {userEmail}.
                     Verifique sua caixa de entrada.
-                </Text>
+                </Paragraph>
                 <OTPCodeInput
+                    
                     code={code}
                     setCode={handleChangeCode}
                     numDigits={6}
                     disabled={disabled}
                 />
                 {success && (
-                    <Text color="$positive" fontSize="$md" mt="$2">
+                    <Paragraph color="$positive" fontSize="$md" mt="$2">
                         Código verificado com sucesso!
-                    </Text>
+                    </Paragraph>
                 )}
                 {error && (
-                    <Text color="$negative" fontSize="$md" mt="$2">
+                    <Paragraph color="$negative" fontSize="$md" mt="$2">
                         {error}
-                    </Text>
+                    </Paragraph>
                 )}
             </>
         );

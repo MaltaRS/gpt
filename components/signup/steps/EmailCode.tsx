@@ -104,6 +104,9 @@ export const StepEmailCode = memo(
                     setCode={handleChangeCode}
                     numDigits={6}
                     disabled={disabled}
+                    inputProps={{ style: { color: "#ffffff" } }} // <- cor do dígito
+
+
                 />
                 {success && (
                     <Text color="$positive" fontSize="$md" mt="$2">

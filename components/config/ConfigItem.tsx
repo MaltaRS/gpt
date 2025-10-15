@@ -17,6 +17,8 @@ interface ConfigItemProps {
   color?: string;                    
   onPress?: () => void;
   rightAccessory?: React.ReactNode;
+  textColor?: string;     // ✅ NOVO: cor do texto (ex: "$negative")
+
 }
 
 export const ConfigItem: React.FC<ConfigItemProps> = ({
@@ -25,6 +27,8 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
   color,
   onPress,
   rightAccessory,
+   textColor,           // ✅
+
 }) => {
   return (
     <Pressable onPress={onPress} style={styles.configItem}>
@@ -36,7 +40,9 @@ export const ConfigItem: React.FC<ConfigItemProps> = ({
 
         ) : null}
 
-        <ConfigTitle flex={1}>{title}</ConfigTitle>
+       <ConfigTitle flex={1} color={textColor ?? "$textPrimary"}>
+          {title}
+        </ConfigTitle>
 
         {rightAccessory ?? <GSIcon as={ChevronRight}/>}
       </HStack>
