@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { HStack, VStack, Text, Icon as GSIcon, ActionsheetDragIndicator,
-    ActionsheetDragIndicatorWrapper, ActionsheetContent,
+import { HStack, VStack, Text, Icon as GSIcon,
     Pressable, 
-    ActionsheetBackdrop} from "@/gluestackComponents";
+    } from "@/gluestackComponents";
 import {
   View,
   TouchableOpacity,
@@ -269,7 +268,6 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
       </HStack>
 
       <Modal visible={modalVisible} transparent animationType="slide" onRequestClose={() => setModalVisible(false)}>
-      <ActionsheetBackdrop/>
         <VStack flex={1} backgroundColor="rgba(0, 0, 0, 0.6)" justifyContent="flex-end">
           <VStack backgroundColor="$background0" paddingTop={20} borderTopLeftRadius={20} borderTopRightRadius={20} maxHeight="70%">
             <VStack

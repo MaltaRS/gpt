@@ -1,5 +1,6 @@
 import React from "react";
-import { Pressable, useToken } from "@/gluestackComponents";
+import { Pressable } from "@gluestack-ui/themed";        // ⬅️ direto da lib
+import { useToken } from "@gluestack-style/react";        // ⬅️ direto da lib
 import { ArrowLeft, X } from "lucide-react-native";
 
 type GoBackProps = {
@@ -17,11 +18,9 @@ export const GoBack = ({
   iconSize = 18,
   icon = "arrow",
 }: GoBackProps) => {
-  // evita colisão de nomes com Icon do Gluestack
   const LucideIcon = icon === "arrow" ? ArrowLeft : X;
 
-  // resolve o hexa do token conforme o tema atual
-  const iconColor = useToken("colors", "iconColor");
+  const iconColor = useToken("colors", "iconColor") as string;
 
   return (
     <Pressable

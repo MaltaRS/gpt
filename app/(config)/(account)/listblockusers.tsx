@@ -109,7 +109,6 @@ const ListBlockUsersScreen = () => {
           <SearchInput
            placeholder={t("blocked.searchPlaceholder")}
            onChangeText={setSearchTerm}
-           value={searchTerm}
              clearSlotBg="transparent"
              debounceMs={250}
            />

@@ -75,7 +75,7 @@ export const BaseContainer = ({
           right={0}
           top={0}
           bottom={0}
-          bg="rgba(1,0,0,0.32)"  // ajuste a intensidade (0.04–0.12)
+          bg="rgba(0,0,0,0.32)"  // ajuste a intensidade (0.04–0.12)
           pointerEvents="none"    // não bloqueia toques
         />
       )}

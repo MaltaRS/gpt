@@ -1,7 +1,25 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
-import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
+import {
+  Actionsheet,
+  ActionsheetBackdrop,
+  ActionsheetContent,
+  ActionsheetDragIndicator,
+  ActionsheetDragIndicatorWrapper,
+  VStack,
+  HStack,
+  Pressable,
+  Divider,
+  Text,
+  ButtonIcon,
+  ButtonText,
+  Spinner,
+  Box,
+  Textarea,
+  TextareaInput,
+  useToken,
+} from "@gluestack-ui/themed";
 import Octicons from "@expo/vector-icons/Octicons";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
@@ -10,7 +28,6 @@ import { supportService, HelpCategoryCode } from "@/connection/help/SupportServi
 type HelpNewTicketProps = {
   isOpen: boolean;
   onClose: () => void;
-  /** opcional: disparado após criar com sucesso */
   onCreated?: (category: HelpCategoryCode, description: string) => void;
 };
 
@@ -28,34 +45,22 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
       {
         code: "payment",
         name: t("help.category.payment", "Pagamento"),
-        description: t(
-          "help.category.payment.desc",
-          "Cobrança, reembolso, recibo ou outro assunto financeiro."
-        ),
+        description: t("help.category.payment.desc", "Cobrança, reembolso, recibo ou outro assunto financeiro."),
       },
       {
         code: "account",
         name: t("help.category.account", "Conta"),
-        description: t(
-          "help.category.account.desc",
-          "Acesso, verificação, dados do perfil ou configurações."
-        ),
+        description: t("help.category.account.desc", "Acesso, verificação, dados do perfil ou configurações."),
       },
       {
         code: "message",
         name: t("help.category.message", "Mensagem"),
-        description: t(
-          "help.category.message.desc",
-          "Problemas com envio, leitura, prazo ou notificações."
-        ),
+        description: t("help.category.message.desc", "Problemas com envio, leitura, prazo ou notificações."),
       },
       {
         code: "other",
         name: t("help.category.other", "Outros motivos"),
-        description: t(
-          "help.category.other.desc",
-          "Outro assunto que não está listado acima."
-        ),
+        description: t("help.category.other.desc", "Outro assunto que não está listado acima."),
       },
     ],
     [t]
@@ -128,14 +133,27 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
       setStep(3);
     } catch (err: any) {
       console.error("Erro ao criar chamado:", err);
-      Alert.alert(
-        t("error.title", "Erro"),
-        err?.message ?? t("help.sendError", "Não foi possível abrir o chamado.")
-      );
+      Alert.alert(t("error.title", "Erro"), err?.message ?? t("help.sendError", "Não foi possível abrir o chamado."));
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  // 🎨 Resolva tokens que precisam ser HEX (para props RN/Octicons/style)
+  const [black, coolGray50, white, blue50, gray100, gray800] = useToken("colors", [
+    "black",
+    "coolGray50",
+    "white",
+    "blue50",
+    "gray100",
+    "gray800",
+  ]);
+  const blackHex = (black as string) || "#000";
+  const coolGray50Hex = (coolGray50 as string) || "#F9FAFB";
+  const whiteHex = (white as string) || "#FFF";
+  const blue50Hex = (blue50 as string) || "#EFF6FF";
+  const gray100Hex = (gray100 as string) || "#F5F5F5";
+  const gray800Hex = (gray800 as string) || "#1F2937";
 
   return (
     <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
@@ -149,8 +167,8 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
         style={{
           minHeight: step === 3 ? 400 : 380,
           borderTopWidth: 0,
-          shadowColor: "$black",
-          shadowOpacity: 0.03,
+          shadowColor: blackHex,
+          shadowOpacity: 0.08,
           elevation: 5,
         }}
       >
@@ -174,19 +192,13 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
               w={36}
               h={36}
             >
-              <Octicons name="arrow-left" size={20} color="$background0" />
+              <Octicons name="arrow-left" size={20} color={gray800Hex} />
             </Pressable>
           ) : (
             <Box w={36} />
           )}
 
-          <Text
-            fontSize="$md"
-            fontFamily="$Inter_600SemiBold"
-            color="$gray800"
-            textAlign="center"
-            flex={1}
-          >
+          <Text fontSize="$md" fontFamily="$Inter_600SemiBold" color="$gray800" textAlign="center" flex={1}>
             {step === 1
               ? t("help.newTicket.title", "Abrir novo chamado")
               : step === 2
@@ -210,7 +222,7 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
               w={36}
               h={36}
             >
-              <Octicons name="x" size={22} color="$background0" />
+              <Octicons name="x" size={22} color={gray800Hex} />
             </Pressable>
           )}
         </HStack>
@@ -223,10 +235,7 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
                 {t("help.newTicket.reasonTitle", "Qual é o assunto do seu chamado?")}
               </Text>
               <Text fontSize="$sm" color="$gray600" fontFamily="Inter_400Regular">
-                {t(
-                  "help.newTicket.reasonSubtitle",
-                  "Escolha uma categoria para direcionarmos seu atendimento."
-                )}
+                {t("help.newTicket.reasonSubtitle", "Escolha uma categoria para direcionarmos seu atendimento.")}
               </Text>
             </VStack>
 
@@ -243,34 +252,18 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
                   flexDirection="row"
                   justifyContent="space-between"
                   style={({ pressed }) => ({
-                    backgroundColor: pressed ? "$coolGray50" : "$white",
+                    backgroundColor: pressed ? coolGray50Hex : whiteHex,
                   })}
                 >
                   <HStack alignItems="center" flex={1} gap="$3">
-                    <Box
-                      bg="$blue50"
-                      borderRadius={20}
-                      alignItems="center"
-                      justifyContent="center"
-                      w={40}
-                      h={40}
-                    >
-                      <Octicons
-                        name={getIcon(option.code) as any}
-                        size={20}
-                        color={Colors.blue600}
-                      />
+                    <Box bg="$blue50" borderRadius={20} alignItems="center" justifyContent="center" w={40} h={40}>
+                      <Octicons name={getIcon(option.code) as any} size={20} color={Colors.blue600} />
                     </Box>
                     <VStack flex={1}>
                       <Text fontSize="$md" color="$gray700" fontFamily="Inter_500Medium">
                         {option.name}
                       </Text>
-                      <Text
-                        fontSize="$xs"
-                        color="$gray500"
-                        fontFamily="Inter_400Regular"
-                        mt="$1"
-                      >
+                      <Text fontSize="$xs" color="$gray500" fontFamily="Inter_400Regular" mt="$1">
                         {option.description}
                       </Text>
                     </VStack>
@@ -287,19 +280,8 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
         {step === 2 && selected && (
           <VStack w="100%" px={18} pt={3} gap="$4">
             <HStack alignItems="center" gap="$3" mb={2} mt={16}>
-              <Box
-                bg="$blue50"
-                borderRadius={20}
-                alignItems="center"
-                justifyContent="center"
-                w={40}
-                h={40}
-              >
-                <Octicons
-                  name={getIcon(selected.code) as any}
-                  size={20}
-                  color={Colors.blue600}
-                />
+              <Box bg="$blue50" borderRadius={20} alignItems="center" justifyContent="center" w={40} h={40}>
+                <Octicons name={getIcon(selected.code) as any} size={20} color={Colors.blue600} />
               </Box>
               <VStack flex={1}>
                 <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
@@ -312,31 +294,16 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
             </HStack>
 
             <Text fontSize={14} color="$gray600" mb={3}>
-              {t(
-                "help.newTicket.description",
-                "Descreva o que aconteceu para que possamos ajudar."
-              )}
+              {t("help.newTicket.description", "Descreva o que aconteceu para que possamos ajudar.")}
             </Text>
 
-            <Textarea
-              size="md"
-              w="100%"
-              minH={100}
-              bg="$gray100"
-              borderRadius={10}
-              borderWidth={0}
-              py={2}
-              px={3}
-              mb={3}
-            >
+            <Textarea size="md" w="100%" minH={100} bg="$gray100" borderRadius={10} borderWidth={0} py={2} px={3} mb={3}>
               <TextareaInput
                 value={description}
                 onChangeText={setDescription}
-                placeholder={t(
-                  "help.newTicket.placeholder",
-                  "Escreva aqui os detalhes do seu problema..."
-                )}
-                style={{ color: "$background0", fontSize: 16, backgroundColor: "transparent" }}
+                placeholder={t("help.newTicket.placeholder", "Escreva aqui os detalhes do seu problema...")}
+                // ⚠️ TextareaInput.style é RN puro → precisa de hexa, não token
+                style={{ color: gray800Hex, fontSize: 16, backgroundColor: "transparent" }}
                 maxLength={500}
                 autoFocus
                 multiline
@@ -371,40 +338,15 @@ export const HelpNewTicket = ({ isOpen, onClose, onCreated }: HelpNewTicketProps
 
         {/* STEP 3 */}
         {step === 3 && (
-          <VStack
-            w="100%"
-            h={280}
-            alignItems="center"
-            justifyContent="center"
-            px={6}
-            py={8}
-            gap="$4"
-          >
-            <Box
-              bg="#00a8ff25"
-              borderRadius={40}
-              alignItems="center"
-              justifyContent="center"
-              mb={4}
-              w={70}
-              h={70}
-            >
+          <VStack w="100%" h={280} alignItems="center" justifyContent="center" px={6} py={8} gap="$4">
+            <Box bg="#00a8ff25" borderRadius={40} alignItems="center" justifyContent="center" mb={4} w={70} h={70}>
               <Octicons name="check-circle" size={48} color={Colors.primaryDefault} />
             </Box>
-            <Text fontSize={19} fontWeight="bold" color="$background0" mb={1} textAlign="center">
+            <Text fontSize={19} fontWeight="bold" color="$gray900" mb={1} textAlign="center">
               {t("help.newTicket.thanksTitle", "Chamado aberto com sucesso!")}
             </Text>
-            <Text
-              fontSize="$sm"
-              color="$gray600"
-              mb={3}
-              textAlign="center"
-              lineHeight={20}
-            >
-              {t(
-                "help.newTicket.thanksMessage",
-                "Recebemos sua solicitação e vamos analisar o quanto antes."
-              )}
+            <Text fontSize="$sm" color="$gray600" mb={3} textAlign="center" lineHeight={20}>
+              {t("help.newTicket.thanksMessage", "Recebemos sua solicitação e vamos analisar o quanto antes.")}
             </Text>
             <Button mt={1} py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
               <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="$white">

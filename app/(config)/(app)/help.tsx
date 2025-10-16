@@ -49,8 +49,10 @@ export default function HelpScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
-  const [searchTerm, setSearchTerm] = useState("");
+
+  // <<< FIX: usar um único estado de busca >>>
   const [search, setSearch] = useState("");
+
   const [category, setCategory] = useState("All");
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -101,6 +103,7 @@ export default function HelpScreen() {
   }, [loading, prefCategoryParam, categories]);
 
   useEffect(() => {
+    let isActive = true; // evita setState após desmontar
     const filterData = async () => {
       try {
         setItemsLoading(true);
@@ -121,16 +124,19 @@ export default function HelpScreen() {
           return clicksB - clicksA;
         });
 
-        setFilteredItems(sorted);
+        if (isActive) setFilteredItems(sorted);
       } catch (error) {
         console.error("Error filtering help data:", error);
-        setFilteredItems([]);
+        if (isActive) setFilteredItems([]);
       } finally {
-        setItemsLoading(false);
+        if (isActive) setItemsLoading(false);
       }
     };
 
     if (!loading) filterData();
+    return () => {
+      isActive = false;
+    };
   }, [search, category, clickCounts, helpData, loading]);
 
   const handleAccordionValueChange = async (value: string | string[] | undefined) => {
@@ -155,9 +161,12 @@ export default function HelpScreen() {
   const handlePressOpenButton = () => {
     Zendesk.openMessagingView();
   };
+
+  // <<< FIX: conectar o input diretamente ao estado 'search' >>>
   const handleSearch = (term: string) => {
-      setSearchTerm(term);
+    setSearch(term);
   };
+
   const LocalHeaderContainer = () => (
     <HStack justifyContent="space-between" alignItems="center">
       <GoBack onPress={() => router.back()} />
@@ -184,7 +193,7 @@ export default function HelpScreen() {
           textValue={t("help.menu.openTicket")}
         >
           <Icon as={FilePlus2}/>
-          <Text   ml="$3">
+          <Text ml="$3">
             {t("help.menu.openTicket")}
           </Text>
         </Menu.Item>
@@ -234,13 +243,13 @@ export default function HelpScreen() {
       <LocalHeaderContainer />
 
       <VStack pt="$6" gap="$4" bg="$background0">
-         <SearchInput
-           placeholder={t("help.searchPlaceholder")} 
-           onChangeText={(text) => handleSearch(text)}
-           debounceMs={400}
-           inputSize="md"
-         /> 
-  
+        <SearchInput
+          placeholder={t("help.searchPlaceholder")}
+          value={search}
+          onChangeText={handleSearch}
+          debounceMs={400}
+        />
+
         {loading ? (
           <PillSkeletonRow />
         ) : (
