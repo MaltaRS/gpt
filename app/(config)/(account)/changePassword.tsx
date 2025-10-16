@@ -17,6 +17,7 @@ import {
   InputField,
   InputSlot,
   useToken,
+  Icon
 } from "@/gluestackComponents";
 
 import { BaseContainer } from "@/components/ui/BaseContainer";
@@ -121,7 +122,11 @@ export default function ChangePasswordScreen() {
     onToggle: () => void;
   }) => (
     <TouchableOpacity onPress={onToggle} style={{ padding: 8 }}>
-      {isVisible ? <EyeOff size={20} color={gray500} /> : <Eye size={20} color={gray500} />}
+      {isVisible ? 
+      <Icon as={EyeOff} />   
+      : 
+      <Icon as={Eye}  /> 
+      }
     </TouchableOpacity>
   );
 

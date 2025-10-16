@@ -210,7 +210,7 @@ const DeleteAccountScreen = () => {
 
         <VStack
           gap="$4"
-          bg="$white"
+          bg="$background0"
           p="$4"
           borderTopWidth={1}
           borderTopColor="$gray100"

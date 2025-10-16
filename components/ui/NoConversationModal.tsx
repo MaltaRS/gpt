@@ -4,7 +4,7 @@ import {AlertDialog, AlertDialogBackdrop, AlertDialogBody, AlertDialogContent, V
 
 import { AlertCircle } from "lucide-react-native";
 
-import { Heading, Description } from "@/components/typography";
+import { Heading, Description, Title } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -23,6 +23,8 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
     onClose,
 }) => {
     const { t } = useTranslation();
+      const iconColor = useToken("colors", "iconColor");
+
 
     return (
         <AlertDialog
@@ -33,7 +35,7 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
         >
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$white"
+                bgColor="$surface"
                 borderRadius={20}
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}
@@ -45,18 +47,18 @@ export const NoConversationModal: React.FC<NoConversationModalProps> = ({
                 <AlertDialogBody p="$6">
                     <VStack gap="$4" alignItems="center">
                         <Box
-                            bg="$orange100"
+                            bg="$border200"
                             borderRadius="$full"
                             p="$3"
                             mt="$6"
                         >
-                            <AlertCircle size={32} color={Colors.orange600} />
+                            <AlertCircle size={32} color={iconColor} />
                         </Box>
 
                         <VStack gap="$2" alignItems="center">
-                            <Heading size="lg" textAlign="center">
+                            <Title size="lg" textAlign="center">
                                 {t("noConversationModal.title")}
-                            </Heading>
+                            </Title>
 
                             <Description textAlign="center">
                                 {t("noConversationModal.description")}

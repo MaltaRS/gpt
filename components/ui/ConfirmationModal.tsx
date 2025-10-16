@@ -127,7 +127,7 @@ export const ConfirmationModal = ({
                                     )}
                                     <Button
                                         flex={1}
-                                        size="md"
+                                        size="xs"
                                         mb="$2"
                                         onPress={() => {
                                             onConfirm();
@@ -136,6 +136,7 @@ export const ConfirmationModal = ({
                                         $pressed={{ bg: "$primary600" }}
                                     >
                                         <ButtonText
+                                     
                                             textAlign="center"
                                         >
                                              {t(confirmText)}
@@ -154,7 +155,8 @@ export const ConfirmationModal = ({
                                         }}
                                         $pressed={{ bg: "$primary600" }}
                                     >
-                                        <ButtonText                                          
+                                        <ButtonText     
+                                        size="xs"                                     
                                             textAlign="center" >
                                             {t(confirmText)}
                                         </ButtonText>

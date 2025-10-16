@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { useFaceTecActions } from "@/FaceTec/useFaceTecActions";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
+import { Description, Title } from "../typography";
 
 interface FaceTecVerificationModalProps {
     isOpen: boolean;
@@ -125,7 +126,7 @@ export const FaceTecVerificationModal: React.FC<
     return (
         <Modal isOpen={isOpen} onClose={handleCancel} size="md">
             <ModalBackdrop bgColor="$black" />
-            <ModalContent bgColor="$white">
+            <ModalContent bgColor="$surface" >
                 <ModalBody>
                     <VStack space="lg" alignItems="center" py="$4">
                         <VStack alignItems="center" space="md">
@@ -145,17 +146,16 @@ export const FaceTecVerificationModal: React.FC<
                         </VStack>
 
                         <VStack space="sm" alignItems="center">
-                            <Text size="xl" textAlign="center">
+                            <Title size="xl" textAlign="center">
                                 {toText(stepContent.title)}
-                            </Text>
-                            <Text
+                            </Title>
+                            <Description
                                 size="sm"
-                                color="$textLight600"
                                 textAlign="center"
                                 px="$4"
                             >
                                 {toText(stepContent.description)}
-                            </Text>
+                            </Description>
                         </VStack>
 
                         {faceTecError && (
@@ -179,22 +179,22 @@ export const FaceTecVerificationModal: React.FC<
                         {verificationStep === "ready" && (
                             <VStack
                                 space="xs"
-                                bg="$blue50"
+                                bg="$background200"
                                 p="$3"
                                 rounded="$md"
                             >
-                                <Text size="sm" color="$blue800">
+                                <Title size="sm" color="$primaryDefault">
                                     Instruções:
-                                </Text>
-                                <Text size="xs" color="$blue700">
+                                </Title>
+                                <Description size="xs" >
                                     • Posicione seu rosto no centro da câmera
-                                </Text>
-                                <Text size="xs" color="$blue700">
+                                </Description>
+                                <Description size="xs" >
                                     • Mantenha-se em local bem iluminado
-                                </Text>
-                                <Text size="xs" color="$blue700">
+                                </Description>
+                                <Description size="xs" >
                                     • Remova óculos escuros ou máscaras
-                                </Text>
+                                </Description>
                             </VStack>
                         )}
                     </VStack>
@@ -205,7 +205,7 @@ export const FaceTecVerificationModal: React.FC<
                         {verificationStep === "ready" && (
                             <HStack space="sm" flex={1}>
                                 <Button
-                                    bg="$negative"
+                                    bg="$background200"
                                     flex={1}
                                     onPress={handleCancel}
                                     disabled={isVerifying}

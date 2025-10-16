@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import DimberLogoWhite from "@/assets/icons/dimberLogoWhite.svg";
 
-import { Heading, Description } from "@/components/typography";
+import { Heading, Description, Paragraph, Title } from "@/components/typography";
 
 import { Colors } from "@/constants/Colors";
 
@@ -36,7 +36,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
         >
             <AlertDialogBackdrop backgroundColor="rgba(0, 0, 0, 0.5)" />
             <AlertDialogContent
-                bgColor="$white"
+                bgColor="$surface"
                 borderRadius={20}
                 shadowColor="$black"
                 shadowOffset={{ width: 0, height: 2 }}
@@ -46,7 +46,7 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                 mx="$4"
             >
                 <AlertDialogBody p="$6">
-                    <VStack gap="$4" alignItems="center">
+                    <VStack gap="$4" alignItems="center" >
                         <Box
                             bg="$orange100"
                             borderRadius="$full"
@@ -72,18 +72,15 @@ export const NewConversationsModal: React.FC<NewConversationsModalProps> = ({
                             <Box
                                 mt="$4"
                                 p="$3"
-                                bg="$gray50"
+                                bg="$background200"
                                 borderRadius="$lg"
                                 alignItems="center"
                             >
-                                <Text
-                                    fontSize="$sm"
-                                    fontFamily="$Inter_500Medium"
-                                    color="$gray700"
-                                    mb="$2"
-                                >
+                                <Title
+                                    fontSize="$sm"                                 
+                                    mb="$2" >
                                     {t("newConversationsModal.readButtonLabel")}
-                                </Text>
+                                </Title>
                                 <Box
                                     bg="$primaryDefault"
                                     rounded="$full"

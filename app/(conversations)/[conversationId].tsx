@@ -2,7 +2,7 @@ import { useToken } from "@gluestack-style/react";
 import { Fragment, useEffect, useRef, useState, useMemo } from "react";
 import { ScrollView } from "react-native";
 
-import { ProfileName, Label, Tag } from "@/components/typography";
+import { ProfileName, Label, Tag, Title } from "@/components/typography";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Report from "@/assets/icons/appIcons/report.svg";
 
@@ -26,6 +26,7 @@ import {
   Pressable,
   Text,
   VStack,
+   Icon as GSIcon,
 } from "@/gluestackComponents";
 
 import { useTranslation } from "react-i18next";
@@ -406,12 +407,8 @@ const ChatsScreen = () => {
                             <HStack alignItems="center" gap="$1">
                               <ProfileName size="md">{contact.name}</ProfileName>
                               {contact.verifiedAt !== null && (
-                                <MaterialIcons
-                                  name="verified"
-                                  size={12}
-                                  color={primaryDefault}
-                                  style={{ marginTop: 2 }}
-                                />
+                                 <GSIcon as={MaterialIcons} name="verified" size={12} color="$primaryDefault"  style={{ marginTop: 6 }}/> 
+                              
                               )}
                             </HStack>
 
@@ -532,11 +529,11 @@ const ChatsScreen = () => {
                       justifyContent="space-between"
                       alignItems="center"
                       borderTopWidth={1}
-                      borderTopColor="$red"
+                      borderTopColor="$border200"
                       gap="$2"
                     >
                       <AttachmentsMenu conversationId={conversationId} sendMessage={sendMessage} />
-                      <Input flex={1} variant="rounded" bgColor="$background0" size="xl" borderWidth={2} alignItems="center">
+                      <Input flex={1} variant="rounded" bgColor="$background0" size="xl" borderWidth={1} alignItems="center">
                         <InputField
                           pl="$6"
                           placeholder="Mensagem..."
@@ -547,9 +544,9 @@ const ChatsScreen = () => {
                         />
                         <InputSlot>
                           <Pressable rounded="$full" px="$4" py="$2" mr="$1" bgColor="$primaryDefault" onPress={handleSendMessage}>
-                            <Text color="#textPrimary" fontWeight="$bold">
+                            <Title fontWeight="$bold" >
                               Enviar
-                            </Text>
+                            </Title>
                           </Pressable>
                         </InputSlot>
                       </Input>

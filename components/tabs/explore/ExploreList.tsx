@@ -73,7 +73,7 @@ export const ExploreList: React.FC<ExploreListProps> = ({
         ListFooterComponent={() =>
           hasMore && isLoading ? (
             <Box height={16} alignItems="center" justifyContent="center">
-              <Spinner />
+              <Spinner   />
             </Box>
           ) : null
         }
