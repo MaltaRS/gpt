@@ -281,7 +281,7 @@ export const SearchInput = ({
                                         recentSearchs.length === 0 ? (
                                             <Paragraph
                                                 textAlign="center"
-                                                color="$text500"
+                                                color="$textSecondary"
                                                 mt="$1"
                                                 px="$4"
                                                 size="sm"
@@ -293,7 +293,7 @@ export const SearchInput = ({
                                         <Text
                                             textAlign="center"
                                             fontSize="$sm"
-                                            color="$text500"
+                                            color="$textSecondary"
                                             mt="$2"
                                             px="$4"
                                         >

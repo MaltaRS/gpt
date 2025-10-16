@@ -128,8 +128,8 @@ export default function ConfigDefinedValueMsgScreen() {
   );
 
   const ContainerDinamic = () => (
-    <VStack style={styles.containerDinamic} borderColor = "$background300" >
-      <Paragraph size="md" color="$gray400">
+    <VStack style={styles.containerDinamic} borderColor = "$border200" >
+      <Paragraph size="md" color="$textSecondary">
         {t("price.dynamicLabel")}
       </Paragraph>
     </VStack>

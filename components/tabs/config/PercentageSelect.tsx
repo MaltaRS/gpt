@@ -5,9 +5,10 @@ import {
   Modal,
   FlatList,
 } from "react-native";
-import { Text, VStack, HStack, Box, useToken, Pressable} from "@/gluestackComponents";
+import { Text, VStack, HStack, Box, useToken, Pressabl, Icon as GSIcon, Pressable, } from "@/gluestackComponents";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { Caption, Heading, Label, ProfileName, Paragraph, Title } from "@/components/typography";
+import { Caption, Heading, Label, ProfileName, Paragraph, Title, ConfigTitle } from "@/components/typography";
+import { X } from "lucide-react-native";
 
 type PercentageSelectProps = {
   title: string;
@@ -25,13 +26,13 @@ export const PercentageSelect = ({
   onChangeText,
 }: PercentageSelectProps) => {
   const [modalVisible, setModalVisible] = useState(false);
-  const percentageOptions = Array.from({ length: 21 }, (_, i) => i * 5);
+  const percentageOptions = Array.from({ length: 11 }, (_, i) => i * 10);
 
   const [background200, darkBlue500, blackHex, whiteHex] = useToken("colors", [
     "background200",
     "darkBlue500",
     "black",
-    "white",
+    "background0",
   ]);
 
   const handleSelect = (percentage: number) => {
@@ -46,7 +47,7 @@ export const PercentageSelect = ({
         <Paragraph size="sm">{description}</Paragraph>
       </VStack>
 
-      <Pressable borderColor = "$background300" 
+      <Pressable borderColor = "$border200" 
         onPress={() => setModalVisible(true)}
         style={{
           width: "100%",
@@ -61,7 +62,7 @@ export const PercentageSelect = ({
           paddingHorizontal: 12,
         }}
       >
-        <Paragraph size="lg" color={value ? "$gray800" : "$gray400"}>
+        <Paragraph size="lg" color={value ? "$textPrimary" : "$gray400"}>
           {value ? `${value}%` : placeholder}
         </Paragraph>
         <AntDesign name="down" size={17} color={blackHex} />
@@ -73,17 +74,16 @@ export const PercentageSelect = ({
         visible={modalVisible}
         onRequestClose={() => setModalVisible(false)}
       >
-        <Pressable
+        <Pressable 
           style={{
             flex: 1,
             justifyContent: "flex-end",
-            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            backgroundColor: "rgba(0, 0, 0, 0.6)",
           }}
           onPress={() => setModalVisible(false)}
         >
-          <Pressable
+          <Pressable bg="$background0"
             style={{
-              backgroundColor: whiteHex, 
               borderTopLeftRadius: 20,
               borderTopRightRadius: 20,
               padding: 20,
@@ -91,35 +91,35 @@ export const PercentageSelect = ({
             }}
             onPress={(e) => e.stopPropagation()}
           >
-            <HStack justifyContent="space-between" mb={15}>
-              <Text fontSize={18} fontWeight="bold">
+            <HStack justifyContent="space-between" mb={15} >
+              <Title>
                 Selecione a porcentagem
-              </Text>
-              <TouchableOpacity onPress={() => setModalVisible(false)}>
-                <AntDesign name="close" size={24} color={blackHex} />
-              </TouchableOpacity>
+              </Title>
+              <Pressable  p="$2" bg="$background100" borderRadius="$full" onPress={() => setModalVisible(false)}>
+                <GSIcon as={X} />
+              </Pressable>
             </HStack>
 
             <FlatList
               data={percentageOptions}
               keyExtractor={(item) => item.toString()}
               renderItem={({ item }) => (
-                <Pressable  borderColor = "$background300" 
+                <Pressable 
                   onPress={() => handleSelect(item)}
                   style={{
                     paddingVertical: 12,
-                    borderBottomWidth: 1,
+                    borderBottomWidth: 0,
                   }}
                 >
-                  <Text
+                  <ConfigTitle
                     fontSize={16}
-                    color={value === item.toString() ? "$darkBlue500" : "$black"}
+                    color={value === item.toString() ? "$primaryDefault" : "$textPrimary"}
                     fontWeight={
-                      value === item.toString() ? "bold" : "normal"
+                      value === item.toString() ? "bold" : undefined
                     }
                   >
                     {item}%
-                  </Text>
+                  </ConfigTitle>
                 </Pressable>
               )}
             />

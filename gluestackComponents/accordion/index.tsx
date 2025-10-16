@@ -1,351 +1,307 @@
-import { createAccordion } from "@gluestack-ui/accordion";
-import { AsForwarder, styled } from "@gluestack-style/react";
-import { View, Pressable, Text, Platform } from "react-native";
+import { useState, useEffect } from "react";
+import { ScrollView, Image } from "react-native";
 import { Paragraph, Title } from "@/components/typography";
+import { SearchInput } from "@/components/ui/SearchInput";
 
-import { H3 } from "@expo/html-elements";
-const StyleRoot = styled(
-  View,
-  {
-    width: "$full",
-    _icon: {
-      color: "$gray800",
-    },
-    _titleText: {
-      color: "$gray900",
-    },
-    _contentText: {
-      color: "$gray700",
-    },
-    variants: {
-      size: {
-        sm: {
-          _titleText: {
-            fontSize: "$sm",
-            fontFamily: "$Inter_600SemiBold",
-            fontWeight: "$semibold",
-            lineHeight: "$sm",
-          },
-          _contentText: {
-            fontSize: "$sm",
-            fontFamily: "$Inter_400Regular",
-            fontWeight: "$regular",
-            lineHeight: "$sm",
-          },
-        },
-        md: {
-          _titleText: {
-            fontSize: "$md",
-            fontFamily: "$Inter_500Medium",
-            lineHeight: "$md",
-          },
-          _contentText: {
-            fontSize: "$md",
-            fontFamily: "$Inter_400Regular",
-            fontWeight: "$normal",
-            lineHeight: "$md",
-          },
-        },
-        lg: {
-          _titleText: {
-            fontSize: "$lg",
-            fontFamily: "$body",
-            fontWeight: "$bold",
-            lineHeight: "$lg",
-          },
-          _contentText: {
-            fontSize: "$lg",
-            fontFamily: "$body",
-            fontWeight: "$normal",
-            lineHeight: "$lg",
-          },
-        },
-      },
-      variant: {
-        filled: {
-          backgroundColor: "$white",
-          _item: {
-            backgroundColor: "$background0",
-          },
-          shadowColor: "$background900",
-          shadowOffset: {
-            width: 0,
-            height: 3,
-          },
-          shadowRadius: 8,
-          shadowOpacity: 0.2,
-          elevation: 10,
-        },
-        unfilled: {
-          shadowColor: "transparent",
-          shadowOffset: {
-            width: 0,
-            height: 0,
-          },
-          _item: {
-            backgroundColor: "transparent",
-          },
-        },
-      },
-    },
-    defaultProps: {
-      theme: "light",
-      size: "sm",
-      variant: "filled",
-    },
-  },
-  {
-    descendantStyle: [
-      "_item",
-      "_titleText",
-      "_button",
-      "_icon",
-      "_contentText",
-    ],
-  },
-);
-const StyledItem = styled(
-  View,
-  {},
-  {
-    ancestorStyle: ["_item"],
-  },
-);
-// @ts-ignore
-const StyledHeader = styled(Platform.OS === "web" ? H3 : View, {
-  mx: "$0",
-  my: "$0",
-});
-const StyledTrigger = styled(
+import { SkeletonBox } from "@/components/ui/SkeletonBox";
+
+import { useRouter, useLocalSearchParams } from "expo-router";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionContentText,
+  AccordionHeader,
+  AccordionItem,
+  AccordionTitleText,
+  AccordionTrigger,
+  HStack,
+  Menu,
   Pressable,
-  {
-    width: "$full",
-    py: "$4",
-    px: "$0",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    _web: {
-      outlineWidth: 0,
-    },
-    ":disabled": {
-      opacity: 0.4,
-      _web: {
-        cursor: "not-allowed",
-      },
-    },
-    ":focusVisible": {
-      bg: "$background50",
-    },
-  },
-  {
-    descendantStyle: ["_icon", "_titleText", "_contentText"],
-    ancestorStyle: ["_button"],
-  },
-);
-const StyledText = styled(
   Text,
-  {
-    color: "$text700",
-    flex: 1,
-    fontWeight: "$normal",
-    fontFamily: "$body",
-    fontStyle: "normal",
-    letterSpacing: "$md",
-    variants: {
-      isTruncated: {
-        true: {
-          props: {
-            // @ts-ignore
-            numberOfLines: 1,
-            ellipsizeMode: "tail",
-          },
-        },
-      },
-      bold: {
-        true: {
-          fontWeight: "$bold",
-        },
-      },
-      underline: {
-        true: {
-          textDecorationLine: "underline",
-        },
-      },
-      strikeThrough: {
-        true: {
-          textDecorationLine: "line-through",
-        },
-      },
-      size: {
-        "2xs": {
-          fontSize: "$2xs",
-        },
-        xs: {
-          fontSize: "$xs",
-        },
-        sm: {
-          fontSize: "$sm",
-        },
-        md: {
-          fontSize: "$md",
-        },
-        lg: {
-          fontSize: "$lg",
-        },
-        xl: {
-          fontSize: "$xl",
-        },
-        "2xl": {
-          fontSize: "$2xl",
-        },
-        "3xl": {
-          fontSize: "$3xl",
-        },
-        "4xl": {
-          fontSize: "$4xl",
-        },
-        "5xl": {
-          fontSize: "$5xl",
-        },
-        "6xl": {
-          fontSize: "$6xl",
-        },
-      },
-      sub: {
-        true: {
-          fontSize: "$xs",
-        },
-      },
-      italic: {
-        true: {
-          fontStyle: "italic",
-        },
-      },
-      highlight: {
-        true: {
-          bg: "$yellow500",
-        },
-      },
-    },
-    defaultProps: {
-      size: "sm",
-    },
-  },
-  {
-    ancestorStyle: ["_text"],
-  },
-);
-const StyledTitleText = styled(
-  StyledText,
-  {
-    flex: 1,
-    textAlign: "left",
-  },
-  {
-    ancestorStyle: ["_titleText"],
-  },
-);
-const StyledContentText = styled(
-  Text,
-  {},
-  {
-    ancestorStyle: ["_contentText"],
-  },
-);
-const StyledIcon = styled(
-  AsForwarder,
-  {
-    color: "$background800",
-    // defaultProps: {
-    //   size: 'md',
-    // },
-    variants: {
-      size: {
-        "2xs": {
-          h: "$3",
-          w: "$3",
-          props: {
-            // @ts-ignore
-            size: 12,
-          },
-        },
-        xs: {
-          h: "$3.5",
-          w: "$3.5",
-          props: {
-            //@ts-ignore
-            size: 14,
-          },
-        },
-        sm: {
-          h: "$4",
-          w: "$4",
-          props: {
-            //@ts-ignore
-            size: 16,
-          },
-        },
-        md: {
-          h: "$4.5",
-          w: "$4.5",
-          props: {
-            //@ts-ignore
-            size: 18,
-          },
-        },
-        lg: {
-          h: "$5",
-          w: "$5",
-          props: {
-            //@ts-ignore
-            size: 20,
-          },
-        },
-        xl: {
-          h: "$6",
-          w: "$6",
-          props: {
-            //@ts-ignore
-            size: 24,
-          },
-        },
-      },
-    },
-    props: {
-      size: "sm",
-    },
-  },
-  {
-    resolveProps: ["stroke", "fill"],
-    ancestorStyle: ["_icon"],
-  },
-  {
-    propertyTokenMap: {
-      stroke: "colors",
-      fill: "colors",
-    },
-  },
-);
-const StyledContent = styled(View, {
-  px: "$1",
-  mt: "$0",
-  pb: "$4",
-});
-export const Accordion = createAccordion({
-  Root: StyleRoot,
-  Item: StyledItem,
-  Header: StyledHeader,
-  Trigger: StyledTrigger,
-  Icon: StyledIcon,
-  TitleText: StyledTitleText,
-  ContentText: StyledContentText,
-  Content: StyledContent,
-});
-export const AccordionItem = Accordion.Item;
-export const AccordionHeader = Accordion.Header;
-export const AccordionTrigger = Accordion.Trigger;
-export const AccordionTitleText = Accordion.TitleText;
-export const AccordionContentText = Accordion.ContentText;
-export const AccordionIcon = Accordion.Icon;
-export const AccordionContent = Accordion.Content;
+  VStack,
+  Icon,
+  Box,
+} from "@/gluestackComponents";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { ChevronDown, ChevronUp, FilePlus2, FolderOpen } from "lucide-react-native";
+import { BaseContainer } from "@/components/ui/BaseContainer";
+
+import { CategoryTabs, Category } from "@/components/tabs/explore/CategoryTabs";
+import { GoBack } from "@/components/ui/GoBack";
+
+import {
+  GetAllHelpScreens,
+  GetHelpCategories,
+  SearchHelpScreens,
+  GetHelpScreensByCategory,
+  IncrementHelpScreenClick,
+  IHelpScreen,
+} from "@/connection/help/HelpConnection";
+import * as Zendesk from "react-native-zendesk-messaging";
+import { HelpNewTicket } from "@/components/tabs/config/help/HelpNewTicket";
+import { useTranslation } from "react-i18next";
+
+export default function HelpScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
+
+  // 🔧 use apenas um estado para busca e use-o no filtro
+  const [search, setSearch] = useState("");
+
+  const [category, setCategory] = useState("All");
+  const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [filteredItems, setFilteredItems] = useState<IHelpScreen[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [itemsLoading, setItemsLoading] = useState(true);
+  const [clickCounts, setClickCounts] = useState<{ [key: string]: number }>({});
+  const [countedIds, setCountedIds] = useState<Set<string>>(new Set());
+  const [showNewTicket, setShowNewTicket] = useState(false);
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        const [helpScreens, categoriesData] = await Promise.all([GetAllHelpScreens(), GetHelpCategories()]);
+
+        setHelpData(helpScreens);
+
+        const initialClickCounts: { [key: string]: number } = {};
+        helpScreens.forEach((item) => {
+          initialClickCounts[item.id.toString()] = item.click;
+        });
+        setClickCounts(initialClickCounts);
+
+        const categoryOptions: Category[] = [
+          { name: t("help.categories.all", "Todos"), filterName: "All" },
+          ...categoriesData.map((cat) => ({ name: cat, filterName: cat })),
+        ];
+        setCategories(categoryOptions);
+      } catch (error) {
+        console.error("Error loading help data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
+  }, [t]);
+
+  useEffect(() => {
+    if (!loading && prefCategoryParam && categories.length > 0) {
+      const desired = String(prefCategoryParam);
+      const exact = categories.find((c) => c.filterName === desired);
+      const icase = categories.find((c) => c.filterName.toLowerCase() === desired.toLowerCase());
+      if (exact) setCategory(exact.filterName);
+      else if (icase) setCategory(icase.filterName);
+    }
+  }, [loading, prefCategoryParam, categories]);
+
+  useEffect(() => {
+    const filterData = async () => {
+      try {
+        setItemsLoading(true);
+        let filtered: IHelpScreen[] = [];
+
+        if (search.trim() !== "") {
+          filtered = await SearchHelpScreens(search);
+          if (category !== "All") filtered = filtered.filter((item) => item.category === category);
+        } else if (category !== "All") {
+          filtered = await GetHelpScreensByCategory(category);
+        } else {
+          filtered = helpData;
+        }
+
+        const sorted = [...filtered].sort((a, b) => {
+          const clicksA = clickCounts[a.id.toString()] ?? a.click ?? 0;
+          const clicksB = clickCounts[b.id.toString()] ?? b.click ?? 0;
+          return clicksB - clicksA;
+        });
+
+        setFilteredItems(sorted);
+      } catch (error) {
+        console.error("Error filtering help data:", error);
+        setFilteredItems([]);
+      } finally {
+        setItemsLoading(false);
+      }
+    };
+
+    if (!loading) filterData();
+  }, [search, category, clickCounts, helpData, loading]);
+
+  const handleAccordionValueChange = async (value: string | string[] | undefined) => {
+    if (!value) return;
+    const id = Array.isArray(value) ? value[0] : value;
+    if (!id || countedIds.has(id)) return;
+
+    try {
+      setClickCounts((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));
+      await IncrementHelpScreenClick(Number(id));
+      setCountedIds((prev) => {
+        const next = new Set(prev);
+        next.add(id);
+        return next;
+      });
+    } catch (error) {
+      console.error("Error incrementing click count:", error);
+      setClickCounts((prev) => ({ ...prev, [id]: Math.max((prev[id] || 1) - 1, 0) }));
+    }
+  };
+
+  const handlePressOpenButton = () => {
+    Zendesk.openMessagingView();
+  };
+
+  // ✅ agora o termo digitado atualiza o mesmo estado usado no filtro
+  const handleSearch = (term: string) => {
+    setSearch(term);
+  };
+
+  const LocalHeaderContainer = () => (
+    <HStack justifyContent="space-between" alignItems="center">
+      <GoBack onPress={() => router.back()} />
+      <Text flex={1} textAlign="center" fontFamily="$Inter_500Medium" fontSize={16} color="$text900" lineHeight={24}>
+        {t("help.title", "Ajuda")}
+      </Text>
+      <Menu
+        placement="bottom right"
+        bgColor="$background100"
+        rounded={12}
+        py="$0"
+        trigger={({ ...triggerProps }) => (
+          <Pressable p="$2" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
+            <Icon as={MaterialIcons} name="support-agent" size="xl" color="$gray800" />
+          </Pressable>
+        )}
+      >
+        <Menu.Item
+          onPress={handlePressOpenButton}
+          justifyContent="flex-start"
+          alignItems="center"
+          py="$3"
+          pl="$4"
+          textValue={t("help.menu.openTicket")}
+        >
+          <Icon as={FilePlus2} />
+          <Text ml="$3">{t("help.menu.openTicket")}</Text>
+        </Menu.Item>
+
+        <Menu.Item
+          onPress={() => router.push("/(config)/(app)/help/tickets")}
+          justifyContent="flex-start"
+          alignItems="center"
+          py="$3"
+          pl="$4"
+          textValue={t("help.menu.myTickets", "Meus chamados")}
+        >
+          <Icon as={FolderOpen} />
+          <Text fontFamily="$Inter_300Light" ml="$3">
+            {t("help.menu.myTickets", "Meus chamados")}
+          </Text>
+        </Menu.Item>
+      </Menu>
+    </HStack>
+  );
+
+  const shimmerProps = { animated: true, shimmer: true, duration: 1200 as const };
+
+  const PillSkeletonRow = () => (
+    <HStack gap="$2" flexWrap="wrap">
+      {[80, 80, 80, 80].map((w, idx) => (
+        <SkeletonBox key={`pill-skel-${idx}`} height={28} width={w} borderRadius={100} {...shimmerProps} />
+      ))}
+    </HStack>
+  );
+
+  const FAQSkeletonItem = () => (
+    <VStack bgColor="$background0" rounded="$xl" borderWidth={1} borderColor="$gray200" overflow="hidden" gap="$4">
+      <HStack px="$6" py="$7" alignItems="center" justifyContent="space-between" width="100%">
+        <SkeletonBox height={16} width={"90%"} borderRadius={6} {...shimmerProps} />
+        <SkeletonBox height={16} width={16} borderRadius={999} {...shimmerProps} />
+      </HStack>
+    </VStack>
+  );
+
+  const FAQSkeletonList = ({ count = 4 }: { count?: number }) => (
+    <VStack gap="$3">{Array.from({ length: count }).map((_, i) => <FAQSkeletonItem key={`faq-skel-${i}`} />)}</VStack>
+  );
+
+  return (
+    <BaseContainer>
+      <LocalHeaderContainer />
+
+      <VStack pt="$6" gap="$4" bg="$background0">
+        {/* 🔎 Usa o mesmo estado que alimenta o filtro */}
+        <SearchInput
+          placeholder={t("help.searchPlaceholder")}
+          onChangeText={handleSearch}
+          debounceMs={400}
+          inputSize="md"
+        />
+
+        {loading ? (
+          <PillSkeletonRow />
+        ) : (
+          <CategoryTabs categories={categories} selectedCategory={category} onSelectCategory={setCategory} type="lightBlue" />
+        )}
+
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {itemsLoading ? (
+            <FAQSkeletonList count={6} />
+          ) : (
+            <Accordion bg="$background0" type="single" isCollapsible className="w-full" onValueChange={handleAccordionValueChange}>
+              <VStack gap="$3">
+                {filteredItems.map((item) => (
+                  <VStack
+                    key={item.id.toString()}
+                    bgColor="$white"
+                    rounded="$xl"
+                    borderWidth={1}
+                    borderColor="$gray200"
+                    overflow="hidden"
+                  >
+                    <AccordionItem value={item.id.toString()} bg="$background0">
+                      <AccordionHeader>
+                        <AccordionTrigger>
+                          {({ isExpanded }) => (
+                            <HStack px="$4" py="$0" alignItems="center" justifyContent="space-between" width="100%">
+                              <AccordionTitleText>{item.title}</AccordionTitleText>
+                              {isExpanded ? (
+                                <Icon as={ChevronUp} size="sm" color="$gray400" />
+                              ) : (
+                                <Icon as={ChevronDown} size="sm" color="$gray400" />
+                              )}
+                            </HStack>
+                          )}
+                        </AccordionTrigger>
+                      </AccordionHeader>
+
+                      <AccordionContent>
+                        <VStack space="md" px="$4" py="$3">
+                          <AccordionContentText>{item.body}</AccordionContentText>
+
+                          {item.image && (
+                            <Image
+                              source={{ uri: item.image }}
+                              accessibilityLabel={t("help.imageAlt", "Imagem ilustrativa")}
+                              style={{ width: "100%", height: 200, borderRadius: 8, marginTop: 8 }}
+                              resizeMode="cover"
+                            />
+                          )}
+                        </VStack>
+                      </AccordionContent>
+                    </AccordionItem>
+                  </VStack>
+                ))}
+              </VStack>
+            </Accordion>
+          )}
+        </ScrollView>
+      </VStack>
+
+      <HelpNewTicket isOpen={showNewTicket} onClose={() => setShowNewTicket(false)} />
+    </BaseContainer>
+  );
+}

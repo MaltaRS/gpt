@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { ScrollView, Image } from "react-native";
 import { Paragraph, Title } from "@/components/typography";
+import { SearchInput } from "@/components/ui/SearchInput";
 
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 
@@ -48,7 +49,7 @@ export default function HelpScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { category: prefCategoryParam } = useLocalSearchParams<{ category?: string }>();
-
+  const [searchTerm, setSearchTerm] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [helpData, setHelpData] = useState<IHelpScreen[]>([]);
@@ -154,11 +155,13 @@ export default function HelpScreen() {
   const handlePressOpenButton = () => {
     Zendesk.openMessagingView();
   };
-
+  const handleSearch = (term: string) => {
+      setSearchTerm(term);
+  };
   const LocalHeaderContainer = () => (
     <HStack justifyContent="space-between" alignItems="center">
       <GoBack onPress={() => router.back()} />
-      <Text flex={1} textAlign="center" fontFamily="$Inter_500Medium" fontSize={16} color="$text900" lineHeight={24}>
+      <Text flex={1} textAlign="center" fontFamily="$Inter_500Medium" fontSize={16} color="$textPrimary" lineHeight={24}>
         {t("help.title", "Ajuda")}
       </Text>
       <Menu
@@ -168,7 +171,7 @@ export default function HelpScreen() {
         py="$0"
         trigger={({ ...triggerProps }) => (
           <Pressable p="$2" borderRadius="full" alignItems="center" justifyContent="center" rounded={18} {...triggerProps}>
-            <Icon as={MaterialIcons} name="support-agent" size="xl" color="$gray800" />
+            <Icon as={MaterialIcons} name="support-agent" size="xl" color="$iconColor" />
           </Pressable>
         )}
       >
@@ -231,24 +234,13 @@ export default function HelpScreen() {
       <LocalHeaderContainer />
 
       <VStack pt="$6" gap="$4" bg="$background0">
-        <Input w="100%" variant="rounded" borderWidth={0} alignItems="center">
-          <InputSlot>
-            <InputIcon>
-              <Icon as={Search} size="md" color="$gray500" />
-            </InputIcon>
-          </InputSlot>
-
-          <InputField placeholder={t("help.searchPlaceholder", "Pesquisar")} value={search} onChangeText={setSearch} />
-
-          {search.trim() !== "" && (
-            <InputSlot pr="$3" pt="$1" onPress={() => setSearch("")}>
-              <InputIcon>
-                <Icon as={X} size="md" color="$gray500" />
-              </InputIcon>
-            </InputSlot>
-          )}
-        </Input>
-
+         <SearchInput
+           placeholder={t("help.searchPlaceholder")} 
+           onChangeText={(text) => handleSearch(text)}
+           debounceMs={400}
+           inputSize="md"
+         /> 
+  
         {loading ? (
           <PillSkeletonRow />
         ) : (

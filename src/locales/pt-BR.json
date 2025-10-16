@@ -627,10 +627,10 @@
 
     "genders": {
         "male": "Masculino",
-        "female": "Feminino",
-        "transMale": "Trans Masculino",
-        "transFemale": "Trans Feminino",
-        "nonBinary": "Não Binário"
+        "female":"Feminino",
+        "transMale":"Trans Masculino",
+        "transFemale":"Trans Feminino",
+        "nonBinary":"Não Binário"
     },
 
     "help": {
@@ -1028,7 +1028,7 @@
 
     "price": {
         "title": "Definir valor",
-        "subTitle": "Valores por intereção",
+        "subTitle": "Valores por interação",
         "description": "Defina o valor que pretende cobrar por cada interação.",
         "basePriceTitle": "Preço base",
         "basePriceSubtitle": "Preço mínimo por mensagem",

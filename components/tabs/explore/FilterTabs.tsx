@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { HStack, VStack, Text, Icon as GSIcon } from "@/gluestackComponents";
+import { HStack, VStack, Text, Icon as GSIcon, ActionsheetDragIndicator,
+    ActionsheetDragIndicatorWrapper, ActionsheetContent,
+    Pressable, 
+    ActionsheetBackdrop} from "@/gluestackComponents";
 import {
   View,
   TouchableOpacity,
@@ -7,11 +10,11 @@ import {
   StyleSheet,
   Modal,
   FlatList,
-  Pressable,
   GestureResponderEvent,
 } from "react-native";
+import { IconBox } from "@/components/ui";
 
-import { Title, TabText } from "@/components/typography";
+import { Title, TabText, ConfigTitle } from "@/components/typography";
 import { X, ChevronDown, SlidersHorizontal } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
@@ -266,7 +269,8 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
       </HStack>
 
       <Modal visible={modalVisible} transparent animationType="slide" onRequestClose={() => setModalVisible(false)}>
-        <VStack flex={1} backgroundColor="rgba(0, 0, 0, 0.5)" justifyContent="flex-end">
+      <ActionsheetBackdrop/>
+        <VStack flex={1} backgroundColor="rgba(0, 0, 0, 0.6)" justifyContent="flex-end">
           <VStack backgroundColor="$background0" paddingTop={20} borderTopLeftRadius={20} borderTopRightRadius={20} maxHeight="70%">
             <VStack
               style={styles.modalHeader}
@@ -276,10 +280,9 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
               paddingHorizontal={20}
               paddingBottom={20}
               borderBottomWidth={1}
-              // usa token em vez de #hex
-              borderBottomColor="$border300"
+              borderBottomColor="$border200"
             >
-              <Text color="$text900" size="md" fontFamily="$Inter_600SemiBold">
+              <Title>
                 {t("common.select")}{" "}
                 {t(
                   currentFilterType === "country"
@@ -292,10 +295,10 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                     ? "common.age"
                     : "common.gender"
                 )}
-              </Text>
-              <TouchableOpacity onPress={() => setModalVisible(false)} activeOpacity={0.8}>
-                <GSIcon as={X} size="md" color="$text900" />
-              </TouchableOpacity>
+              </Title>
+              <Pressable  p="$2" bg="$background100" borderRadius="$full" onPress={() => setModalVisible(false)} activeOpacity={0.8}>
+                <GSIcon as={X} />
+              </Pressable>
             </VStack>
 
             {isLoadingCategories &&
@@ -315,18 +318,17 @@ const FilterTabs: React.FC<FilterTabsProps> = ({ onFiltersChange }) => {
                     <Pressable
                       style={[
                         styles.optionItem,
-                        { borderBottomColor: border200, backgroundColor: bg0 },
+                        { backgroundColor: bg0 },
                         selected && [styles.optionItemSelected, { backgroundColor: chipActiveBg }],
                       ]}
                       onPress={() => selectFilter(item.value)}
                     >
                       <HStack alignItems="center" gap="$4">
                         {isCountryFilter && <View>{item.flagComponent}</View>}
-                        <Text
-                          style={[styles.optionText, selected && { color: primary, fontWeight: "500" }]}
+                        <ConfigTitle 
                         >
                           {item.label}
-                        </Text>
+                        </ConfigTitle>
                       </HStack>
                     </Pressable>
                   );
@@ -407,7 +409,7 @@ const styles = StyleSheet.create({
   optionItem: {
     paddingHorizontal: 20,
     paddingVertical: 16,
-    borderBottomWidth: 1,
+    borderBottomWidth: 0,
   },
   optionItemSelected: {},
   optionText: {
