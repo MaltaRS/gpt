@@ -634,14 +634,14 @@ export const SendMessageForm = ({
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'image' })}
               >
-                <ImageSquare width={20} height={20} color={iconColor} />
+                <ImageSquare width={20} height={20}  />
               </Pressable>
             )}
             {canSendVideos && (
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'camera' })}
               >
-                <Camera width={22} height={22} color={iconColor} />
+                <Camera width={22} height={22}  />
               </Pressable>
             )}
           </HStack>
