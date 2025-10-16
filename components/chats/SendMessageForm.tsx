@@ -1,10 +1,10 @@
 import { Dispatch, SetStateAction, useState, useEffect } from 'react';
 
-import { Heading, Paragraph } from '@/components/typography';
+import { Heading, Paragraph, Title } from '@/components/typography';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Paperclip } from 'lucide-react-native';
 
-import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ActionsheetItem, ButtonText, HStack, Input, InputField, Pressable, ScrollView, Text, Textarea, TextareaInput, VStack, useToken} from '@/gluestackComponents';
+import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, ActionsheetItem, ButtonText, HStack, Input, InputField, Pressable, ScrollView, Text, Textarea, TextareaInput, VStack, useToken, Icon} from '@/gluestackComponents';
 
 import Camera from '@/assets/icons/appIcons/camera.svg';
 import ImageSquare from '@/assets/icons/appIcons/imageSquare.svg';
@@ -110,6 +110,9 @@ export const SendMessageForm = ({
   } = useForm<SendMessageData>({
     resolver: zodResolver(SendMessageSchema),
   });
+  const iconColor = useToken("colors", "iconColor");
+  const [gray700, primaryDefault] = useToken("colors", ["gray700", "primaryDefault"]);
+  
 
   const [previewImagesToSend, setPreviewImagesToSend] = useState<ImageProps[]>(
     []
@@ -440,29 +443,21 @@ export const SendMessageForm = ({
           zIndex={999}
         >
           <ActionsheetBackdrop bgColor="$black" />
-          <ActionsheetContent h="$72" zIndex={999} bgColor="white">
+          <ActionsheetContent h="$72" zIndex={999} >
             <ActionsheetDragIndicatorWrapper>
               <ActionsheetDragIndicator bgColor="$black" />
             </ActionsheetDragIndicatorWrapper>
             <ActionsheetItem>
               <VStack pt="$2" gap="$2">
-                <Text
-                  size="xl"
-                  color="$black"
-                  fontFamily="$heading"
-                  lineHeight={20}
-                >
+                <Title>
                   Adicionar {activePermissionNeededText}
-                </Text>
-                <Text
-                  size="md"
-                  color="$gray700"
-                  fontFamily="$arialBody"
-                  lineHeight={24}
+                </Title>
+                <Paragraph
+                  
                 >
                   Para incluir um(a) {activePermissionNeededText} na sua
                   mensagem, será cobrado um valor adicional de{' '}
-                  <Text fontWeight="$bold">
+                  <Paragraph fontWeight="$bold">
                     {permissionFor && permissionFor.length > 0
                       ? permissionFor[permissionFor.length - 1] === 'document'
                         ? (recipientSettings?.priceSettings
@@ -474,25 +469,25 @@ export const SendMessageForm = ({
                               ?.videoPercentage ?? 10)
                       : 10}
                     %
-                  </Text>{' '}
+                  </Paragraph>{' '}
                   sobre o valor original. Você poderá excluir o arquivo antes do
                   envio da mensagem, se necessário. Deseja continuar?
-                </Text>
+                </Paragraph>
                 <Button mt="$4" onPress={ConfirmValidation}>
                   <ButtonText textAlign="center" size="md">
                     Inserir {activePermissionNeededText}
                   </ButtonText>
                 </Button>
-                <Text
-                  color="$primaryDefault"
-                  size="md"
+                <Paragraph
+                
+          
                   textAlign="center"
-                  fontWeight="$bold"
+                 
                   mt="$2"
                   onPress={handleClose}
                 >
                   Cancelar
-                </Text>
+                </Paragraph>
               </VStack>
             </ActionsheetItem>
           </ActionsheetContent>
@@ -567,7 +562,7 @@ export const SendMessageForm = ({
                   borderColor={isAIEnabled ? '$primaryDefault' : '$border200'}
                 >
                   <HStack alignItems="center" gap="$2">
-                    <AIIcon width={20} height={20} isActive={isAIEnabled} />
+                    <AIIcon width={20} height={20} color={iconColor}  isActive={isAIEnabled} />
                     <Text
                       fontSize="$xs"
                       color={isAIEnabled ? '$textPrimary' : '$textSecondary'}
@@ -622,7 +617,7 @@ export const SendMessageForm = ({
           mt="$4"
           py="$4"
           px="$2"
-          borderTopColor="$gray200"
+          borderTopColor="$border200"
           borderTopWidth={1}
           justifyContent="space-between"
           alignItems="center"
@@ -632,21 +627,21 @@ export const SendMessageForm = ({
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'document' })}
               >
-                <Paperclip size={22} color="$gray700" />
+                <Paperclip size={22} color={iconColor}  />
               </Pressable>
             )}
             {canSendImages && (
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'image' })}
               >
-                <ImageSquare width={20} height={20} color="$gray700" />
+                <ImageSquare width={20} height={20} color={iconColor} />
               </Pressable>
             )}
             {canSendVideos && (
               <Pressable
                 onPress={() => ValidateFeature({ featureName: 'camera' })}
               >
-                <Camera width={22} height={22} />
+                <Camera width={22} height={22} color={iconColor} />
               </Pressable>
             )}
           </HStack>
@@ -659,14 +654,12 @@ export const SendMessageForm = ({
               handleSubmit(HandleSendMessage)();
             }}
           >
-            <Text
-              color="$white"
-              fontFamily="$heading"
-              fontWeight="$bold"
+            <Title
+              color="$white"          
               size="md"
             >
               Enviar
-            </Text>
+            </Title>
           </Pressable>
         </HStack>
       </VStack>
