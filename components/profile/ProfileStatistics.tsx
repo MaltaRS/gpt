@@ -1,4 +1,4 @@
-import {Text, VStack, HStack, Box as GlueBox, useToken} from "@/gluestackComponents";
+import {Text, VStack, HStack, Box as GlueBox, useToken, Icon} from "@/gluestackComponents";
 import { useTranslation } from "react-i18next";
 
 import { Colors } from "@/constants/Colors";
@@ -17,6 +17,7 @@ import {
 import { Last7Days } from "@/connection/auth/UserConnection";
 import { User } from "@/Context/AuthProvider";
 import { formatDate } from "@/utils/formatters";
+import { Description, Paragraph, Title } from "../typography";
 
 const MetricCard = ({
     title,
@@ -44,34 +45,29 @@ const MetricCard = ({
     >
         <HStack justifyContent="space-between" alignItems="flex-start">
             <VStack flex={1}>
-                <Text
+                <Paragraph
                     fontSize={12}
-                    fontFamily="$Inter_500Medium"
-                    color="$text500"
                     mb="$1"
                 >
                     {title}
-                </Text>
-                <Text
+                </Paragraph>
+                <Title
                     fontSize={18}
-                    fontFamily="$Inter_600SemiBold"
-                    color="$text700"
                 >
                     {number}
-                </Text>
+                </Title>
                 <HStack alignItems="center" space="xs" mt="$1">
-                    {isPositive ? (
-                        <TrendingUp size={12} color="$green500" />
+                    {isPositive ? (                     
+                        <TrendingUp size={12} color={Colors.gray500} />
                     ) : (
-                        <TrendingDown size={12} color="$error500" />
+                        <TrendingDown size={12} color="red" />
                     )}
-                    <Text
+                    <Paragraph
                         fontSize={11}
-                        fontFamily="$Inter_500Medium"
                         color={isPositive ? "$green500" : "$error500"}
                     >
                         {change}%
-                    </Text>
+                    </Paragraph>
                 </HStack>
             </VStack>
             <GlueBox
@@ -109,71 +105,53 @@ const StatusCard = ({
         py={16}
         px={16}
     >
-        <Text
-            fontSize={13}
-            fontFamily="$Inter_600SemiBold"
-            color="$text700"
+        <Title
+            size="sm" 
             mb="$3"
         >
             {title}
-        </Text>
+        </Title>
         <VStack space="sm">
+
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack alignItems="center" space="xs">
-                    <Heart size={14} color={Colors.gray500} />
-                    <Text
-                        fontSize={12}
-                        fontFamily="$Inter_400Regular"
-                        color="$text700"
-                    >
+                    <Icon as={Heart}  />                   
+                    <Description
+                        size="xs" >
                         {t("profileStatistics.favorited")}
-                    </Text>
+                    </Description>
                 </HStack>
-                <Text
-                    fontSize={14}
-                    fontFamily="$Inter_600SemiBold"
-                    color="$text700"
-                >
-                    {favorite}
-                </Text>
+                    <Title 
+                        size="xs" >
+                        {favorite}
+                    </Title>
             </HStack>
+
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack alignItems="center" space="xs">
-                    <MessageCircle size={14} color={Colors.gray500} />
-                    <Text
-                        fontSize={12}
-                        fontFamily="$Inter_400Regular"
-                        color="$text700"
-                    >
+                    <Icon as={MessageCircle}  />
+                    <Description
+                        size="xs" >
                         {t("profileStatistics.messages")}
-                    </Text>
+                    </Description>
                 </HStack>
-                <Text
-                    fontSize={14}
-                    fontFamily="$Inter_600SemiBold"
-                    color="$text700"
-                >
+                <Title
+                    size="xs" >
                     {messages}
-                </Text>
+                </Title>
             </HStack>
             <HStack justifyContent="space-between" alignItems="center">
                 <HStack alignItems="center" space="xs">
-                    <Star size={14} color={Colors.gray500} />
-                    <Text
-                        size="xs"
-                        fontFamily="$Inter_400Regular"
-                        color="$text700"
-                    >
+                    <Icon as={Star} />
+                    <Description
+                        size="xs" >
                         {t("profileStatistics.rating")}
-                    </Text>
+                    </Description>
                 </HStack>
-                <Text
-                    size="sm"
-                    fontFamily="$Inter_600SemiBold"
-                    color="$text700"
-                >
+                <Title
+                    size="xs">
                     {score}
-                </Text>
+                </Title>
             </HStack>
         </VStack>
     </GlueBox>
