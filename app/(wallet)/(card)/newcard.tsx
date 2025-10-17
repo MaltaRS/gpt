@@ -42,11 +42,18 @@ type NewCardProps = {
 
 export default function NewCard({ onClose }: NewCardProps) {
   const [text700, background100] = useToken("colors", ["text700", "background100"]);
+  const surface = useToken("colors", "surface");
+  const textSecondary = useToken("colors", "textSecondary");
+  const textPrimary = useToken("colors", "textPrimary");
+
+  
+  
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { createPaymentMethod } = useStripe();
   const [isProcessing, setIsProcessing] = useState(false);
+  
 
   const NewCardSchema = useMemo(
     () =>
@@ -156,19 +163,19 @@ export default function NewCard({ onClose }: NewCardProps) {
           borderRadius={10}
           height={48}
           alignItems="center"
-          borderColor={errors.name ? "$negative" : "$background300"}
+          borderColor={errors.name ? "$negative" : "$border200"}
           justifyContent="space-between"
           marginTop={8}
           overflow="hidden"
         >
-          <CardField
-            postalCodeEnabled={false}
-            style={{ width: "100%", height: 48 }}
-            onCardChange={() => {}}
-            onFocus={() => {}}
-          />
-        </Box>
-
+        <CardField
+          postalCodeEnabled={false}
+          style={{ width: "100%", height: 48, borderRadius: 10 }}
+       
+          onCardChange={() => {}}
+          onFocus={() => {}}
+        />
+      </Box>
         <Label>{t("newCard.cardNameLabel")}</Label>
         <Controller
           control={control}
@@ -178,7 +185,7 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.name ? "$negative" : "$background300"}
+              borderColor={errors.name ? "$negative" : "$border200"}
               borderRadius={10}
               height={48}
               alignItems="center"
@@ -189,7 +196,7 @@ export default function NewCard({ onClose }: NewCardProps) {
                 size="md"
                 fontFamily="$Inter_400Regular"
                 placeholder={t("newCard.cardNamePlaceholder")}
-                placeholderTextColor="$background400"
+                placeholderTextColor={textPrimary}
                 value={value}
                 onChangeText={onChange}
                 color={errors.name ? "$negative" : "$background800"}
@@ -208,18 +215,18 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.document ? "$negative" : "$background300"}
+              borderColor={errors.document ? "$negative" : "$border200"}
               borderRadius="$lg"
               height={56}
               marginTop={8}
-              backgroundColor="$white"
             >
               <MaskInput
                 value={value}
                 onChangeText={onChange}
                 mask={documentMask}
                 placeholder={documentPlaceholder}
-                placeholderTextColor="$gray400"
+                placeholderTextColor={textPrimary}
+                
                 keyboardType="numeric"
                 style={{
                   fontSize: 16,
@@ -243,18 +250,17 @@ export default function NewCard({ onClose }: NewCardProps) {
               mb="$4"
               size="md"
               borderWidth={1}
-              borderColor={errors.nickname ? "$negative" : "$background300"}
+              borderColor={errors.nickname ? "$negative" : "$border200"}
               borderRadius="$lg"
               height={56}
               marginTop={8}
-              backgroundColor="$white"
               shadowColor="$background400"
             >
               <InputField
                 size="md"
                 fontFamily="$Inter_400Regular"
                 placeholder={t("newCard.nicknamePlaceholder")}
-                placeholderTextColor="$background400"
+                placeholderTextColor={textPrimary}
                 value={value}
                 onChangeText={onChange}
                 color={errors.nickname ? "$negative" : "$background800"}
