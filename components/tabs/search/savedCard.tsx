@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
 import type { ViewStyle } from "react-native";
+import { useMemo } from "react";
 import { Tag, ProfileName, Price } from "@/components/typography";
 import {
   HStack,
@@ -10,9 +10,13 @@ import {
   Pressable,
   Icon,
 } from "@/gluestackComponents";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { MaterialIcons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
+
+/* ==================== Tipos ==================== */
+type Gender = "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | "NON_BINARY";
+type PronounsLike = string | { code?: string; label?: string } | null | undefined;
 
 export type SavedSearchCardProps = {
   id: string;
@@ -25,43 +29,52 @@ export type SavedSearchCardProps = {
   onPress: () => void;
   isChecked?: boolean;
   createdAt?: string;
-  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | null;
-  pronouns?:
-    | "HE"
-    | "SHE"
-    | string
-    | { code?: "HE" | "SHE"; label?: string }
-    | null;
+  gender?: Gender | string | null;
+  pronouns?: "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string } | null;
   liked: boolean;
   onLike: (id: string, newLikedState: boolean) => Promise<void>;
-  // CTA extras (eram usados mas não existiam nas props)
-  rightLabel?: string;
-  onCtaPress?: () => void;
-  ctaLoading?: boolean;
   style?: ViewStyle;
   [key: string]: any;
 };
 
-function inferGenderFromPronounsStrict(
-  p?:
-    | "HE"
-    | "SHE"
-    | string
-    | { code?: "HE" | "SHE"; label?: string }
-    | null
-): "MALE" | "FEMALE" | undefined {
-  if (!p) return;
-  const v = typeof p === "string" ? p : (p?.code ?? p?.label ?? "");
-  const s = v.trim().toLowerCase();
+/* ==================== Helpers (pronouns + texto) ==================== */
+function extractPronounsString(p: PronounsLike): string {
+  try {
+    if (p == null) return "";
+    if (typeof p === "string") return p.trim();
+    const code = typeof p.code === "string" ? p.code : undefined;
+    const label = typeof p.label === "string" ? p.label : undefined;
+    return String(code ?? label ?? "").trim();
+  } catch {
+    return "";
+  }
+}
+function pronounsToGender(p: PronounsLike): Gender | undefined {
+  const s = extractPronounsString(p).toLowerCase();
   if (s === "he") return "MALE";
   if (s === "she") return "FEMALE";
-  return;
+  return undefined;
 }
+function getEffectiveGender(
+  pronouns: PronounsLike,
+  gender?: Gender | string | null
+): Gender | undefined {
+  const fromPronouns = pronounsToGender(pronouns);
+  if (fromPronouns) return fromPronouns;
 
+  if (!gender) return undefined;
+  const s = String(gender).trim().toUpperCase();
+  if (s === "MALE" || s === "FEMALE" || s === "NON_BINARY") return s as Gender;
+  if (s === "TRANS_MALE") return "MALE";
+  if (s === "TRANS_FEMALE") return "FEMALE";
+  return undefined;
+}
+// Remove artigo inicial em PT: o, a, os, as
 function stripLeadingArticle(label: string): string {
   return label.replace(/^\s*(o|a|os|as)\s+/i, "");
 }
 
+/* ==================== Componente ==================== */
 export const SavedSearchCard = ({
   id,
   icon,
@@ -75,39 +88,35 @@ export const SavedSearchCard = ({
   gender,
   pronouns,
   onPress,
-  liked: _initialLiked,
-  onLike: _onLike,
-  rightLabel = "",
-  onCtaPress,
-  ctaLoading,
+  liked: initialLiked,
+  onLike,
   style,
   ...rest
 }: SavedSearchCardProps) => {
   const { t } = useTranslation();
 
-  const hasPronouns =
-    pronouns !== null &&
-    pronouns !== undefined &&
-    String(
-      typeof pronouns === "string"
-        ? pronouns
-        : (pronouns as any).code ?? (pronouns as any).label ?? ""
-    ).trim() !== "";
+  // === prioridade: pronouns (HE/SHE) → gender ===
+  const pronounsStr = extractPronounsString(pronouns);
+  const hasPronouns = pronounsStr.length > 0;
+  const pronounsGender = hasPronouns ? pronounsToGender(pronouns) : undefined;
+  const effectiveGender = getEffectiveGender(pronouns, gender);
 
-  const pronounsGender = hasPronouns
-    ? inferGenderFromPronounsStrict(pronouns ?? undefined)
-    : undefined;
-  const effectiveGender = (hasPronouns ? pronounsGender : undefined) ?? gender;
+
 
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
-    const out = tags
-      .slice(0, 2)
-      .map((tag) =>
-        stripLeadingArticle(
-          getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
-        )
-      );
+    const safeGender = (effectiveGender ?? "NON_BINARY") as any;
+    const out = tags.slice(0, 2).map((tagName) =>
+      stripLeadingArticle(getLocalizedSubcategoryLabel(tagName, safeGender, t))
+    );
+    if (__DEV__) {
+      console.debug("[SavedSearchCard] tags resolved", {
+        id,
+        rawTags: tags,
+        effectiveGender: safeGender,
+        renderedTags: out,
+      });
+    }
     return out;
   }, [tags, effectiveGender, t]);
 
@@ -118,13 +127,13 @@ export const SavedSearchCard = ({
         justifyContent="center"
         alignItems="center"
         pr="$0"
-        px="$2"           // px em vez de pl="1.5"
-        p="$2"            // p (token) em vez de padding
+        pl="$1.5"
+        padding="$2"
       >
         <HStack gap="$3" alignItems="center" flex={1}>
           <Avatar size="xl">
             <AvatarFallbackText>{name}</AvatarFallbackText>
-            {!!icon && (
+            {icon && (
               <AvatarImage
                 source={{ uri: icon }}
                 alt={t("savedSearchCard.profilePhotoAlt", { name })}
@@ -135,9 +144,8 @@ export const SavedSearchCard = ({
           <VStack
             justifyContent="space-between"
             borderBottomWidth="$1"
-            borderColor="$border"
+            borderColor="$gray100"
             flex={1}
-            py="$2"
           >
             <HStack
               alignItems="center"
@@ -146,7 +154,7 @@ export const SavedSearchCard = ({
               gap="$2"
               flex={1}
             >
-              <VStack gap="$1" flex={1}>
+              <VStack gap={2} flex={1}>
                 <HStack alignItems="center">
                   <ProfileName
                     size="md"
@@ -155,7 +163,6 @@ export const SavedSearchCard = ({
                   >
                     {name}
                   </ProfileName>
-
                   {isChecked && (
                     <Icon
                       as={MaterialIcons}
@@ -174,47 +181,9 @@ export const SavedSearchCard = ({
                 </Tag>
               </VStack>
 
-              {/* CTA à direita */}
-              {rightLabel ? (
-                onCtaPress ? (
-                  <Pressable
-                    onPress={(e: any) => {
-                      e?.stopPropagation?.();
-                      onCtaPress();
-                    }}
-                    disabled={Boolean(ctaLoading)}
-                    accessibilityRole="button"
-                    hitSlop={8}
-                  >
-                    <HStack
-                      bg="$primaryDefault"
-                      opacity={ctaLoading ? 0.7 : 1}
-                      borderRadius="$full"
-                      py="$2"
-                      px="$4"
-                    >
-                      <Price size="2xs">
-                        {ctaLoading ? t("common.loading") : rightLabel}
-                      </Price>
-                    </HStack>
-                  </Pressable>
-                ) : (
-                  <HStack
-                      alignItems="center"
-                      justifyContent="center"
-                      py="$2"
-                      px="$1"
-                      maxWidth={86}
-                      w="$full"
-                      bg="$primaryDefault"
-                      borderRadius="$full"
-                    >
-                      <Price variant="list">
-                        {rightLabel}
-                      </Price>  
-                  </HStack>
-                )
-              ) : null}
+              <HStack bg="$primaryDefault" borderRadius="$full" py="$2" px="$4">
+                <Price variant="list">{t("savedSearchCard.viewProfile")}</Price>
+              </HStack>
             </HStack>
           </VStack>
         </HStack>

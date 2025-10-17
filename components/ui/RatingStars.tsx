@@ -57,7 +57,7 @@ const StarIcon = ({ filled, half, size = 12, idSuffix = "" }: { filled: boolean;
 
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
-      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#E5E7EB" />
+      <Path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="#D1D5DB" />
     </Svg>
   );
 };
@@ -107,7 +107,7 @@ export const RatingStars: React.FC<RatingStarsProps> = memo(({ rating, reviewCou
       <HStack gap={gap}>{stars}</HStack>
       {showCount && (
         <HStack alignItems="center" gap={gap} justifyContent="center">
-          <Text role="caption"  size={capSize} weight="bold" color="$gray900" numberOfLines={1}>
+          <Text role="caption"  size={capSize} weight="bold" color="$textPrimary" numberOfLines={1}>
             {valid ? valid.toFixed(1) : "-"}
           </Text>
           {typeof reviewCount === "number" && (

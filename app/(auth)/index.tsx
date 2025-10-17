@@ -13,7 +13,7 @@ import {
   ScrollView,
   Text,
   VStack,
-  Spinner, // 👈 Import do spinner
+  Spinner, 
 } from "@/gluestackComponents";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 
@@ -112,7 +112,7 @@ const WelcomeScreen = () => {
         message: t("welcome.userNotFound"),
       });
     } finally {
-      setIsLoading(false); // 👈 Desativa spinner
+      setIsLoading(false); 
     }
   };
 

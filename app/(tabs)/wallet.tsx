@@ -67,7 +67,7 @@ const MainTitle = React.memo(
 
           <GPressable onPress={onPressNotifications} pr="$1.5">
             <Box position="relative">
-              <Icon as={Bell} size="xl"  />
+              <Icon as={Bell} size="xl" />
               {notificationsCount > 0 && (
                 <Box
                   position="absolute"
@@ -157,7 +157,6 @@ const SaldoContainer = React.memo(
 );
 SaldoContainer.displayName = "SaldoContainer";
 
-
 const TabButton = React.memo(
   ({
     title,
@@ -183,11 +182,7 @@ const TabButton = React.memo(
             justifyContent="center"
             bg={isActive ? "$primaryLight" : "$background100"}
           >
-            <Icon
-              as={IconCmp}
-              size="xl"
-              color={isActive ? "$primaryDefault" : "$iconColor"}
-            />
+            <Icon as={IconCmp} size="xl" color={isActive ? "$primaryDefault" : "$iconColor"} />
           </Box>
 
           <Tag
@@ -213,47 +208,45 @@ export default function WalletScreen() {
   const { t } = useTranslation();
   const { notificationsCount } = useNotifications();
 
+  // ====== SALDO CORRIGIDO (chaves unificadas + fallback) ======
   const balanceByCategory = useMemo(
     () => ({
-      all: balance || 0,
-      receipt: 0,
-      refunds: 0,
-      payments: 0,
+      all:        balance ?? 0,
+      available:  0,
+      toReceipt:  0,
+      mediation:  0,
       processing: 0,
     }),
     [balance]
   );
 
   const getTotalBalance = useCallback(() => {
-    return Object.values(balanceByCategory).reduce((total, value) => total + value, 0);
+    return Object.values(balanceByCategory).reduce((total, value) => total + (value ?? 0), 0);
   }, [balanceByCategory]);
 
-  const formattedTotalBalance = useMemo(
-    () => formatCurrency(getTotalBalance() / 100),
-    [getTotalBalance]
-  );
+  const formattedTotalBalance = useMemo(() => {
+    return formatCurrency(getTotalBalance() / 100);
+  }, [getTotalBalance]);
 
-  const formattedCategoryBalance = useMemo(
-    () =>
-      formatCurrency(
-        balanceByCategory[activeTab as keyof typeof balanceByCategory] / 100
-      ),
-    [activeTab, balanceByCategory]
-  );
+  const formattedCategoryBalance = useMemo(() => {
+    const cents = balanceByCategory[activeTab as keyof typeof balanceByCategory] ?? 0;
+    return formatCurrency(cents / 100);
+  }, [activeTab, balanceByCategory]);
 
   const getCategoryTitle = useCallback(
     (tab: string) => {
-      const titles: { [key: string]: string } = {
-        all: t("wallet.available"),
-        receipt: t("wallet.toReceive"),
-        refunds: t("wallet.linked"),
-        payments: t("wallet.mediation"),
+      const titles: Record<string, string> = {
+        all:        t("wallet.available"),
+        available:  t("wallet.available"),
+        toReceipt:  t("wallet.toReceive"),
+        mediation:  t("wallet.mediation"),
         processing: t("wallet.processing"),
       };
-      return titles[tab] || t("wallet.available");
+      return titles[tab] ?? t("wallet.available");
     },
     [t]
   );
+  // ============================================================
 
   const {
     data: queryTransactions,
@@ -262,12 +255,12 @@ export default function WalletScreen() {
   } = useInfiniteQuery({
     queryKey: ["transactions", searchQuery, activeTab],
     queryFn: ({ pageParam = 0 }) => {
-      const availabilityMapping: { [key: string]: string } = {
-        all: "all",
-        available: "available",
-        toReceipt: "waiting",
-        pending: "pending",
-        mediation: "analysis",
+      // Alinhado às mesmas chaves dos tabs
+      const availabilityMapping: Record<string, string> = {
+        all:        "all",
+        available:  "available",
+        toReceipt:  "waiting",
+        mediation:  "analysis",
         processing: "processing",
       };
       return findTransactions(pageParam, searchQuery, availabilityMapping[activeTab]);
@@ -365,9 +358,7 @@ export default function WalletScreen() {
             bg="$background100"
             style={styles.pillButton}
           >
-             <TabText px="$1">
-                {t("wallet.viewAll")}
-            </TabText>
+            <TabText px="$1">{t("wallet.viewAll")}</TabText>
           </GPressable>
         </HStack>
 

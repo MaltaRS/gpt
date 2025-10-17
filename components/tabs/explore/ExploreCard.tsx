@@ -26,15 +26,18 @@ import RatingStars from "@/components/ui/RatingStars";
 import { getLocalizedSubcategoryLabel } from "@/utils/subcategoryI18n";
 import { formatCentsToMoney } from "@/utils/money";
 
-type PronounsLike = "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string };
+/* ==================== Tipos ==================== */
+
+type Gender = "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | "NON_BINARY";
+type PronounsLike = string | { code?: string; label?: string } | null | undefined;
 
 export type ExploreCardProps = {
   id: string;
   icon: string;
   name: string;
   tags: string[];
-  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE"; // prioriza se não houver pronouns
-  pronouns?: "HE" | "SHE" | PronounsLike; // servidor envia HE/She
+  gender?: Gender | string | null;     // aceita TRANS_* e NON_BINARY
+  pronouns?: PronounsLike;              // servidor envia HE/SHE (string) ou { code/label }
   price: number | string;
   averageRating?: number;
   ratingCount: number;
@@ -48,16 +51,57 @@ export type ExploreCardProps = {
   [key: string]: any;
 };
 
+/* ==================== Helpers ==================== */
+
+// extrai string segura dos pronomes
+function extractPronounsString(p: PronounsLike): string {
+  try {
+    if (p == null) return "";
+    if (typeof p === "string") return p.trim();
+    const code = typeof p.code === "string" ? p.code : undefined;
+    const label = typeof p.label === "string" ? p.label : undefined;
+    return String(code ?? label ?? "").trim();
+  } catch {
+    return "";
+  }
+}
+
+// HE → MALE | SHE → FEMALE
+function pronounsToGender(p: PronounsLike): Gender | undefined {
+  const s = extractPronounsString(p).toLowerCase();
+  if (s === "he") return "MALE";
+  if (s === "she") return "FEMALE";
+  return undefined;
+}
+
+// prioriza pronouns; se vazio, usa gender
+function getEffectiveGender(pronouns: PronounsLike, gender?: Gender | string | null): Gender | undefined {
+  const fromPronouns = pronounsToGender(pronouns);
+  if (fromPronouns) return fromPronouns;
+
+  if (!gender) return undefined;
+  const s = String(gender).trim().toUpperCase() as Gender | string;
+  if (s === "MALE" || s === "FEMALE" || s === "NON_BINARY") return s as Gender;
+  if (s === "TRANS_MALE") return "MALE";
+  if (s === "TRANS_FEMALE") return "FEMALE";
+  return undefined;
+}
+
+// remove artigo inicial em PT (o/a/os/as)
+function stripLeadingArticle(label: string): string {
+  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
+}
+
+/* ==================== Subcomponentes ==================== */
+
 const RatingLikeButton = ({
   liked,
   onPress,
   t,
-  shadowColorHex,
 }: {
   liked: boolean;
   onPress: () => void;
   t: (key: string) => string;
-  shadowColorHex: string;
 }) => (
   <Pressable
     onPress={onPress}
@@ -69,18 +113,12 @@ const RatingLikeButton = ({
     rounded="$full"
     p="$1.5"
     bg="$transparent"
-
     accessibilityRole="button"
     accessibilityLabel={
       liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
     }
   >
-    <Icon
-      as={Heart}
-      size="md"
-      color={liked ? "$rose400" : "$gray300"}
-      fill={liked ? "$rose400" : "transparent"}
-    />
+    <Icon as={Heart} size="md" color={liked ? "$rose400" : "$gray300"} fill={liked ? "$rose400" : "transparent"} />
   </Pressable>
 );
 
@@ -107,7 +145,7 @@ const isNewUser = (createdAt?: string): boolean => {
   if (!createdAt) return false;
   const created = new Date(createdAt).getTime();
   const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
-  return Date.now() - created < THIRTY_DAYS;
+  return Number.isFinite(created) && Date.now() - created < THIRTY_DAYS;
 };
 
 const CardAvatar = ({
@@ -133,11 +171,9 @@ const CardAvatar = ({
 const PricePill = ({
   price,
   t,
-  shadowColorHex,
 }: {
   price: number | string;
   t: (key: string) => string;
-  shadowColorHex: string;
 }) => (
   <Box
     bg="$primaryDefault"
@@ -148,7 +184,6 @@ const PricePill = ({
     mb={4}
     w="$full"
     maxWidth={190}
-
   >
     <HStack alignItems="center" justifyContent="space-between" gap="$4" paddingLeft={12} paddingRight={12}>
       <DimberLogoWhite width={22} height={20} />
@@ -159,20 +194,7 @@ const PricePill = ({
   </Box>
 );
 
-
-function inferGenderFromPronounsStrict(p?: PronounsLike): "MALE" | "FEMALE" | undefined {
-  if (!p) return;
-  const v = typeof p === "string" ? p : (p.code ?? p.label ?? "");
-  const s = v.trim().toLowerCase();
-  if (s === "he") return "MALE";
-  if (s === "she") return "FEMALE";
-  return;
-}
-
-function stripLeadingArticle(label: string): string {
-  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
-}
-
+/* ==================== Componente principal ==================== */
 
 export const ExploreCard = ({
   id,
@@ -199,31 +221,19 @@ export const ExploreCard = ({
   const showNewBadge = isNewUser(createdAt);
   const isVerified = verifiedAt !== null;
 
-  const [_, bg0Hex, __, bg400Hex] = useToken("colors", [
-    "primaryDefault",
-    "background0",
-    "background300",
-    "background400",
-  ]);
+  // tokens (se precisar de sombras/cor em style)
+  const [_, bg0Hex] = useToken("colors", ["primaryDefault", "background0"]);
 
-  // === prioridade: pronouns quando houver; se não houver, usa gender ===
-  const hasPronouns =
-    pronouns !== null &&
-    pronouns !== undefined &&
-    String(typeof pronouns === "string" ? pronouns : (pronouns as any).code ?? (pronouns as any).label ?? "")
-      .trim() !== "";
-
-  const pronounsGender = hasPronouns ? inferGenderFromPronounsStrict(pronouns) : undefined;
-  const effectiveGender = (hasPronouns ? pronounsGender : undefined) ?? gender;
-
+  // === prioridade: pronouns (HE/SHE) → gender ===
+  const pronounsStr = extractPronounsString(pronouns);
+  const hasPronouns = pronounsStr.length > 0;
+  const pronounsGender = hasPronouns ? pronounsToGender(pronouns) : undefined;
+  const effectiveGender = getEffectiveGender(pronouns, gender);
 
 
   const handleLike = async () => {
     const prev = liked;
     setLiked(!prev);
-
- 
-
     queryClient.invalidateQueries({ queryKey: ["favoritesUsers"] });
     try {
       await onLike(id, !prev);
@@ -235,16 +245,20 @@ export const ExploreCard = ({
 
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
+    const safeGender = (effectiveGender ?? "NON_BINARY") as any;
     const out = tags.slice(0, 2).map((tag) =>
-      stripLeadingArticle(
-        getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
-      )
+      stripLeadingArticle(getLocalizedSubcategoryLabel(tag, safeGender, t))
     );
-
+    if (__DEV__) {
+      console.debug("[ExploreCard] tags resolved", {
+        id,
+        rawTags: tags,
+        effectiveGender: safeGender,
+        renderedTags: out,
+      });
+    }
     return out;
   }, [tags, effectiveGender, t]);
-
-
 
   return (
     <Pressable style={style} {...rest}>
@@ -257,7 +271,6 @@ export const ExploreCard = ({
         rounded={14}
         overflow="hidden"
         position="relative"
-
       >
         <VStack alignItems="center" mt="$1" gap="$1">
           <Pressable onPress={onPress} px="$2" position="relative">
@@ -265,9 +278,9 @@ export const ExploreCard = ({
             {showNewBadge && <NewUserBadge t={t} />}
           </Pressable>
 
-          <RatingLikeButton liked={liked} onPress={handleLike} t={t} shadowColorHex={bg400Hex} />
+          <RatingLikeButton liked={liked} onPress={handleLike} t={t} />
 
-          <VStack alignItems="center" w="$full" >
+          <VStack alignItems="center" w="$full">
             <HStack alignItems="center" justifyContent="center" gap="$1" flexWrap="wrap">
               <Pressable onPress={onPress}>
                 <ProfileName numberOfLines={1} style={{ maxWidth: 180, lineHeight: 18 }}>
@@ -286,7 +299,7 @@ export const ExploreCard = ({
               )}
             </HStack>
 
-            <Tag textAlign="center" numberOfLines={1} style={{ maxWidth: 250  }} mb="2"> 
+            <Tag textAlign="center" numberOfLines={1} style={{ maxWidth: 250 }} mb="2">
               {renderedTags.length > 0 ? renderedTags.join(", ") : t("exploreCard.noCategories")}
             </Tag>
 
@@ -296,7 +309,7 @@ export const ExploreCard = ({
 
         <HStack w="$full" justifyContent="center">
           <Pressable onPress={onPress}>
-            <PricePill price={price} t={t} shadowColorHex={bg0Hex} />
+            <PricePill price={price} t={t} />
           </Pressable>
         </HStack>
       </Card>

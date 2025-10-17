@@ -24,10 +24,14 @@ import {
   Pressable,
   Box,
   AvatarBadge,
-  Icon, // usar Icon do Gluestack para aceitar tokens
+  Icon,
 } from "@/gluestackComponents";
 
 import { Heart } from "lucide-react-native";
+
+/* ==================== Tipos ==================== */
+type Gender = "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | "NON_BINARY";
+type PronounsLike = string | { code?: string; label?: string } | null | undefined;
 
 export type ExploreCardListProps = {
   id: string;
@@ -35,11 +39,11 @@ export type ExploreCardListProps = {
   name: string;
   tags: string[];
   price: number;
-  averageRating: number; // 0–5
+  averageRating: number;
   ratingCount: number;
   createdAt?: string;
-  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | string | null;
-  pronouns?: "HE" | "SHE" | string | null;
+  gender?: Gender | string | null;
+  pronouns?: "HE" | "SHE" | string | { code?: "HE" | "SHE"; label?: string } | null;
   positionRank?: number;
   verifiedAt?: string | null;
   liked: boolean;
@@ -50,6 +54,43 @@ export type ExploreCardListProps = {
   [key: string]: any;
 };
 
+/* ==================== Helpers (pronouns + texto) ==================== */
+function extractPronounsString(p: unknown): string {
+  try {
+    if (p == null) return "";
+    if (typeof p === "string") return p.trim();
+    // @ts-ignore acesso defensivo
+    const code = typeof p?.code === "string" ? p.code : undefined;
+    // @ts-ignore
+    const label = typeof p?.label === "string" ? p.label : undefined;
+    return String(code ?? label ?? "").trim();
+  } catch {
+    return "";
+  }
+}
+function pronounsToGender(p: unknown): Gender | undefined {
+  const s = extractPronounsString(p).toLowerCase();
+  if (s === "he") return "MALE";
+  if (s === "she") return "FEMALE";
+  return undefined;
+}
+function getEffectiveGender(pronouns: PronounsLike, gender?: Gender | string | null): Gender | undefined {
+  const fromPronouns = pronounsToGender(pronouns);
+  if (fromPronouns) return fromPronouns;
+
+  if (!gender) return undefined;
+  const s = String(gender).trim().toUpperCase();
+  if (s === "MALE" || s === "FEMALE" || s === "NON_BINARY") return s as Gender;
+  if (s === "TRANS_MALE") return "MALE";
+  if (s === "TRANS_FEMALE") return "FEMALE";
+  return undefined;
+}
+// Remove artigo inicial (pt): o, a, os, as
+function stripLeadingArticle(label: string): string {
+  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
+}
+
+/* ==================== Subcomponentes ==================== */
 const RatingLikeButton = ({
   liked,
   onPress,
@@ -73,12 +114,7 @@ const RatingLikeButton = ({
       liked ? t("exploreCard.removeFavorite") : t("exploreCard.addFavorite")
     }
   >
-    <Icon
-      as={Heart}
-      size="sm"
-      color={liked ? "$rose400" : "$gray300"}
-      fill={liked ? "$rose400" : "none"}
-    />
+    <Icon as={Heart} size="sm" color={liked ? "$rose400" : "$gray300"} fill={liked ? "$rose400" : "none"} />
   </Pressable>
 );
 
@@ -115,21 +151,7 @@ const isNewUser = (createdAt?: string): boolean => {
   return Date.now() - created < THIRTY_DAYS;
 };
 
-
-function inferGenderFromPronounsStrict(
-  p?: "HE" | "SHE" | string | null
-): "MALE" | "FEMALE" | undefined {
-  if (!p) return;
-  const s = String(p).trim().toLowerCase();
-  if (s === "he") return "MALE";
-  if (s === "she") return "FEMALE";
-  return;
-}
-
-function stripLeadingArticle(label: string): string {
-  return label.replace(/^\s*(o|a|os|as)\s+/i, "");
-}
-
+/* ==================== Componente principal ==================== */
 export const ExploreCardList = ({
   id,
   icon,
@@ -138,7 +160,7 @@ export const ExploreCardList = ({
   tags,
   price,
   gender,
-  pronouns,            
+  pronouns,
   averageRating,
   ratingCount,
   createdAt,
@@ -156,29 +178,27 @@ export const ExploreCardList = ({
   const showNewBadge = isNewUser(createdAt);
   const isVerified = !!verifiedAt;
 
-  // prioridade: pronouns quando vier; senão, usa gender
-  const hasPronouns =
-    pronouns !== null &&
-    pronouns !== undefined &&
-    String(pronouns).trim() !== "";
-
-  const pronounsGender = hasPronouns
-    ? inferGenderFromPronounsStrict(pronouns)
-    : undefined;
-
-  const effectiveGender =
-    (hasPronouns ? pronounsGender : undefined) ?? (gender as any);
+  // === prioridade: pronouns (HE/SHE) → gender ===
+  const pronounsStr = extractPronounsString(pronouns);
+  const hasPronouns = pronounsStr.length > 0;
+  const pronounsGender = hasPronouns ? pronounsToGender(pronouns) : undefined;
+  const effectiveGender = getEffectiveGender(pronouns, gender);
 
   const renderedTags = useMemo(() => {
     if (!tags || tags.length === 0) return [];
+    const safeGender = (effectiveGender ?? "NON_BINARY") as any;
     const out = tags
       .slice(0, 2)
-      .map((tag) =>
-        stripLeadingArticle(
-          getLocalizedSubcategoryLabel(tag, effectiveGender as any, t)
-        )
-      );
+      .map((tag) => stripLeadingArticle(getLocalizedSubcategoryLabel(tag, safeGender, t)));
 
+    if (__DEV__) {
+      console.debug("[ExploreCardList] tags resolved", {
+        id,
+        rawTags: tags,
+        effectiveGender: safeGender,
+        renderedTags: out,
+      });
+    }
     return out;
   }, [tags, effectiveGender, t]);
 
@@ -186,7 +206,9 @@ export const ExploreCardList = ({
     setLiked((prev) => {
       const next = !prev;
 
-
+      if (__DEV__) {
+        console.debug("[ExploreCardList] like toggle", { id, prev, next });
+      }
 
       // invalidação otimista
       queryClient.invalidateQueries({ queryKey: ["favoritesUsers"] });
@@ -258,7 +280,7 @@ export const ExploreCardList = ({
             <HStack alignItems="center" justifyContent="space-between" mb="$2" gap="$0" flex={1}>
               <VStack gap={2} flex={1}>
                 <HStack alignItems="center">
-                  <ProfileName fontSize="$md" style={{ flexShrink: 1 }} numberOfLines={1}>
+                  <ProfileName size="md" style={{ flexShrink: 1 }} numberOfLines={1}>
                     {name}
                   </ProfileName>
 
@@ -305,6 +327,7 @@ export const ExploreCardList = ({
           </VStack>
         </HStack>
       </HStack>
+
       {showNewBadge && <NewUserBadge t={t} />}
     </Pressable>
   );
