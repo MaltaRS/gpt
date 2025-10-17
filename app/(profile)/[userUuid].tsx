@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Text, Paragraph, Title } from "@/components/typography";
 import { Button } from "@/components/ui/Button";
-import DimberLogoWhite from "@/assets/icons/dimberLogo.svg";
+import DimberLogoWhite from "@/assets/icons/DimberLogoWhiteMute.svg";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -16,7 +16,7 @@ import {
   Pressable,
   Spinner,
   ButtonText,
-  Icon, // << adicionado para usar token no ícone
+  Icon, 
 } from "@/gluestackComponents";
 
 import { ProfileSkeleton } from "@/components/profile/ProfileSkeleton";
@@ -53,8 +53,8 @@ type ExtendedUser = User & {
   tags?: string[];
   verifiedAt?: string | null;
   createdAt?: string | null;
-  gender?: string | null;
-  pronouns?: string | null;
+  gender?: "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | null;
+  pronouns?: "HE" | "SHE" | string | null;
   isBlocked?: boolean;
   last7Days?: Last7Days;
 };
@@ -63,6 +63,17 @@ type SearchParams = {
   userUuid: string;
   search?: string;
 };
+
+// Inferência estrita: HE -> MALE; SHE -> FEMALE (case-insensitive)
+function inferGenderFromPronounsStrict(
+  p?: "HE" | "SHE" | string | null
+): "MALE" | "FEMALE" | undefined {
+  if (!p) return;
+  const s = String(p).trim().toLowerCase();
+  if (s === "he") return "MALE";
+  if (s === "she") return "FEMALE";
+  return;
+}
 
 export default function ProfileScreen() {
   const { t } = useTranslation();
@@ -113,10 +124,26 @@ export default function ProfileScreen() {
         ...user,
         price: user?.price || null,
         createdAt: user?.createdAt || null,
-        gender: userData?.user?.gender,
-        pronouns: userData?.user?.pronouns,
+        gender: userData?.user?.gender ?? (user?.gender as any),
+        pronouns: userData?.user?.pronouns ?? (user?.pronouns as any),
         last7Days: statistics?.last7Days,
       } as ExtendedUser);
+
+  // ---------- resolução de gênero (prioridade pronouns) ----------
+  const hasPronouns =
+    validatedUser.pronouns !== null &&
+    validatedUser.pronouns !== undefined &&
+    String(validatedUser.pronouns).trim() !== "";
+
+  const pronounsGender = hasPronouns
+    ? inferGenderFromPronounsStrict(validatedUser.pronouns)
+    : undefined;
+
+  const effectiveGender =
+    (hasPronouns ? pronounsGender : undefined) ??
+    (validatedUser.gender as "MALE" | "FEMALE" | "TRANS_MALE" | "TRANS_FEMALE" | undefined);
+
+ 
 
   function handleCreateConversation() {
     if (!socket || !validatedUser || creatingConversation) return;
@@ -170,11 +197,11 @@ export default function ProfileScreen() {
       <Box bg="$background0" style={styles.header}>
         <HStack alignItems="center" justifyContent="space-between">
           <GoBack onPress={() => router.back()} />
-          <Title size="md" flex={1} textAlign="center">
+          <Title size="md" flex={1} textAlign="center" >
             {t("profile.title")}
           </Title>
           {validatedUser.id && IsNotLoggedUser ? (
-            <ProfileMenu
+            <ProfileMenu 
               userId={validatedUser.id.toString()}
               isBlocked={validatedUser.isBlocked}
               onBlock={() => setShowBlockModal(true)}
@@ -205,7 +232,7 @@ export default function ProfileScreen() {
       <BaseContainer>
         <VStack flex={1}>
           <Header />
-          <ScrollView
+          <ScrollView 
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 86 }}
           >
@@ -224,7 +251,7 @@ export default function ProfileScreen() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 86 }}
         >
-          <VStack gap="$4">
+          <VStack gap="$4" mt="$2">
             <ProfileHeader
               name={validatedUser.name}
               username={validatedUser.username}
@@ -283,9 +310,11 @@ export default function ProfileScreen() {
               <Fragment>
                 <ProfileAbout
                   content={validatedUser.about}
-                    subcategories={validatedUser.subcategories?.map((sub) => sub.name)}
+                  subcategories={validatedUser.subcategories?.map((sub) => sub.name)}
                   interests={validatedUser.interests}
-                  gender={validatedUser.gender}
+                  /** prioridade pronouns > gender */
+                  pronouns={validatedUser.pronouns ?? undefined}
+                  gender={effectiveGender}
                 />
                 <SocialLinks links={validatedUser.links} />
               </Fragment>
@@ -304,7 +333,7 @@ export default function ProfileScreen() {
                           as={Ionicons}
                           name="alert-circle-outline"
                           size="lg"
-                          color="$text400" // token suportado
+                          color="$text400"
                         />
                       }
                       title={t("profile.noProfessionalAccount.title")}
@@ -354,9 +383,10 @@ export default function ProfileScreen() {
                 <Fragment>
                   <HStack justifyContent="center" alignItems="center">
                     <DimberLogoWhite
+                      color="$white"
                       width={30}
                       height={28}
-                      style={{ marginLeft: -8, marginBottom: -2 }}
+                      style={{ marginLeft: -12, marginBottom: -2 }}
                     />
                     <ButtonText paddingLeft={12}>
                       {t("profile.sendMessage")}

@@ -255,7 +255,7 @@ export default function SharedDimberScreen() {
 
                 >
                   <HStack alignItems="center" mb="$4" gap="$2">
-                    <Icon as={FontAwesome5} name="ticket-alt" size="sm" color="$primaryBlue" />
+                    <Icon as={FontAwesome5} name="ticket-alt" size="sm" color="$primaryDefault" />
                     <Paragraph textAlign="center">
                       {t("sharedDimber.codeDescription")}
                     </Paragraph>
@@ -276,7 +276,7 @@ export default function SharedDimberScreen() {
                       {referralCode}
                     </Text>
 
-                    <Pressable onPress={handleCopyCode} bg="$primaryBlue" style={styles.copyButton}>
+                    <Pressable onPress={handleCopyCode} bg="$primaryDefault" style={styles.copyButton}>
                       <Icon as={MaterialIcons} name="content-copy" size="md" color="#fff" />
                     </Pressable>
                   </HStack>
@@ -288,11 +288,11 @@ export default function SharedDimberScreen() {
                       disabled={cooldown > 0}
                       borderColor="$primaryDefault"
                       style={[styles.newCodeButton, cooldown > 0 && styles.disabledButton]}
-                      bg={cooldown > 0 ? "$primaryBlue" : "transparent"}
+                      bg={cooldown > 0 ? "$primaryDefault" : "transparent"}
                     >
                       <ButtonText
                         fontSize="$sm"
-                        color={cooldown > 0 ? "$white" : "$primaryBlue"}
+                        color={cooldown > 0 ? "$white" : "$primaryDefault"}
                         textAlign="center"
                         fontFamily="$Inter_500Medium"
                       >
@@ -332,10 +332,10 @@ export default function SharedDimberScreen() {
           </Text>
 
           <Pressable onPress={() => router.push("/(config)/(app)/terms")} style={styles.termsButton}>
-            <Paragraph size="sm" color="$primaryBlue">
+            <Paragraph size="sm" color="$primaryDefault">
               {t("sharedDimber.termsText")}
             </Paragraph>
-            <Icon as={MaterialIcons} name="arrow-forward" size="sm" color="$primaryBlue" />
+            <Icon as={MaterialIcons} name="arrow-forward" size="sm" color="$primaryDefault" />
           </Pressable>
         </VStack>
       </VStack>

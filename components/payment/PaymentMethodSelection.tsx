@@ -129,7 +129,7 @@ export const PaymentMethodSelection = ({
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.balance ? "$primaryBlue" : "$border200"
+                        selectedMethods.balance ? "$primaryDefault" : "$border200"
                     }
                     opacity={isBalanceDisabled ? 0.5 : 1}
                 >
@@ -171,7 +171,7 @@ export const PaymentMethodSelection = ({
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.useCard ? "$primaryBlue" : "$border200"
+                        selectedMethods.useCard ? "$primaryDefault" : "$border200"
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">
@@ -191,7 +191,7 @@ export const PaymentMethodSelection = ({
                     rounded={20}
                     borderWidth={1.5}
                     borderColor={
-                        selectedMethods.pix ? "$primaryBlue" : "$border200"
+                        selectedMethods.pix ? "$primaryDefault" : "$border200"
                     }
                 >
                     <HStack alignItems="center" height={50} gap="$3">

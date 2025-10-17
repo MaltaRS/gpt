@@ -141,14 +141,13 @@ export default function ExtractsPay() {
         filterChip: {
           borderRadius: 20,
           paddingHorizontal: 12,
-          paddingVertical: 6,
+          paddingVertical: 8,
           alignItems: "center",
           justifyContent: "center",
-          borderWidth: 1,
         },
         periodPill: {
           paddingVertical: 6,
-          paddingHorizontal: 12,
+          paddingHorizontal: 8,
           borderRadius: 20,
           marginBottom: 8,
           borderWidth: 1,
@@ -318,8 +317,6 @@ export default function ExtractsPay() {
                 alignItems="center"
                 gap="$2"
                 bg="$primaryLight"
-                px="$3"
-                py="$1"
                 rounded="$full"
                 borderColor="$primaryDefault"
                 borderWidth={1}

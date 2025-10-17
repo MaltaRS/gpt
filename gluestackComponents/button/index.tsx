@@ -11,7 +11,7 @@ const StyledRoot = styled(
     justifyContent: "center",
     alignItems: "center",
     _text: {
-      color: "$white",
+      color: "$textPrimary",
       fontFamily: "Inter_600SemiBold"
     },
     _icon: {
@@ -245,7 +245,7 @@ const StyledRoot = styled(
               color: "$text0",
             },
             ":active": {
-              color: "$text0",
+              color: "$red",
             },
           },
           _spinner: {
@@ -483,10 +483,10 @@ const StyledRoot = styled(
           _text: {
             color: "$white",
             ":hover": {
-              color: "$text0",
+              color: "$white",
             },
             ":active": {
-              color: "$text0",
+              color: "#FFFFFF",
             },
           },
           _icon: {
@@ -500,16 +500,16 @@ const StyledRoot = styled(
           },
           _spinner: {
             props: {
-              color: "$text0",
+              color: "$white",
             },
             ":hover": {
               props: {
-                color: "$text0",
+                color: "$white",
               },
             },
             ":active": {
               props: {
-                color: "$text0",
+                color: "$white",
               },
             },
           },
@@ -660,7 +660,7 @@ const StyledRoot = styled(
 const StyledText = styled(
   Text,
   {
-    color: "$white",
+    color: "$black",
     fontWeight: "$normal",
     fontFamily: "$Inter_600SemiBold",
     fontStyle: "normal",

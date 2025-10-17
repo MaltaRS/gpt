@@ -193,7 +193,7 @@ const ProfileDataScreen = () => {
                                                 placeholder={t("editProfile.form.namePlaceholder")}
                                                 size="md"
                                                 maxLength={50}
-                                                color="$gray600"
+                                                color="$textSecondary"
                                                 value={value}
                                                 onChangeText={onChange}
                                             />

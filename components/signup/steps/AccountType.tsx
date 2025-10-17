@@ -66,7 +66,7 @@ export const StepAccountType = memo(
                                                 onAccountTypeSelect?.(option.type as "REGULAR" | "PROFESSIONAL");
                                             }}
                                             borderWidth={2}
-                                            borderColor={isSelected ? "$primaryBlue" : "$border200"}
+                                            borderColor={isSelected ? "$primaryDefault" : "$border200"}
                                             borderRadius="$xl"
                                             p="$4"
                                             bg={isSelected ? "$background0" : "$background0"}

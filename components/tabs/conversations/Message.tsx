@@ -33,10 +33,9 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
   const isLoggedUser = senderId === user?.id;
   const read = !!readAt;
   const widthOfTimeContainer = isLoggedUser ? 56 : 36;
-
-  const [primaryDefaultHex, gray600Hex, backgroundChatUser, backgroundChatProfessional, iconColor] = useToken("colors", [
-    "primaryDefault",
-    "gray600",
+  const primaryDefaultHex = useToken("colors",  "primaryDefault");
+  const textSecondary = useToken("colors", "textSecondary");
+  const [backgroundChatUser, backgroundChatProfessional, iconColor] = useToken("colors", [
     "backgroundChatUser",
     "backgroundChatProfessional",
     "iconColor"
@@ -77,7 +76,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
     <VStack mb="$3" mt={isFirst ? "$2" : "$0"}>
       <HStack justifyContent={isLoggedUser ? "flex-end" : "flex-start"}>
         <Box
-          bgColor={isLoggedUser ? "$background0" : "$surface"}
+          bgColor={isLoggedUser ? "$backgroundChatUser" : "$backgroundChatProfessional"}
           px="$4"
           py="$2"
           rounded={20}
@@ -102,7 +101,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
                 <HStack alignItems="center" gap="$2">
                   <Icon as={FileText} size="sm" color="$iconColor" />
                   <Text
-                    color="$red"
+                    color="$blue500"
                     fontFamily="$heading"
                     fontWeight="$bold"
                     size="md"
@@ -121,7 +120,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
 
           <Box position="absolute" right="$4" bottom="$2">
             <HStack gap="$1" flexShrink={0}>
-              <Text fontSize={11.5} color="$gray600" letterSpacing="$sm">
+              <Text fontSize={11.5} letterSpacing="$sm">
                 {formatTime(createdAt)}
               </Text>
 
@@ -130,7 +129,7 @@ export const Message = ({ isFirst, message, user }: MessageProps) => {
                   <Read
                     width={15}
                     height={15}
-                    stroke={read ? primaryDefaultHex : gray600Hex}
+                    stroke={read ? primaryDefaultHex : textSecondary}
                     style={{ marginTop: 2 }}
                   />
                 ) : (

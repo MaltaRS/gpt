@@ -121,7 +121,7 @@ const RootLayout = () => {
   async function onAuthenticate() {
     try {
       await LocalAuthentication.authenticateAsync({
-        promptMessage: 'Confirme sua identidade',
+        promptMessage: 'Desbloqueie com a senha do seu celular',
         fallbackLabel: 'Usar senha',
         disableDeviceFallback: false,
       });

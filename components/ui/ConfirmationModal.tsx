@@ -127,7 +127,7 @@ export const ConfirmationModal = ({
                                     )}
                                     <Button
                                         flex={1}
-                                        size="xs"
+                                        size="md"
                                         mb="$2"
                                         onPress={() => {
                                             onConfirm();
@@ -136,7 +136,8 @@ export const ConfirmationModal = ({
                                         $pressed={{ bg: "$primary600" }}
                                     >
                                         <ButtonText
-                                     
+                                         color="$textPrimary"
+
                                             textAlign="center"
                                         >
                                              {t(confirmText)}
@@ -156,7 +157,6 @@ export const ConfirmationModal = ({
                                         $pressed={{ bg: "$primary600" }}
                                     >
                                         <ButtonText     
-                                        size="xs"                                     
                                             textAlign="center" >
                                             {t(confirmText)}
                                         </ButtonText>
@@ -168,11 +168,11 @@ export const ConfirmationModal = ({
                                             size="md"
                                             mb="$2"
                                             onPress={onClose}
-                                            bg="$gray100"
-                                            $pressed={{ bg: "$gray200" }}
+                                            bg="$background200"
+                                            $pressed={{ bg: "background100" }}
                                         >
                                             <ButtonText
-                                                color="$gray600"
+                                                color="$textPrimary"
                                                 textAlign="center"
                                             >
                                                 {t(cancelText)}

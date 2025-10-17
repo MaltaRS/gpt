@@ -164,10 +164,10 @@ function CheckboxRow({
           height="$5"
           borderRadius="$xl"
           borderWidth={2}
-          borderColor={checked ? "$primaryBlue" : "$border200"}
+          borderColor={checked ? "$primaryDefault" : "$border200"}
           alignItems="center"
           justifyContent="center"
-          bg={checked ? "$primaryBlue" : "transparent"}
+          bg={checked ? "$primaryDefault" : "transparent"}
         >
           {checked ? (
             <Text size="xs" color="$white">

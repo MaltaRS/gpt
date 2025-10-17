@@ -186,14 +186,14 @@ const TabButton = React.memo(
             <Icon
               as={IconCmp}
               size="xl"
-              color={isActive ? "$primaryBlue" : "$iconColor"}
+              color={isActive ? "$primaryDefault" : "$iconColor"}
             />
           </Box>
 
           <Tag
             fontSize={11}
             fontFamily={isActive ? "$Inter_600SemiBold" : "$Inter_300Light"}
-            color={isActive ? "$primaryBlue" : "$text700"}
+            color={isActive ? "$primaryDefault" : "$textPrimary"}
           >
             {title}
           </Tag>

@@ -22,7 +22,7 @@ const TermsScreen = () => {
   const { t } = useTranslation();
 
   // resolve tokens que o RN precisa como string (sem hexa hardcoded)
-  const [primaryDefault] = useToken("colors", ["primaryDefault"]);
+  const primaryDefault = useToken("colors", "primaryDefault");
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -79,7 +79,7 @@ const TermsScreen = () => {
         {loading ? (
           <PolicySkeleton />
         ) : error ? (
-          <Text color="$red600">Erro ao carregar política de privacidade</Text>
+          <Text color="$negative">Erro ao carregar política de privacidade</Text>
         ) : (
           <Fragment>
             <Box mb="$2" px="$1">
@@ -89,7 +89,7 @@ const TermsScreen = () => {
                   onPress={() => handlePress(section.id)}
                   style={{ paddingVertical: 6 }}
                 >
-                  <Paragraph size="sm" color="$blue700">
+                  <Paragraph size="md" color="$primaryDefault">
                     {section.title}
                   </Paragraph>
                 </TouchableOpacity>
@@ -103,16 +103,16 @@ const TermsScreen = () => {
                 mb="$2"
                 px="$1"
               >
-                <Title size="sm" mb="$3">
+                <Title size="md" mb="$3">
                   {section.title}
                 </Title>
 
                 {section.contents.slice(0, 5).map((paragraph: string, idx: number) => (
                   <Box key={idx} flexDirection="row" alignItems="flex-start" mb="$2">
-                    <Paragraph size="sm" mr="$2">
+                    <Paragraph size="md" mr="$2">
                       {"•"}
                     </Paragraph>
-                    <Paragraph flex={1} size="sm">
+                    <Paragraph flex={1} size="md">
                       {paragraph}
                     </Paragraph>
                   </Box>

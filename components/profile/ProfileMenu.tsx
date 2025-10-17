@@ -31,11 +31,11 @@ export const ProfileMenu = ({
   
 
   // tokens (sem "$" porque vão para libs externas)
-  const [negative, text800, primaryBlue] = useToken(
+  const [negative, text800, primaryDefault] = useToken(
     "colors",
     "negative",
     "text800",
-    "primaryBlue",
+    "primaryDefault",
   );
 
   const isBlocked =
@@ -62,7 +62,7 @@ export const ProfileMenu = ({
         <Octicons
           name="circle-slash"
           size={14}
-          color={isBlocked ? primaryBlue : negative}
+          color={isBlocked ? primaryDefault : negative}
         />
       ),
       onPress: onBlock,

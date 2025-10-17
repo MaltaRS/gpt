@@ -474,12 +474,13 @@ const lightColors = {
   borderWarning: "#F9A825",
   borderPositive: "#388E3C",
   // #374151",  
-  
+    textSecondaryy: "#828282",   // cor do texto secundário dark
+
     background0: "#FFFFFF",          // background geral 
     titleColor: "$textPrimary",
     background100: "#F5F5F4",
     orange500: "#f97316",            //badge "new" explorer card
-    iconColor: "red",            // 404040 icon color light mode
+    iconColor: "#404040",            // 404040 icon color light mode
     white: "#fff",
     black: "#000000",
     border:  "#E5E7EB",              // bordas cad explorer
@@ -505,7 +506,7 @@ const darkColors = {
   white:  "#F5F5F4",          // tom escurecgido  
   titleColor: "#D1D5DB",      //cor dos titulos
   orange500: "#F97316EB",     //badge "new" explorer card
-  iconColor: "red",       // A3A3A3 icon color dark mode
+  iconColor: "#A3A3A3",       // A3A3A3 icon color dark mode
   border:  "#1C1C1E",         // bordas cad explorer
   border200: "#2C2C2E",
   surface: "#1C1C1E",         // fundo cards 
@@ -524,9 +525,10 @@ const darkColors = {
   overlay: "#0000000F", 
   primaryBlue: "#00A8FF",        // background 6% opacidade  [botão curtir, ]
   tabText: "#A3A3A3",
-  backgroundChatUser: "#D1D5DB",
-  backgroundChatProfessional: "#374151",
+  backgroundChatUser: "#404040",
+  backgroundChatProfessional: "#1C1C1E",
   backgroundGray: '#4B5563',
+  textSecondaryy: "#828282",   // cor do texto secundário dark
 
 
          // guardei bachup np

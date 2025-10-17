@@ -169,12 +169,10 @@ function inferGenderFromPronounsStrict(p?: PronounsLike): "MALE" | "FEMALE" | un
   return;
 }
 
-// Remove artigo inicial (pt): o, a, os, as
 function stripLeadingArticle(label: string): string {
   return label.replace(/^\s*(o|a|os|as)\s+/i, "");
 }
 
-/* ---------------- Main component ---------------- */
 
 export const ExploreCard = ({
   id,
@@ -282,7 +280,7 @@ export const ExploreCard = ({
                   as={MaterialIcons}
                   name="verified"
                   size="2xs"
-                  color="$primaryBlue"
+                  color="$primaryDefault"
                   style={{ marginTop: 2 }}
                 />
               )}

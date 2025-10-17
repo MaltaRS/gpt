@@ -36,7 +36,7 @@ export const TabButton = forwardRef<any, TabButtonProps>(
           {icons[icon] || null}
 
           {isFocused && (
-            <Box bg="$primaryBlue" width={5} height={5} borderRadius={3} mt="$1" />
+            <Box bg="$primaryDefault" width={5} height={5} borderRadius={3} mt="$1" />
           )}
         </Box>
       </Pressable>

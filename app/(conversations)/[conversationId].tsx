@@ -82,19 +82,19 @@ const ChatsScreen = () => {
 
   const chatBgSource = useMemo(() => (isDark ? CHAT_BG_DARK : CHAT_BG_LIGHT), [isDark]);
 
-  // === CORES (hex) para componentes que não entendem tokens "$..." ===
-  const [gray700, primaryDefault] = useToken("colors", ["gray700", "primaryDefault"]);
+  const primaryDefault = useToken("colors", "primaryDefault");
+  const iconColor = useToken("colors", "iconColor");
+
 
   const handleBlock = () => {};
   const handlePayments = () => {};
   const handleReport = () => {};
 
-  // Agora que as cores estão carregadas, montamos o menu
   const chatMenuItems: ActionMenuItem[] = [
     {
       key: "refund",
       label: "Estorno",
-      icon: <MaterialIcons name="undo" size={18} color={gray700} />,
+      icon: <MaterialIcons name="undo" size={18} color={iconColor} />,
     },
     {
       key: "report",
@@ -105,7 +105,7 @@ const ChatsScreen = () => {
     {
       key: "mediation",
       label: "Mediação",
-      icon: <MaterialIcons name="handshake" size={18} color={gray700} />,
+      icon: <MaterialIcons name="handshake" size={18} color={iconColor} />,
     },
   ];
 
@@ -356,9 +356,9 @@ const ChatsScreen = () => {
           px="$3"
           py="$2"
           alignItems="center"
-          borderColor="$border200"
+          borderColor="$border"
           bgColor="$background0"
-          borderBottomWidth={1}
+          borderBottomWidth={0.6}
           justifyContent="space-between"
         >
           <HStack gap="$3" alignItems="center" flex={1}>

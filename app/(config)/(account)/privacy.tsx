@@ -9,7 +9,7 @@ import {
   Pressable,
   Box as GlueBox,
   Divider,
-  Icon, // <= IMPORTANTE: usar Icon do Gluestack para aceitar tokens
+  Icon, 
 } from "@/gluestackComponents";
 import { useRouter } from "expo-router";
 import {
@@ -29,7 +29,7 @@ import { Notice } from "@/components/ui/Notice";
 import { useSocket } from "@/Context/SocketProvider";
 import { useSettings } from "@/hooks/SettingsHook";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { ConfigTitle, Paragraph } from "@/components/typography";
+import { ConfigTitle, Paragraph , Title} from "@/components/typography";
 
 interface ConfigItemProps {
   title: string;
@@ -57,6 +57,11 @@ const PrivacyScreen = () => {
     gray800,
     white,
     primaryDefault,
+    background100,
+    textPrimary,
+    textSecondary,
+    border200,
+    border
   ] = useToken("colors", [
     "gray50",
     "gray100",
@@ -67,6 +72,11 @@ const PrivacyScreen = () => {
     "gray800",
     "white",
     "primaryDefault",
+    "background100",
+    "textPrimary",
+    "textSecondary",
+    "border200",
+    "border"
   ]);
 
   const [isInitialLoading, setIsInitialLoading] = useState(true);
@@ -208,7 +218,7 @@ const PrivacyScreen = () => {
 
             {hasSwitch ? (
               <Pressable 
-                bg={switchValue ? "$primaryDefault" : "$gray300"}
+                bg={switchValue ? "$primaryDefault" : "$background200"}
                 onPress={() => onToggle && onToggle(!switchValue)}
                 style={[
                   styles.switchContainer,
@@ -217,7 +227,7 @@ const PrivacyScreen = () => {
                 accessibilityRole="switch"
                 accessibilityState={{ checked: switchValue }}
               >
-                <GlueBox bg="$white"
+                <GlueBox bg="$iconColor"
                   style={[
                     styles.switchThumb,
                     {
@@ -248,30 +258,28 @@ const PrivacyScreen = () => {
     onPress: () => void;
     icon: any;
   }) => (
-    <TouchableOpacity
+    <Pressable borderColor= "$border200" backgroundColor="$border"
       onPress={onPress}
       style={[
-        styles.dateInput,
-        { borderColor: gray200, backgroundColor: gray50 },
+        styles.dateInput
       ]}
     >
       <VStack>
-        <Text size="xs" color="$gray500">
+        <Text size="xs" color="$textSecondary">
           {label}
         </Text>
-        <Text size="sm" color="$gray800">
+        <Text size="sm" color="$textPrimary">
           {value}
         </Text>
       </VStack>
-      {/* Aqui pode ser HEX resolvido, pois é RN puro; se preferir token, use <Icon as={IconCmp} ... /> */}
-      <IconCmp size={18} color={gray500} />
-    </TouchableOpacity>
+      <IconCmp size={18} color={textSecondary} />
+    </Pressable>
   );
 
   const LoadingSkeleton = () => (
     <VStack>
       <GlueBox
-        style={{ height: 200, backgroundColor: gray100, borderRadius: 8 }}
+        style={{ height: 200, backgroundColor: background100, borderRadius: 8 }}
       />
     </VStack>
   );
@@ -359,9 +367,9 @@ const PrivacyScreen = () => {
 
             {localSettings.vacationMode && (
               <VStack style={styles.dateInputContainer} space="md">
-                <Text fontFamily="$Inter_500Medium" color="$gray700" size="md">
+                <Title >
                   {t("privacySettings.vacationPeriod")}
-                </Text>
+                </Title>
 
                 <HStack justifyContent="space-between">
                   <DateTimeSelector
@@ -382,7 +390,7 @@ const PrivacyScreen = () => {
                   />
                 </HStack>
 
-                <HStack justifyContent="space-between">
+                <HStack justifyContent="space-between" mb="$2">
                   <DateTimeSelector
                     label={t("common.startTime")}
                     value={localSettings.vacationStartTime.toLocaleTimeString(

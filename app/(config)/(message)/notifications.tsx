@@ -164,7 +164,7 @@ const ConfigNotifications = () => {
               styles.switchThumb,
               { transform: [{ translateX: value ? 16 : 2 }] },
             ]}
-            bg={value ? "$background0"  : "$background0" }
+            bg={value ? "$iconColor"  : "$iconColor" }
            
           />
         </Box>

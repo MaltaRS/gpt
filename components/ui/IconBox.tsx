@@ -17,7 +17,7 @@ interface IconBoxProps {
 
 export const IconBox: React.FC<IconBoxProps> = ({
   icon: AsIcon,
-  color = "$blue",
+  color = "$iconColor",
   bg = "$background100",
   size = "md",
   children,

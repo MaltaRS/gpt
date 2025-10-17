@@ -21,8 +21,7 @@ import { useToken } from "@gluestack-style/react";
 const TermsScreen = () => {
   const { t } = useTranslation();
 
-  // ✅ RN precisa de valor real para backgroundColor
-  const [primaryDefault] = useToken("colors", ["primaryDefault"]);
+  const primaryDefault = useToken("colors", "primaryDefault");
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -79,7 +78,7 @@ const TermsScreen = () => {
         {loading ? (
           <PolicySkeleton />
         ) : error ? (
-          <Text color="$red600">Erro ao carregar termos de serviço</Text>
+          <Text color="$negative">Erro ao carregar termos de serviço</Text>
         ) : (
           <Fragment>
             <Box mb="$2" px="$1">
@@ -89,7 +88,7 @@ const TermsScreen = () => {
                   onPress={() => handlePress(section.id)}
                   style={{ paddingVertical: 6 }}
                 >
-                  <Paragraph size="sm" color="$blue700">
+                  <Paragraph size="sm" color="$primaryDefault">
                     {section.title}
                   </Paragraph>
                 </TouchableOpacity>

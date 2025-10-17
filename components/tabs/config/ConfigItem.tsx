@@ -104,8 +104,8 @@ const categoryStyles: Record<string, Category> = {
     iconComponent: LogOut,
   },
   deleteAccount: {
-    iconColor: "$error500",
-    backgroundColor: "$backgroundLightError",
+    iconColor: "$negative",
+    backgroundColor: "$background100",
     iconComponent: UserRoundX,
     textColor: "$error500",
   },
@@ -162,7 +162,7 @@ export const ConfigItem = ({
 
         <VStack flex={1}>
           <HStack alignItems="center" space="xs">
-            <ConfigTitle color={itemStyle?.textColor ?? "$text800"}>
+            <ConfigTitle color={itemStyle?.textColor ?? "$textPrimary"}>
               {title}
             </ConfigTitle>
 

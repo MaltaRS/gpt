@@ -87,8 +87,8 @@ const ExploreScreen = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
-
-  const { notificationsCount } = useNotifications(); // ✅ hook no topo, sem await/import dinâmico
+  
+  const { notificationsCount } = useNotifications(); 
 
   const [activeNavTab, setActiveNavTab] = useState("home");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -176,7 +176,6 @@ const ExploreScreen = () => {
     [],
   );
 
-  // ---------- UI blocks ----------
   type MainTitleProps = {
     title?: string;
     onPressNotifications: () => void;
@@ -314,25 +313,25 @@ const ExploreScreen = () => {
             label={t("explorer.highlights")}
             isActive={activeNavTab === "home"}
             onPress={() => { setActiveNavTab("home"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Trophy} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Trophy} size="xs" color={active ? "$primaryDefault" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.explore")}
             isActive={activeNavTab === "explore"}
             onPress={() => { setActiveNavTab("explore"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Compass} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Compass} size="xs" color={active ? "$primaryDefault" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.news")}
             isActive={activeNavTab === "news"}
             onPress={() => { setActiveNavTab("news"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Megaphone} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Megaphone} size="xs" color={active ? "$primaryDefault" : "$text800"} />}
           />
           <NavTabButton
             label={t("explorer.favorites")}
             isActive={activeNavTab === "favorites"}
             onPress={() => { setActiveNavTab("favorites"); setIsSearching(false); setIsSearchIconActive(false); }}
-            renderIcon={(active) => <Icon as={Heart} size="xs" color={active ? "$primaryBlue" : "$text800"} />}
+            renderIcon={(active) => <Icon as={Heart} size="xs" color={active ? "$primaryDefault" : "$text800"} />}
           />
         </HStack>
       </VStack>
@@ -767,6 +766,7 @@ const ExploreScreen = () => {
 
   return (
     <BaseContainer gap="$4" disableBottomSafePadding>
+     {isLoadingRanking && <Box h={28} />}
       <MainTitle
         onPressNotifications={() => router.push("/notifications")}
         onPressSearch={() => {

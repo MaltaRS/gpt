@@ -77,7 +77,7 @@ const LanguageItem = ({
           {getFlag(code)}
         </Box>
         <ConfigTitle
-          color={isSelected  ? "$primaryBlue" : "$textPrimary"}
+          color={isSelected  ? "$primaryDefault" : "$textPrimary"}
           fontFamily={isSelected ? "$Inter_300Light" : "$Inter_400Regular"}
           flex={1}
         >
@@ -116,7 +116,7 @@ const ConfigItem = ({
         {hasSwitch && (
           <Pressable
             onPress={handleSwitchPress}
-            bg={switchValue ? "$primaryBlue" : "$gray200"}
+            bg={switchValue ? "$primaryDefault" : "$gray200"}
             style={styles.switchContainer}
           >
             <Box

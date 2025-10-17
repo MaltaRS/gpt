@@ -56,6 +56,7 @@ const AccountType = () => {
 
     const white = useToken("colors", "white");
     const gray600  = useToken("colors", "gray600");
+    const iconColor  = useToken("colors", "iconColor");
     const border200 = useToken("colors", "border200");
 
 
@@ -200,20 +201,20 @@ const AccountType = () => {
         <Pressable
             onPress={onSelect}
             borderWidth={1.5}
-            borderColor={isSelected ? "$primaryBlue" : "$border200"}
+            borderColor={isSelected ? "$primaryDefault" : "$border200"}
             borderRadius="$xl"
             p="$4"
             bg={isSelected ? "$background0" : "$background0"}
         >
             <HStack space="md" alignItems="center">
                 <Box
-                    bg={isSelected ? "$primaryBlue" : "$surface"}
+                    bg={isSelected ? "$primaryDefault" : "$surface"}
                     p="$3"
                     borderRadius="$full"
                 >
                     <IconComponent
                         size={24}
-                        color={isSelected ? white : gray600 }
+                        color={isSelected ? white : iconColor }
                     />
                 </Box>
                 <VStack flex={1}>
@@ -228,7 +229,7 @@ const AccountType = () => {
                     borderRadius="$full"
                     borderWidth={2}
                     borderColor={isSelected ? "$primaryDefault" : "$border200"}
-                    bg={isSelected ? "$primaryBlue" : "transparent"}
+                    bg={isSelected ? "$primaryDefault" : "transparent"}
                     alignItems="center"
                     justifyContent="center"
                 >

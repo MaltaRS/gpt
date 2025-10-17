@@ -35,11 +35,10 @@ interface ProfileAboutProps {
   content: string | null | undefined;
   subcategories?: string[];
   interests?: string[];
-  gender?: ExtendedGender;      // <<< agora aceita trans e NB
-  pronouns?: Pronouns;          // <<< opcional, para inferir se faltar gender
+  gender?: ExtendedGender;      
+  pronouns?: Pronouns;         
 }
 
-/** Igual ao ExploreCard: infere gênero gramatical a partir de pronomes */
 function inferGenderFromPronouns(p?: Pronouns):
   | ExtendedGender
   | undefined {
@@ -85,11 +84,9 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
   const shouldShowCategories =
     (subcategories?.length ?? 0) > 0 || (interests?.length ?? 0) > 0;
 
-  /** Gênero efetivo: prioriza prop; caso ausente, infere pelos pronomes */
   const effectiveGender: ExtendedGender | undefined =
     gender ?? inferGenderFromPronouns(pronouns);
 
-  /** Flexiona e localiza as subcategorias com base no gênero efetivo */
   const genderedSubcategories = useMemo(() => {
     return (subcategories || []).map((sc) =>
       getLocalizedSubcategoryLabel(sc, effectiveGender as any, t)
@@ -99,15 +96,13 @@ export const ProfileAbout: React.FC<ProfileAboutProps> = ({
   return (
     <VStack gap="$4">
       <Title>{t("profile.aboutSection.title")}</Title>
-
-      <Paragraph size="sm" textAlign="justify">
+      <Paragraph textAlign="justify">
         {isExpanded ? displayContent : truncatedText}
       </Paragraph>
-
       {shouldShowMore && (
         <VStack>
           <Pressable onPress={() => setIsExpanded((v) => !v)}>
-            <Paragraph color="$primaryDefault" size="sm">
+            <Paragraph color="$primaryDefault" >
               {isExpanded
                 ? t("profile.aboutSection.seeLess")
                 : t("profile.aboutSection.seeMore")}

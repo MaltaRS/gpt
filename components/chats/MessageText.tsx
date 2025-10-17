@@ -57,7 +57,7 @@ export const MessageText = ({
     return (
         <Paragraph
             size={preview ? "sm" : "md"}
-            color={preview ? "$gray800" : "$gray900"}
+            color={preview ? "$textSecondary" : "$textPrimary"}
             fontFamily="$Inter_400Regular"
             numberOfLines={preview ? 1 : 0}
             alignItems="center"
@@ -67,7 +67,7 @@ export const MessageText = ({
                     <Paragraph
                         key={index}
                         size={preview ? "sm" : "md"}
-                        color={preview ? "$textPrimary" : "$gray600"}
+                        color={preview ? "$textSecondary" : "$textPrimary"}
                         weight={part.bold ? "medium" : "regular"}
                     >
                         {part.text}

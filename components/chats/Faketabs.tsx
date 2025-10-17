@@ -66,7 +66,7 @@ export const FakeTabs = () => {
                 height={56}
                 borderTopStartRadius={16}
                 borderTopEndRadius={16}
-                bg="$white"
+                bg="$background0"
                 elevation={12}
                 sx={{
                     shadowColor: "$black",

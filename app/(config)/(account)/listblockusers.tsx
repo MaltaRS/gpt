@@ -1,41 +1,41 @@
 import React, { Fragment, useState } from "react";
+import { useToken } from "@gluestack-style/react";
 import { useRouter } from "expo-router";
 import { Search, X } from "lucide-react-native";
 import {
-  FlatList,
+  VStack,
   HStack,
+  Text,
   Input,
   InputField,
   InputIcon,
   InputSlot,
+  FlatList,
   Pressable,
-  Text,
-  VStack,
-  Icon,
+  Avatar,
+  AvatarImage,
+  AvatarFallbackText,
 } from "@/gluestackComponents";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { Tag, ProfileName, Price, Paragraph } from "@/components/typography";
+
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { SearchInput } from "@/components/ui/SearchInput";
 import { unblockUser } from "@/connection/auth/UserConnection";
+import { MaterialIcons } from "@expo/vector-icons";
 import { toast } from "burnt";
-import { useToken } from "@gluestack-style/react";
 import { useTranslation } from "react-i18next";
-
-import { SavedSearchCard } from "@/components/tabs/search/savedCard";
+import { Colors } from "@/constants/Colors";
 
 const ListBlockUsersScreen = () => {
-  const [primaryDefault, gray400] = useToken("colors", [
-    "primaryDefault",
-    "gray400",
-  ]);
-
+  const [text700, background100] = useToken("colors", ["text700", "background100"]);
   const { t } = useTranslation();
+  const iconColor = useToken("colors", "primaryDefault");
   const queryClient = useQueryClient();
   const router = useRouter();
-  const iconColor = useToken("colors", "iconColor");
 
   const { data: blockedUsers = [], isLoading, refetch } = useBlockedUsers();
 
@@ -66,8 +66,7 @@ const ListBlockUsersScreen = () => {
       });
       refetch();
     } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Erro ao desbloquear usuário:", error);
+      console.error("Erro ao desbloquear usuÃ¡rio:", error);
       toast({
         title: t("blocked.errorTitle"),
         message: t("blocked.errorMessage"),
@@ -82,7 +81,7 @@ const ListBlockUsersScreen = () => {
     <VStack gap="$4">
       <VStack gap="$2">
         <SkeletonBox width={220} height={28} />
-        <VStack bgColor="$white" pl="$4" borderRadius={20} elevation={2}>
+        <VStack bgColor="$background0" pl="$4" borderRadius={20} elevation={2}>
           {[1, 2, 3].map((item) => (
             <HStack
               key={item}
@@ -101,70 +100,92 @@ const ListBlockUsersScreen = () => {
   );
 
   return (
-    <BaseContainer >
-      <VStack gap="$4" flex={1} >
+    <BaseContainer>
+      <VStack gap="$4" flex={1}>
         <HeaderContainer title={t("blocked.title")} />
 
         <VStack mt="$2" gap="$4" flex={1}>
           <SearchInput
-           placeholder={t("blocked.searchPlaceholder")}
-           onChangeText={setSearchTerm}
-             clearSlotBg="transparent"
-             debounceMs={250}
-           />
+            placeholder={t("blocked.searchPlaceholder")}
+            onChangeText={setSearchTerm}
+            value={searchTerm}
+            debounceMs={400}
+          />
+
           {isLoading ? (
             <LoadingSkeleton />
           ) : filteredUsers.length === 0 ? (
             <VStack alignItems="center" py="$8">
-              <Text
-                fontSize="$md"
-                color="$textPrimary"
-                textAlign="center"
-                fontFamily="Inter_400Regular"
+              <Paragraph
               >
-                {searchTerm
-                  ? t("blocked.noSearchResults")
-                  : t("blocked.noBlockedUsers")}
-              </Text>
+                {searchTerm ? t("blocked.noSearchResults") : t("blocked.noBlockedUsers")}
+              </Paragraph>
             </VStack>
           ) : (
-            <VStack bgColor="$background0" borderRadius={20} elevation={2} flex={1}>
+            <VStack flex={1}>
               <FlatList
                 data={filteredUsers}
-                keyExtractor={(item: any) => item.id.toString()}
-                showsVerticalScrollIndicator={false}
                 renderItem={({ item }: { item: any }) => (
                   <Fragment>
-                    <SavedSearchCard
-                      id={item.id}
-                      icon={item.icon}
-                      name={item.name}
-                      tags={item.tags ?? []}              // fallback seguro
-                      price={0}
-                      averageRating={0}
-                      ratingCount={0}
-                      isChecked={Boolean(item.verifiedAt)}
-                      gender={item.gender ?? null}
-                      pronouns={item.pronouns ?? null}
-                      liked={false}
-                      onLike={async () => {}}
-                      // tocar no card abre o perfil (mesma navegação de antes)
-                      onPress={() =>
-                        router.push(`/myprofile?userUuid=${item.uuid}`)
-                      }
-                      // ✅ CTA vira "Desbloquear"
-                      ctaLabel={
-                        isUnblocking === item.id
-                          ? t("blocked.unblocking")
-                          : t("blocked.unblock")
-                      }
-                      ctaLoading={isUnblocking === item.id}
-                      onCtaPress={() => handleUnblock(item.id)}
-                      // estilização opcional por tela
-                      style={{ paddingHorizontal: 4 }}
-                    />
+                    <HStack
+                      w="100%"
+                      alignItems="center"
+                      justifyContent="space-between"
+                      py="$2"
+                    >
+                      <HStack alignItems="center" gap="$3">
+                        <Avatar>
+                          <AvatarFallbackText>{item.name}</AvatarFallbackText>
+                          <AvatarImage
+                            source={{ uri: item.icon }}
+                            alt={`Foto de perfil de ${item.name}`}
+                          />
+                        </Avatar>
+
+                        <VStack gap={3}>
+                          <HStack alignItems="center">
+                            <ProfileName size="md">{item.name}</ProfileName>
+                            {item.verifiedAt && (
+                              <MaterialIcons
+                                style={{ paddingLeft: 4 }}
+                                name="verified"
+                                size={14}
+                                color={iconColor}
+                              />
+                            )}
+                          </HStack>
+
+                          <Paragraph>@{item.username}</Paragraph>
+                        </VStack>
+                      </HStack>
+
+                      {/* Botão UNBLOCK agora dentro de um Pressable */}
+                      <Pressable
+                        onPress={() => handleUnblock(item.id)}
+                        disabled={isUnblocking === item.id}
+                      >
+                        <HStack
+                          alignItems="center"
+                          justifyContent="center"
+                          py="$2"
+                          px="$3"
+                          maxWidth={136}
+                          w="$full"
+                          bg="$primaryDefault"
+                          borderRadius="$full"
+                        >
+                          <Price size="sm">
+                            {isUnblocking === item.id
+                              ? t("blocked.unblocking")
+                              : t("blocked.unblock")}
+                          </Price>
+                        </HStack>
+                      </Pressable>
+                    </HStack>
                   </Fragment>
                 )}
+                keyExtractor={(item: any) => item.id.toString()}
+                showsVerticalScrollIndicator={false}
               />
             </VStack>
           )}
