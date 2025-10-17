@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { AlertCircle } from "lucide-react-native";
 import { Colors } from "@/constants/Colors";
 import {VStack, Box, Text, Icon, Pressable, type VStackProps, useToken} from "@/gluestackComponents";
+import { Description, Title } from "../typography";
 
 export type EmptyListProps = {
   title?: string;
@@ -30,7 +31,7 @@ const EmptyList: React.FC<EmptyListProps> = memo(
       <Box flex={1} justifyContent="center" alignItems="center" py="$16">
         <VStack space="lg" alignItems="center" {...containerProps}>
           <Box
-            bg="$gray100"
+            bg="$background100"
             borderRadius="$full"
             p="$4"
             mb="$2"
@@ -42,32 +43,28 @@ const EmptyList: React.FC<EmptyListProps> = memo(
           </Box>
 
           {title ? (
-            <Text
-                size="md"
-                fontFamily="$Inter_600SemiBold"
-                textAlign="center"
-                color="$gray400"
+            <Title
+              size="md"
+              textAlign="center"
             >
               {title}
-            </Text>
+            </Title>
           ) : null}
 
           {message ? (
-                    <Text
-                        size="sm"
-                        textAlign="center"
-                        color="$gray400"
-                        maxWidth={250}
-                        fontFamily="$Inter_400Regular"
-                    >
+            <Description
+                size="sm"
+                textAlign="center"
+                maxWidth={250}
+            >
               {message}
-            </Text>
+            </Description>
           ) : null}
 
           {suggestion ? (
-            <Text color="$gray400" fontSize="$sm" textAlign="center" px="$4">
+            <Description  size="sm" textAlign="center" px="$4">
               {suggestion}
-            </Text>
+            </Description>
           ) : null}
 
           {onPress && ctaLabel ? (

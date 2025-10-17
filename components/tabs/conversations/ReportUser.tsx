@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
-import {Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
+import {Icon, Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
 import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
+import { IconBox } from "@/components/ui";
 import {
   complaintsService,
   ComplaintReason,
 } from "@/connection/complaints/ComplaintsService";
-import { Description, Paragraph, Title } from "@/components/typography";
+import { Description, Paragraph, Title, Tag } from "@/components/typography";
 import { HeaderModal } from "@/components/ui/HeaderModal";
 
 /** Ordem fallback quando a API não mandar id */
@@ -195,11 +196,11 @@ export const ReportUser = ({
         onRightPress={step !== 3 ? handleClose : undefined}
       />
 
-       
+      
         
         {step === 1 && (
           <VStack w="100%" px={0} backgroundColor="$background0" >
-            <VStack gap="$4" px="$4" pt="$2" pb="$2">
+            <VStack gap="$2" px="$4" pt="$2" pb="$2">
               <Title>
                 {t("reports.reasonTitle", { reportedName })}
               </Title>
@@ -233,36 +234,19 @@ export const ReportUser = ({
                     })}
                   >
                     <HStack alignItems="center" flex={1} gap="$3" >
-                      <Box
-                        bg="$red50"
-                        borderRadius={20}
-                        alignItems="center"
-                        justifyContent="center"
-                        w={40}
-                        h={40}
-                      >
-                        <Octicons
-                          name={getIconForReason(option.code) as any}
-                          size={20}
-                          color="$red600"
-                        />
-                      </Box>
+                      <IconBox>
+                          <Icon as={Octicons} name={getIconForReason(option.code) as any}  />
+                       </IconBox>
+                                    
                       <VStack flex={1}>
-                        <Text
-                          fontSize="$md"
-                          color="$gray700"
-                          fontFamily="Inter_500Medium"
-                        >
+                        <Title
+                          size="md" >
                           {option.name}
-                        </Text>
-                        <Text
-                          fontSize="$xs"
-                          color="$gray500"
-                          fontFamily="Inter_400Regular"
-                          mt="$1"
-                        >
+                        </Title>
+                        <Description
+                          size="xs" >
                           {option.description}
-                        </Text>
+                        </Description>
                       </VStack>
                     </HStack>
                     <Octicons name="chevron-right" size={20} color={Colors.gray500} />
@@ -277,27 +261,18 @@ export const ReportUser = ({
        {step === 2 && selectedReason && (
         <VStack w="100%" px="$4" pt="$2" pb="$2" gap="$4" backgroundColor="$background0">
           <HStack alignItems="center" gap="$3" mb={2}>
-            <Box
-              bg="$red50"
-              borderRadius={20}
-              alignItems="center"
-              justifyContent="center"
-              w={40}
-              h={40}
-            >
-              <Octicons
-                name={getIconForReason(selectedReason.code) as any}
-                size={20}
-                color="$red600"
-              />
-            </Box>
+            
+            <IconBox>
+                <Icon as={Octicons} name={getIconForReason(selectedReason.code) as any}  />
+            </IconBox>
+
             <VStack flex={1}>
-              <Text fontSize="$lg" color="$gray700" fontFamily="Inter_600SemiBold">
-                {selectedReason.name}
-              </Text>
-              <Text fontSize="$sm" color="$gray500" fontFamily="Inter_400Regular">
-                {selectedReason.description}
-              </Text>
+                <Title size="md" >
+                  {selectedReason.name}
+                </Title>
+                <Description size="xs" >
+                  {selectedReason.description}
+                </Description>
             </VStack>
           </HStack>
 
@@ -328,9 +303,9 @@ export const ReportUser = ({
             />
           </Textarea>
 
-          <Text fontSize="$xs" color="$gray500" textAlign="right" mt={-2} mb={2}>
+          <Tag  textAlign="right" mt={-2} mb={2}>
             {description.length}/400
-          </Text>
+          </Tag>
 
           <Button
             mt={1}

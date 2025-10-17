@@ -71,7 +71,7 @@ export default function DetailInfoMsgScreen() {
 
       <Menu
         placement="bottom right"
-        bg="$white"
+        bg="$surface"
         rounded={12}
         py="$0"
         trigger={({ ...triggerProps }) => (
@@ -83,7 +83,7 @@ export default function DetailInfoMsgScreen() {
             bg="$background100"
             {...triggerProps}
           >
-            <Icon as={MoreVertical} size="sm" color="$text800" />
+            <Icon as={MoreVertical} size="sm" color="$iconColor" />
           </Pressable>
         )}
       >

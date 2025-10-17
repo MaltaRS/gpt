@@ -349,7 +349,7 @@ const ExploreScreen = () => {
           <Icon as={AlertCircle} size="xl" color="$text400" />
         </Box>
         <Text size="xl" fontWeight="$bold" color="$text500">{title}</Text>
-        <Text color="$text500" textAlign="center" px="$4">{message}</Text>
+        <Text color="$textPrimary" textAlign="center" px="$4">{message}</Text>
         <Text color="$text400" fontSize="$sm" textAlign="center" px="$4">{suggestion}</Text>
       </VStack>
     </Box>

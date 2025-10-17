@@ -1,4 +1,4 @@
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { useToken } from "@gluestack-style/react";
 import { useRouter } from "expo-router";
 import { Search, X } from "lucide-react-native";
@@ -37,7 +37,24 @@ const ListBlockUsersScreen = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
 
-  const { data: blockedUsers = [], isLoading, refetch } = useBlockedUsers();
+  const { data: blockedUsers = [], isLoading, isFetching, refetch } = useBlockedUsers();
+  const showSkeleton = isLoading || (isFetching && !isLoading);
+
+  // 3) Delay para esconder o skeleton (evita flicker)
+  const SKELETON_MIN_MS = 350; 
+  const [showSkeletonDelayed, setShowSkeletonDelayed] = useState<boolean>(false);
+
+
+  useEffect(() => {
+    if (showSkeleton) {
+      // Se entrou em loading/refetch, mostra imediatamente
+      setShowSkeletonDelayed(true);
+      return;
+    }
+    // Se parou de carregar, espera um pouco antes de esconder
+    const timer = setTimeout(() => setShowSkeletonDelayed(false), SKELETON_MIN_MS);
+    return () => clearTimeout(timer);
+  }, [showSkeleton]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isUnblocking, setIsUnblocking] = useState<string | null>(null);
@@ -66,7 +83,7 @@ const ListBlockUsersScreen = () => {
       });
       refetch();
     } catch (error) {
-      console.error("Erro ao desbloquear usuÃ¡rio:", error);
+      console.error("Erro ao desbloquear usuário:", error);
       toast({
         title: t("blocked.errorTitle"),
         message: t("blocked.errorMessage"),
@@ -78,26 +95,31 @@ const ListBlockUsersScreen = () => {
   };
 
   const LoadingSkeleton = () => (
-    <VStack gap="$4">
-      <VStack gap="$2">
-        <SkeletonBox width={220} height={28} />
-        <VStack bgColor="$background0" pl="$4" borderRadius={20} elevation={2}>
+      <VStack bgColor="$background0"  elevation={2}  gap="$4"   >   
           {[1, 2, 3].map((item) => (
             <HStack
               key={item}
-              py="$4"
-              pr="$4"
+                    
               alignItems="center"
               justifyContent="space-between"
-            >
-              <SkeletonBox width={180} height={24} />
-              <SkeletonBox width={80} height={32} borderRadius="$lg" />
+            >                           
+
+            
+            <HStack alignItems="center">
+
+              <SkeletonBox width={62} height={62}  borderRadius={500} />
+              <VStack gap="$2" ml={15}>
+                  <SkeletonBox width={100} height={18} />
+                  <SkeletonBox width={50} height={16} />
+              </VStack>
+            </HStack>
+ 
+              <SkeletonBox width={80} height={36} borderRadius={20}  />  
             </HStack>
           ))}
-        </VStack>
       </VStack>
-    </VStack>
   );
+
 
   return (
     <BaseContainer>
@@ -112,12 +134,11 @@ const ListBlockUsersScreen = () => {
             debounceMs={400}
           />
 
-          {isLoading ? (
+          {showSkeletonDelayed ? (
             <LoadingSkeleton />
           ) : filteredUsers.length === 0 ? (
             <VStack alignItems="center" py="$8">
-              <Paragraph
-              >
+              <Paragraph>
                 {searchTerm ? t("blocked.noSearchResults") : t("blocked.noBlockedUsers")}
               </Paragraph>
             </VStack>
@@ -159,7 +180,6 @@ const ListBlockUsersScreen = () => {
                         </VStack>
                       </HStack>
 
-                      {/* Botão UNBLOCK agora dentro de um Pressable */}
                       <Pressable
                         onPress={() => handleUnblock(item.id)}
                         disabled={isUnblocking === item.id}

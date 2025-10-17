@@ -35,6 +35,7 @@ import { Button } from "@/components/ui/Button";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { red } from "react-native-reanimated/lib/typescript/Colors";
 
 type Method = "pix" | "bank";
 
@@ -53,8 +54,6 @@ const WithdrawScreen = () => {
 
   // Resolva todos os tokens de cor que o StyleSheet usa:
   const [
-    background100,
-    white,
     gray200,
     gray300,
     gray400,
@@ -63,14 +62,9 @@ const WithdrawScreen = () => {
     gray700,
     gray800,
     gray900,
-    primaryDefault,
-    primaryLight,
     backgroundDarkError,
-    background0,
     black,
   ] = useToken("colors", [
-    "background100",
-    "white",
     "gray200",
     "gray300",
     "gray400",
@@ -79,24 +73,33 @@ const WithdrawScreen = () => {
     "gray700",
     "gray800",
     "gray900",
-    "primaryDefault",
-    "primaryLight",
     "backgroundDarkError",
-    "background0",
     "black",
   ]);
+
+  const background0 = useToken("colors", "background0");
+  const background100 = useToken("colors", "background100");
+  const background200 = useToken("colors", "background200");
+  const border200 = useToken("colors", "border200");
+  const white = useToken("colors", "white");
+  const primaryDefault = useToken("colors", "primaryDefault");
+  const surface = useToken("colors", "surface");
+  const textSecondary = useToken("colors", "textSecondary");
+  const primaryLight = useToken("colors", "primaryLight");
+
+
 
   const styles = useMemo(
     () =>
       StyleSheet.create({
         safeArea: { flex: 1, backgroundColor: background100 },
         card: {
-          backgroundColor: white,
+          backgroundColor: background100,
           borderRadius: 16,
           padding: 16,
           marginTop: 8,
           alignItems: "center",
-          borderColor: gray200,
+          borderColor: border200,
           borderWidth: 1,
         },
         balanceLabel: {
@@ -106,7 +109,7 @@ const WithdrawScreen = () => {
           marginBottom: 2,
         },
         balanceAmount: {
-          color: gray800,
+          color: white,
           fontSize: 24,
           fontFamily: "Inter_600SemiBold",
           marginVertical: 4,
@@ -135,7 +138,7 @@ const WithdrawScreen = () => {
           backgroundColor: white,
           borderRadius: 10,
           borderWidth: 1,
-          borderColor: gray200,
+          borderColor: border200,
           paddingVertical: 12,
           paddingHorizontal: 14,
         },
@@ -169,14 +172,14 @@ const WithdrawScreen = () => {
         checkboxContainer: {
           flex: 1,
           padding: 14,
-          backgroundColor: white,
+          backgroundColor: surface,
           borderRadius: 10,
           borderWidth: 1,
-          borderColor: gray300,
+          borderColor: border200,
         },
         checkboxContainerSelected: {
-          backgroundColor: white,
-          borderColor: primaryDefault,
+          backgroundColor: background200,
+          borderColor: border200,
         },
         checkboxTitle: {
           fontSize: 16,
@@ -187,30 +190,30 @@ const WithdrawScreen = () => {
         checkboxSubtitle: {
           fontSize: 13,
           fontFamily: "Inter_400Regular",
-          color: gray400,
+          color: white,
           marginBottom: 2,
         },
         checkboxTag: {
           fontSize: 12,
           fontFamily: "Inter_500Medium",
-          color: gray400,
+          color: textSecondary,
           marginRight: 6,
         },
-        selectedText: { color: gray800 },
+        selectedText: { color: white },
         selectedTag: {
           fontSize: 12,
           fontFamily: "Inter_500Medium",
-          color: gray800,
+          color: textSecondary,
           marginRight: 6,
         },
         iconContainer: {
-          backgroundColor: white,
+          backgroundColor: background200,
           borderRadius: 30,
           padding: 6,
           marginLeft: 6,
         },
         SelectIconContainer: {
-          backgroundColor: primaryDefault,
+          backgroundColor: black,
           borderRadius: 30,
           padding: 6,
           marginLeft: 6,
@@ -219,11 +222,11 @@ const WithdrawScreen = () => {
           backgroundColor: white,
           borderRadius: 8,
           borderWidth: 1,
-          borderColor: gray300,
+          borderColor: border200,
           paddingHorizontal: 16,
           paddingVertical: 12,
           fontSize: 16,
-          color: gray900,
+          color: white,
           fontFamily: "Inter_400Regular",
           marginBottom: 8,
         },
@@ -257,7 +260,7 @@ const WithdrawScreen = () => {
           width: 10,
           height: 10,
           borderRadius: 5,
-          backgroundColor: primaryDefault,
+          backgroundColor: black,
           marginHorizontal: 3,
         },
         successModal: {
@@ -286,7 +289,7 @@ const WithdrawScreen = () => {
         successTitle: {
           fontSize: 22,
           fontFamily: "Inter_600SemiBold",
-          color: gray900,
+          color: white,
           marginTop: 16,
           marginBottom: 7,
         },
@@ -306,7 +309,7 @@ const WithdrawScreen = () => {
           bottom: 0,
           left: 0,
           right: 0,
-          backgroundColor: white,
+          backgroundColor: background0,
           padding: 16,
           paddingBottom: 24,
           zIndex: 10,
@@ -327,31 +330,29 @@ const WithdrawScreen = () => {
           elevation: 1,
         },
         pill: {
-          backgroundColor: white,
+          backgroundColor: background0,
           borderRadius: 999,
           paddingVertical: 8,
           paddingHorizontal: 16,
           alignItems: "center",
           minWidth: 66,
           borderWidth: 1,
-          borderColor: gray200,
+          borderColor: border200,
         },
         pillSelected: {
           backgroundColor: primaryLight,
-          borderColor: "transparent",
         },
         pillText: {
           fontFamily: "Inter_600SemiBold",
-          color: gray700,
+          color: primaryDefault,
         },
         pillTextSelected: {
-          color: primaryDefault,
+          color: black,
           fontFamily: "Inter_600SemiBold",
         },
       }),
     [
       background100,
-      white,
       gray200,
       gray300,
       gray400,
@@ -360,7 +361,6 @@ const WithdrawScreen = () => {
       gray700,
       gray800,
       gray900,
-      primaryDefault,
       primaryLight,
       backgroundDarkError,
       background0,

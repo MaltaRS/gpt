@@ -4,6 +4,7 @@ import {Text, VStack, Box, useToken} from "@/gluestackComponents";
 import { Feather } from "@expo/vector-icons";
 import { Colors } from "@/constants/Colors";
 import { useTranslation } from "react-i18next";
+import { Description, Title } from "../typography";
 
 interface EmptyTransactionsProps {
   title?: string;
@@ -39,7 +40,7 @@ export const EmptyTransactions = ({
       gap="$4"
     >
       <Box
-        bg="$gray100"
+        bg="$background100"
         borderRadius="$full"
         p="$4"
         mb="$2"
@@ -51,25 +52,21 @@ export const EmptyTransactions = ({
       </Box>
 
       <VStack alignItems="center" gap="$2">
-        <Text
+        <Title
           size="md"
-          fontFamily="$Inter_600SemiBold"
           textAlign="center"
-          color="$gray400"
         >
           {resolvedTitle}
-        </Text>
+        </Title>
 
         {resolvedDescription && (
-          <Text
+          <Description
             size="sm"
             textAlign="center"
-            color="$gray400"
             maxWidth={250}
-            fontFamily="$Inter_400Regular"
           >
             {resolvedDescription}
-          </Text>
+          </Description>
         )}
       </VStack>
 
