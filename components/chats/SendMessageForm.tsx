@@ -509,6 +509,7 @@ export const SendMessageForm = ({
                     borderBottomColor="$gray400"
                     isInvalid={!!errors.title}
                     $invalid-borderColor="$negative"
+                    bgColor="$background0"
                   >
                     <InputField
                       placeholder="Assunto:"
