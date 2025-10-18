@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { Text, VStack, HStack, Box, useToken, Pressabl, Icon as GSIcon, Pressable, } from "@/gluestackComponents";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { Caption, Heading, Label, ProfileName, Paragraph, Title, ConfigTitle } from "@/components/typography";
+import { Caption, Heading, Label, ProfileName, Paragraph, Description, Title, ConfigTitle } from "@/components/typography";
 import { X } from "lucide-react-native";
 
 type PercentageSelectProps = {
@@ -44,7 +44,7 @@ export const PercentageSelect = ({
     <View>
       <VStack>
         <Label size="md">{title}</Label>
-        <Paragraph size="sm">{description}</Paragraph>
+        <Description size="sm">{description}</Description>
       </VStack>
 
       <Pressable borderColor = "$border200" 

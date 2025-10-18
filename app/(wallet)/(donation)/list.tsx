@@ -231,7 +231,7 @@ export default function ListInstitution() {
         textAlign="center"
         fontFamily="$Inter_500Medium"
         fontSize={16}
-        color="$white"
+        color="$textPrimary"
         lineHeight={24}
       >
         {t("donations.title")}

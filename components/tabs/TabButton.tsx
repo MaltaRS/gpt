@@ -16,23 +16,24 @@ export type TabButtonProps = TabTriggerSlotProps & {
   user: User | null | undefined;
 };
 
-const ICON_COLOR_TOKEN = "iconColor" as const; 
-
 export const TabButton = forwardRef<any, TabButtonProps>(
   ({ user, icon = "explore", children, isFocused, ...props }, ref) => {
-    const iconHex = useToken("colors", ICON_COLOR_TOKEN); 
+    const inactiveHex = useToken("colors", "textSecondary");
+    const activeHex = useToken("colors", "textPrimary");
+
+    const color = isFocused ? activeHex : inactiveHex;
     const size = 22;
 
     const icons = {
-      explore: <House width={size} height={size} color={iconHex} />,
-      chats: <MessageSquareMore width={size} height={size} color={iconHex} />,
-      wallet: <WalletMinimal width={size} height={size} color={iconHex} />,
-      config: <Settings width={size} height={size} color={iconHex} />,
+      explore: <House width={size} height={size} color={color} />,
+      chats: <MessageSquareMore width={size} height={size} color={color} />,
+      wallet: <WalletMinimal width={size} height={size} color={color} />,
+      config: <Settings width={size} height={size} color={color} />,
     } as const;
 
     return (
-      <Pressable {...props} hitSlop={16} ref={ref} >
-        <Box alignItems="center" py="$2" px="$2" >
+      <Pressable {...props} hitSlop={16} ref={ref}>
+        <Box alignItems="center" py="$2" px="$2">
           {icons[icon] || null}
 
           {isFocused && (

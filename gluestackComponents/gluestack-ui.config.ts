@@ -474,7 +474,6 @@ const lightColors = {
   borderWarning: "#F9A825",
   borderPositive: "#388E3C",
   // #374151",  
-    textSecondaryy: "#828282",   // cor do texto secundário dark
 
     background0: "#FFFFFF",          // background geral 
     titleColor: "$textPrimary",
@@ -489,8 +488,8 @@ const lightColors = {
     text600: "#737373",              // tags
     text700: "#374151",               // cor tags, 
     text800: "#1F2937",
-    textPrimary: "#000",           // cor do texto principal 
-    textSecondary: "#8C8C8C",        // cor do texto secundária 
+    textPrimary: "#111827",           // cor do texto principal 
+    textSecondary: "#4B5563",        // cor do texto secundária 
     overlay: "#FFFFFF0F",            // background 6% opacidade  [botão curtir, ]
     tabText: "#374151",
 
@@ -528,7 +527,6 @@ const darkColors = {
   backgroundChatUser: "#404040",
   backgroundChatProfessional: "#1C1C1E",
   backgroundGray: '#4B5563',
-  textSecondaryy: "#828282",   // cor do texto secundário dark
 
 
          // guardei bachup np

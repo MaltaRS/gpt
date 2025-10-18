@@ -46,8 +46,8 @@ export function HeaderModal({
   leftSlot,
   rightSlot,
   showDragIndicator = true,
-  px = 12,
-  mt = "$3",
+  px = 2,
+  mt = "$2",
   iconBg = "$background100",
   leftIconSize = 20,
   rightIconSize = 22,
@@ -113,7 +113,7 @@ export function HeaderModal({
     <>
       {showDragIndicator && (
         <ActionsheetDragIndicatorWrapper >
-          <ActionsheetDragIndicator bgColor="$text400" />
+          <ActionsheetDragIndicator/>
         </ActionsheetDragIndicatorWrapper>
       )}
 

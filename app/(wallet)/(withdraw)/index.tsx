@@ -35,7 +35,6 @@ import { Button } from "@/components/ui/Button";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import Icon from "react-native-vector-icons/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { red } from "react-native-reanimated/lib/typescript/Colors";
 
 type Method = "pix" | "bank";
 
@@ -52,42 +51,21 @@ const WithdrawScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
 
-  // Resolva todos os tokens de cor que o StyleSheet usa:
-  const [
-    gray200,
-    gray300,
-    gray400,
-    gray500,
-    gray600,
-    gray700,
-    gray800,
-    gray900,
-    backgroundDarkError,
-    black,
-  ] = useToken("colors", [
-    "gray200",
-    "gray300",
-    "gray400",
-    "gray500",
-    "gray600",
-    "gray700",
-    "gray800",
-    "gray900",
-    "backgroundDarkError",
-    "black",
-  ]);
-
+  // ===== Tokens (sem gray*) =====
   const background0 = useToken("colors", "background0");
   const background100 = useToken("colors", "background100");
   const background200 = useToken("colors", "background200");
   const border200 = useToken("colors", "border200");
   const white = useToken("colors", "white");
+  const black = useToken("colors", "black");
   const primaryDefault = useToken("colors", "primaryDefault");
-  const surface = useToken("colors", "surface");
-  const textSecondary = useToken("colors", "textSecondary");
   const primaryLight = useToken("colors", "primaryLight");
-
-
+  const surface = useToken("colors", "surface");
+  const textPrimary = useToken("colors", "textPrimary");
+  const textSecondary = useToken("colors", "textSecondary");
+  const iconColor = useToken("colors", "iconColor");
+  const backgroundDarkError = useToken("colors", "backgroundDarkError");
+  // ==============================
 
   const styles = useMemo(
     () =>
@@ -102,56 +80,26 @@ const WithdrawScreen = () => {
           borderColor: border200,
           borderWidth: 1,
         },
-        balanceLabel: {
-          color: gray600,
-          fontSize: 14,
-          fontFamily: "Inter_400Regular",
-          marginBottom: 2,
-        },
-        balanceAmount: {
-          color: white,
-          fontSize: 24,
-          fontFamily: "Inter_600SemiBold",
-          marginVertical: 4,
-        },
         balanceActions: { flexDirection: "row" },
         balanceAction: {
           flexDirection: "row",
           alignItems: "center",
           marginRight: 18,
         },
-        balanceActionText: {
-          color: gray600,
-          marginLeft: 4,
-          fontSize: 14,
-          fontFamily: "Inter_400Regular",
-        },
-        sectionLabel: {
-          fontFamily: "Inter_500Medium",
-          fontSize: 16,
-          color: gray800,
-          marginBottom: 4,
-        },
         amountInputContainer: {
           flexDirection: "row",
           alignItems: "center",
-          backgroundColor: white,
+          backgroundColor: textSecondary,
           borderRadius: 10,
           borderWidth: 1,
           borderColor: border200,
           paddingVertical: 12,
           paddingHorizontal: 14,
         },
-        currencySymbol: {
-          fontSize: 18,
-          fontFamily: "Inter_600SemiBold",
-          color: gray800,
-          marginRight: 6,
-        },
         amountInput: {
           flex: 1,
           fontSize: 18,
-          color: gray900,
+          color: textPrimary,
           fontFamily: "Inter_600SemiBold",
           paddingLeft: 2,
         },
@@ -164,56 +112,26 @@ const WithdrawScreen = () => {
           marginHorizontal: 2,
           minWidth: 82,
         },
-        suggestionText: {
-          fontSize: 12,
-          fontFamily: "Inter_600SemiBold",
-          color: gray700,
-        },
         checkboxContainer: {
           flex: 1,
           padding: 14,
-          backgroundColor: surface,
+          backgroundColor: background0,
           borderRadius: 10,
           borderWidth: 1,
           borderColor: border200,
         },
         checkboxContainerSelected: {
-          backgroundColor: background200,
-          borderColor: border200,
-        },
-        checkboxTitle: {
-          fontSize: 16,
-          fontFamily: "Inter_600SemiBold",
-          color: gray500,
-          marginBottom: 1,
-        },
-        checkboxSubtitle: {
-          fontSize: 13,
-          fontFamily: "Inter_400Regular",
-          color: white,
-          marginBottom: 2,
-        },
-        checkboxTag: {
-          fontSize: 12,
-          fontFamily: "Inter_500Medium",
-          color: textSecondary,
-          marginRight: 6,
-        },
-        selectedText: { color: white },
-        selectedTag: {
-          fontSize: 12,
-          fontFamily: "Inter_500Medium",
-          color: textSecondary,
-          marginRight: 6,
+          backgroundColor: background0,
+          borderColor: primaryDefault,
         },
         iconContainer: {
-          backgroundColor: background200,
+          backgroundColor: background100,
           borderRadius: 30,
           padding: 6,
           marginLeft: 6,
         },
         SelectIconContainer: {
-          backgroundColor: black,
+          backgroundColor: primaryDefault,
           borderRadius: 30,
           padding: 6,
           marginLeft: 6,
@@ -231,7 +149,7 @@ const WithdrawScreen = () => {
           marginBottom: 8,
         },
         withdrawButtonDisabled: {
-          backgroundColor: "#00A8FF35",
+          backgroundColor: "#00A8FF35", // mantém (não é texto)
           shadowOpacity: 0,
         },
         loadingContainer: {
@@ -242,18 +160,6 @@ const WithdrawScreen = () => {
         },
         loadingContent: { alignItems: "center" },
         loadingSpinner: { marginBottom: 30 },
-        loadingTitle: {
-          fontSize: 22,
-          fontWeight: "bold",
-          color: backgroundDarkError,
-          marginBottom: 6,
-        },
-        loadingText: {
-          fontSize: 15,
-          color: background0,
-          textAlign: "center",
-          marginBottom: 18,
-        },
         loadingProgress: { width: "100%", alignItems: "center" },
         progressDots: { flexDirection: "row", marginTop: 8 },
         progressDot: {
@@ -286,24 +192,6 @@ const WithdrawScreen = () => {
           shadowRadius: 20,
           elevation: 8,
         },
-        successTitle: {
-          fontSize: 22,
-          fontFamily: "Inter_600SemiBold",
-          color: white,
-          marginTop: 16,
-          marginBottom: 7,
-        },
-        successText: {
-          fontSize: 15,
-          color: background0,
-          textAlign: "center",
-          marginBottom: 7,
-        },
-        successSubtext: {
-          fontSize: 13,
-          color: background0,
-          textAlign: "center",
-        },
         fixedButtonContainer: {
           position: "absolute",
           bottom: 0,
@@ -322,49 +210,32 @@ const WithdrawScreen = () => {
           elevation: 4,
         },
         actionSection: { width: "100%", alignItems: "center" },
-        pillShadow: {
-          shadowColor: black,
-          shadowOffset: { width: 0, height: 1 },
-          shadowOpacity: 0.05,
-          shadowRadius: 1.5,
-          elevation: 1,
-        },
+        
         pill: {
-          backgroundColor: background0,
+          backgroundColor: background100,
           borderRadius: 999,
           paddingVertical: 8,
           paddingHorizontal: 16,
           alignItems: "center",
           minWidth: 66,
-          borderWidth: 1,
+          borderWidth: 0,
           borderColor: border200,
         },
         pillSelected: {
           backgroundColor: primaryLight,
         },
-        pillText: {
-          fontFamily: "Inter_600SemiBold",
-          color: primaryDefault,
-        },
-        pillTextSelected: {
-          color: black,
-          fontFamily: "Inter_600SemiBold",
-        },
       }),
     [
       background100,
-      gray200,
-      gray300,
-      gray400,
-      gray500,
-      gray600,
-      gray700,
-      gray800,
-      gray900,
+      background200,
       primaryLight,
       backgroundDarkError,
       background0,
       black,
+      border200,
+      white,
+      surface,
+      textPrimary,
     ]
   );
 
@@ -479,46 +350,65 @@ const WithdrawScreen = () => {
     fee,
     time,
     icon,
-  }: CheckboxOptionProps) => (
-    <TouchableOpacity
-      accessible
-      accessibilityRole="button"
-      accessibilityState={{ selected: selectedMethod === method }}
-      style={[styles.checkboxContainer, selectedMethod === method && styles.checkboxContainerSelected]}
-      onPress={() => setSelectedMethod(method)}
-      activeOpacity={0.85}
-    >
-      <HStack alignItems="center" space="md">
-        <Box
-          style={[
-            styles.iconContainer,
-            selectedMethod === method && styles.SelectIconContainer,
-          ]}
-        >
-          {icon}
-        </Box>
+  }: CheckboxOptionProps) => {
+    const selected = selectedMethod === method;
 
-        <VStack>
-          <Text style={[styles.checkboxTitle, selectedMethod === method && styles.selectedText]}>
-            {title}
-          </Text>
-          <Text style={[styles.checkboxSubtitle, selectedMethod === method && styles.selectedText]}>
-            {subtitle}
-          </Text>
-          <HStack space="md">
-            <Text style={selectedMethod === method ? styles.selectedTag : styles.checkboxTag}>
-              {fee}
+    return (
+      <TouchableOpacity
+        accessible
+        accessibilityRole="button"
+        accessibilityState={{ selected }}
+        style={[styles.checkboxContainer, selected && styles.checkboxContainerSelected]}
+        onPress={() => setSelectedMethod(method)}
+        activeOpacity={0.85}
+      >
+        <HStack alignItems="center" space="md">
+          <Box style={[styles.iconContainer, selected && styles.SelectIconContainer]}>{icon}</Box>
+
+          <VStack>
+            <Text
+              fontSize={16}
+              fontFamily="$Inter_600SemiBold"
+              color={selected ? "$textPrimary" : "$textSecondary"}
+              mb="$0.5"
+            >
+              {title}
             </Text>
-            {time ? (
-              <Text style={selectedMethod === method ? styles.selectedTag : styles.checkboxTag}>
-                {time}
+
+            <Text
+              fontSize={13}
+              fontFamily="$Inter_Inter_500Medium"
+              color={selected ? "$textPrimary" : "$textSecondary"}
+              mb="$0.5"
+            >
+              {subtitle}
+            </Text>
+
+            <HStack space="md">
+              <Text
+                fontSize={12}
+                fontFamily="$Inter_400Regular"
+                color={selected ? "$textPrimary" : "$textSecondary"}
+                mr="$1.5"
+              >
+                {fee}
               </Text>
-            ) : null}
-          </HStack>
-        </VStack>
-      </HStack>
-    </TouchableOpacity>
-  );
+              {time ? (
+                <Text
+                  fontSize={12}
+                  fontFamily="$Inter_500Medium"
+                  color="$textSecondary"
+                  mr="$1.5"
+                >
+                  {time}
+                </Text>
+              ) : null}
+            </HStack>
+          </VStack>
+        </HStack>
+      </TouchableOpacity>
+    );
+  };
 
   if (isLoading) {
     return (
@@ -528,8 +418,15 @@ const WithdrawScreen = () => {
             <View style={styles.loadingSpinner}>
               <Icon name="bank-transfer" size={60} color={primaryDefault} />
             </View>
-            <Text style={styles.loadingTitle}>{t("withdraw.processing.title")}</Text>
-            <Text style={styles.loadingText}>{t("withdraw.processing.subtitle")}</Text>
+
+            <Text fontSize={22} fontWeight="$bold" color="$backgroundDarkError" mb="$1.5">
+              {t("withdraw.processing.title")}
+            </Text>
+
+            <Text fontSize={15} color="$background0" textAlign="center" mb="$4.5">
+              {t("withdraw.processing.subtitle")}
+            </Text>
+
             <View style={styles.loadingProgress}>
               <View style={styles.progressDots}>
                 {[0, 1, 2, 3].map((i) => (
@@ -561,23 +458,28 @@ const WithdrawScreen = () => {
 
         <Box style={styles.card}>
           <VStack alignItems="center">
-            <Paragraph size="xs">{t("withdraw.availableBalance")}</Paragraph>
+            <Paragraph size="sm">{t("withdraw.availableBalance")}</Paragraph>
 
-            <Text style={styles.balanceAmount}>
+            <Title  my="$1.5">
               {isBalanceLoading ? t("common.loading") : formattedBalance}
-            </Text>
+            </Title>
+
             <HStack style={styles.balanceActions}>
               <TouchableOpacity
                 onPress={() => router.push({ pathname: "/(wallet)/extract" })}
                 style={styles.balanceAction}
               >
-                <MaterialIcons name="history" size={18} color={gray500} />
-                <Text size="xs">{t("withdraw.history")}</Text>
+                <MaterialIcons name="history" size={14} color={textSecondary} />
+                <Text size="xs" ml="$1" color="$textSecondary">
+                  {t("withdraw.history")}
+                </Text>
               </TouchableOpacity>
 
               <TouchableOpacity style={styles.balanceAction}>
-                <Icon name="refresh" size={18} color={gray500} />
-                <Text size="xs">{t("historicbalance.update")}</Text>
+                <Icon name="refresh" size={14} color={textSecondary} />
+                <Text size="xs" ml="$1" color="$textSecondary">
+                  {t("historicbalance.update")}
+                </Text>
               </TouchableOpacity>
             </HStack>
           </VStack>
@@ -590,10 +492,13 @@ const WithdrawScreen = () => {
         >
           <VStack gap="$4">
             <Label>{t("withdraw.amountLabel")}</Label>
+
             <Input variant="outline">
               <TextInput
                 style={styles.amountInput}
                 placeholder=" R$"
+                placeholder=" R$"
+                placeholderTextColor={textSecondary}
                 keyboardType="numeric"
                 value={amount}
                 onChangeText={handleAmountChange}
@@ -629,7 +534,9 @@ const WithdrawScreen = () => {
                       }
                     }}
                   >
-                    <TabText style={[styles.pillText, selected && styles.pillTextSelected]}>
+                    <TabText
+                      color={selected ? "$primaryDefault" : undefined }
+                    >
                       {label}
                     </TabText>
                   </TouchableOpacity>
@@ -657,7 +564,7 @@ const WithdrawScreen = () => {
                   <MaterialIcons
                     name="pix"
                     size={18}
-                    color={selectedMethod === "pix" ? white : gray500}
+                    color={selectedMethod === "pix" ? white : iconColor}
                   />
                 }
               />
@@ -671,7 +578,7 @@ const WithdrawScreen = () => {
                   <Icon
                     name="bank"
                     size={18}
-                    color={selectedMethod === "bank" ? white : gray700}
+                    color={selectedMethod === "bank" ? white : iconColor}
                   />
                 }
               />
@@ -767,11 +674,13 @@ const WithdrawScreen = () => {
         >
           <View style={styles.successContent}>
             <Icon name="check-circle" size={80} color={primaryDefault} />
-            <Text style={styles.successTitle}>{t("withdraw.success.title")}</Text>
-            <Text style={styles.successText}>
+            <Text fontSize={22} fontFamily="$Inter_600SemiBold" color="$white" mt="$4" mb="$1.5">
+              {t("withdraw.success.title")}
+            </Text>
+            <Text fontSize={15} color="$background0" textAlign="center" mb="$1.5">
               {t("withdraw.success.message", { amount })}
             </Text>
-            <Text style={styles.successSubtext}>
+            <Text fontSize={13} color="$background0" textAlign="center">
               {selectedMethod === "pix"
                 ? t("withdraw.success.pixTime")
                 : t("withdraw.success.bankTime")}

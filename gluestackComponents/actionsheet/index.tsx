@@ -307,9 +307,9 @@ const StyledItemText = styled(
 );
 
 const StyledDragIndicator = styled(View, {
-  w: '$16',
+  w: '$12',
   h: '$1',
-  bg: "$backgroundGray",
+  bg: "$textSecondary",
   rounded: '$full',
 });
 

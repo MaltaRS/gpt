@@ -28,17 +28,18 @@ import { formatCurrency } from "@/utils/formatters";
 
 import { Title, Heading, Tag, TabText } from "@/components/typography";
 
-import Available from "@/assets/icons/appIcons/available.svg";
-import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
-import Mediation from "@/assets/icons/appIcons/mediation.svg";
-import Processing from "@/assets/icons/appIcons/processing.svg";
+// --- REMOVIDOS os SVGs antigos das tabs ---
+// import Available from "@/assets/icons/appIcons/available.svg";
+// import ToReceive from "@/assets/icons/appIcons/toReceive.svg";
+// import Mediation from "@/assets/icons/appIcons/mediation.svg";
+// import Processing from "@/assets/icons/appIcons/processing.svg";
 
 import Withdraw from "@/assets/icons/appIcons/withdraw.svg";
 import Card from "@/assets/icons/appIcons/card.svg";
 import Donation from "@/assets/icons/appIcons/donation.svg";
 
 import { MiniButton } from "@/components/ui/MiniButton";
-import { Bell, Eye, EyeOff } from "lucide-react-native";
+import { Bell, Eye, EyeOff, List, Wallet, Download, Scale, Loader2 } from "lucide-react-native";
 
 const MainTitle = React.memo(
   ({
@@ -166,7 +167,7 @@ const TabButton = React.memo(
     tabKey,
   }: {
     title: string;
-    IconCmp: any; // componente SVG
+    IconCmp: any; 
     isActive: boolean;
     onPress: (tabKey: string) => void;
     tabKey: string;
@@ -182,7 +183,7 @@ const TabButton = React.memo(
             justifyContent="center"
             bg={isActive ? "$primaryLight" : "$background100"}
           >
-            <Icon as={IconCmp} size="xl" color={isActive ? "$primaryDefault" : "$iconColor"} />
+            <Icon as={IconCmp} size="lg" color={isActive ? "$primaryDefault" : "$iconColor"} />
           </Box>
 
           <Tag
@@ -208,7 +209,6 @@ export default function WalletScreen() {
   const { t } = useTranslation();
   const { notificationsCount } = useNotifications();
 
-  // ====== SALDO CORRIGIDO (chaves unificadas + fallback) ======
   const balanceByCategory = useMemo(
     () => ({
       all:        balance ?? 0,
@@ -246,7 +246,6 @@ export default function WalletScreen() {
     },
     [t]
   );
-  // ============================================================
 
   const {
     data: queryTransactions,
@@ -255,7 +254,6 @@ export default function WalletScreen() {
   } = useInfiniteQuery({
     queryKey: ["transactions", searchQuery, activeTab],
     queryFn: ({ pageParam = 0 }) => {
-      // Alinhado às mesmas chaves dos tabs
       const availabilityMapping: Record<string, string> = {
         all:        "all",
         available:  "available",
@@ -294,11 +292,11 @@ export default function WalletScreen() {
 
   const tabsConfig = useMemo(
     () => [
-      { key: "all",        title: t("wallet.all"),        IconCmp: Available  },
-      { key: "available",  title: t("wallet.available"),  IconCmp: Available  },
-      { key: "toReceipt",  title: t("wallet.toReceive"),  IconCmp: ToReceive  },
-      { key: "mediation",  title: t("wallet.mediation"),  IconCmp: Mediation  },
-      { key: "processing", title: t("wallet.processing"), IconCmp: Processing },
+      { key: "all",        title: t("wallet.all"),        IconCmp: List     },
+      { key: "available",  title: t("wallet.available"),  IconCmp: Wallet   },
+      { key: "toReceipt",  title: t("wallet.toReceive"),  IconCmp: Download },
+      { key: "mediation",  title: t("wallet.mediation"),  IconCmp: Scale    },
+      { key: "processing", title: t("wallet.processing"), IconCmp: Loader2  },
     ],
     [t]
   );

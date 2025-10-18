@@ -223,7 +223,7 @@
         "chatBackgroundAlt": "Imagem de fundo do chat",
         "messagePlaceholder": "Mensagem...",
         "title": "Conversas",
-        "searchPlaceholder": "Pesquisar por nome...",
+        "searchPlaceholder": "Pesquisar nas conversas",
         "categories": {
             "new": "Novas",
             "read": "Lidas",

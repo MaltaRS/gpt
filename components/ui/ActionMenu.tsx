@@ -1,7 +1,6 @@
 import { useState } from "react";
-import {Menu, Pressable, Text, HStack, Box, useToken} from "@/gluestackComponents";
+import { Menu, Pressable, Text, HStack, Box, useToken } from "@/gluestackComponents";
 import { MoreVertical } from "lucide-react-native";
-import { Colors } from "@/constants/Colors";
 
 export type ActionMenuItem = {
   key: string;
@@ -10,13 +9,15 @@ export type ActionMenuItem = {
   onPress?: () => void;
   danger?: boolean;
   disabled?: boolean;
+  /** Opcional: força a cor do texto com um token, ex: "$primaryDefault" ou "$negative" */
+  labelColorToken?: string;
   // opcional: você pode adicionar "hidden?: boolean" se quiser controlar visibilidade
 };
 
 type Props = {
   items: ActionMenuItem[];
   placement?: "top left" | "top right" | "bottom left" | "bottom right";
-  triggerIcon?: React.ReactNode;  // opcional, para trocar o ícone dos 3 pontinhos
+  triggerIcon?: React.ReactNode; // opcional, para trocar o ícone dos 3 pontinhos
 };
 
 export function ActionMenu({
@@ -25,6 +26,7 @@ export function ActionMenu({
   triggerIcon,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const iconColor = useToken("colors", "iconColor");
 
   const handleItem = (cb?: () => void, disabled?: boolean) => {
     if (disabled) return;
@@ -50,7 +52,7 @@ export function ActionMenu({
           {...triggerProps}
           onPress={() => setOpen(true)}
         >
-          {triggerIcon ?? <MoreVertical size={18} color={Colors.gray800} />}
+          {triggerIcon ?? <MoreVertical size={18} color={iconColor} />}
         </Pressable>
       )}
     >
@@ -71,10 +73,12 @@ export function ActionMenu({
               fontWeight="$medium"
               color={
                 item.disabled
-                  ? "$text400"
+                  ? "$textSecondary"
+                  : item.labelColorToken // prioridade para cor explícita
+                  ? (item.labelColorToken as any)
                   : item.danger
                   ? "$negative"
-                  : "$text800"
+                  : "$textPrimary"
               }
             >
               {item.label}

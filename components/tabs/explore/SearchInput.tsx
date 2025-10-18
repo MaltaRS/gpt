@@ -3,6 +3,7 @@ import { Colors } from "@/constants/Colors";
 import { Paragraph, Title } from "@/components/typography";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "expo-router";
+
 import { FlatList as RNFlatList, TextInput } from "react-native";
 import {
     HStack,
@@ -42,6 +43,7 @@ type SearchInputProps = {
     onFocus: () => void;
     onCancel: () => void;
     onLike: (id: string, newLikedState: boolean) => void;
+    placeholderTextColor?: string;
 };
 
 export const SearchInput = ({
@@ -131,6 +133,8 @@ export const SearchInput = ({
         GetRecentSearchs();
     }, []);
 
+    const placeholderColor = useToken("colors", "textSecondary");
+
     return (
         <VStack gap="$2" zIndex={9999} mt="$2" >
             <ConfirmationModal
@@ -163,6 +167,7 @@ export const SearchInput = ({
                     <InputField
                         pl="$3"
                         placeholder={t("search.placeholder")}
+                        placeholderTextColor={placeholderColor}
                         value={value}
                         onChangeText={setValue}
                         onFocus={onFocus}

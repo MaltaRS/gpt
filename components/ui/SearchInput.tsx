@@ -1,4 +1,3 @@
-// src/components/inputs/SearchInput.tsx
 import React, { useCallback, useEffect, useRef, useState, forwardRef } from "react";
 import type { ComponentProps } from "react";
 import {
@@ -7,6 +6,7 @@ import {
   InputSlot,
   InputIcon,
   Icon,
+  useToken,           
 } from "@/gluestackComponents";
 import { Search as SearchIcon, X as ClearIcon } from "lucide-react-native";
 
@@ -34,15 +34,19 @@ export interface SearchInputProps
   onChangeText?: (text: string) => void;
   placeholder?: string;
 
+  /** cor do ícone (token ou hex) */
   icon?: React.ComponentType<{ size?: number; color?: string }>;
-  iconColor?: string;           // ex.: "$gray500"
+  iconColor?: string;
   inputSize?: InputFieldProps["size"]; // "sm" | "md" | ...
 
+  /** DEBOUNCE do onChangeText do componente */
   debounceMs?: number;          // 250 por padrão
-  clearable?: boolean;          // mostra o X
+  clearable?: boolean;
   clearIcon?: React.ComponentType<{ size?: number; color?: string }>;
   clearIconColor?: string;      // por padrão usa iconColor
-  clearSlotBg?: string;         // ex.: "$gray100"
+  clearSlotBg?: string;         // ex.: "$background100"
+
+  placeholderTextColor?: string; // token "$..." ou hex
 }
 
 export const SearchInput = forwardRef<any, SearchInputProps>(function SearchInput(
@@ -51,9 +55,10 @@ export const SearchInput = forwardRef<any, SearchInputProps>(function SearchInpu
     defaultValue,
     onChangeText,
     placeholder = "Search...",
+    placeholderTextColor = "$textSecondary", // OK: default como token
     icon: LeftIcon = SearchIcon,
     iconColor = "$textSecondary",
-    inputSize = "$md",
+    inputSize = "md",               
     variant = "rounded",
     borderWidth = 0,
     alignItems = "center",
@@ -100,12 +105,16 @@ export const SearchInput = forwardRef<any, SearchInputProps>(function SearchInpu
 
   const handleClear = useCallback(() => {
     if (!isControlled) setInner("");
-    // limpeza deve ser imediata (sem debounce)
-    emitChange("", true);
+    emitChange("", true); // limpar sem debounce
   }, [isControlled, emitChange]);
 
   const fieldValue = isControlled ? (value as string) : inner;
   const hasText = (fieldValue?.trim()?.length ?? 0) > 0;
+
+  const placeholderHex =
+    placeholderTextColor?.startsWith?.("$")
+      ? useToken("colors", placeholderTextColor.slice(1))
+      : placeholderTextColor;
 
   return (
     <Input
@@ -126,9 +135,9 @@ export const SearchInput = forwardRef<any, SearchInputProps>(function SearchInpu
         ref={ref}
         size={inputSize}
         placeholder={placeholder}
+        placeholderTextColor={placeholderHex}  
         value={fieldValue}
         onChangeText={handleChange}
-        debounceMs={300}
       />
 
       {clearable && hasText && (

@@ -1,6 +1,5 @@
 import { useToken, Icon } from "@/gluestackComponents";
-import { MoreVertical } from "lucide-react-native";
-
+import { MoreVertical, CreditCard } from "lucide-react-native";
 import AddCard from "@/assets/icons/appIcons/newCard.svg";
 import Report from "@/assets/icons/appIcons/report.svg";
 import { Octicons } from "@expo/vector-icons";
@@ -26,17 +25,15 @@ export const ProfileMenu = ({
 }: ProfileMenuProps) => {
   const { t } = useTranslation();
   const { data: blockedUsers = [] } = useBlockedUsers();
-  const iconColor = useToken("colors", "iconColor");
 
-  
+  // HEX para ícones
+  const iconColorHex      = useToken("colors", "iconColor");
+  const primaryDefaultHex = useToken("colors", "primaryDefault");
+  const negativeHex       = useToken("colors", "negative");
 
-  // tokens (sem "$" porque vão para libs externas)
-  const [negative, text800, primaryDefault] = useToken(
-    "colors",
-    "negative",
-    "text800",
-    "primaryDefault",
-  );
+  // tokens string (para texto dos itens)
+  const primaryDefaultToken = "$primaryDefault";
+  const negativeToken       = "$negative";
 
   const isBlocked =
     blockedUsers.some((user) => user.id === userId) || initialIsBlocked;
@@ -45,7 +42,7 @@ export const ProfileMenu = ({
     {
       key: "payments",
       label: t("profile.menu.payments"),
-      icon: <Icon as={AddCard} color={iconColor}  />,
+      icon: <Icon as={CreditCard} color={iconColorHex} />,
       onPress: onPayments,
     },
     {
@@ -58,11 +55,12 @@ export const ProfileMenu = ({
     {
       key: "block",
       label: isBlocked ? t("profile.menu.unblock") : t("profile.menu.block"),
+      labelColorToken: isBlocked ? "$primaryDefault" : "$negative", 
       icon: (
         <Octicons
           name="circle-slash"
           size={14}
-          color={isBlocked ? primaryDefault : negative}
+          color={isBlocked ? primaryDefaultHex : negativeHex}
         />
       ),
       onPress: onBlock,
@@ -74,7 +72,7 @@ export const ProfileMenu = ({
     <ActionMenu
       placement="bottom right"
       items={items}
-      triggerIcon={<MoreVertical size={18} color={iconColor} />}
+      triggerIcon={<MoreVertical size={18} color={iconColorHex} />}
     />
   );
 };

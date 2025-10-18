@@ -12,14 +12,14 @@ public class FaceTec_Customization {
         // Color Customization
         int outerBackgroundColor = Color.parseColor("#ffffff");
         int frameColor = Color.parseColor("#ffffff");
-        int borderColor = Color.parseColor("#e4e4e4");
+        int borderColor = Color.parseColor("#ffffff");
         int ovalColor = Color.parseColor("#e4e4e4");
         int dualSpinnerColor = Color.parseColor("#00a8ff");
         int textColor = Color.parseColor("#1a1a1a");
         int buttonAndFeedbackBarColor = Color.parseColor("#00aaff");
-        int buttonAndFeedbackBarTextColor = Color.parseColor("#fcfcfc");
-        int buttonColorHighlight = Color.parseColor("#7accff");
-        int buttonColorDisabled = Color.parseColor("#396e99");
+        int buttonAndFeedbackBarTextColor = Color.parseColor("#ffffff");
+        int buttonColorHighlight = Color.parseColor("#00bfff");
+        int buttonColorDisabled = Color.parseColor("#94dbff");
 
         // Frame Corner Radius Customization
         int frameCornerRadius = 20;

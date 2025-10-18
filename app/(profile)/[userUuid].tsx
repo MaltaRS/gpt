@@ -64,7 +64,6 @@ type SearchParams = {
   search?: string;
 };
 
-// Inferência estrita: HE -> MALE; SHE -> FEMALE (case-insensitive)
 function inferGenderFromPronounsStrict(
   p?: "HE" | "SHE" | string | null
 ): "MALE" | "FEMALE" | undefined {

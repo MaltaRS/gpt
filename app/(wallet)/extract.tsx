@@ -3,12 +3,7 @@ import { TouchableOpacity, StyleSheet, Platform } from "react-native";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
-import Payment from "@/assets/icons/appIcons/payment.svg";
-import Receipt from "@/assets/icons/appIcons/receipt.svg";
-import All from "@/assets/icons/appIcons/all.svg";
-import Refund from "@/assets/icons/appIcons/refund.svg";
-import Withdrawal from "@/assets/icons/appIcons/withdrawal.svg";
-import Mediation from "@/assets/icons/appIcons/mediation.svg";
+
 import { AlertMessage } from "@/components/ui/AlertMessage";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useTranslation } from "react-i18next";
@@ -36,7 +31,16 @@ import {
   Pressable,
   Icon,
 } from "@/gluestackComponents";
-import { Calendar, Search } from "lucide-react-native";
+import {
+  Calendar,
+  Search,
+  List,
+  Download,
+  Send,
+  RotateCcw,
+  Wallet,
+  Scale,
+} from "lucide-react-native";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { findTransactions } from "@/connection/transactions/TransactionConnection";
 import {
@@ -126,7 +130,6 @@ export default function ExtractsPay() {
     );
   }, [transactions, activeTab]);
 
-  // Só layout/dimensões; sem cores aqui
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -207,7 +210,7 @@ export default function ExtractsPay() {
           justifyContent="center"
           bg={isActive ? "$primaryLight" : "$background100"}
         >
-          <Icon as={IconCmp} size="md" color={isActive ? "$primaryDefault" : "$text700"} />
+          <Icon as={IconCmp} size="md" color={isActive ? "$primaryDefault" : "$iconColor"} />
         </Box>
         <Text
           fontSize={11}
@@ -230,42 +233,42 @@ export default function ExtractsPay() {
           <HStack justifyContent="space-between" alignItems="center" position="relative">
             <TabButton
               title={t("extracts.generalTab")}
-              icon={All}
+              icon={List}
               isActive={activeTab === "all"}
               onPress={handleTabPress}
               tabKey="all"
             />
             <TabButton
               title={t("extracts.receivedTab")}
-              icon={Receipt}
+              icon={Download}
               isActive={activeTab === "receipt"}
               onPress={handleTabPress}
               tabKey="receipt"
             />
             <TabButton
               title={t("extracts.sentTab")}
-              icon={Payment}
+              icon={Send}
               isActive={activeTab === "payments"}
               onPress={handleTabPress}
               tabKey="payments"
             />
             <TabButton
               title={t("extracts.cancelledTab")}
-              icon={Refund}
+              icon={RotateCcw}
               isActive={activeTab === "refunds"}
               onPress={handleTabPress}
               tabKey="refunds"
             />
             <TabButton
               title={t("extracts.withdrawalsTab")}
-              icon={Withdrawal}
+              icon={Wallet}
               isActive={activeTab === "withdraw"}
               onPress={handleTabPress}
               tabKey="withdraw"
             />
             <TabButton
               title={t("extracts.mediationsTab")}
-              icon={Mediation}
+              icon={Scale}
               isActive={activeTab === "mediation"}
               onPress={handleTabPress}
               tabKey="mediation"
@@ -299,11 +302,11 @@ export default function ExtractsPay() {
             borderColor="$border200"
           >
             <HStack alignItems="center" gap="$2">
-              <Icon as={Calendar} size="xs" color="$text500" />
-              <Text fontSize="$xs" fontFamily="$Inter_400Regular" color="$text600">
+              <Icon as={Calendar} size="xs" color="$iconColor" />
+              <Text fontSize="$xs" fontFamily="$Inter_400Regular" color="$textPrimary">
                 {t("extracts.periodLabel")}
               </Text>
-              <Icon as={Feather} name="chevron-down" size={14} color="$text500" />
+              <Icon as={Feather} name="chevron-down" size={14} color="$iconColor" />
             </HStack>
           </Pressable>
 
@@ -385,15 +388,15 @@ export default function ExtractsPay() {
     <BaseContainer gap="$4">
       <HeaderContainer title={t("extracts.headerTitle")} />
       <SearchInput
-       placeholder={t("extracts.searchPlaceholder")}
-       onChangeText={(text) => {
-           setSearchQuery(text);
-           if (text === "") setActiveTab("all");
-         }}
-       value={searchQuery}
-       debounceMs={250}
-       inputSize="md"
-     />  
+        placeholder={t("extracts.searchPlaceholder")}
+        onChangeText={(text) => {
+          setSearchQuery(text);
+          if (text === "") setActiveTab("all");
+        }}
+        value={searchQuery}
+        debounceMs={250}
+        inputSize="md"
+      />
 
       <TabsContainer />
       <FilterChips />
@@ -403,7 +406,7 @@ export default function ExtractsPay() {
         <ModalContent bg="$background0" style={styles.modalBottom}>
           <ModalHeader>
             <HStack justifyContent="space-between" alignItems="center" width="100%">
-              <Text fontFamily="$Inter_600SemiBold" size="md" color="$text700">
+              <Text fontFamily="$Inter_600SemiBold" size="md" color="$textPrimary">
                 {t("extracts.filterByPeriod")}
               </Text>
               <Box
@@ -415,7 +418,7 @@ export default function ExtractsPay() {
                 justifyContent="center"
               >
                 <Pressable onPress={() => setModalVisible(false)}>
-                  <Icon as={Feather} name="x" size={20} color="$text500" />
+                  <Icon as={Feather} name="x" size={20} color="$iconColor" />
                 </Pressable>
               </Box>
             </HStack>
@@ -437,7 +440,7 @@ export default function ExtractsPay() {
                     <Text
                       fontFamily={selectedPeriod === days ? "$Inter_500Medium" : "$Inter_400Regular"}
                       size="sm"
-                      color={selectedPeriod === days ? "$primaryDefault" : "$text700"}
+                      color={selectedPeriod === days ? "$primaryDefault" : "$textPrimary"}
                     >
                       {t("extracts.lastDaysLabel", { selectedPeriod: days })}
                     </Text>
@@ -448,7 +451,7 @@ export default function ExtractsPay() {
 
             <Divider my="$2" />
 
-            <Text fontFamily="$Inter_500Medium" color="$text700" size="md">
+            <Text fontFamily="$Inter_500Medium" color="$textPrimary" size="md">
               {t("extracts.selectPeriodManually")}
             </Text>
 
@@ -462,14 +465,14 @@ export default function ExtractsPay() {
                   justifyContent="space-between"
                 >
                   <VStack>
-                    <Text size="xs" color="$text500">
+                    <Text size="xs" color="$textSecondary">
                       {t("extracts.fromLabel")}
                     </Text>
-                    <Text size="sm" color="$text800">
+                    <Text size="sm" color="$textPrimary">
                       {startDate.toLocaleDateString("pt-BR")}
                     </Text>
                   </VStack>
-                  <Icon as={Calendar} size="sm" color="$text500" />
+                  <Icon as={Calendar} size="sm" color="$textSecondary" />
                 </Pressable>
               </Box>
 
@@ -482,14 +485,14 @@ export default function ExtractsPay() {
                   justifyContent="space-between"
                 >
                   <VStack>
-                    <Text size="xs" color="$text500">
+                    <Text size="xs" color="$textSecondary">
                       {t("extracts.toLabel")}
                     </Text>
-                    <Text size="sm" color="$text800">
+                    <Text size="sm" color="$textPrimary">
                       {endDate.toLocaleDateString("pt-BR")}
                     </Text>
                   </VStack>
-                  <Icon as={Calendar} size="sm" color="$text500" />
+                  <Icon as={Calendar} size="sm" color="$textSecondary" />
                 </Pressable>
               </Box>
             </HStack>

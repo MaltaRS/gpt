@@ -12,6 +12,7 @@ import {
   View,
   Pressable,
   Icon,
+  useToken
 } from "@/gluestackComponents";
 
 import {
@@ -87,6 +88,7 @@ const ExploreScreen = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
+  const primaryDefault =useToken("colors", "primaryDefault")
   
   const { notificationsCount } = useNotifications(); 
 
@@ -776,8 +778,8 @@ const ExploreScreen = () => {
         }}
         notificationsCount={notificationsCount}
         hide={isSearching}
-        iconLogo={<IconLogoDimber width={36} height={25} color="$primaryDefault" />}
-        logo={<LogoDimber width={117} height={28} color="$primaryDefault"  />}
+        iconLogo={<IconLogoDimber width={36} height={25} color={primaryDefault}  />}
+        logo={<LogoDimber width={117} height={28} color={primaryDefault}  />}
         isSearchIconActive={isSearchIconActive}
       />
       <NavigationTabs />

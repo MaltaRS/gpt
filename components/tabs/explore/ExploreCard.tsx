@@ -249,14 +249,7 @@ export const ExploreCard = ({
     const out = tags.slice(0, 2).map((tag) =>
       stripLeadingArticle(getLocalizedSubcategoryLabel(tag, safeGender, t))
     );
-    if (__DEV__) {
-      console.debug("[ExploreCard] tags resolved", {
-        id,
-        rawTags: tags,
-        effectiveGender: safeGender,
-        renderedTags: out,
-      });
-    }
+
     return out;
   }, [tags, effectiveGender, t]);
 

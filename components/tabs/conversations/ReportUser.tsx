@@ -1,16 +1,34 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Alert } from "react-native";
 import { useTranslation } from "react-i18next";
-import {Icon, Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator, ActionsheetDragIndicatorWrapper, VStack, HStack, Pressable, Divider, Text, ButtonIcon, ButtonText, Spinner, Box, Textarea, TextareaInput, useToken} from "@/gluestackComponents";
+import {
+  Icon,
+  Actionsheet,
+  ActionsheetBackdrop,
+  ActionsheetContent,
+  ActionsheetDragIndicator,
+  ActionsheetDragIndicatorWrapper,
+  VStack,
+  HStack,
+  Pressable,
+  Divider,
+  Text,
+  ButtonIcon,
+  ButtonText,
+  Spinner,
+  Box,
+  Textarea,
+  TextareaInput,
+  useToken,
+} from "@/gluestackComponents";
 import { Button } from "@/components/ui/Button";
-import { Colors } from "@/constants/Colors";
 import Octicons from "@expo/vector-icons/Octicons";
 import { IconBox } from "@/components/ui";
 import {
   complaintsService,
   ComplaintReason,
 } from "@/connection/complaints/ComplaintsService";
-import { Description, Paragraph, Title, Tag } from "@/components/typography";
+import { Description, Paragraph, Title, Tag, ConfigTitle } from "@/components/typography";
 import { HeaderModal } from "@/components/ui/HeaderModal";
 
 /** Ordem fallback quando a API não mandar id */
@@ -31,6 +49,69 @@ type ReportUserProps = {
   onReport?: (reason: string, description: string) => void;
 };
 
+/* ====================== */
+/*  INPUT MEMOIZADO       */
+/* ====================== */
+const ReportTextarea = React.memo(function ReportTextarea({
+  value,
+  onChange,
+  placeholder,
+  maxLength = 400,
+  autoFocus = true,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+  maxLength?: number;
+  autoFocus?: boolean;
+}) {
+  const textPrimary = useToken("colors", "textPrimary");
+  const placeholderColor = useToken("colors", "textSecondary");
+
+  // estado local para digitação fluida
+  const [local, setLocal] = useState(value ?? "");
+
+  // sincroniza quando o pai muda (ex.: reset)
+  useEffect(() => {
+    setLocal(value ?? "");
+  }, [value]);
+
+  // debounce para não re-renderizar o pai a cada tecla
+  useEffect(() => {
+    const id = setTimeout(() => {
+      if (local !== value) onChange(local);
+    }, 120);
+    return () => clearTimeout(id);
+  }, [local, value, onChange]);
+
+  return (
+    <Textarea
+      size="md"
+      w="100%"
+      minH={100}
+      bg="$background100"
+      borderRadius={10}
+      borderWidth={0}
+      py={2}
+      px={3}
+      mb={3}
+    >
+      <TextareaInput
+        value={local}
+        onChangeText={setLocal}
+        placeholder={placeholder}
+        placeholderTextColor={placeholderColor}
+        role="textbox"
+        style={{ color: textPrimary, fontSize: 16, backgroundColor: "transparent", textAlignVertical: "top" } as any}
+        maxLength={maxLength}
+        autoFocus={autoFocus}
+        multiline
+        underlineColorAndroid="transparent"
+      />
+    </Textarea>
+  );
+});
+
 export const ReportUser = ({
   reportedId,
   reportedName,
@@ -39,6 +120,13 @@ export const ReportUser = ({
   onReport,
 }: ReportUserProps) => {
   const { t } = useTranslation();
+  const primaryDefault = useToken("colors", "primaryDefault");
+  const iconColor = useToken("colors", "iconColor");
+  const background0 = useToken("colors", "background0");
+  const background100 = useToken("colors", "background100");
+  const textPrimary = useToken("colors", "textPrimary");
+  const textSecondary = useToken("colors", "textSecondary");
+  const black = useToken("colors", "black");
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [availableReasons, setAvailableReasons] = useState<ComplaintReason[]>([]);
@@ -77,10 +165,7 @@ export const ReportUser = ({
         setAvailableReasons(sorted);
       } catch (err: any) {
         console.error("Erro ao carregar motivos de denúncia:", err);
-        Alert.alert(
-          t("error.title"),
-          t("reports.errorLoadingReasons")
-        );
+        Alert.alert(t("error.title"), t("reports.errorLoadingReasons"));
       } finally {
         setLoadingReasons(false);
       }
@@ -104,10 +189,7 @@ export const ReportUser = ({
 
   const handleSubmitReport = async () => {
     if (!selectedReason || description.trim().length === 0) {
-      Alert.alert(
-        t("reports.validationErrorTitle"),
-        t("reports.validationErrorMessage")
-      );
+      Alert.alert(t("reports.validationErrorTitle"), t("reports.validationErrorMessage"));
       return;
     }
 
@@ -130,10 +212,7 @@ export const ReportUser = ({
       setStep(3);
     } catch (err: any) {
       console.error("Erro ao enviar denúncia:", err);
-      Alert.alert(
-        t("error.title"),
-        err?.message ?? t("reports.sendError")
-      );
+      Alert.alert(t("error.title"), err?.message ?? t("reports.sendError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -164,171 +243,129 @@ export const ReportUser = ({
     }
   };
 
+  // memoiza o style do content para não recriar objeto a cada render
+  const contentStyle = useMemo(
+    () => ({
+      minHeight: step === 3 ? 400 : 380,
+      borderTopWidth: 0,
+      shadowColor: black,
+      shadowOpacity: 0.03,
+      elevation: 5,
+    }),
+    [step, black]
+  );
+
   return (
     <Actionsheet isOpen={isOpen} onClose={handleClose} zIndex={999}>
-      <ActionsheetBackdrop/>
-      <ActionsheetContent
-        backgroundColor="$background0"
-        style={{
-          minHeight: step === 3 ? 400 : 380,
-          borderTopWidth: 0,
-          shadowColor: "$black",
-          shadowOpacity: 0.03,
-          elevation: 5,
-        }}
-      >
+      <ActionsheetBackdrop />
+      <ActionsheetContent backgroundColor="$background0" style={contentStyle}>
+        <HeaderModal
+          title={step === 1 ? t("reports.title") : step === 2 ? t("reports.details") : t("reports.success")}
+          leftIcon={step === 2 ? ("arrow-left" as const) : undefined}
+          onLeftPress={step === 2 ? handleGoBack : undefined}
+          rightIcon={step !== 3 ? ("x" as const) : undefined}
+          onRightPress={step !== 3 ? handleClose : undefined}
+        />
 
-
-      <HeaderModal
-        title={
-          step === 1
-            ? t("reports.title")
-            : step === 2
-            ? t("reports.details")
-            : t("reports.success")
-        }
-        // Ícone de voltar apenas no step 2 (dentro do modal que aparece depois de selecionar uma opcao)
-        leftIcon={step === 2 ? "arrow-left" as const : undefined}
-        onLeftPress={step === 2 ? handleGoBack : undefined}
-
-        // Ícone de fechar em todos os steps, exceto no 3
-        rightIcon={step !== 3 ? "x" as const : undefined}
-        onRightPress={step !== 3 ? handleClose : undefined}
-      />
-
-      
-        
         {step === 1 && (
-          <VStack w="100%" px={0} backgroundColor="$background0" >
-            <VStack gap="$2" px="$4" pt="$2" pb="$2">
-              <Title>
-                {t("reports.reasonTitle", { reportedName })}
-              </Title>
-              <Description>
-                {t("reports.reasonSubtitle")}
-              </Description>
+          <VStack w="100%" px={0} backgroundColor="$background0">
+            <VStack gap="$2" px="$1" pt="$2" pb="$2">
+              <VStack mb="$2">
+                <Title>{t("reports.reasonTitle", { reportedName })}</Title>
+                <Description size="md">{t("reports.reasonSubtitle")}</Description>
+              </VStack>
             </VStack>
 
             {loadingReasons ? (
-              <VStack alignItems="center" justifyContent="center" py="$8"  backgroundColor="$background0">
-                <Spinner size="large" color={Colors.primaryDefault} />
-                <Text mt="$3" color="$gray500">
+              <VStack alignItems="center" justifyContent="center" py="$6" backgroundColor="$background0">
+                <Spinner size="large" color={primaryDefault} />
+                <Text mt="$3" color="$textSecondary">
                   {t("reports.loadingReasons")}
                 </Text>
               </VStack>
             ) : (
-              availableReasons.map((option, i) => (
+              availableReasons.map((option) => (
                 <Box key={option.code}>
                   <Pressable
                     onPress={() => handleSelectReason(option)}
                     bg="$background0"
                     w="100%"
                     py={16}
-                    px={18}
+                    px={8}
                     alignItems="center"
                     borderRadius={0}
                     flexDirection="row"
                     justifyContent="space-between"
                     style={({ pressed }) => ({
-                      backgroundColor: pressed ? "$coolGray50" : "$white",
+                      backgroundColor: pressed ? background100 : background0,
                     })}
                   >
-                    <HStack alignItems="center" flex={1} gap="$3" >
+                    <HStack alignItems="center" flex={1} gap="$4">
                       <IconBox>
-                          <Icon as={Octicons} name={getIconForReason(option.code) as any}  />
-                       </IconBox>
-                                    
+                        <Icon as={Octicons} name={getIconForReason(option.code) as any} />
+                      </IconBox>
+
                       <VStack flex={1}>
-                        <Title
-                          size="md" >
-                          {option.name}
-                        </Title>
-                        <Description
-                          size="xs" >
-                          {option.description}
-                        </Description>
+                        <ConfigTitle>{option.name}</ConfigTitle>
+                        <Description size="sm">{option.description}</Description>
                       </VStack>
                     </HStack>
-                    <Octicons name="chevron-right" size={20} color={Colors.gray500} />
+                    <Octicons name="chevron-right" size={18} color={iconColor} />
                   </Pressable>
-                  {i !== availableReasons.length - 1 && <Divider />}
                 </Box>
               ))
             )}
           </VStack>
         )}
 
-       {step === 2 && selectedReason && (
-        <VStack w="100%" px="$4" pt="$2" pb="$2" gap="$4" backgroundColor="$background0">
-          <HStack alignItems="center" gap="$3" mb={2}>
-            
-            <IconBox>
-                <Icon as={Octicons} name={getIconForReason(selectedReason.code) as any}  />
-            </IconBox>
+        {step === 2 && selectedReason && (
+          <VStack w="100%" px="$1" pt="$2" pb="$2" gap="$4" backgroundColor="$background0">
+            <HStack alignItems="center" gap="$3" mt="$4">
+              <IconBox>
+                <Icon as={Octicons} name={getIconForReason(selectedReason.code) as any} />
+              </IconBox>
 
-            <VStack flex={1}>
-                <Title size="md" >
-                  {selectedReason.name}
-                </Title>
-                <Description size="xs" >
-                  {selectedReason.description}
-                </Description>
-            </VStack>
-          </HStack>
+              <VStack flex={1}>
+                <ConfigTitle>{selectedReason.name}</ConfigTitle>
+                <Description size="sm">{selectedReason.description}</Description>
+              </VStack>
+            </HStack>
 
-          <Text fontSize={14} color="$gray600" mb={3}>
-            {t("reports.description")}
-          </Text>
+            <Description size="md" color="$textSecondary" mb={3}>
+              {t("reports.description")}
+            </Description>
 
-          <Textarea
-            size="md"
-            w="100%"
-            minH={100}
-            bg="$gray100"
-            borderRadius={10}
-            borderWidth={0}
-            py={2}
-            px={3}
-            mb={3}
-          >
-            <TextareaInput
+            {/* AQUI trocamos o TextareaInput controlado pelo componente memoizado */}
+            <ReportTextarea
               value={description}
-              onChangeText={setDescription}
+              onChange={setDescription}
               placeholder={t("reports.placeholder")}
-              role="textbox"
-              style={{ color: "$background0", fontSize: 16, backgroundColor: "transparent" }}
               maxLength={400}
-              autoFocus
-              multiline
             />
-          </Textarea>
 
-          <Tag  textAlign="right" mt={-2} mb={2}>
-            {description.length}/400
-          </Tag>
+            <Tag textAlign="right" mt={-2} mb={2}>
+              {description.length}/400
+            </Tag>
 
-          <Button
-            mt={1}
-            py={3}
-            px={2}
-            bgColor={description.trim().length > 0 ? Colors.primaryDefault : "$darkBlue100"}
-            onPress={handleSubmitReport}
-            isDisabled={isSubmitting || description.trim().length === 0}
-            w="100%"
-          >
-            {isSubmitting ? (
-              <ButtonIcon>
-                <Spinner color="$white" />
-              </ButtonIcon>
-            ) : (
-              <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="$white">
-                {t("reports.send")}
-              </ButtonText>
-            )}
-          </Button>
-        </VStack>
-      )}
-
+            <Button
+              mt={1}
+              py={3}
+              px={2}
+              bgColor={description.trim().length > 0 ? "$primaryDefault" : "$darkBlue100"}
+              onPress={handleSubmitReport}
+              isDisabled={isSubmitting || description.trim().length === 0}
+              w="100%"
+            >
+              {isSubmitting ? (
+                <ButtonIcon>
+                  <Spinner color="$white" />
+                </ButtonIcon>
+              ) : (
+                <ButtonText>{t("reports.send")}</ButtonText>
+              )}
+            </Button>
+          </VStack>
+        )}
 
         {step === 3 && (
           <VStack
@@ -350,24 +387,16 @@ export const ReportUser = ({
               w={70}
               h={70}
             >
-              <Octicons name="check-circle" size={48} color={Colors.primaryDefault} />
+              <Octicons name="check-circle" size={48} color={primaryDefault} />
             </Box>
             <Text fontSize={19} fontWeight="bold" color="$background0" mb={1} textAlign="center">
               {t("reports.thanksTitle")}
             </Text>
-            <Text
-              fontSize="$sm"
-              color="$gray600"
-              mb={3}
-              textAlign="center"
-              lineHeight={20}
-            >
+            <Text fontSize="$sm" color="$textSecondary" mb={3} textAlign="center" lineHeight={20}>
               {t("reports.thanksMessage")}
             </Text>
-            <Button mt={1} py={3} px={2} bgColor={Colors.primaryDefault} onPress={handleClose} w="100%">
-              <ButtonText fontFamily="$Inter_600SemiBold" size="md" color="$white">
-                {t("reports.close")}
-              </ButtonText>
+            <Button mt={1} py={3} px={2} bgColor={primaryDefault} onPress={handleClose} w="100%">
+              <ButtonText>{t("reports.close")}</ButtonText>
             </Button>
           </VStack>
         )}

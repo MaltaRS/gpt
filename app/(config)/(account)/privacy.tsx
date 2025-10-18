@@ -227,7 +227,7 @@ const PrivacyScreen = () => {
                 accessibilityRole="switch"
                 accessibilityState={{ checked: switchValue }}
               >
-                <GlueBox bg="$iconColor"
+                <GlueBox bg="$surface"
                   style={[
                     styles.switchThumb,
                     {

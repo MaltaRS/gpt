@@ -12,7 +12,7 @@ import {
 import { PercentageSelect } from "@/components/tabs/config/PercentageSelect";
 import HeaderContainer from "@/components/ui/HeaderContainer";
 import { BaseContainer } from "@/components/ui/BaseContainer";
-import { Paragraph, Title, Label, Description } from "@/components/typography";
+import { Paragraph, Title, Label, Description, SubTitle } from "@/components/typography";
 import { SkeletonBox } from "@/components/ui/SkeletonBox";
 import { useSettings } from "@/hooks/SettingsHook";
 import { Button } from "@/components/ui/Button";
@@ -151,7 +151,7 @@ export default function ConfigDefinedValueMsgScreen() {
               <VStack gap="$4" mt="$6">
               <GlueBox>
                 <Title size="lg">{t("price.subTitle")}</Title>
-                <Description >{t("price.description")}</Description>
+                <Description size="sm" >{t("price.description")}</Description>
               </GlueBox>
 
                 <GlueBox>
